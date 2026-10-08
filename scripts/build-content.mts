@@ -1,0 +1,444 @@
+/**
+ * Builds supabase/seed.sql from the authoring files in /content.
+ *
+ * For every SQL/Python exercise and boss objective it runs the reference
+ * solution (SQL in PGlite, Python in Pyodide - the same engines the browser
+ * uses), validates the result and stores only its fingerprint. Choice and
+ * typed answers are stored as hashes too. Run with: npm run content:build
+ *
+ * Python needs Pyodide's pandas package: by default it is downloaded from the
+ * Pyodide CDN; set PYODIDE_INDEX_URL to a local Pyodide folder to work offline.
+ */
+import { writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { PGlite } from '@electric-sql/pglite'
+import { loadPyodide, type PyodideInterface } from 'pyodide'
+import {
+  answerFingerprint, choiceFingerprint, columnFingerprint, resultSetFingerprint,
+} from '../src/lib/sql/fingerprint.ts'
+import { PYTHON_PRELUDE } from '../src/lib/python/prelude.ts'
+import { datasets } from '../content/datasets/index.ts'
+import { campaigns } from '../content/campaigns.ts'
+import {
+  achievements, defaultRewards, gameConfig, inventoryItems, starterInventory,
+  subjects, territories, titles, topics,
+} from '../content/catalog.ts'
+import type { BossDef, ExerciseDef } from '../content/types.ts'
+
+// ---------------------------------------------------------------------------
+// SQL literal helpers
+// ---------------------------------------------------------------------------
+/** Marks a value to be written as jsonb (arrays default to text[]). */
+const json = (value: unknown) => (value === undefined || value === null ? null : { __json: value })
+
+const lit = (v: unknown): string => {
+  if (v === null || v === undefined) return 'null'
+  if (typeof v === 'object' && '__json' in v) return `${dollar(JSON.stringify(v.__json))}::jsonb`
+  if (typeof v === 'number') return String(v)
+  if (typeof v === 'boolean') return v ? 'true' : 'false'
+  if (Array.isArray(v)) return `array[${v.map(lit).join(', ')}]::text[]`
+  if (typeof v === 'object') return `${dollar(JSON.stringify(v))}::jsonb`
+  return dollar(String(v))
+}
+function dollar(s: string): string {
+  let tag = 'q'
+  while (s.includes(`$${tag}$`)) tag += 'q'
+  return `$${tag}$${s}$${tag}$`
+}
+
+function upsert(table: string, rows: Record<string, unknown>[], conflict = 'id'): string {
+  if (!rows.length) return ''
+  const cols = Object.keys(rows[0])
+  const updates = cols.filter((c) => !conflict.split(',').map((x) => x.trim()).includes(c))
+  const chunks: string[] = []
+  // Chunked so a single statement never gets huge.
+  for (let i = 0; i < rows.length; i += 200) {
+    const part = rows.slice(i, i + 200)
+    chunks.push(`insert into ${table} (${cols.join(', ')}) values\n${part
+      .map((r) => `  (${cols.map((c) => lit(r[c])).join(', ')})`)
+      .join(',\n')}\non conflict (${conflict}) do ${
+      updates.length ? `update set ${updates.map((c) => `${c} = excluded.${c}`).join(', ')}` : 'nothing'
+    };\n`)
+  }
+  return chunks.join('\n')
+}
+
+function fail(msg: string): never {
+  throw new Error(`[content] ${msg}`)
+}
+
+// ---------------------------------------------------------------------------
+// Engines
+// ---------------------------------------------------------------------------
+const dbs = new Map<string, PGlite>()
+async function db(dataset: string): Promise<PGlite> {
+  let instance = dbs.get(dataset)
+  if (!instance) {
+    if (!datasets[dataset]) fail(`unknown dataset ${dataset}`)
+    instance = new PGlite()
+    await instance.exec(datasets[dataset].sql)
+    dbs.set(dataset, instance)
+  }
+  return instance
+}
+
+interface Result { fields: string[]; rows: unknown[][] }
+
+async function runSql(dataset: string, sql: string): Promise<Result> {
+  const res = await (await db(dataset)).query<unknown[]>(sql, [], { rowMode: 'array' })
+  return { fields: res.fields.map((f) => f.name), rows: res.rows }
+}
+
+const NUMBER_TYPES = new Set([20, 21, 23, 700, 701, 1700])
+const DATE_TYPES = new Set([1082, 1114, 1184])
+
+/** Dataset tables as JSON, the format the Python sandbox loads into DataFrames. */
+async function datasetTables(dataset: string) {
+  const pg = await db(dataset)
+  const names = await pg.query<{ table_name: string }>(
+    `select table_name from information_schema.tables where table_schema = 'public' order by table_name`)
+  const tables: Record<string, { columns: string[]; types: string[]; rows: unknown[][] }> = {}
+  for (const { table_name } of names.rows) {
+    const res = await pg.query<unknown[]>(`select * from ${table_name} order by 1`, [], { rowMode: 'array' })
+    const types = res.fields.map((f) => DATE_TYPES.has(f.dataTypeID) ? 'date' : NUMBER_TYPES.has(f.dataTypeID) ? 'number' : 'text')
+    tables[table_name] = {
+      columns: res.fields.map((f) => f.name),
+      types,
+      rows: res.rows.map((r) => r.map((v, i) => {
+        if (v === null) return null
+        if (v instanceof Date) return v.toISOString().slice(0, 10)
+        if (types[i] === 'number') return Number(v)
+        return v
+      })),
+    }
+  }
+  return tables
+}
+
+let pyodide: Promise<PyodideInterface> | undefined
+const pyFrames = new Map<string, unknown>()
+async function python(): Promise<PyodideInterface> {
+  pyodide ??= (async () => {
+    const py = await loadPyodide({ indexURL: process.env.PYODIDE_INDEX_URL })
+    await py.loadPackage('pandas', { messageCallback: () => undefined })
+    py.runPython(PYTHON_PRELUDE)
+    return py
+  })()
+  return pyodide
+}
+
+const tablesCache = new Map<string, Awaited<ReturnType<typeof datasetTables>>>()
+async function tablesOf(dataset: string) {
+  if (!tablesCache.has(dataset)) tablesCache.set(dataset, await datasetTables(dataset))
+  return tablesCache.get(dataset)!
+}
+
+async function runPython(dataset: string, code: string): Promise<Result> {
+  const py = await python()
+  if (!pyFrames.has(dataset)) {
+    const build = py.globals.get('__dq_frames')
+    pyFrames.set(dataset, build(JSON.stringify(await tablesOf(dataset))))
+  }
+  const run = py.globals.get('__dq_run')
+  const out = JSON.parse(run(code, pyFrames.get(dataset)) as string) as { columns: string[]; rows: unknown[][] }
+  return { fields: out.columns, rows: out.rows }
+}
+
+const runCode = (kind: 'sql' | 'python', dataset: string, code: string) =>
+  kind === 'python' ? runPython(dataset, code) : runSql(dataset, code)
+
+// ---------------------------------------------------------------------------
+// Keys
+// ---------------------------------------------------------------------------
+async function exerciseKeys(e: ExerciseDef): Promise<string[]> {
+  switch (e.kind) {
+    case 'choice':
+      if (e.correct < 0 || e.correct >= e.options.length) fail(`exercise ${e.id}: invalid correct option`)
+      return [await choiceFingerprint(e.id, e.correct + 1)]
+    case 'answer':
+      if (!e.answers.length) fail(`exercise ${e.id}: no accepted answers`)
+      return Promise.all(e.answers.map((a) => answerFingerprint(e.id, a, e.format ?? 'text')))
+    case 'deliverable':
+      if (!e.checklist.length) fail(`exercise ${e.id}: empty checklist`)
+      return []
+    default: {
+      const kind = e.kind === 'python' ? 'python' : 'sql'
+      let res: Result
+      try {
+        res = await runCode(kind, e.dataset, e.solution)
+      } catch (err) {
+        fail(`exercise ${e.id}: ${(err as Error).message.split('\n').slice(-2).join(' ')}`)
+      }
+      if (!res.rows.length) fail(`exercise ${e.id} returned no rows`)
+      if (res.fields.length !== e.expectedColumns.length) {
+        fail(`exercise ${e.id}: expected ${e.expectedColumns.length} columns, got ${res.fields.length} (${res.fields.join(', ')})`)
+      }
+      return [await resultSetFingerprint(res.rows, e.ordered ?? false)]
+    }
+  }
+}
+
+/** Accepted answers that normalize to the same text produce the same key: keep one. */
+function uniqueRows<T extends Record<string, unknown>>(rows: T[], cols: string[]): T[] {
+  const seen = new Set<string>()
+  return rows.filter((r) => {
+    const k = cols.map((c) => String(r[c])).join('|')
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
+}
+
+async function bossKeys(boss: BossDef) {
+  const keys: { objective_id: string; fingerprint: string }[] = []
+  for (const o of boss.objectives) {
+    if (o.mode === 'choice') {
+      if (o.correct < 0 || o.correct >= o.options.length) fail(`objective ${o.id}: invalid correct option`)
+      keys.push({ objective_id: o.id, fingerprint: await choiceFingerprint(o.id, o.correct + 1) })
+      continue
+    }
+    if (o.mode === 'answer') {
+      for (const a of o.answers) keys.push({ objective_id: o.id, fingerprint: await answerFingerprint(o.id, a, o.format ?? 'text') })
+      continue
+    }
+    if (!boss.dataset) fail(`boss ${boss.id}: data objectives need a dataset`)
+    let res: Result
+    try {
+      res = await runCode(boss.kind === 'python' ? 'python' : 'sql', boss.dataset, o.solution)
+    } catch (err) {
+      fail(`objective ${o.id}: ${(err as Error).message.split('\n').slice(-2).join(' ')}`)
+    }
+    const { fields, rows } = res
+    if (!rows.length) fail(`boss objective ${o.id} returned no rows`)
+    if (o.mode === 'resultset') {
+      keys.push({ objective_id: o.id, fingerprint: await resultSetFingerprint(rows, false) })
+      continue
+    }
+    const keyIdx = (o.keyColumns ?? []).map((k) => fields.indexOf(k))
+    const valIdx = fields.indexOf(o.solutionColumn ?? '')
+    if (keyIdx.some((i) => i < 0) || valIdx < 0) fail(`boss objective ${o.id}: key/solution column missing (${fields.join(', ')})`)
+    const keyVals = rows.map((r) => keyIdx.map((i) => r[i]))
+    if (new Set(keyVals.map((k) => JSON.stringify(k))).size !== rows.length) fail(`boss objective ${o.id}: duplicate keys`)
+    keys.push({
+      objective_id: o.id,
+      fingerprint: await columnFingerprint(o.keyColumns!, keyVals, rows.map((r) => r[valIdx])),
+    })
+  }
+  return keys
+}
+
+// ---------------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------------
+async function main() {
+  const out: string[] = [
+    '-- =============================================================================',
+    '-- DATA QUEST - content seed (GENERATED by scripts/build-content.mts - do not edit)',
+    '-- Idempotent: safe to re-run after editing /content. Player progress is kept.',
+    '-- =============================================================================',
+    'begin;',
+  ]
+
+  // Unique validation across all content.
+  const seen = new Set<string>()
+  const unique = (id: string) => { if (seen.has(id)) fail(`duplicate id ${id}`); seen.add(id) }
+
+  out.push(upsert('public.game_config',
+    Object.entries(gameConfig).map(([key, v]) => ({ key, value: v.value, description: v.description })), 'key'))
+  out.push(upsert('public.titles', titles.map((t) => ({ id: t.id, name: t.name, min_level: t.minLevel }))))
+  out.push(upsert('public.subjects', subjects.map((s) => ({
+    id: s.id, name: s.name, icon: s.icon, color: s.color, target_hours: s.targetHours, sort_order: s.sort }))))
+  out.push(upsert('public.topics',
+    Object.entries(topics).flatMap(([subject_id, names]) => names.map((name) => ({ subject_id, name }))),
+    'subject_id, name'))
+
+  out.push(upsert('public.campaigns', territories.map((t) => {
+    const c = campaigns.find((x) => x.id === t.id)
+    return {
+      id: t.id, subject_id: t.subjectId, name: t.name,
+      tagline: c?.tagline ?? t.tagline, narrative: c?.narrative || t.narrative,
+      is_published: t.published, sort_order: t.sort,
+    }
+  })))
+
+  const datasetRows: Record<string, unknown>[] = []
+  for (const [id, d] of Object.entries(datasets)) {
+    datasetRows.push({ id, name: d.name, description: d.description, setup_sql: d.sql, tables: json(await tablesOf(id)) })
+  }
+  out.push(upsert('public.datasets', datasetRows))
+
+  const stages: Record<string, unknown>[] = []
+  const missions: Record<string, unknown>[] = []
+  const exercises: Record<string, unknown>[] = []
+  const exerciseKeysRows: Record<string, unknown>[] = []
+  const explanations: Record<string, unknown>[] = []
+  const questions: Record<string, unknown>[] = []
+  const answers: Record<string, unknown>[] = []
+  const bosses: Record<string, unknown>[] = []
+  const objectives: Record<string, unknown>[] = []
+  const objectiveKeys: Record<string, unknown>[] = []
+  const hintSlots: Record<string, unknown>[] = []
+  const hints: Record<string, unknown>[] = []
+  const counts = { stages: 0, exercises: 0, questions: 0, bosses: 0 }
+
+  // DQ_ONLY=<campaign-id> validates a single campaign and writes nothing.
+  const only = process.env.DQ_ONLY
+  const selected = only ? campaigns.filter((c) => c.id === only) : campaigns
+  if (only && !selected.length) fail(`DQ_ONLY: unknown campaign ${only}`)
+
+  for (const campaign of selected) {
+    console.log(`\n▸ ${campaign.name}`)
+    for (const [si, stage] of campaign.stages.entries()) {
+      unique(stage.id)
+      counts.stages++
+      stages.push({
+        id: stage.id, campaign_id: campaign.id, position: si + 1, name: stage.name, subtitle: stage.subtitle,
+        description: stage.description, narrative: stage.narrative, art_key: stage.artKey,
+        xp_reward: stage.xpReward, coin_reward: stage.coinReward, exam_pass_score: stage.examPassScore,
+        is_published: stage.published,
+      })
+      if (stage.published && (!stage.missions.length || !stage.exam.length)) fail(`stage ${stage.id} has no missions/exam`)
+      if (stage.exam.length && stage.examPassScore > stage.exam.length) fail(`stage ${stage.id}: pass score above question count`)
+
+      for (const [mi, m] of stage.missions.entries()) {
+        unique(m.id)
+        missions.push({
+          id: m.id, stage_id: stage.id, position: mi + 1, title: m.title, briefing: m.briefing,
+          difficulty: m.difficulty ?? 'easy', xp_reward: 0, coin_reward: 0,
+        })
+        for (const [ei, e] of m.exercises.entries()) {
+          unique(e.id)
+          counts.exercises++
+          const kind = e.kind ?? 'sql'
+          const coded = kind === 'sql' || kind === 'python'
+          exercises.push({
+            id: e.id, mission_id: m.id, position: ei + 1, prompt: e.prompt,
+            expected_columns: coded ? (e as { expectedColumns: string[] }).expectedColumns : [],
+            ordered: coded ? Boolean((e as { ordered?: boolean }).ordered) : false,
+            dataset_id: coded ? (e as { dataset: string }).dataset : null,
+            difficulty: e.difficulty ?? m.difficulty ?? 'easy',
+            kind,
+            options: e.kind === 'choice' ? json(e.options) : null,
+            context: json(e.context),
+            answer_format: e.kind === 'answer' ? (e.format ?? 'text') : e.kind === 'deliverable' ? e.evidence : null,
+            starter_code: e.kind === 'python' ? (e.starter ?? null) : null,
+            checklist: e.kind === 'deliverable' ? json(e.checklist) : null,
+          })
+          for (const fp of await exerciseKeys(e)) exerciseKeysRows.push({ exercise_id: e.id, fingerprint: fp })
+          if (e.kind === 'choice' || e.kind === 'answer') explanations.push({ exercise_id: e.id, body: e.explanation })
+        }
+      }
+      console.log(`  ✓ ${stage.id}: ${stage.missions.length} missões, ${stage.missions.reduce((s, m) => s + m.exercises.length, 0)} exercícios`)
+
+      for (const [qi, q] of stage.exam.entries()) {
+        unique(q.id)
+        counts.questions++
+        if (q.correct < 0 || q.correct >= q.options.length) fail(`question ${q.id}: invalid answer`)
+        questions.push({ id: q.id, stage_id: stage.id, position: qi + 1, prompt: q.prompt, options: json(q.options), skill_tag: q.skill })
+        // Stored 1-based: the client sends the chosen option as a 1-based index.
+        answers.push({ question_id: q.id, correct_index: q.correct + 1, explanation: q.explanation })
+      }
+
+      if (stage.boss) {
+        const b = stage.boss
+        unique(b.id)
+        counts.bosses++
+        if (b.objectives.reduce((s, o) => s + o.damage, 0) !== 100) fail(`boss ${b.id}: damage must sum 100`)
+        const kind = b.kind ?? 'sql'
+        if (kind === 'quiz' && b.objectives.some((o) => o.mode !== 'choice' && o.mode !== 'answer')) fail(`boss ${b.id}: quiz objectives must be choice/answer`)
+        if (kind !== 'quiz' && b.objectives.some((o) => o.mode === 'choice' || o.mode === 'answer')) fail(`boss ${b.id}: data boss with quiz objective`)
+        bosses.push({
+          id: b.id, stage_id: stage.id, name: b.name, epithet: b.epithet, theme: b.theme,
+          description: b.description, lore: b.lore, problem: b.problem, art_key: b.artKey,
+          dataset_id: b.dataset ?? null, difficulty: b.difficulty, max_hp: 100,
+          xp_reward: b.xpReward, coin_reward: b.coinReward, kind, context: json(b.context),
+        })
+        b.objectives.forEach((o, oi) => {
+          unique(o.id)
+          objectives.push({
+            id: o.id, boss_id: b.id, position: oi + 1, label: o.label, description: o.description,
+            damage: o.damage, mode: o.mode,
+            key_columns: o.mode === 'column' ? (o.keyColumns ?? []) : [],
+            skill_tag: o.skill, recovery_stage_id: o.recoveryStage,
+            question: o.mode === 'choice' || o.mode === 'answer' ? o.question : null,
+            options: o.mode === 'choice' ? json(o.options) : null,
+            answer_format: o.mode === 'answer' ? (o.format ?? 'text') : null,
+          })
+        })
+        objectiveKeys.push(...(await bossKeys(b)))
+        b.hints.forEach((h, hi) => {
+          hintSlots.push({ id: `${b.id}-hint-${hi + 1}`, boss_id: b.id, level: hi + 1, title: h.title, cost: h.cost })
+          hints.push({ slot_id: `${b.id}-hint-${hi + 1}`, body: h.body })
+        })
+        console.log(`  ⚔ ${b.id} (${kind}): ${b.objectives.length} objetivos`)
+      }
+    }
+  }
+
+  // Validate recovery stage references.
+  const stageIds = new Set(stages.map((s) => s.id))
+  for (const o of objectives) if (!stageIds.has(o.recovery_stage_id as string)) fail(`objective ${o.id}: unknown recovery stage ${o.recovery_stage_id}`)
+  const missionIds = new Set(missions.map((m) => m.id))
+  if (only) {
+    console.log(`\n${counts.stages} fases · ${counts.exercises} exercícios · ${counts.questions} questões de prova · ${counts.bosses} bosses`)
+    console.log(`DQ_ONLY=${only}: validação ok, seed não foi escrito`)
+    for (const d of dbs.values()) await d.close()
+    process.exit(0)
+  }
+  for (const a of achievements) {
+    const c = a.condition as { mission_id?: string; boss_id?: string; boss_ids?: string[]; campaign_id?: string }
+    if (c.mission_id && !missionIds.has(c.mission_id)) fail(`achievement ${a.id}: unknown mission`)
+    for (const b of [c.boss_id, ...(c.boss_ids ?? [])].filter(Boolean)) {
+      if (!bosses.some((x) => x.id === b)) fail(`achievement ${a.id}: unknown boss ${b}`)
+    }
+  }
+
+  // Positions are unique per parent: park the current ones out of the way so
+  // reordering content never collides (rows removed from /content keep a high
+  // position and simply stop showing up as "next").
+  const campaignList = campaigns.map((c) => lit(c.id)).join(', ')
+  out.push(`update public.campaign_stages set position = position + 10000 where campaign_id in (${campaignList}) and position < 10000;`)
+  out.push(upsert('public.campaign_stages', stages))
+  out.push('update public.missions set position = position + 10000 where position < 10000;')
+  out.push(upsert('public.missions', missions))
+  out.push('update public.exercises set position = position + 10000 where position < 10000;')
+  out.push(upsert('public.exercises', exercises))
+  out.push('delete from private.exercise_keys;')
+  out.push(upsert('private.exercise_keys', uniqueRows(exerciseKeysRows, ['exercise_id', 'fingerprint']), 'exercise_id, fingerprint'))
+  out.push('delete from private.exercise_explanations;')
+  out.push(upsert('private.exercise_explanations', explanations, 'exercise_id'))
+  out.push('update public.exam_questions set position = position + 10000 where position < 10000;')
+  out.push(upsert('public.exam_questions', questions))
+  out.push(upsert('private.exam_answers', answers, 'question_id'))
+  out.push(upsert('public.bosses', bosses))
+  out.push('update public.boss_objectives set position = position + 10000 where position < 10000;')
+  out.push(upsert('public.boss_objectives', objectives))
+  out.push('delete from private.boss_objective_keys;')
+  out.push(upsert('private.boss_objective_keys', uniqueRows(objectiveKeys, ['objective_id', 'fingerprint']), 'objective_id, fingerprint'))
+  out.push(upsert('public.boss_hint_slots', hintSlots))
+  out.push(upsert('private.boss_hints', hints, 'slot_id'))
+
+  out.push(upsert('public.achievements', achievements.map((a, i) => ({
+    id: a.id, name: a.name, description: a.description, icon: a.icon, rarity: a.rarity,
+    condition: a.condition, xp_reward: a.xp, coin_reward: a.coins, sort_order: i + 1 }))))
+  out.push(upsert('public.inventory_items', inventoryItems.map((it) => ({
+    id: it.id, name: it.name, description: it.description, icon: it.icon, price_coins: it.price,
+    effect: { ...it.effect, starter: starterInventory.find((s) => s.itemId === it.id)?.quantity ?? 0 } }))))
+
+  out.push('delete from public.default_rewards;')
+  out.push(upsert('public.default_rewards', defaultRewards.map((r) => ({
+    name: r.name, description: r.description, cost: r.cost, category: r.category, icon: r.icon })), 'id')
+    .replace(/\non conflict \(id\) do .*;\n$/, ';\n'))
+
+  out.push('commit;')
+  const target = fileURLToPath(new URL('../supabase/seed.sql', import.meta.url))
+  writeFileSync(target, out.filter(Boolean).join('\n'))
+  console.log(`\n${counts.stages} fases · ${counts.exercises} exercícios · ${counts.questions} questões de prova · ${counts.bosses} bosses`)
+  console.log(`seed written to ${target}`)
+  for (const d of dbs.values()) await d.close()
+}
+
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})

@@ -1,0 +1,294 @@
+/** Row shapes of the Supabase tables the client reads. */
+
+export type Difficulty = 'easy' | 'medium' | 'hard'
+export type Rarity = 'common' | 'rare' | 'epic' | 'legendary'
+export type StageStatus = 'locked' | 'available' | 'exam' | 'boss' | 'completed'
+
+export interface GameConfigRow { key: string; value: number }
+export interface Title { id: string; name: string; min_level: number }
+export interface Subject { id: string; name: string; icon: string; color: string; target_hours: number; sort_order: number }
+export interface Topic { id: number; subject_id: string; name: string }
+
+export interface Campaign {
+  id: string
+  subject_id: string
+  name: string
+  tagline: string
+  narrative: string
+  is_published: boolean
+  sort_order: number
+}
+
+export interface Stage {
+  id: string
+  campaign_id: string
+  position: number
+  name: string
+  subtitle: string
+  description: string
+  narrative: string
+  art_key: string
+  xp_reward: number
+  coin_reward: number
+  exam_pass_score: number
+  is_published: boolean
+}
+
+export interface Mission {
+  id: string
+  stage_id: string
+  position: number
+  title: string
+  briefing: string
+  difficulty: Difficulty
+  xp_reward: number
+  coin_reward: number
+}
+
+export type ExerciseKind = 'sql' | 'python' | 'choice' | 'answer' | 'deliverable'
+
+/** Extra material for an exercise or boss: a text, a small table, a snippet. */
+export interface ContentContext {
+  text?: string
+  table?: { caption?: string; columns: string[]; rows: (string | number | null)[][] }
+  code?: { language: 'sql' | 'python' | 'dax' | 'text'; source: string }
+}
+
+export interface Exercise {
+  id: string
+  mission_id: string
+  position: number
+  prompt: string
+  kind: ExerciseKind
+  expected_columns: string[]
+  ordered: boolean
+  dataset_id: string | null
+  difficulty: Difficulty
+  /** choice: the options. */
+  options: string[] | null
+  context: ContentContext | null
+  /** answer: 'number' | 'text'; deliverable: 'url' | 'text'. */
+  answer_format: 'number' | 'text' | 'url' | null
+  starter_code: string | null
+  checklist: string[] | null
+}
+
+export interface ExamQuestion {
+  id: string
+  stage_id: string
+  position: number
+  prompt: string
+  options: string[]
+  skill_tag: string
+}
+
+export interface Boss {
+  id: string
+  stage_id: string
+  name: string
+  epithet: string
+  theme: string
+  description: string
+  lore: string
+  problem: string
+  art_key: string
+  kind: 'sql' | 'python' | 'quiz'
+  dataset_id: string | null
+  context: ContentContext | null
+  difficulty: Difficulty
+  max_hp: number
+  xp_reward: number
+  coin_reward: number
+}
+
+export interface BossObjective {
+  id: string
+  boss_id: string
+  position: number
+  label: string
+  description: string
+  damage: number
+  mode: 'column' | 'resultset' | 'choice' | 'answer'
+  key_columns: string[]
+  skill_tag: string
+  recovery_stage_id: string | null
+  /** Quiz bosses: the question, its options (choice) and answer format. */
+  question: string | null
+  options: string[] | null
+  answer_format: 'number' | 'text' | null
+}
+
+export interface BossHint {
+  slot_id: string
+  level: number
+  title: string
+  cost: number
+  unlocked: boolean
+  body: string | null
+}
+
+export interface Achievement {
+  id: string
+  name: string
+  description: string
+  icon: string
+  rarity: Rarity
+  condition: Record<string, unknown>
+  xp_reward: number
+  coin_reward: number
+  sort_order: number
+}
+
+export interface InventoryItem {
+  id: string
+  name: string
+  description: string
+  icon: string
+  price_coins: number | null
+  effect: { kind: string; hours?: number }
+}
+
+export interface DatasetTable { columns: string[]; types: ('number' | 'date' | 'text')[]; rows: unknown[][] }
+
+export interface Dataset {
+  id: string
+  name: string
+  description: string
+  setup_sql: string
+  /** Same data as JSON tables, loaded into DataFrames by the Python sandbox. */
+  tables: Record<string, DatasetTable>
+}
+
+// ---------------------------------------------------------------------------
+// Player
+// ---------------------------------------------------------------------------
+
+export interface Profile {
+  id: string
+  display_name: string
+  avatar: string
+  timezone: string
+  level: number
+  xp_total: number
+  coins: number
+  title_id: string
+  xp_boost_until: string | null
+  created_at: string
+}
+
+export interface Streak {
+  user_id: string
+  current_streak: number
+  best_streak: number
+  last_active_date: string | null
+  last_grace_date: string | null
+  shields_used: number
+}
+
+export interface DailyGoal {
+  goal_date: string
+  minutes_done: number
+  exercises_done: number
+  minimum_met: boolean
+}
+
+export interface StageProgress {
+  stage_id: string
+  status: Exclude<StageStatus, 'locked'>
+  unlocked_at: string
+  exam_passed_at: string | null
+  completed_at: string | null
+}
+
+export interface UserBoss {
+  boss_id: string
+  hp: number
+  solved_objectives: string[]
+  attempts: number
+  misses_in_row: number
+  defeated_at: string | null
+}
+
+export interface BossAttempt {
+  id: string
+  boss_id: string
+  query: string
+  objectives_hit: string[]
+  damage: number
+  hp_after: number
+  created_at: string
+}
+
+export interface RecoveryQuest {
+  id: string
+  boss_id: string
+  objective_id: string | null
+  stage_id: string
+  title: string
+  description: string
+  required: number
+  progress: number
+  status: 'open' | 'completed'
+  created_at: string
+}
+
+export interface UserAchievement { achievement_id: string; unlocked_at: string }
+export interface UserInventory { item_id: string; quantity: number }
+
+export interface Reward {
+  id: string
+  name: string
+  description: string
+  cost: number
+  category: string
+  icon: string
+  image_url: string | null
+  status: 'active' | 'archived'
+  created_at: string
+}
+
+export interface RewardRedemption {
+  id: string
+  reward_id: string | null
+  reward_name: string
+  cost: number
+  redeemed_at: string
+}
+
+export interface ActivityLog {
+  id: number
+  occurred_at: string
+  activity_date: string
+  subject_id: string | null
+  topic: string | null
+  kind: string
+  title: string
+  minutes: number
+  exercises: number
+  xp: number
+  coins: number
+  note: string | null
+}
+
+export interface ExamAttempt {
+  id: string
+  stage_id: string
+  score: number
+  total: number
+  passed: boolean
+  review_skills: string[]
+  created_at: string
+}
+
+export interface StudySession {
+  id: string
+  subject_id: string
+  topic: string | null
+  minutes: number
+  exercises: number
+  mode: 'full' | 'minimum'
+  notes: string | null
+  session_date: string
+  xp_awarded: number
+  created_at: string
+}

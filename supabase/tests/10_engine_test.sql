@@ -1,0 +1,473 @@
+-- Game engine + RLS integration test. Run with scripts/test-db.sh.
+-- Each block raises an exception on failure (ON_ERROR_STOP aborts the run).
+\set ON_ERROR_STOP 1
+\set A '00000000-0000-0000-0000-00000000000a'
+\set B '00000000-0000-0000-0000-00000000000b'
+
+create schema if not exists test;
+
+-- Act as a player (the engine reads auth.uid() from the JWT claim).
+create or replace function test.act_as(p_user uuid) returns void language sql as $$
+  select set_config('request.jwt.claim.sub', p_user::text, false);
+$$;
+
+create or replace function test.solve_mission(p_mission text) returns jsonb language plpgsql as $$
+declare e record; r jsonb; ev jsonb := '[]';
+begin
+  -- One accepted key per exercise; deliverables take written evidence instead.
+  for e in select x.id, x.kind, x.answer_format,
+                  (select k.fingerprint from private.exercise_keys k where k.exercise_id = x.id limit 1) as fingerprint
+           from public.exercises x where x.mission_id = p_mission order by x.position loop
+    if e.kind = 'deliverable' then
+      r := public.submit_exercise(e.id, null,
+        case when e.answer_format = 'url' then 'https://github.com/aventureiro/projeto' else 'Evidência escrita da entrega, com detalhes.' end);
+    else
+      r := public.submit_exercise(e.id, e.fingerprint, 'select 1');
+    end if;
+    if not (r->>'correct')::boolean then raise exception 'exercise % not accepted', e.id; end if;
+    ev := ev || (r->'events');
+  end loop;
+  return ev;
+end $$;
+
+create or replace function test.pass_exam(p_stage text) returns jsonb language plpgsql as $$
+declare v_answers int[]; r jsonb;
+begin
+  select array_agg(a.correct_index order by q.position) into v_answers
+  from public.exam_questions q join private.exam_answers a on a.question_id = q.id where q.stage_id = p_stage;
+  r := public.submit_exam(p_stage, v_answers);
+  if not (r->>'passed')::boolean then raise exception 'exam % not passed: %', p_stage, r; end if;
+  return r;
+end $$;
+
+create or replace function test.defeat_boss(p_boss text) returns jsonb language plpgsql as $$
+declare r jsonb;
+begin
+  r := public.submit_boss_attempt(p_boss, 'select ...',
+    (select array_agg(k.fingerprint) from private.boss_objective_keys k
+     join public.boss_objectives o on o.id = k.objective_id where o.boss_id = p_boss));
+  if not (r->>'defeated')::boolean then raise exception 'boss % not defeated: %', p_boss, r; end if;
+  return r;
+end $$;
+
+-- Missions, exam and (when the stage has one) the boss.
+create or replace function test.clear_stage(p_stage text) returns void language plpgsql as $$
+declare m record; v_boss text;
+begin
+  for m in select id from public.missions where stage_id = p_stage order by position loop
+    perform test.solve_mission(m.id);
+  end loop;
+  perform test.pass_exam(p_stage);
+  select id into v_boss from public.bosses where stage_id = p_stage;
+  if v_boss is not null then perform test.defeat_boss(v_boss); end if;
+end $$;
+
+create or replace function test.has_event(p_events jsonb, p_type text) returns boolean language sql as $$
+  select exists (select 1 from jsonb_array_elements(p_events) e where e->>'type' = p_type);
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 1. Signup bootstraps the player
+-- ---------------------------------------------------------------------------
+insert into auth.users (id, email, raw_user_meta_data) values
+  (:'A', 'gabriel@example.com', '{"display_name": "Gabriel"}'),
+  (:'B', 'other@example.com', '{}');
+
+do $$
+begin
+  assert (select display_name from public.profiles where id = '00000000-0000-0000-0000-00000000000a') = 'Gabriel', 'display name';
+  -- Territories are played in parallel: the first stage of every published campaign opens.
+  assert (select count(*) from public.user_stage_progress where user_id = '00000000-0000-0000-0000-00000000000a')
+       = (select count(*) from public.campaigns c where c.is_published
+          and exists (select 1 from public.campaign_stages s where s.campaign_id = c.id and s.is_published)), 'one open stage per territory';
+  assert (select count(*) from public.user_stage_progress where user_id = '00000000-0000-0000-0000-00000000000a') = 6, 'six territories open';
+  assert exists (select 1 from public.user_stage_progress where user_id = '00000000-0000-0000-0000-00000000000a' and stage_id = 'sql-select'), 'first stage open';
+  assert (select count(*) from public.rewards where user_id = '00000000-0000-0000-0000-00000000000a') = 5, 'default rewards';
+  assert (select sum(quantity) from public.user_inventory where user_id = '00000000-0000-0000-0000-00000000000a') = 2, 'starter items';
+  raise notice '✓ signup bootstrap';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 2. RLS / privileges as the "authenticated" role
+-- ---------------------------------------------------------------------------
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', :'A', true);
+do $$
+begin
+  assert (select count(*) from public.profiles) = 1, 'sees only own profile';
+  assert (select count(*) from public.rewards) = 5, 'sees only own rewards';
+  assert (select count(*) from public.exercises) > 200, 'content readable';
+  begin
+    update public.profiles set xp_total = 99999;
+    raise exception 'xp update should fail';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.xp_transactions (user_id, amount, reason, source_type) values (auth.uid(), 1000, 'cheat', 'x');
+    raise exception 'xp insert should fail';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform * from private.exercise_keys;
+    raise exception 'private schema should be hidden';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform private.grant(auth.uid(), 1000, 1000, 'cheat', 'x');
+    raise exception 'private function should be hidden';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.rewards (user_id, name, cost) values ('00000000-0000-0000-0000-00000000000b', 'x', 10);
+    raise exception 'cannot insert reward for another user';
+  exception when insufficient_privilege then null;
+  end;
+  update public.profiles set display_name = 'Gabriel N.';
+  assert (select display_name from public.profiles) = 'Gabriel N.', 'cosmetic update allowed';
+  raise notice '✓ RLS and privileges';
+end $$;
+commit;
+
+begin;
+set local role anon;
+do $$
+begin
+  begin
+    perform * from public.exercises;
+    raise exception 'anon should not read content';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform public.log_study_session('sql', 'x', 30, 0, null, false);
+    raise exception 'anon should not call RPC';
+  exception when insufficient_privilege then null;
+  end;
+  raise notice '✓ anon locked out';
+end $$;
+commit;
+
+-- ---------------------------------------------------------------------------
+-- 3. Study session, daily minimum, streak
+-- ---------------------------------------------------------------------------
+select test.act_as(:'A');
+do $$
+declare r jsonb; p public.profiles;
+begin
+  r := public.log_study_session('sql', 'JOIN', 45, 0, 'estudei joins', false);
+  assert test.has_event(r->'events', 'daily_minimum'), 'daily minimum event';
+  assert test.has_event(r->'events', 'streak'), 'streak event';
+  select * into p from public.profiles where id = auth.uid();
+  assert p.xp_total = 30, format('45 min = 30 XP, got %s', p.xp_total);
+  assert p.coins = 4 + 5, format('4 coins + 5 daily bonus, got %s', p.coins);
+  assert (select current_streak from public.streaks where user_id = auth.uid()) = 1, 'streak 1';
+
+  r := public.log_study_session('python', null, 10, 0, null, true);
+  assert private.sum_xp(r->'events') = 5, 'minimum mode gives reduced XP';
+  assert not test.has_event(r->'events', 'daily_minimum'), 'daily minimum only once per day';
+  begin
+    perform public.log_study_session('sql', null, 0, 0, null, false);
+    raise exception 'empty session should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Registre%' then raise; end if;
+  end;
+  raise notice '✓ study session + daily minimum';
+end $$;
+
+-- Streak: one missed day is forgiven (grace), the next uses a shield, then restart keeps best.
+do $$
+declare v_uid uuid := auth.uid(); r jsonb; today date := private.today(auth.uid());
+begin
+  update public.streaks set current_streak = 6, best_streak = 6, last_active_date = today - 2, last_grace_date = null where user_id = v_uid;
+  delete from public.daily_goals where user_id = v_uid;
+  r := private.register_activity(v_uid, 20, 0);
+  assert (select current_streak from public.streaks where user_id = v_uid) = 7, 'grace preserved streak';
+  assert exists (select 1 from jsonb_array_elements(r) e where e->>'status' = 'preserved' and (e->>'grace_used')::boolean), 'grace event';
+
+  update public.streaks set last_active_date = today - 2 where user_id = v_uid;
+  delete from public.daily_goals where user_id = v_uid;
+  perform private.register_activity(v_uid, 20, 0);
+  assert (select current_streak from public.streaks where user_id = v_uid) = 8, 'shield preserved streak';
+  assert (select quantity from public.user_inventory where user_id = v_uid and item_id = 'streak-shield') = 0, 'shield consumed';
+
+  update public.streaks set last_active_date = today - 5 where user_id = v_uid;
+  delete from public.daily_goals where user_id = v_uid;
+  perform private.register_activity(v_uid, 20, 0);
+  assert (select current_streak from public.streaks where user_id = v_uid) = 1, 'restart after long gap';
+  assert (select best_streak from public.streaks where user_id = v_uid) = 8, 'best streak kept';
+  raise notice '✓ non-punitive streak';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 4. Missions are sequential and verified
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb;
+begin
+  r := public.submit_exercise('sql-select-m1-e1', 'wrong-hash', 'select 1');
+  assert not (r->>'correct')::boolean, 'wrong answer rejected';
+  begin
+    perform public.submit_exercise('sql-select-m2-e1', 'x', 'select 1');
+    raise exception 'mission 2 should be locked';
+  exception when raise_exception then
+    if sqlerrm not like 'Complete as missões%' then raise; end if;
+  end;
+  begin
+    perform public.submit_exercise('sql-join-m1-e1', 'x', 'select 1');
+    raise exception 'JOIN stage should be locked';
+  exception when raise_exception then
+    if sqlerrm not like 'Esta fase%' then raise; end if;
+  end;
+  begin
+    perform public.submit_exam('sql-select', array[1,1,1,1,1]);
+    raise exception 'exam should be locked';
+  exception when raise_exception then
+    if sqlerrm not like 'O Modo Prova%' then raise; end if;
+  end;
+
+  r := test.solve_mission('sql-select-m1');
+  assert test.has_event(r, 'mission_completed'), 'mission completed';
+  assert test.has_event(r, 'achievement'), 'First SELECT achievement';
+  assert exists (select 1 from public.user_achievements where user_id = auth.uid() and achievement_id = 'first-select');
+
+  -- Solving again does not give XP again.
+  r := test.solve_mission('sql-select-m1');
+  assert private.sum_xp(r) = 0, 'no XP farming on review';
+
+  perform test.solve_mission('sql-select-m2');
+  r := test.solve_mission('sql-select-m3');
+  assert test.has_event(r, 'exam_unlocked'), 'exam unlocked after all missions';
+  raise notice '✓ sequential verified missions';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 5. Exam mode
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb;
+begin
+  r := public.submit_exam('sql-select', array[1,1,1,1,1]);
+  assert not (r->>'passed')::boolean, 'wrong exam fails';
+  assert jsonb_array_length(r->'review_skills') > 0, 'skills to review returned';
+  assert not exists (select 1 from jsonb_array_elements(r->'results') x where x ? 'explanation'), 'no answers leaked on fail';
+  assert (select status from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-select') = 'exam', 'progress kept';
+
+  r := test.pass_exam('sql-select');
+  assert test.has_event(r->'events', 'boss_unlocked'), 'exam opens the stage boss';
+  assert not exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-filters'), 'next stage waits for the boss';
+  r := test.defeat_boss('the-archivist');
+  assert test.has_event(r->'events', 'stage_completed'), 'boss completes the stage';
+  assert test.has_event(r->'events', 'stage_unlocked'), 'next stage unlocked';
+  assert exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-filters' and status = 'available');
+  raise notice '✓ exam mode';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 6. Boss: lock, damage, recovery quest, hints, defeat
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb; fps text[]; v_coins int; v_tokens int;
+begin
+  perform test.clear_stage('sql-filters');
+  perform test.clear_stage('sql-order-by');
+  perform test.solve_mission('sql-group-by-m1');
+  perform test.solve_mission('sql-group-by-m2');
+  perform test.solve_mission('sql-group-by-m3');
+
+  begin
+    perform public.submit_boss_attempt('the-merchant', 'select 1', array['x']);
+    raise exception 'boss should be locked before exam';
+  exception when raise_exception then
+    if sqlerrm not like 'Este boss%' then raise; end if;
+  end;
+
+  r := test.pass_exam('sql-group-by');
+  assert test.has_event(r->'events', 'boss_unlocked'), 'boss unlocked by exam';
+
+  -- Two misses create a recovery quest.
+  r := public.submit_boss_attempt('the-merchant', 'select 1', array['nope']);
+  assert (r->>'damage')::int = 0 and (r->>'hp')::int = 100;
+  r := public.submit_boss_attempt('the-merchant', 'select 1', array['nope']);
+  assert test.has_event(r->'events', 'recovery_quest'), 'recovery quest after misses';
+  assert (select count(*) from public.recovery_quests where user_id = auth.uid() and status = 'open') = 1;
+
+  -- Re-solving exercises of the recovery stage completes it and gives a Hint Token.
+  select quantity into v_tokens from public.user_inventory where user_id = auth.uid() and item_id = 'hint-token';
+  r := test.solve_mission('sql-group-by-m1') || test.solve_mission('sql-group-by-m2');
+  assert test.has_event(r, 'recovery_completed'), 'recovery completed';
+  assert (select quantity from public.user_inventory where user_id = auth.uid() and item_id = 'hint-token') = v_tokens + 1;
+
+  -- Hints: sequential, paid with coins or tokens, text hidden until bought.
+  assert (select count(*) from public.get_boss_hints('the-merchant') where body is not null) = 0, 'hints hidden';
+  begin
+    perform public.buy_hint('the-merchant-hint-2', false);
+    raise exception 'hint 2 needs hint 1';
+  exception when raise_exception then
+    if sqlerrm not like 'Libere%' then raise; end if;
+  end;
+  select coins into v_coins from public.profiles where id = auth.uid();
+  r := public.buy_hint('the-merchant-hint-1', false);
+  assert r->>'body' like 'Cada linha%', 'hint body returned';
+  assert (select coins from public.profiles where id = auth.uid()) = v_coins - 10, 'hint cost charged';
+  r := public.buy_hint('the-merchant-hint-2', true);
+  assert (select coins from public.profiles where id = auth.uid()) = v_coins - 10, 'token used instead of coins';
+  assert (select count(*) from public.get_boss_hints('the-merchant') where body is not null) = 2;
+
+  -- Partial damage persists between attempts.
+  select array_agg(k.fingerprint) into fps from private.boss_objective_keys k
+  where k.objective_id in ('merchant-revenue', 'merchant-ticket', 'merchant-customers');
+  r := public.submit_boss_attempt('the-merchant', 'select ...', fps || array['noise']);
+  assert (r->>'damage')::int = 60 and (r->>'hp')::int = 40, format('partial damage: %s', r);
+  r := public.submit_boss_attempt('the-merchant', 'select ...', fps);
+  assert (r->>'damage')::int = 0, 'same objective does not hit twice';
+
+  select array_agg(k.fingerprint) into fps from private.boss_objective_keys k
+  where k.objective_id in ('merchant-new-route', 'merchant-units');
+  r := public.submit_boss_attempt('the-merchant', 'select ...', fps);
+  assert (r->>'defeated')::boolean, 'boss defeated';
+  assert test.has_event(r->'events', 'boss_defeated');
+  assert test.has_event(r->'events', 'stage_unlocked'), 'JOIN unlocked';
+  assert exists (select 1 from public.user_achievements where user_id = auth.uid() and achievement_id = 'first-boss');
+  assert exists (select 1 from public.user_achievements where user_id = auth.uid() and achievement_id = 'merchant-slayer');
+  assert (select status from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-group-by') = 'completed';
+  raise notice '✓ boss battle';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 7. New exercise kinds: choice, typed answer, deliverable, quiz boss
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb; v_ex record; v_stage text; v_boss text; fps text[]; n int;
+begin
+  -- Choice exercise in the first stage of another territory (open in parallel).
+  select x.id, m.stage_id into v_ex from public.exercises x join public.missions m on m.id = x.mission_id
+  join public.campaign_stages s on s.id = m.stage_id
+  where x.kind = 'choice' and m.position = 1 and x.position = 1 and s.position = 1 limit 1;
+  if v_ex.id is not null then
+    assert exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = v_ex.stage_id), 'territories open in parallel';
+    r := public.submit_exercise(v_ex.id, 'not-the-key', 'B');
+    assert not (r->>'correct')::boolean, 'wrong choice rejected';
+    r := public.submit_exercise(v_ex.id, (select fingerprint from private.exercise_keys where exercise_id = v_ex.id limit 1), 'A');
+    assert (r->>'correct')::boolean and r->>'explanation' is not null, 'choice accepted with explanation';
+  end if;
+
+  -- Every accepted variant of a typed answer is a valid key.
+  select exercise_id, count(*) into v_ex from private.exercise_keys k join public.exercises x on x.id = k.exercise_id
+  where x.kind = 'answer' group by exercise_id having count(*) > 1 limit 1;
+  if v_ex.exercise_id is not null then
+    assert v_ex.count > 1, 'multiple keys per exercise';
+  end if;
+
+  -- Deliverables need real evidence (and a link when the format is url).
+  select x.id into v_ex from public.exercises x where x.kind = 'deliverable' and x.answer_format = 'url' limit 1;
+  if v_ex.id is not null then
+    assert not exists (select 1 from private.exercise_keys where exercise_id = v_ex.id), 'deliverables have no answer key';
+  end if;
+
+  -- Quiz boss: one objective per correct answer.
+  select b.id, b.stage_id into v_boss, v_stage from public.bosses b where b.kind = 'quiz' limit 1;
+  if v_boss is not null then
+    perform test.solve_mission(m.id) from public.missions m where m.stage_id = v_stage order by m.position;
+    perform test.pass_exam(v_stage);
+    select array_agg(k.fingerprint), count(distinct k.objective_id) into fps, n
+    from private.boss_objective_keys k join public.boss_objectives o on o.id = k.objective_id
+    where o.boss_id = v_boss and o.position = 1;
+    r := public.submit_boss_attempt(v_boss, 'quiz: 1 resposta', fps);
+    assert (r->>'damage')::int = (select damage from public.boss_objectives where boss_id = v_boss and position = 1), format('quiz partial damage: %s', r);
+    r := test.defeat_boss(v_boss);
+    assert test.has_event(r->'events', 'boss_defeated');
+  end if;
+  raise notice '✓ choice, typed answer, deliverable and quiz boss';
+end $$;
+
+do $$
+declare r jsonb; v_id text;
+begin
+  select x.id into v_id from public.exercises x join public.missions m on m.id = x.mission_id
+  join public.user_stage_progress p on p.stage_id = m.stage_id and p.user_id = auth.uid()
+  where x.kind = 'deliverable' and m.position = 1 and x.position = 1 limit 1;
+  if v_id is not null then
+    r := public.submit_exercise(v_id, null, 'curto');
+    assert not (r->>'correct')::boolean, 'short evidence rejected';
+  end if;
+  raise notice '✓ deliverable evidence';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 8. Every territory, levels, titles, masters and the First Data Job
+-- ---------------------------------------------------------------------------
+do $$
+declare st record;
+begin
+  for st in select s.id from public.campaign_stages s join public.campaigns c on c.id = s.campaign_id
+            where s.is_published and c.is_published order by c.sort_order, s.position loop
+    if not exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = st.id and status = 'completed') then
+      if not exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = st.id) then
+        raise exception 'stage % is locked although the previous one is completed', st.id;
+      end if;
+      perform test.clear_stage(st.id);
+    end if;
+  end loop;
+  assert not exists (select 1 from public.user_stage_progress where user_id = auth.uid() and status <> 'completed'), 'all stages completed';
+  assert exists (select 1 from public.user_achievements where user_id = auth.uid() and achievement_id = 'sql-master'), 'SQL Master';
+  assert (select count(*) from public.user_achievements where user_id = auth.uid()
+          and achievement_id in ('python-master', 'powerbi-master', 'project-master', 'english-master', 'career-master')) = 5, 'every territory master';
+  assert exists (select 1 from public.user_achievements where user_id = auth.uid() and achievement_id = 'final-boss'), 'First Data Job conquered';
+  assert (select level from public.profiles where id = auth.uid()) = private.level_for_xp((select xp_total from public.profiles where id = auth.uid()));
+  assert (select xp_total from public.profiles where id = auth.uid()) = (select sum(amount) from public.xp_transactions where user_id = auth.uid()), 'xp ledger matches';
+  assert (select coins from public.profiles where id = auth.uid()) = (select sum(amount) from public.coin_transactions where user_id = auth.uid()), 'coin ledger matches';
+  raise notice '✓ all territories: % stages, level %, % XP, % coins, title %',
+    (select count(*) from public.user_stage_progress where user_id = auth.uid()),
+    (select level from public.profiles where id = auth.uid()),
+    (select xp_total from public.profiles where id = auth.uid()),
+    (select coins from public.profiles where id = auth.uid()),
+    (select title_id from public.profiles where id = auth.uid());
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 9. Shop, items, projects
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb; v_reward uuid; v_coins int; v_project uuid;
+begin
+  select id into v_reward from public.rewards where user_id = auth.uid() order by cost limit 1;
+  select coins into v_coins from public.profiles where id = auth.uid();
+  r := public.redeem_reward(v_reward);
+  assert test.has_event(r->'events', 'reward_redeemed');
+  assert (select coins from public.profiles where id = auth.uid()) = v_coins - (select cost from public.rewards where id = v_reward);
+  assert (select count(*) from public.reward_redemptions where user_id = auth.uid()) = 1;
+
+  r := public.buy_item('xp-boost');
+  r := public.use_item('xp-boost');
+  assert (select xp_boost_until from public.profiles where id = auth.uid()) > now() + interval '23 hours', 'boost active';
+  r := public.log_study_session('sql', null, 30, 0, null, false);
+  assert private.sum_xp(r->'events') = 30, format('boosted XP 20 -> 30, got %s', private.sum_xp(r->'events'));
+
+  update public.profiles set coins = 0 where id = auth.uid();
+  update public.coin_transactions set amount = 0 where user_id = auth.uid();
+  begin
+    perform public.redeem_reward(v_reward);
+    raise exception 'redeem without coins should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Data Coins insuficientes%' then raise; end if;
+  end;
+
+  insert into public.projects (user_id, name, status, github_url) values (auth.uid(), 'Vendas', 'completed', 'https://github.com/x/vendas')
+  returning id into v_project;
+  r := public.claim_project_rewards(v_project);
+  assert private.sum_xp(r->'events') >= 350, 'project + publish XP';
+  r := public.claim_project_rewards(v_project);
+  assert private.sum_xp(r->'events') = 0, 'project rewards only once';
+  raise notice '✓ shop, items and projects';
+end $$;
+
+-- Player B is untouched by everything above.
+select test.act_as(:'B');
+do $$
+begin
+  assert (select xp_total from public.profiles where id = auth.uid()) = 0, 'B has no XP';
+  assert (select count(*) from public.user_stage_progress where user_id = auth.uid() and status <> 'available') = 0, 'B only has open first stages';
+  raise notice '✓ players are isolated';
+end $$;
+
+drop schema test cascade;
