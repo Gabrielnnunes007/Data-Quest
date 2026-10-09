@@ -1,0 +1,113 @@
+# DATA QUEST · Log do projeto
+
+> Diário de bordo: o que foi feito, quando, por quê e o que ficou pendente. A especificação atual do sistema está em [SPECS.md](SPECS.md).
+>
+> **Como manter:** a cada entrega, adicione uma entrada no topo da seção 3 (data, commit, o que mudou, o que precisa rodar no Supabase) e atualize a seção 1.
+
+---
+
+## 1. Estado atual (09/10/2026)
+
+| Item | Valor |
+|---|---|
+| Último commit | `6929650` feat: Code Review de SQL, Caso do Stakeholder e Desafio Diário |
+| Última migration | `20261009000600_practice.sql` |
+| Seed | `supabase/seed-parts/parte-01-de-08.sql` a `parte-08-de-08.sql` |
+| Conferência no banco | `788 \| 56 \| 42` (exercícios, bosses, conquistas) |
+| Testes | 20 blocos do motor passando, lint com 0 erros, build ok |
+| Produção | Gabriel atualizou o Supabase até a migration 0006 em 09/10 |
+
+---
+
+## 2. Linha do tempo
+
+| Data | Commit | Tipo | Resumo | Supabase |
+|---|---|---|---|---|
+| 08/10 | `3a98251` | base | Primeira versão: 6 territórios, 49 fases, motor no Postgres, verificação de SQL/Python no navegador | migrations 0001–0003 + seed |
+| 09/10 | `7973a68` | fix | Navegação entre telas sem precisar recarregar | — |
+| 09/10 | `6f6a5ac` | fix | Error boundary: nunca mais tela toda em branco | — |
+| 09/10 | `6696bd0` | fix | Tela preta no Chrome novo (`scrollTo` devolvendo Promise) | — |
+| 09/10 | `0aee683` | feat | 740 exercícios (5 por missão) e provas de 10 perguntas com 80% | seed |
+| 09/10 | `b7d717e` | fix | Seed dividido em partes para o SQL Editor | seed em partes |
+| 09/10 | `04bcb77` | fix | Card do Modo Prova legível em telas estreitas | — |
+| 09/10 | `63017c9` | feat | Modo Pesadelo nos 7 bosses finais | migration 0004 + seed |
+| 09/10 | `aabc0d9` | feat | Grimório de Revisão, Simulado e Mapa de Fraquezas | migration 0005 + seed |
+| 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
+
+---
+
+## 3. Entregas em detalhe
+
+### 09/10 · `6929650` · Prática: Code Review, Stakeholder e Desafio Diário
+**Pedido:** "as que mais te ajudam a crescer são o Caso do Stakeholder e o Code review de SQL… o Desafio Diário… pode fazer essa parte tbm".
+- **Drills:** nova tabela `drills`. As etapas são exercícios comuns com `drill_id` em vez de `mission_id`. RPC `submit_drill_step` com bloqueio por fase, ordem obrigatória e recompensa única.
+- **8 Code Reviews:** INNER × LEFT JOIN, WHERE × HAVING, NULL no `<>`, fan-out no JOIN, divisão inteira, maio sem o dia 31, RANK sem PARTITION BY e média das médias.
+- **6 Casos do Stakeholder:** queda de vendas, melhor vendedor, clientes ouro, devoluções, regiões e bônus de junho (pandas). Todos os números foram conferidos nos datasets antes de entrar no texto.
+- **Desafio Diário:** sorteio por `md5(dia || id)`, recompensa única por dia e sequência por *gaps and islands*.
+- 4 conquistas novas (Ritual Diário, Mente Afiada, Olho de Revisor, Tradutor de Negócio).
+- As opções de múltipla escolha passaram a mostrar `código` e **negrito**.
+- O site continua funcionando antes da migration rodar (a tela de Prática só fica vazia).
+- **Supabase:** migration 0006 e depois as 8 partes do seed. A conferência dá `788 | 56 | 42`.
+
+### 09/10 · `aabc0d9` · Grimório, Simulado e Mapa de Fraquezas
+- **Grimório:** sistema de Leitner com 5 caixas (1, 3, 7, 14 e 30 dias). Um trigger em `mission_attempts` cria o card no primeiro acerto. Os exercícios já resolvidos entraram espalhados pelos 7 dias seguintes.
+- **Simulado:** questões das missões concluídas, cronômetro, respostas em `private.mock_test_answers` até a entrega e aprovação com 70%.
+- **Mapa:** nota por fase a partir de missões, revisões, prova, simulado e boss. O cálculo da nota fica em `src/lib/mastery.ts`.
+- Telas de exercício extraídas para `ExerciseSolver`, compartilhado por todas as telas.
+- **Supabase:** migration 0005 e depois o seed. A conferência dava `740 | 56 | 38`.
+
+### 09/10 · `63017c9` · Modo Pesadelo
+- 7 revanches opcionais (150 HP, sem dicas, +800 XP e +300 moedas) que abrem depois do boss final de cada território.
+- Coluna `bosses.requires_boss_id`, com índices parciais para um boss regular e um Pesadelo por fase.
+- Conquista e título **Lenda dos Dados**.
+- **Supabase:** migration 0004 e depois o seed. A conferência dava `740 | 56 | 34`.
+
+### 09/10 · `0aee683` + `b7d717e` · Mais conteúdo e seed em partes
+- 444 exercícios e 245 perguntas novas (`content/extra/`). Os ids continuam os antigos, então o progresso foi mantido.
+- O seed de ~1,1 MB passava do limite do SQL Editor, por isso agora também sai em partes de até ~200 KB.
+
+### 09/10 · `7973a68`, `6f6a5ac`, `6696bd0` · Estabilidade do frontend
+- Recarga automática quando um arquivo antigo some depois de um deploy, error boundaries e proteção contra tradutores que mexem no DOM.
+- Causa da tela preta: o `useEffect` devolvia o retorno de `window.scrollTo`, que no Chrome novo é uma Promise, e o React tentava executá-la como limpeza.
+
+---
+
+## 4. Decisões registradas
+
+| Decisão | Motivo | Alternativa descartada |
+|---|---|---|
+| Regras no Postgres (RPC `security definer`) | O cliente não consegue se dar XP | Calcular no frontend |
+| Gabarito como hash no schema `private` | A resposta nunca trafega até o navegador | Enviar a solução e comparar no cliente |
+| Conteúdo em TypeScript e build que executa as soluções | Conteúdo versionado, revisável e testado | Editar o banco na mão |
+| Manter 5 exercícios por missão (não 25 por fase) | Fase mais longa não é fase mais profunda | Aumentar o número de missões |
+| Pesadelo só nos 7 bosses finais e opcional | Desafio extra sem travar a progressão | Pesadelo nos 49 bosses |
+| No Mapa, questão do simulado em branco conta como erro | Sem isso, quem responde só o que sabe tira nota alta | Ignorar as questões em branco |
+| Desafio Diário sorteia entre todos os territórios | Ser igual para todo mundo | Sortear só do que o jogador já liberou |
+| Drills reaproveitam a tabela `exercises` | O mesmo solver, as mesmas chaves e o mesmo build | Uma tabela de etapas separada |
+| Frontend tolera migration ainda não aplicada | O deploy na Netlify é imediato e o SQL é manual | Quebrar até o banco ser atualizado |
+
+---
+
+## 5. Ideias e backlog
+
+**Já sugeridas e ainda não feitas:**
+- **Dados sujos de verdade:** missões com duplicatas, datas misturadas e chaves órfãs para limpar antes de responder.
+- **Eventos sazonais:** um boss mundial temático (Black Friday, Copa) com recompensa cosmética.
+- **Certificado por território:** página ou PDF com as habilidades comprovadas.
+- **Portfólio automático / exportar soluções para o GitHub:** as melhores respostas viram um repositório.
+- **Perfil público para o LinkedIn:** bosses derrotados, horas de estudo e conquistas.
+- **Mentor socrático com IA:** quando o jogador erra, a IA faz perguntas em vez de dar a resposta (API do Claude via Edge Function do Supabase, com a chave no servidor).
+- **Feedback de entregáveis por IA:** hoje as entregas são autoavaliadas pelo checklist.
+
+**Melhorias técnicas anotadas:**
+- `get_weakness_map` usa subconsultas correlacionadas por fase. Para muitos jogadores, reescrever com CTEs e um único `GROUP BY`.
+- O carregamento de conteúdo traz `exercises` inteiro. A API do Supabase limita a 1000 linhas por padrão e hoje são 740 de missão, então paginar quando o conteúdo crescer.
+- Desafio Diário: avaliar um sorteio por faixa de nível, mantendo o mesmo exercício para todos do mesmo nível.
+
+---
+
+## 6. Desafios de estudo deixados ao longo do caminho
+
+- Por que o "Ranking interno" do Soberano Desperto pede `RANK()` e não `ROW_NUMBER()`? (empates)
+- Como reescrever `get_weakness_map` com CTEs para 10 mil jogadores?
+- Por que `day - row_number()` agrupa dias consecutivos (*gaps and islands*)?

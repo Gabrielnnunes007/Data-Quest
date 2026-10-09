@@ -4,6 +4,8 @@ RPG de evolução profissional em Dados. Você começa como **Data Apprentice** 
 
 Não é um checklist com tema de jogo. Missões são **resolvidas e verificadas** (o SQL roda de verdade), bosses têm HP e só tomam dano com respostas certas, e toda a economia (XP, Data Coins, streak, itens) é calculada no servidor.
 
+> 📘 Especificação completa em [docs/SPECS.md](docs/SPECS.md) · histórico e decisões em [docs/LOG.md](docs/LOG.md).
+
 **Stack:** React 19 + TypeScript + Vite + Tailwind 4 · Supabase (Postgres, Auth, RLS) · PGlite (Postgres em WebAssembly, no navegador) · deploy na Netlify.
 
 ---
@@ -39,7 +41,9 @@ Não é um checklist com tema de jogo. Missões são **resolvidas e verificadas*
 | Streak não punitiva + Daily Minimum + Streak Shield | ✅ |
 | Reward Shop (recompensas reais, editáveis) + histórico de resgates | ✅ |
 | Inventário (Streak Shield, Hint Token, XP Boost) | ✅ |
-| 38 conquistas, histórico filtrável, estatísticas com gráficos | ✅ |
+| Prática: 8 Code Reviews de SQL, 6 Casos do Stakeholder e Desafio Diário | ✅ |
+| Grimório de Revisão, Simulado de Teste Técnico e Mapa de Fraquezas | ✅ |
+| 42 conquistas, histórico filtrável, estatísticas com gráficos | ✅ |
 | Level Up, Boss derrotado, toasts de recompensa | ✅ |
 | Mobile-first (bottom nav) e desktop (sidebar) | ✅ |
 
@@ -266,6 +270,4 @@ src/
 
 ## Próximos passos
 
-- **Desafio aleatório diário** e **revisão inteligente** (repetição espaçada sobre as habilidades com erro nas provas).
-- Feedback de entregáveis por IA (hoje as entregas são autoavaliadas pelo checklist).
-- Exportar o progresso como um relatório de portfólio.
+O backlog de ideias e as melhorias técnicas anotadas ficam em [docs/LOG.md](docs/LOG.md#5-ideias-e-backlog).
