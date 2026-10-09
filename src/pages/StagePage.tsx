@@ -102,9 +102,10 @@ export default function StagePage() {
               <span className={cx('grid size-11 shrink-0 place-items-center rounded-xl ring-1', examPassed ? 'bg-life/15 text-life ring-life/40' : examOpen ? 'bg-gold/15 text-gold ring-gold/40' : 'bg-white/5 text-fog ring-white/10')}>
                 {examPassed ? <Check size={20} /> : <GraduationCap size={20} />}
               </span>
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <p className="eyebrow">Modo Prova</p>
-                <p className="font-semibold">{examQuestions.length} desafios · necessário {stage.exam_pass_score}/{examQuestions.length}</p>
+                <p className="font-semibold">{examQuestions.length} desafios</p>
+                <p className="text-xs text-mist">Aprovação: {stage.exam_pass_score} de {examQuestions.length} acertos</p>
                 <p className="mt-1 text-sm text-mist">
                   {examPassed ? 'Aprovado. O conhecimento desta fase é seu.' : examOpen ? 'Prove que você domina a fase.' : 'Complete todas as missões para liberar a prova.'}
                 </p>
