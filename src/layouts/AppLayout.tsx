@@ -9,7 +9,7 @@ import { CoinCounter, StreakCounter } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { useGame } from '@/features/game/GameProvider'
 import { useStudyLog } from '@/features/study/StudyLogProvider'
-import { levelProgress, titleForLevel } from '@/lib/game'
+import { hasLegendTitle, LEGEND_TITLE, levelProgress, titleForLevel } from '@/lib/game'
 import { cx, fmt } from '@/utils/format'
 
 const SIDEBAR = [
@@ -109,7 +109,7 @@ function TopBar() {
             </div>
             <ProgressBar value={progress.pct} height={5} className="mt-1" />
             <p className="mt-0.5 hidden truncate text-[10px] text-fog sm:block">
-              {title?.name} · {fmt(progress.current)} / {fmt(progress.needed)} XP
+              {hasLegendTitle(player) ? LEGEND_TITLE.name : title?.name} · {fmt(progress.current)} / {fmt(progress.needed)} XP
             </p>
           </div>
         </NavLink>

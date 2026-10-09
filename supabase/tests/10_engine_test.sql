@@ -65,7 +65,7 @@ begin
     perform test.solve_mission(m.id);
   end loop;
   perform test.pass_exam(p_stage);
-  select id into v_boss from public.bosses where stage_id = p_stage;
+  select id into v_boss from public.bosses where stage_id = p_stage and requires_boss_id is null;
   if v_boss is not null then perform test.defeat_boss(v_boss); end if;
 end $$;
 
@@ -433,6 +433,37 @@ begin
     (select xp_total from public.profiles where id = auth.uid()),
     (select coins from public.profiles where id = auth.uid()),
     (select title_id from public.profiles where id = auth.uid());
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 8b. Modo Pesadelo: optional, locked behind the base boss, no stage effects
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb; v_boss record; v_done bigint; v_defeated timestamptz;
+begin
+  assert (select count(*) from public.bosses where requires_boss_id is not null) = 7, '7 nightmare bosses';
+  assert not exists (select 1 from public.bosses n join public.bosses b on b.id = n.requires_boss_id where n.stage_id <> b.stage_id), 'nightmare lives in its base boss stage';
+  assert not exists (select 1 from public.boss_hint_slots h join public.bosses b on b.id = h.boss_id where b.requires_boss_id is not null), 'nightmares have no hints';
+
+  select defeated_at into v_defeated from public.user_bosses where user_id = auth.uid() and boss_id = 'the-sovereign';
+  update public.user_bosses set defeated_at = null where user_id = auth.uid() and boss_id = 'the-sovereign';
+  begin
+    perform test.defeat_boss('the-sovereign-nightmare');
+    raise exception 'nightmare should be locked';
+  exception when raise_exception then
+    if sqlerrm not like 'O Modo Pesadelo abre depois%' then raise; end if;
+  end;
+  update public.user_bosses set defeated_at = v_defeated where user_id = auth.uid() and boss_id = 'the-sovereign';
+
+  select count(*) into v_done from public.user_stage_progress where user_id = auth.uid() and status = 'completed';
+  for v_boss in select id, max_hp from public.bosses where requires_boss_id is not null order by id loop
+    assert v_boss.max_hp = 150, format('%s has 150 HP', v_boss.id);
+    r := test.defeat_boss(v_boss.id);
+    assert not test.has_event(r->'events', 'stage_completed'), 'nightmare does not complete the stage';
+  end loop;
+  assert (select count(*) from public.user_stage_progress where user_id = auth.uid() and status = 'completed') = v_done, 'stage progress unchanged';
+  assert exists (select 1 from public.user_achievements where user_id = auth.uid() and achievement_id = 'nightmare-legend'), 'Lenda dos Dados';
+  raise notice '✓ nightmare mode: locked first, 7 defeated, Lenda dos Dados unlocked';
 end $$;
 
 -- ---------------------------------------------------------------------------

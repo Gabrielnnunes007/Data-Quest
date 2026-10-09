@@ -5,7 +5,7 @@ import { StageEmblem } from '@/components/art/Emblems'
 import { BossArt } from '@/components/art/BossArt'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { CoinBadge, SectionTitle, XpBadge } from '@/components/ui/Misc'
-import { bossStatus, difficultyLabel, missionStatus, stageBoss, stageMissions, stageProgressPct, stageStatus } from '@/lib/game'
+import { bossStatus, difficultyLabel, missionStatus, stageBoss, stageMissions, stageNightmare, stageProgressPct, stageStatus } from '@/lib/game'
 import { cx } from '@/utils/format'
 
 export default function StagePage() {
@@ -19,6 +19,7 @@ export default function StagePage() {
 
   const missions = stageMissions(content, stage.id)
   const boss = stageBoss(content, stage.id)
+  const nightmare = stageNightmare(content, stage.id)
   const pct = stageProgressPct(content, player, stage)
   const done = missions.filter((m) => player.completedMissions.has(m.id)).length
   const examQuestions = content.examQuestions.filter((q) => q.stage_id === stage.id)
@@ -119,6 +120,7 @@ export default function StagePage() {
           </section>
 
           {boss && <BossCard bossId={boss.id} />}
+          {nightmare && <BossCard bossId={nightmare.id} />}
         </div>
       </div>
     </div>
@@ -130,19 +132,21 @@ function BossCard({ bossId }: { bossId: string }) {
   const boss = content.bosses.find((b) => b.id === bossId)!
   const status = bossStatus(content, player, boss)
   const state = player.bosses.find((b) => b.boss_id === boss.id)
+  const isNightmare = !!boss.requires_boss_id
 
   return (
-    <section className="panel panel-blood overflow-hidden">
+    <section className={cx('panel panel-blood overflow-hidden', isNightmare && 'ring-1 ring-blood/60')}>
       <div className="relative h-40">
         <BossArt artKey={boss.art_key} locked={status === 'locked'} defeated={status === 'defeated'} />
         <div className="absolute inset-x-0 bottom-0 p-4">
-          <p className="eyebrow text-blood">Boss · {boss.theme}</p>
+          <p className="eyebrow text-blood">{isNightmare ? 'Modo Pesadelo · opcional' : `Boss · ${boss.theme}`}</p>
           <p className="title-display text-xl font-bold">{boss.name}</p>
         </div>
       </div>
       <div className="space-y-3 p-4 pt-2">
         <p className="text-sm text-mist">{boss.description}</p>
-        {status === 'locked' && <p className="flex items-center gap-1.5 text-xs text-fog"><Lock size={12} /> Passe no Modo Prova para desbloquear.</p>}
+        {status === 'locked' && <p className="flex items-center gap-1.5 text-xs text-fog"><Lock size={12} /> {isNightmare ? 'Derrote o boss desta fase para despertar o Pesadelo.' : 'Passe no Modo Prova para desbloquear.'}</p>}
+        {isNightmare && status !== 'locked' && <p className="text-xs text-fog">Sem dicas. Mais HP. Não altera a conclusão da fase.</p>}
         {status !== 'locked' && (
           <>
             <div>

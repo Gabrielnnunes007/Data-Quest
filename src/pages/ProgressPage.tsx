@@ -41,7 +41,8 @@ export default function ProgressPage() {
 
   const minutes = stats.sessions.reduce((s, r) => s + r.minutes, 0)
   const loggedExercises = stats.sessions.reduce((s, r) => s + r.exercises, 0)
-  const bossesDefeated = player.bosses.filter((b) => b.defeated_at).length
+  const baseBossIds = new Set(content.bosses.filter((b) => !b.requires_boss_id).map((b) => b.id))
+  const bossesDefeated = player.bosses.filter((b) => b.defeated_at && baseBossIds.has(b.boss_id)).length
 
   return (
     <div className="space-y-5">
@@ -57,7 +58,7 @@ export default function ProgressPage() {
           hint={`${player.solvedExercises.size} verificados`} />
         <Tile icon={<Sparkles size={18} />} tone="text-arcane-light" label="XP total" value={fmt(player.profile.xp_total)} />
         <Tile icon={<Coins size={18} />} tone="text-gold" label="Data Coins" value={fmt(player.profile.coins)} />
-        <Tile icon={<Skull size={18} />} tone="text-blood" label="Bosses derrotados" value={`${bossesDefeated}/${content.bosses.length}`} />
+        <Tile icon={<Skull size={18} />} tone="text-blood" label="Bosses derrotados" value={`${bossesDefeated}/${baseBossIds.size}`} />
         <Tile icon={<Flame size={18} />} tone="text-ember" label="Streak" value={`${player.streak.current_streak} ${player.streak.current_streak === 1 ? 'dia' : 'dias'}`} hint={`melhor: ${player.streak.best_streak}`} />
         <Tile icon={<Trophy size={18} />} tone="text-gold" label="Conquistas" value={`${player.achievements.length}/${content.achievements.length}`} />
       </div>

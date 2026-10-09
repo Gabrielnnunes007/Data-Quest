@@ -1,3 +1,4 @@
+import { devourerNightmare, repositoryNightmare } from './bosses-nightmare.ts'
 import type { BossDef, CampaignDef, ExamQuestionDef, StageDef } from './types.ts'
 import {
   portfolioBoss, projectFinalBoss, theCorruptedLedger, theInsightAutomaton, theScopeWraith, theVanityMask,
@@ -490,6 +491,7 @@ const portfolio: StageDef = {
   xpReward: 140,
   coinReward: 46,
   boss: portfolioBoss,
+  nightmare: repositoryNightmare,
   missions: [
     {
       id: 'proj-portfolio-m1',
@@ -600,6 +602,7 @@ const finalStage: StageDef = {
   xpReward: 150,
   coinReward: 50,
   boss: projectFinalBoss,
+  nightmare: devourerNightmare,
   missions: [
     {
       id: 'proj-final-m1',

@@ -1,3 +1,4 @@
+import { pythonNightmare } from './bosses-nightmare.ts'
 import type { CampaignDef, ExamQuestionDef, StageDef } from './types.ts'
 import {
   serpentOfIndentation, columnGolem, sieveWitch, knightOfOrder, aggregatorAutomaton,
@@ -831,6 +832,7 @@ const finalStage: StageDef = {
   xpReward: 150,
   coinReward: 50,
   boss: pythonFinalBoss,
+  nightmare: pythonNightmare,
   missions: [
     {
       id: 'py-final-m1',

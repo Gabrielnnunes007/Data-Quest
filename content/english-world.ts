@@ -1,3 +1,4 @@
+import { interviewNightmare } from './bosses-nightmare.ts'
 import type { CampaignDef, ExamQuestionDef, StageDef } from './types.ts'
 import {
   behavioralWitch, boardroomMask, changelogGolem, inboxSerpent, interviewBoss, lexiconWraith, syntaxAutomaton,
@@ -721,6 +722,7 @@ const finalStage: StageDef = {
   xpReward: 150,
   coinReward: 50,
   boss: interviewBoss,
+  nightmare: interviewNightmare,
   missions: [
     {
       id: 'en-final-m1',

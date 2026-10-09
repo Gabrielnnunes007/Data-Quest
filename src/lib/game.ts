@@ -17,6 +17,13 @@ export function titleForLevel(titles: Title[], level: number): Title | undefined
   return [...titles].reverse().find((t) => t.min_level <= level)
 }
 
+/** Rare title earned by beating every Nightmare boss, shown above the level title. */
+export const LEGEND_TITLE = { achievementId: 'nightmare-legend', name: 'Lenda dos Dados' }
+
+export function hasLegendTitle(player: PlayerState): boolean {
+  return player.achievements.some((a) => a.achievement_id === LEGEND_TITLE.achievementId)
+}
+
 export function nextTitle(titles: Title[], level: number): Title | undefined {
   return titles.find((t) => t.min_level > level)
 }
@@ -30,7 +37,12 @@ export function stageMissions(content: GameContent, stageId: string): Mission[] 
 }
 
 export function stageBoss(content: GameContent, stageId: string): Boss | undefined {
-  return content.bosses.find((b) => b.stage_id === stageId)
+  return content.bosses.find((b) => b.stage_id === stageId && !b.requires_boss_id)
+}
+
+/** Optional Nightmare rematch of a stage's boss; it never gates progression. */
+export function stageNightmare(content: GameContent, stageId: string): Boss | undefined {
+  return content.bosses.find((b) => b.stage_id === stageId && !!b.requires_boss_id)
 }
 
 export type MissionStatus = 'locked' | 'available' | 'completed'
@@ -134,7 +146,7 @@ export function nextBoss(content: GameContent, player: PlayerState): Boss | unde
   for (const c of order) {
     const stages = campaignStages(content, c.id).filter((s) => s.is_published).sort((a, b) => a.position - b.position)
     for (const st of stages) {
-      const boss = content.bosses.find((b) => b.stage_id === st.id)
+      const boss = stageBoss(content, st.id)
       if (boss && bossStatus(content, player, boss) !== 'defeated') return boss
     }
   }
@@ -146,6 +158,10 @@ export function bossStatus(content: GameContent, player: PlayerState, boss: Boss
   if (!stage) return 'locked'
   const state = player.bosses.find((b) => b.boss_id === boss.id)
   if (state?.defeated_at) return 'defeated'
+  if (boss.requires_boss_id) {
+    const base = player.bosses.find((b) => b.boss_id === boss.requires_boss_id)
+    return base?.defeated_at ? 'available' : 'locked'
+  }
   const st = stageStatus(player, stage)
   return st === 'boss' || st === 'completed' ? 'available' : 'locked'
 }

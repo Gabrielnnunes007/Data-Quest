@@ -384,19 +384,25 @@ async function main() {
         answers.push({ question_id: q.id, correct_index: q.correct + 1, explanation: q.explanation })
       }
 
-      if (stage.boss) {
-        const b = stage.boss
+      if (stage.nightmare && !stage.boss) fail(`stage ${stage.id}: nightmare boss without a regular boss`)
+      // The regular boss closes the stage; the optional nightmare opens after it is defeated.
+      const stageBosses: [BossDef, string | null][] = []
+      if (stage.boss) stageBosses.push([stage.boss, null])
+      if (stage.boss && stage.nightmare) stageBosses.push([stage.nightmare, stage.boss.id])
+      for (const [b, requiresBossId] of stageBosses) {
         unique(b.id)
         counts.bosses++
-        if (b.objectives.reduce((s, o) => s + o.damage, 0) !== 100) fail(`boss ${b.id}: damage must sum 100`)
+        const maxHp = b.maxHp ?? 100
+        if (b.objectives.reduce((s, o) => s + o.damage, 0) !== maxHp) fail(`boss ${b.id}: damage must sum ${maxHp}`)
         const kind = b.kind ?? 'sql'
         if (kind === 'quiz' && b.objectives.some((o) => o.mode !== 'choice' && o.mode !== 'answer')) fail(`boss ${b.id}: quiz objectives must be choice/answer`)
         if (kind !== 'quiz' && b.objectives.some((o) => o.mode === 'choice' || o.mode === 'answer')) fail(`boss ${b.id}: data boss with quiz objective`)
         bosses.push({
           id: b.id, stage_id: stage.id, name: b.name, epithet: b.epithet, theme: b.theme,
           description: b.description, lore: b.lore, problem: b.problem, art_key: b.artKey,
-          dataset_id: b.dataset ?? null, difficulty: b.difficulty, max_hp: 100,
+          dataset_id: b.dataset ?? null, difficulty: b.difficulty, max_hp: maxHp,
           xp_reward: b.xpReward, coin_reward: b.coinReward, kind, context: json(b.context),
+          requires_boss_id: requiresBossId,
         })
         b.objectives.forEach((o, oi) => {
           unique(o.id)

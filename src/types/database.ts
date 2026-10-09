@@ -97,6 +97,8 @@ export interface Boss {
   context: ContentContext | null
   difficulty: Difficulty
   max_hp: number
+  /** Set on a Nightmare rematch: the base boss that must be defeated first. */
+  requires_boss_id: string | null
   xp_reward: number
   coin_reward: number
 }

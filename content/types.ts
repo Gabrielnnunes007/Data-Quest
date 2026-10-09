@@ -136,6 +136,8 @@ export interface BossDef {
   dataset?: string
   context?: ContextDef
   difficulty: Difficulty
+  /** Defaults to 100; objective damage must add up to it. */
+  maxHp?: number
   xpReward: number
   coinReward: number
   objectives: BossObjectiveDef[]
@@ -157,6 +159,8 @@ export interface StageDef {
   missions: MissionDef[]
   exam: ExamQuestionDef[]
   boss?: BossDef
+  /** Optional harder rematch, unlocked after `boss` is defeated. It does not gate progression. */
+  nightmare?: BossDef
 }
 
 export interface CampaignDef {

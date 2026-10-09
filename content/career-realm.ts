@@ -1,3 +1,4 @@
+import { committeeNightmare } from './bosses-nightmare.ts'
 import type { BossDef, CampaignDef, ExamQuestionDef, StageDef } from './types.ts'
 import {
   careerFinalBoss, theAtsSentinel, theEmptyProfile, theMirrorWitch, theSilentNetwork, theWhiteboardWraith,
@@ -490,6 +491,7 @@ const final: StageDef = {
   xpReward: 150,
   coinReward: 50,
   boss: careerFinalBoss,
+  nightmare: committeeNightmare,
   missions: [
     {
       id: 'car-final-m1',

@@ -1,3 +1,4 @@
+import { sovereignNightmare } from './bosses-nightmare.ts'
 import type { CampaignDef, ExamQuestionDef, StageDef } from './types.ts'
 import { theGatekeeper, theMerchant, theOracle } from './bosses.ts'
 import {
@@ -832,6 +833,7 @@ const sqlFinal: StageDef = {
   xpReward: 300,
   coinReward: 120,
   boss: theSovereign,
+  nightmare: sovereignNightmare,
   missions: [
     {
       id: 'sql-final-m1',

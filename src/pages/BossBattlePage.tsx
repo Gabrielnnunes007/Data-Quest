@@ -40,9 +40,13 @@ function LockedBoss({ boss }: { boss: Boss }) {
       <div className="panel panel-blood overflow-hidden">
         <div className="h-64"><BossArt artKey={boss.art_key} locked /></div>
         <div className="space-y-3 p-6">
-          <p className="eyebrow">Boss bloqueado</p>
+          <p className="eyebrow">{boss.requires_boss_id ? 'Pesadelo adormecido' : 'Boss bloqueado'}</p>
           <h1 className="title-display text-2xl font-bold">{boss.name}</h1>
-          <p className="text-sm text-mist">Complete as missões da fase {stage.name} e passe no Modo Prova para enfrentar este guardião.</p>
+          <p className="text-sm text-mist">
+            {boss.requires_boss_id
+              ? `Derrote o boss da fase ${stage.name} para despertar este Pesadelo.`
+              : `Complete as missões da fase ${stage.name} e passe no Modo Prova para enfrentar este guardião.`}
+          </p>
           <Link to={`/fase/${stage.id}`} className="btn btn-primary"><Lock size={15} /> Ir para a fase</Link>
         </div>
       </div>
@@ -143,7 +147,11 @@ function Battle({ boss }: { boss: Boss }) {
           <section className="panel panel-gold p-5">
             <p className="eyebrow mb-2 flex items-center gap-1.5 text-gold"><Trophy size={12} /> Recompensa</p>
             <div className="flex gap-5"><XpBadge amount={boss.xp_reward} /><CoinBadge amount={boss.coin_reward} /></div>
-            <p className="mt-2 text-xs text-mist">+ conclusão da fase {stage.name} e a próxima área revelada.</p>
+            <p className="mt-2 text-xs text-mist">
+              {boss.requires_boss_id
+                ? 'Desafio opcional do Modo Pesadelo: vale para a conquista Lenda dos Dados.'
+                : `+ conclusão da fase ${stage.name} e a próxima área revelada.`}
+            </p>
           </section>
         </div>
       </div>
@@ -154,7 +162,7 @@ function Battle({ boss }: { boss: Boss }) {
           <RichText text={boss.problem} className="text-[15px] leading-relaxed" />
           <ContextBlock context={boss.context} />
         </section>
-        <HintsPanel bossId={boss.id} />
+        {boss.requires_boss_id ? <NoHintsPanel /> : <HintsPanel bossId={boss.id} />}
       </div>
 
       {recovery && (
@@ -342,6 +350,15 @@ function AttackOutcome({ outcome, quiz }: { outcome: BossAttemptResult; quiz: bo
           : 'Nenhum novo objetivo foi atingido nesta tentativa. Confira as colunas-chave pedidas no problema (como store_id ou customer_id), se há uma linha por entidade e se os valores fazem sentido para o negócio.'}
       </p>
     </div>
+  )
+}
+
+function NoHintsPanel() {
+  return (
+    <section className="panel panel-blood p-5">
+      <p className="eyebrow mb-2 flex items-center gap-1.5 text-blood"><Lightbulb size={12} /> Modo Pesadelo</p>
+      <p className="text-sm text-mist">Aqui não existem dicas. Use tudo o que você aprendeu na trilha: leia o problema com calma, valide as colunas e confira os números antes de atacar.</p>
+    </section>
   )
 }
 

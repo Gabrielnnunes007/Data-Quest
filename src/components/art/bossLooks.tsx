@@ -22,6 +22,7 @@ export const PALETTES: Record<string, Palette> = {
   project: { bg: ['#1f0e33', '#07040f'], aura: '#b07cff', cloak: ['#34195a', '#0c0518'], accent: '#d6b8ff', eye: '#3fd68f' },
   career: { bg: ['#2e1608', '#0a0503'], aura: '#ff8a4c', cloak: ['#4a240c', '#120803'], accent: '#ffc49e', eye: '#ff4d5e' },
   final: { bg: ['#2a0a0a', '#050202'], aura: '#ff3d4e', cloak: ['#3a0c10', '#0a0203'], accent: '#ffd76a', eye: '#ffd76a' },
+  nightmare: { bg: ['#16021f', '#000000'], aura: '#c21dff', cloak: ['#2a0436', '#050007'], accent: '#ff5ad1', eye: '#ff1f3d' },
 }
 
 type Draw = (id: (n: string) => string, p: Palette, sigil: string) => ReactNode

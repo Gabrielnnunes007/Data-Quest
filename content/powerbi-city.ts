@@ -1,3 +1,4 @@
+import { mayorNightmare } from './bosses-nightmare.ts'
 import type { CampaignDef, ExamQuestionDef, StageDef } from './types.ts'
 import {
   theAbacus, theAlchemist, theArchitect, theChronomancer, theHerald, theMirage, theWarden, powerbiFinalBoss,
@@ -860,6 +861,7 @@ const final: StageDef = {
   xpReward: 150,
   coinReward: 50,
   boss: powerbiFinalBoss,
+  nightmare: mayorNightmare,
   missions: [
     {
       id: 'pbi-final-m1',

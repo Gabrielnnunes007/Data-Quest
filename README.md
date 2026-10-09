@@ -32,14 +32,14 @@ Não é um checklist com tema de jogo. Missões são **resolvidas e verificadas*
 | **Project Realm** | 6 fases: planejamento, dados, análise (com SQL), dashboard, portfólio e projeto final |
 | **English World** | 7 fases de inglês para dados, da leitura técnica à entrevista em inglês |
 | **Career Realm** | 6 fases: GitHub, currículo, LinkedIn, entrevista técnica, comportamental e processo seletivo |
-| **Total** | 49 fases, 740 exercícios (5 por missão), 490 questões de prova (10 por fase) e **49 bosses (um por fase)** |
+| **Total** | 49 fases, 740 exercícios (5 por missão), 490 questões de prova (10 por fase) e **49 bosses (um por fase)**, mais **7 bosses do Modo Pesadelo** nas fases finais |
 | **First Data Job** | Abre quando os 7 guardiões finais caem (SQL, Python, Power BI, Portfolio, Project, Interview e Career) |
 | **Desbloqueio** | Dentro de cada território, a fase seguinte só abre depois do boss da anterior. Os territórios correm em paralelo |
 | Personagem, níveis, títulos, XP, Data Coins | ✅ |
 | Streak não punitiva + Daily Minimum + Streak Shield | ✅ |
 | Reward Shop (recompensas reais, editáveis) + histórico de resgates | ✅ |
 | Inventário (Streak Shield, Hint Token, XP Boost) | ✅ |
-| 33 conquistas, histórico filtrável, estatísticas com gráficos | ✅ |
+| 34 conquistas, histórico filtrável, estatísticas com gráficos | ✅ |
 | Level Up, Boss derrotado, toasts de recompensa | ✅ |
 | Mobile-first (bottom nav) e desktop (sidebar) | ✅ |
 
@@ -92,7 +92,7 @@ A migration começa com `revoke all` e concede permissões por categoria. É mai
 Fases, missões, provas e bosses são escritos em **TypeScript** (`/content`). O script `npm run content:build`:
 
 1. executa **cada solução de referência**: SQL no PGlite e Python no Pyodide com pandas (se a solução estiver errada, o build falha);
-2. valida colunas, resultados não vazios, dano dos bosses somando 100, ids únicos e referências entre fases;
+2. valida colunas, resultados não vazios, dano dos bosses somando o HP (100, ou o `maxHp` do boss), ids únicos e referências entre fases;
 3. gera `supabase/seed.sql` **idempotente** (upserts), que pode ser reaplicado sem duplicar nada, e a mesma coisa dividida em `supabase/seed-parts/` (até ~200 KB por parte, porque o SQL Editor do Supabase recusa consultas grandes).
 
 Tipos de exercício: `sql`, `python` (verificados pelo resultado), `choice` e `answer` (múltipla escolha e resposta curta, com a chave guardada só no servidor) e `deliverable` (tarefa real com checklist e evidência: link ou texto). Bosses podem ser `sql`, `python` ou `quiz` (um caso de negócio com perguntas).
@@ -121,9 +121,10 @@ O build do Python baixa o Pyodide da CDN (precisa de internet). Sem internet, ap
    1. `supabase/migrations/20261008000100_schema.sql`
    2. `supabase/migrations/20261008000200_game_engine.sql`
    3. `supabase/migrations/20261008000300_all_territories.sql`
-   4. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
+   4. `supabase/migrations/20261009000400_nightmare.sql`
+   5. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
 
-   Já tinha a versão anterior instalada? Rode só a migration `..._all_territories.sql` e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
+   Já tinha a versão anterior instalada? Rode as migrations que faltam (`..._all_territories.sql` e `..._nightmare.sql`) e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
 
    **Opção B: Supabase CLI.**
    ```bash
@@ -187,6 +188,7 @@ O script cria um banco descartável, aplica um *stub* do Supabase (roles `anon`/
 ✓ anon locked out             ✓ full campaign: level 10, 4710 XP
 ✓ study session + daily min   ✓ shop, items and projects
 ✓ non-punitive streak         ✓ players are isolated
+✓ nightmare mode
 ✓ sequential verified missions
 All database tests passed.
 ```
@@ -227,6 +229,7 @@ Boas práticas para novos bosses:
 - **Streak não punitiva:** perdeu um dia? Um *dia de graça* a cada 7 dias ou um **Streak Shield** salva a sequência. Sem nenhum dos dois, ela recomeça em 1, mas a **melhor sequência** fica registrada para sempre.
 - **Fases:** missões em sequência → **Modo Prova** (10 perguntas, 80% para passar; se reprovar, o app mostra as habilidades a revisar) → **Boss** → próxima fase.
 - **Boss:** HP 100, objetivos dão dano, tentativas ilimitadas, dicas pagas com coins ou Hint Token. Após 2 tentativas seguidas sem dano, abre uma **Recovery Quest** (refazer 2 exercícios da fase indicada, com +30 XP e 1 Hint Token).
+- **Modo Pesadelo:** depois de derrotar o boss final de um território, abre uma revanche opcional com 150 HP, sem dicas e com recompensa maior (+800 XP, +300 coins). Ela não muda a conclusão da fase. Vencer os 7 Pesadelos dá a conquista lendária e o título **Lenda dos Dados**.
 - **Sessões de estudo** (até 10 h): +20 XP a cada 30 min, por área e assunto.
 
 ---

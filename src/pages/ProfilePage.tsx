@@ -7,7 +7,7 @@ import { updateProfile } from '@/services/player'
 import { Avatar, AVATAR_KEYS, avatarLabel } from '@/components/art/Emblems'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { Spinner } from '@/components/ui/Misc'
-import { levelProgress, nextTitle, titleForLevel } from '@/lib/game'
+import { hasLegendTitle, LEGEND_TITLE, levelProgress, nextTitle, titleForLevel } from '@/lib/game'
 import { cx, fmt, fmtDate } from '@/utils/format'
 
 const TIMEZONES = ['America/Sao_Paulo', 'America/Manaus', 'America/Fortaleza', 'America/Noronha', 'America/Rio_Branco', 'Europe/Lisbon', 'UTC']
@@ -24,6 +24,7 @@ export default function ProfilePage() {
   const progress = levelProgress(profile.xp_total, profile.level)
   const title = titleForLevel(content.titles, profile.level)
   const upcoming = nextTitle(content.titles, profile.level)
+  const legend = hasLegendTitle(player)
 
   async function save(e: FormEvent) {
     e.preventDefault()
@@ -45,7 +46,7 @@ export default function ProfilePage() {
         <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
           <Avatar avatar={profile.avatar} size={112} />
           <div className="min-w-0 flex-1">
-            <p className="eyebrow text-gold">{title?.name}</p>
+            <p className="eyebrow text-gold">{legend ? LEGEND_TITLE.name : title?.name}</p>
             <h1 className="title-display text-3xl font-extrabold">{profile.display_name}</h1>
             <p className="text-sm text-mist">{avatarLabel(profile.avatar)} · Nível {profile.level} · na jornada desde {fmtDate(profile.created_at, { month: 'long', year: 'numeric' })}</p>
             <div className="mt-3 max-w-md">
@@ -63,13 +64,18 @@ export default function ProfilePage() {
             {content.titles.map((t) => {
               const unlocked = profile.level >= t.min_level
               return (
-                <li key={t.id} className={cx('flex items-center gap-3 rounded-xl p-3 ring-1', t.id === title?.id ? 'bg-gold/10 ring-gold/50' : unlocked ? 'bg-void/40 ring-white/10' : 'bg-void/20 ring-white/5 opacity-50')}>
+                <li key={t.id} className={cx('flex items-center gap-3 rounded-xl p-3 ring-1', !legend && t.id === title?.id ? 'bg-gold/10 ring-gold/50' : unlocked ? 'bg-void/40 ring-white/10' : 'bg-void/20 ring-white/5 opacity-50')}>
                   <Crown size={16} className={unlocked ? 'text-gold' : 'text-fog'} />
                   <span className="flex-1 font-semibold">{t.name}</span>
                   <span className="text-xs text-fog">Nível {t.min_level}</span>
                 </li>
               )
             })}
+            <li className={cx('flex items-center gap-3 rounded-xl p-3 ring-1', legend ? 'bg-blood/15 ring-blood/60' : 'bg-void/20 ring-white/5 opacity-50')}>
+              <Crown size={16} className={legend ? 'text-blood' : 'text-fog'} />
+              <span className="flex-1 font-semibold">{LEGEND_TITLE.name}</span>
+              <span className="text-xs text-fog">Vença os 7 Pesadelos</span>
+            </li>
           </ol>
           {upcoming && <p className="mt-3 text-xs text-mist">Próximo título: <span className="text-gold">{upcoming.name}</span> no nível {upcoming.min_level}.</p>}
         </section>
