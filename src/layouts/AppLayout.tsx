@@ -34,7 +34,11 @@ const BOTTOM = [
 
 export function AppLayout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo({ top: 0 }), [pathname])
+  // Braces matter: newer Chrome returns a Promise from scrollTo, and React
+  // would call that Promise as the effect cleanup on the next navigation.
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
   const immersive = pathname.startsWith('/boss/')
 
   return (
