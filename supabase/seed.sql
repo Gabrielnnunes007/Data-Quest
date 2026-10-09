@@ -1168,6 +1168,7 @@ zonas = ['Bosque Norte', 'Pântano Antigo', 'Vale Sombrio', 'Clareira Dourada']
 resultado = {...}$q$, null)
 on conflict (id) do update set mission_id = excluded.mission_id, position = excluded.position, prompt = excluded.prompt, expected_columns = excluded.expected_columns, ordered = excluded.ordered, dataset_id = excluded.dataset_id, difficulty = excluded.difficulty, kind = excluded.kind, options = excluded.options, context = excluded.context, answer_format = excluded.answer_format, starter_code = excluded.starter_code, checklist = excluded.checklist;
 
+-- dq:split
 insert into public.exercises (id, mission_id, position, prompt, expected_columns, ordered, dataset_id, difficulty, kind, options, context, answer_format, starter_code, checklist) values
   ($q$py-dataframes-m1-e1$q$, $q$py-dataframes-m1$q$, 1, $q$Guarde em resultado o formato (shape) do DataFrame sales: a quantidade de linhas e a quantidade de colunas.$q$, array[$q$valor$q$]::text[], false, $q$kingdom$q$, $q$easy$q$, $q$python$q$, null, null, null, $q$# sales, stores, sellers, products, customers e returns já estão carregados
 resultado = ...$q$, null),
@@ -1551,6 +1552,7 @@ resultado = pd.DataFrame({'clientes': [...]})$q$, null),
   ($q$pbi-time-m1-e5$q$, $q$pbi-time-m1$q$, 5, $q$A empresa usa ano fiscal de julho a junho. Quantas linhas terá a tabela abaixo?$q$, array[]::text[], false, null, $q$hard$q$, $q$answer$q$, null, $q${"code":{"language":"dax","source":"dCalendario = CALENDAR ( DATE ( 2023, 7, 1 ), DATE ( 2025, 6, 30 ) )"}}$q$::jsonb, $q$number$q$, null, null)
 on conflict (id) do update set mission_id = excluded.mission_id, position = excluded.position, prompt = excluded.prompt, expected_columns = excluded.expected_columns, ordered = excluded.ordered, dataset_id = excluded.dataset_id, difficulty = excluded.difficulty, kind = excluded.kind, options = excluded.options, context = excluded.context, answer_format = excluded.answer_format, starter_code = excluded.starter_code, checklist = excluded.checklist;
 
+-- dq:split
 insert into public.exercises (id, mission_id, position, prompt, expected_columns, ordered, dataset_id, difficulty, kind, options, context, answer_format, starter_code, checklist) values
   ($q$pbi-time-m2-e1$q$, $q$pbi-time-m2$q$, 1, $q$Qual valor [Vendas YTD] mostra em março de 2025?$q$, array[]::text[], false, null, $q$medium$q$, $q$answer$q$, null, $q${"table":{"caption":"[Vendas] por mês","columns":["Mês","2024","2025"],"rows":[["Jan",100,110],["Fev",120,150],["Mar",150,135],["Abr",130,160]]},"code":{"language":"dax","source":"Vendas YTD = TOTALYTD ( [Vendas], dCalendario[Data] )"}}$q$::jsonb, $q$number$q$, null, null),
   ($q$pbi-time-m2-e2$q$, $q$pbi-time-m2$q$, 2, $q$Qual valor [Vendas LY] mostra em abril de 2025?$q$, array[]::text[], false, null, $q$medium$q$, $q$answer$q$, null, $q${"table":{"caption":"[Vendas] por mês","columns":["Mês","2024","2025"],"rows":[["Jan",100,110],["Fev",120,150],["Mar",150,135],["Abr",130,160]]},"code":{"language":"dax","source":"Vendas LY = CALCULATE ( [Vendas], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )"}}$q$::jsonb, $q$number$q$, null, null),
@@ -1754,6 +1756,7 @@ insert into public.exercises (id, mission_id, position, prompt, expected_columns
   ($q$en-meetings-m2-e5$q$, $q$en-meetings-m2$q$, 5, $q$Qual frase resume corretamente a tabela?$q$, array[]::text[], false, null, $q$hard$q$, $q$choice$q$, $q$["Social has the highest conversion rate, and email brings the most visits.","Organic converts better than email, but paid search brings the fewest visits.","Paid search brings the most visits and also has the highest conversion rate.","Email converts best but brings the fewest visits, while paid search drives the most traffic."]$q$::jsonb, $q${"table":{"caption":"Traffic by channel (last month)","columns":["Channel","Visits","Conversion rate"],"rows":[["Paid search","50,000","2.0%"],["Email","8,000","5.5%"],["Social","30,000","1.2%"],["Organic","40,000","3.0%"]]}}$q$::jsonb, null, null, null)
 on conflict (id) do update set mission_id = excluded.mission_id, position = excluded.position, prompt = excluded.prompt, expected_columns = excluded.expected_columns, ordered = excluded.ordered, dataset_id = excluded.dataset_id, difficulty = excluded.difficulty, kind = excluded.kind, options = excluded.options, context = excluded.context, answer_format = excluded.answer_format, starter_code = excluded.starter_code, checklist = excluded.checklist;
 
+-- dq:split
 insert into public.exercises (id, mission_id, position, prompt, expected_columns, ordered, dataset_id, difficulty, kind, options, context, answer_format, starter_code, checklist) values
   ($q$en-meetings-m3-e1$q$, $q$en-meetings-m3$q$, 1, $q$Na fala abaixo, o que Sarah quer dizer com "we can't put off the migration any longer"?$q$, array[]::text[], false, null, $q$hard$q$, $q$choice$q$, $q$["Não podemos cancelar a migração","Não podemos mais adiar a migração","Não podemos desligar o sistema durante a migração","Não podemos iniciar a migração ainda"]$q$::jsonb, $q${"text":"Sarah: \"Let's circle back to the pricing question next week. In the meantime, Diego, can you look into why the Northeast numbers dropped off? And we really can't put off the migration any longer, so let's set a date today.\""}$q$::jsonb, null, null, null),
   ($q$en-meetings-m3-e2$q$, $q$en-meetings-m3$q$, 2, $q$Segundo o resumo final, quem vai redigir e enviar a ata (minutes) da reunião? Escreva o nome.$q$, array[]::text[], false, null, $q$hard$q$, $q$answer$q$, null, $q${"text":"Sarah: \"OK, to wrap up: Diego, you'll look into the drop in the Northeast region. Mei, can you follow up with IT about the access issue?\"\nMei: \"Sure, I'll ping them today.\"\nSarah: \"Great. I'll set up a call with the vendor for Thursday. Tom, could you write up the minutes and send them out by tomorrow?\"\nTom: \"Will do.\""}$q$::jsonb, $q$text$q$, null, null),
@@ -2103,6 +2106,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$py-basics-m3-e5$q$, $q$7ca02000fc8987d5ebb17229e5b49c3076a7f87b87bead36542693cac7f2bac1$q$)
 on conflict (exercise_id, fingerprint) do nothing;
 
+-- dq:split
 insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$py-dataframes-m1-e1$q$, $q$76c1881df7ff3046e2bf0f6fe94dc9378cddaa410cf907bcc7937decdd80910e$q$),
   ($q$py-dataframes-m1-e2$q$, $q$1e8ee35d5ef103634bb29b7174f0b7a85a64b4bddc025533e234b3625fdc5d72$q$),
@@ -2306,6 +2310,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$pbi-time-m1-e5$q$, $q$0aad70900d90b082cd011bbb1cdd241a014eeac49d88aeb9bf75afc259e4bbcf$q$)
 on conflict (exercise_id, fingerprint) do nothing;
 
+-- dq:split
 insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$pbi-time-m2-e1$q$, $q$0139452d25e79e66f9cfb13891abe10fcf5c60264f1a0ce40daa9cc1dfa28dda$q$),
   ($q$pbi-time-m2-e2$q$, $q$09b357056fda7577c68cb35221b2c63a714b5b3331359fb14a8babfb7a2969a9$q$),
@@ -2509,6 +2514,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$en-emails-m2-e3$q$, $q$d95ff65705166f49c580e473fbd752827bcf0fb7c59275a2e810c54cd9eee88d$q$)
 on conflict (exercise_id, fingerprint) do nothing;
 
+-- dq:split
 insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$en-emails-m2-e4$q$, $q$ee1378aa4dea1dc044cf3fc4e31d4b14169fb479e8386e9e87ee0327ee7b08a9$q$),
   ($q$en-emails-m2-e4$q$, $q$0ff5a3977ae8f6a2d40c4ee909b171820dea9ddae13ba92b138763f54e876425$q$),
@@ -2902,6 +2908,7 @@ insert into private.exercise_explanations (exercise_id, body) values
   ($q$en-reading-m1-e2$q$, $q$"A .env file with DB_URL set" = um arquivo .env com a variável DB_URL definida (normalmente a string de conexão do banco).$q$)
 on conflict (exercise_id) do update set body = excluded.body;
 
+-- dq:split
 insert into private.exercise_explanations (exercise_id, body) values
   ($q$en-reading-m1-e3$q$, $q$"Drops and recreates" = apaga e recria. "Use it with caution" = use com cuidado; "it may take several hours" = pode levar várias horas.$q$),
   ($q$en-reading-m1-e4$q$, $q$"Run pytest before opening a pull request" = rode o pytest antes de abrir o PR. A frase seguinte avisa que PRs com testes falhando não serão revisados.$q$),
@@ -3274,6 +3281,7 @@ insert into public.exam_questions (id, stage_id, position, prompt, options, skil
   ($q$py-dates-q10$q$, $q$py-dates$q$, 10, $q$Pedidos não entregues têm delivered_on vazio (NaT). O que acontece com (delivered_on - ordered_on).dt.days nessas linhas?$q$, $q$["Vira um número negativo","Vira 0","Gera erro","Fica nulo (NaN), e é ignorado por mean()"]$q$::jsonb, $q$Datas ausentes$q$)
 on conflict (id) do update set stage_id = excluded.stage_id, position = excluded.position, prompt = excluded.prompt, options = excluded.options, skill_tag = excluded.skill_tag;
 
+-- dq:split
 insert into public.exam_questions (id, stage_id, position, prompt, options, skill_tag) values
   ($q$py-reshape-q1$q$, $q$py-reshape$q$, 1, $q$Qual é a diferença entre pivot e pivot_table?$q$, $q$["pivot_table agrega valores repetidos (aggfunc); pivot falha se houver combinações duplicadas","pivot é mais nova","pivot_table não aceita fill_value","Não há diferença"]$q$::jsonb, $q$pivot vs pivot_table$q$),
   ($q$py-reshape-q2$q$, $q$py-reshape$q$, 2, $q$Qual função faz o caminho inverso do pivot, levando colunas para linhas?$q$, $q$["stack_table","crosstab","explode","melt"]$q$::jsonb, $q$melt$q$),
@@ -3477,6 +3485,7 @@ insert into public.exam_questions (id, stage_id, position, prompt, options, skil
   ($q$en-meetings-q10$q$, $q$en-meetings$q$, 10, $q$O tráfego do site foi de 5 mil visitas por dia para 40 mil na Black Friday e voltou ao normal no dia seguinte. Qual palavra descreve esse movimento?$q$, $q$["a dip","a plateau","a spike","a decline"]$q$::jsonb, $q$Verbos de tendência$q$)
 on conflict (id) do update set stage_id = excluded.stage_id, position = excluded.position, prompt = excluded.prompt, options = excluded.options, skill_tag = excluded.skill_tag;
 
+-- dq:split
 insert into public.exam_questions (id, stage_id, position, prompt, options, skill_tag) values
   ($q$en-grammar-q1$q$, $q$en-grammar$q$, 1, $q$Qual frase está correta?$q$, $q$["\"We have launched the dashboard yesterday.\"","\"We launched the dashboard yesterday.\"","\"We have launch the dashboard yesterday.\"","\"We did launched the dashboard yesterday.\""]$q$::jsonb, $q$Past simple x present perfect$q$),
   ($q$en-grammar-q2$q$, $q$en-grammar$q$, 2, $q$"I have worked here ___ three years." / "I have worked here ___ 2023."$q$, $q$["since / for","for / for","during / since","for / since"]$q$::jsonb, $q$Since x for$q$),
@@ -3773,6 +3782,7 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$py-dates-q10$q$, 4, $q$Operações com NaT resultam em NaT/NaN; agregações como mean ignoram esses valores, por isso filtre o status se quiser deixar a regra explícita.$q$)
 on conflict (question_id) do update set correct_index = excluded.correct_index, explanation = excluded.explanation;
 
+-- dq:split
 insert into private.exam_answers (question_id, correct_index, explanation) values
   ($q$py-reshape-q1$q$, 1, $q$pivot só reorganiza e exige pares únicos; pivot_table agrega com aggfunc (média por padrão).$q$),
   ($q$py-reshape-q2$q$, 4, $q$melt transforma colunas em pares (variável, valor), gerando o formato longo.$q$),
@@ -3976,6 +3986,7 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$en-meetings-q10$q$, 3, $q$Spike = pico súbito e curto. Dip = queda pequena e temporária; plateau = estabilização; decline = queda gradual.$q$)
 on conflict (question_id) do update set correct_index = excluded.correct_index, explanation = excluded.explanation;
 
+-- dq:split
 insert into private.exam_answers (question_id, correct_index, explanation) values
   ($q$en-grammar-q1$q$, 2, $q$Com marcadores de tempo encerrado (yesterday, last week, in 2024) usa-se past simple.$q$),
   ($q$en-grammar-q2$q$, 4, $q$For + duração (for three years); since + ponto de início (since 2023).$q$),
@@ -4571,6 +4582,7 @@ insert into public.boss_objectives (id, boss_id, position, label, description, d
   ($q$en-boardroom-mask-walk$q$, $q$en-boardroom-mask$q$, 5, $q$Walk us through$q$, $q$Entender o pedido de um membro do board.$q$, 20, $q$choice$q$, array[]::text[], $q$Phrasal verbs de reunião$q$, $q$en-meetings$q$, $q$Um membro do board diz: "Can you walk us through the Q3 dip?". O que ele quer?$q$, $q$["Que você pule o assunto do Q3","Que você explique, passo a passo, o que causou a pequena queda no Q3","Que você caminhe até o slide do Q4","Que você mande o arquivo do Q3 por e-mail depois"]$q$::jsonb, null)
 on conflict (id) do update set boss_id = excluded.boss_id, position = excluded.position, label = excluded.label, description = excluded.description, damage = excluded.damage, mode = excluded.mode, key_columns = excluded.key_columns, skill_tag = excluded.skill_tag, recovery_stage_id = excluded.recovery_stage_id, question = excluded.question, options = excluded.options, answer_format = excluded.answer_format;
 
+-- dq:split
 insert into public.boss_objectives (id, boss_id, position, label, description, damage, mode, key_columns, skill_tag, recovery_stage_id, question, options, answer_format) values
   ($q$en-syntax-automaton-past$q$, $q$en-syntax-automaton$q$, 1, $q$Frase 1$q$, $q$Tempo verbal com marcador de passado.$q$, 20, $q$answer$q$, array[]::text[], $q$Past simple x present perfect$q$, $q$en-grammar$q$, $q$Frase (1): qual a forma verbal correta para substituir "has decreased"?$q$, null, $q$text$q$),
   ($q$en-syntax-automaton-participle$q$, $q$en-syntax-automaton$q$, 2, $q$Frase 2$q$, $q$Particípio na voz passiva.$q$, 20, $q$answer$q$, array[]::text[], $q$Voz passiva$q$, $q$en-grammar$q$, $q$Frase (2): qual palavra deve substituir "drove"?$q$, null, $q$text$q$),
@@ -4823,6 +4835,7 @@ insert into private.boss_objective_keys (objective_id, fingerprint) values
   ($q$en-inbox-serpent-owner$q$, $q$d39ce1f312ea8060beedfe41b9482813138328174ae880beef693b2cc180bd6c$q$)
 on conflict (objective_id, fingerprint) do nothing;
 
+-- dq:split
 insert into private.boss_objective_keys (objective_id, fingerprint) values
   ($q$en-boardroom-mask-revenue$q$, $q$ef764daafaec8e51b3d0de63ee8fb9edc4328ff55b90cb9836906d5e58e14c6f$q$),
   ($q$en-boardroom-mask-churn-peak$q$, $q$c49e70cf05c7f0bfc6d083d54de23158919dfbd8cd863349ea4b09f6087ed316$q$),

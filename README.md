@@ -93,7 +93,7 @@ Fases, missões, provas e bosses são escritos em **TypeScript** (`/content`). O
 
 1. executa **cada solução de referência**: SQL no PGlite e Python no Pyodide com pandas (se a solução estiver errada, o build falha);
 2. valida colunas, resultados não vazios, dano dos bosses somando 100, ids únicos e referências entre fases;
-3. gera `supabase/seed.sql` **idempotente** (upserts), que pode ser reaplicado sem duplicar nada.
+3. gera `supabase/seed.sql` **idempotente** (upserts), que pode ser reaplicado sem duplicar nada, e a mesma coisa dividida em `supabase/seed-parts/` (até ~200 KB por parte, porque o SQL Editor do Supabase recusa consultas grandes).
 
 Tipos de exercício: `sql`, `python` (verificados pelo resultado), `choice` e `answer` (múltipla escolha e resposta curta, com a chave guardada só no servidor) e `deliverable` (tarefa real com checklist e evidência: link ou texto). Bosses podem ser `sql`, `python` ou `quiz` (um caso de negócio com perguntas).
 
@@ -121,9 +121,9 @@ O build do Python baixa o Pyodide da CDN (precisa de internet). Sem internet, ap
    1. `supabase/migrations/20261008000100_schema.sql`
    2. `supabase/migrations/20261008000200_game_engine.sql`
    3. `supabase/migrations/20261008000300_all_territories.sql`
-   4. `supabase/seed.sql`
+   4. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
 
-   Já tinha a versão anterior instalada? Rode só a migration `..._all_territories.sql` e depois o `seed.sql` novo. O progresso é mantido, e as fases novas abrem no próximo login.
+   Já tinha a versão anterior instalada? Rode só a migration `..._all_territories.sql` e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
 
    **Opção B: Supabase CLI.**
    ```bash
@@ -239,6 +239,7 @@ scripts/              build-content.mts (gera o seed) e test-db.sh
 supabase/
   migrations/         Schema + RLS, motor do jogo (RPCs)
   seed.sql            Gerado; não edite à mão
+  seed-parts/         O mesmo seed em partes para o SQL Editor; gerado
   tests/              Stub do Supabase + testes do motor
 src/
   components/         UI genérica, arte SVG, gráficos

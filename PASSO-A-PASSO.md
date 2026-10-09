@@ -18,7 +18,7 @@ Explicações técnicas de cada parte estão no [README](README.md).
   1. `supabase/migrations/20261008000100_schema.sql` (tabelas e permissões)
   2. `supabase/migrations/20261008000200_game_engine.sql` (regras do jogo)
   3. `supabase/migrations/20261008000300_all_territories.sql` (Python, quiz e entregas)
-  4. `supabase/seed.sql` (fases, missões, bosses, conquistas e itens dos 6 territórios)
+  4. O conteúdo do jogo (fases, missões, bosses, conquistas e itens). Ele é grande demais para o SQL Editor de uma vez só, então está dividido em `supabase/seed-parts/`: rode `parte-01-de-07.sql`, depois `parte-02-de-07.sql`, e assim por diante até a última, **em ordem**.
 - Em cada um, o resultado esperado é "Success. No rows returned".
 - Para conferir, rode esta consulta. Tem que aparecer `740 | 49 | 33`:
   ```sql
@@ -113,8 +113,8 @@ A primeira missão demora alguns segundos para abrir, porque o navegador baixa o
 | Exercício de Python fica em "Preparando o Python" | Na primeira vez o navegador baixa o Python (uns 15 MB). Espere alguns segundos; se a rede bloquear a CDN jsdelivr, recarregue em outra rede |
 | Login pede para confirmar o e-mail | "Confirm email" está ativado (passo 3). Desative, ou confirme o usuário em **Authentication → Users** |
 | "E-mail ou senha não conferem" | Confira o e-mail em **Authentication → Users**; dá para redefinir a senha por lá |
-| Painel carrega mas sem fases | O `seed.sql` não rodou. Repita o item 4 do passo 2 e a consulta de conferência |
-| SQL Editor trava ao colar o `seed.sql` (o arquivo tem ~1,1 MB) | Use o botão de upload/abrir arquivo do editor, se houver, ou rode pelo terminal: `psql "<connection string>" -f supabase/seed.sql` (a connection string fica em **Connect** no topo do painel) |
+| Painel carrega mas sem fases | O conteúdo não rodou. Repita o item 4 do passo 2 (todas as partes, em ordem) e a consulta de conferência |
+| "Query is too large" ou o SQL Editor trava | Use as partes de `supabase/seed-parts/` em vez do `seed.sql` inteiro. Se preferir o terminal, rode o arquivo inteiro: `psql "<connection string>" -f supabase/seed.sql` (a connection string fica em **Connect** no topo do painel) |
 | Editor SQL fica em "carregando" | Conexão lenta baixando o banco local. Espere ou recarregue a página |
 
 Se continuar com problema, me mande um print da tela e, se tiver, a mensagem de erro do log do Netlify.
@@ -124,15 +124,15 @@ Se continuar com problema, me mande um print da tela e, se tiver, a mensagem de 
 ## Se você já tinha instalado a versão anterior
 Não precisa apagar nada nem refazer o projeto:
 1. No **SQL Editor**, rode `supabase/migrations/20261008000300_all_territories.sql`.
-2. Depois rode o `supabase/seed.sql` novo.
+2. Depois rode as partes de `supabase/seed-parts/`, em ordem.
 3. Suba os arquivos novos para o GitHub. O Netlify publica sozinho.
 4. Entre no app de novo: seu progresso continua e os territórios novos aparecem abertos.
 
-**Atualização com 5 exercícios por missão e provas de 10 perguntas:** se você já rodou o `20261008000300_all_territories.sql` antes, basta rodar o `supabase/seed.sql` novo. As missões que você já concluiu continuam concluídas e ganham exercícios extras para revisar. As provas passam a exigir 80% (8 de 10).
+**Atualização com 5 exercícios por missão e provas de 10 perguntas:** se você já rodou o `20261008000300_all_territories.sql` antes, basta rodar as partes de `supabase/seed-parts/`, em ordem. As missões que você já concluiu continuam concluídas e ganham exercícios extras para revisar. As provas passam a exigir 80% (8 de 10).
 
 ---
 
 ## Para mudar algo depois
 - **Código ou visual:** edite os arquivos no GitHub (ícone de lápis) e salve. O Netlify publica sozinho em 1 a 3 minutos.
-- **Missões, bosses, XP, conquistas:** edite os arquivos em `content/`, rode `npm run content:build` no seu computador e rode o novo `supabase/seed.sql` no **SQL Editor**. O seed pode ser reaplicado quantas vezes quiser sem duplicar nada e sem apagar seu progresso.
+- **Missões, bosses, XP, conquistas:** edite os arquivos em `content/`, rode `npm run content:build` no seu computador e rode as partes novas de `supabase/seed-parts/` no **SQL Editor**, em ordem. O seed pode ser reaplicado quantas vezes quiser sem duplicar nada e sem apagar seu progresso.
 - **Recompensas da loja:** edite direto no app, na tela **Loja**.

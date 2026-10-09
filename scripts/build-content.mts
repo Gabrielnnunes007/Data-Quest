@@ -9,7 +9,7 @@
  * Python needs Pyodide's pandas package: by default it is downloaded from the
  * Pyodide CDN; set PYODIDE_INDEX_URL to a local Pyodide folder to work offline.
  */
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { PGlite } from '@electric-sql/pglite'
 import { loadPyodide, type PyodideInterface } from 'pyodide'
@@ -52,6 +52,35 @@ function dollar(s: string): string {
   return `$${tag}$${s}$${tag}$`
 }
 
+/** Marks a statement boundary inside one generated block, so the seed can be split safely. */
+const STMT_BREAK = '\n-- dq:split\n'
+/** Supabase's SQL Editor rejects large queries; each part stays well below its limit. */
+const PART_MAX_BYTES = 200_000
+
+/**
+ * Splits the seed body into parts the SQL Editor accepts. A delete or a
+ * "park positions" update stays glued to the insert that follows it, so each
+ * part leaves the tables consistent.
+ */
+function splitSeed(body: string[]): string[] {
+  const statements = body.flatMap((block) => block.split(STMT_BREAK)).map((s) => s.trim()).filter(Boolean)
+  const units: string[] = []
+  for (const st of statements) {
+    const prev = units.at(-1)
+    if (prev && /^(delete from|update public\.\w+ set position)/.test(prev.split('\n').at(-1) ?? '')) units[units.length - 1] = `${prev}\n${st}`
+    else units.push(st)
+  }
+  const parts: string[][] = [[]]
+  let size = 0
+  for (const unit of units) {
+    const bytes = Buffer.byteLength(unit)
+    if (size > 0 && size + bytes > PART_MAX_BYTES) { parts.push([]); size = 0 }
+    parts.at(-1)!.push(unit)
+    size += bytes
+  }
+  return parts.map((p) => p.join('\n\n'))
+}
+
 function upsert(table: string, rows: Record<string, unknown>[], conflict = 'id'): string {
   if (!rows.length) return ''
   const cols = Object.keys(rows[0])
@@ -66,7 +95,7 @@ function upsert(table: string, rows: Record<string, unknown>[], conflict = 'id')
       updates.length ? `update set ${updates.map((c) => `${c} = excluded.${c}`).join(', ')}` : 'nothing'
     };\n`)
   }
-  return chunks.join('\n')
+  return chunks.join(STMT_BREAK)
 }
 
 function fail(msg: string): never {
@@ -446,9 +475,25 @@ async function main() {
     name: r.name, description: r.description, cost: r.cost, category: r.category, icon: r.icon })), 'id')
     .replace(/\non conflict \(id\) do .*;\n$/, ';\n'))
 
+  const body = out.slice(out.indexOf('begin;') + 1).filter(Boolean)
   out.push('commit;')
   const target = fileURLToPath(new URL('../supabase/seed.sql', import.meta.url))
   writeFileSync(target, out.filter(Boolean).join('\n'))
+
+  // Same content in parts small enough for Supabase's SQL Editor (run in order).
+  const partsDir = fileURLToPath(new URL('../supabase/seed-parts/', import.meta.url))
+  rmSync(partsDir, { recursive: true, force: true })
+  mkdirSync(partsDir)
+  const parts = splitSeed(body)
+  parts.forEach((sql, i) => {
+    const name = `parte-${String(i + 1).padStart(2, '0')}-de-${String(parts.length).padStart(2, '0')}.sql`
+    writeFileSync(`${partsDir}${name}`, [
+      `-- DATA QUEST seed, parte ${i + 1} de ${parts.length}. GERADO por scripts/build-content.mts.`,
+      '-- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.',
+      'begin;', sql, 'commit;', '',
+    ].join('\n'))
+  })
+  console.log(`seed also split into ${parts.length} parts in supabase/seed-parts/`)
   console.log(`\n${counts.stages} fases · ${counts.exercises} exercícios · ${counts.questions} questões de prova · ${counts.bosses} bosses`)
   console.log(`seed written to ${target}`)
   for (const d of dbs.values()) await d.close()
