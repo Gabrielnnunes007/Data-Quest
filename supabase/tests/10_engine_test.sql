@@ -467,6 +467,79 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
+-- 8c. Grimório de Revisão, Simulado and Mapa de Fraquezas
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb; v_ex text; v_fp text; v_today date := private.today(auth.uid()); v_xp int; v_test uuid; v_ids text[]; i int;
+begin
+  assert (select count(*) from public.user_reviews where user_id = auth.uid()) =
+         (select count(distinct a.exercise_id) from public.mission_attempts a join public.exercises e on e.id = a.exercise_id
+          where a.user_id = auth.uid() and a.correct and e.kind <> 'deliverable'), 'every solved exercise enters the Grimório';
+  assert not exists (select 1 from public.user_reviews r join public.exercises e on e.id = r.exercise_id
+                     where r.user_id = auth.uid() and e.kind = 'deliverable'), 'deliverables stay out';
+  assert (get_review_queue()->>'due')::int = 0, 'nothing due on the day it was solved';
+
+  select r.exercise_id into v_ex from public.user_reviews r join public.exercises e on e.id = r.exercise_id
+  where r.user_id = auth.uid() and e.kind = 'sql' order by r.exercise_id limit 1;
+  select fingerprint into v_fp from private.exercise_keys where exercise_id = v_ex limit 1;
+  begin
+    perform public.submit_review(v_ex, v_fp, 'select 1');
+    raise exception 'card not due should be refused';
+  exception when raise_exception then
+    if sqlerrm not like 'Este card só volta%' then raise; end if;
+  end;
+
+  update public.user_reviews set due_on = v_today, box = 3 where user_id = auth.uid() and exercise_id = v_ex;
+  assert (public.get_review_queue()->>'due')::int = 1, 'one card due';
+  r := public.submit_review(v_ex, 'wrong', 'select 2');
+  assert not (r->>'correct')::boolean and (r->>'box')::int = 1 and (r->>'due_on')::date = v_today + 1, format('miss resets the card: %s', r);
+  assert (select lapses from public.user_reviews where user_id = auth.uid() and exercise_id = v_ex) = 1;
+
+  update public.user_reviews set due_on = v_today where user_id = auth.uid() and exercise_id = v_ex;
+  select xp_total into v_xp from public.profiles where id = auth.uid();
+  r := public.submit_review(v_ex, v_fp, 'select 3');
+  assert (r->>'correct')::boolean and (r->>'box')::int = 2 and (r->>'due_on')::date = v_today + 3, format('hit promotes the card: %s', r);
+  assert (select xp_total from public.profiles where id = auth.uid()) = v_xp + 5, 'review XP';
+  raise notice '✓ grimório: enrolment, due dates, Leitner boxes';
+
+  r := public.start_mock_test('sql-kingdom', 10, 30);
+  v_test := (r->>'id')::uuid;
+  select array_agg(x) into v_ids from jsonb_array_elements_text(r->'exercise_ids') x;
+  assert cardinality(v_ids) = 10, 'ten questions';
+  assert not exists (select 1 from public.exercises where id = any (v_ids) and kind = 'deliverable'), 'no deliverables';
+  assert (public.start_mock_test('sql-kingdom')->>'id')::uuid = v_test, 'one open test at a time';
+  for i in 1..10 loop
+    if i <= 8 then
+      select fingerprint into v_fp from private.exercise_keys where exercise_id = v_ids[i] limit 1;
+    else
+      v_fp := 'wrong';
+    end if;
+    r := public.submit_mock_answer(v_test, v_ids[i], v_fp, 'resposta');
+  end loop;
+  assert (r->>'answered')::int = 10;
+  assert public.get_mock_test(v_test)->'results' = 'null'::jsonb, 'no correctness before the end';
+  select xp_total into v_xp from public.profiles where id = auth.uid();
+  r := public.finish_mock_test(v_test);
+  assert (r->>'score')::int = 8 and (r->>'passed')::boolean, format('8/10 passes: %s', r);
+  assert (select xp_total from public.profiles where id = auth.uid()) >= v_xp + 8 * 15 + 50, 'mock XP';
+  assert (public.finish_mock_test(v_test)->>'score')::int = 8, 'finish is idempotent';
+  begin
+    perform public.submit_mock_answer(v_test, v_ids[1], 'x', 'late');
+    raise exception 'answer after finish should fail';
+  exception when raise_exception then
+    if sqlerrm <> 'Este simulado já foi finalizado' then raise; end if;
+  end;
+  assert exists (select 1 from public.user_achievements where user_id = auth.uid() and achievement_id = 'mock-pass'), 'Aprovado no Simulado';
+  raise notice '✓ simulado: timed test, hidden answers, score and rewards';
+
+  r := public.get_weakness_map();
+  assert jsonb_array_length(r->'stages') = 49, 'every reached stage on the map';
+  assert (select (s->>'mission_solved')::int from jsonb_array_elements(r->'stages') s where s->>'stage_id' = 'sql-select') > 0;
+  assert (select sum((s->>'mock_answers')::int) from jsonb_array_elements(r->'stages') s) = 10, 'mock answers counted';
+  raise notice '✓ mapa de fraquezas';
+end $$;
+
+-- ---------------------------------------------------------------------------
 -- 9. Shop, items, projects
 -- ---------------------------------------------------------------------------
 do $$

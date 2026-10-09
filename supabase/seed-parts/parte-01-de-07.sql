@@ -26,7 +26,15 @@ insert into public.game_config (key, value, description) values
   ($q$boss_misses_before_recovery$q$, 2, $q$Tentativas sem dano antes de sugerir uma Recovery Quest$q$),
   ($q$recovery_required_exercises$q$, 2, $q$Exercícios de revisão exigidos por Recovery Quest$q$),
   ($q$xp_boost_multiplier_pct$q$, 150, $q$Multiplicador do XP Boost (150 = +50%)$q$),
-  ($q$max_session_minutes$q$, 600, $q$Duração máxima de uma sessão registrada$q$)
+  ($q$max_session_minutes$q$, 600, $q$Duração máxima de uma sessão registrada$q$),
+  ($q$xp_review$q$, 5, $q$XP por card acertado no Grimório de Revisão$q$),
+  ($q$coins_review$q$, 1, $q$Moedas por card acertado no Grimório de Revisão$q$),
+  ($q$review_daily_rewarded$q$, 30, $q$Cards do Grimório que rendem XP por dia (os demais só contam para a revisão)$q$),
+  ($q$xp_mock_correct$q$, 15, $q$XP por acerto no Simulado de Teste Técnico$q$),
+  ($q$coins_mock_correct$q$, 3, $q$Moedas por acerto no Simulado$q$),
+  ($q$xp_mock_pass_bonus$q$, 50, $q$Bônus de XP ao passar no Simulado$q$),
+  ($q$mock_pass_pct$q$, 70, $q$Percentual de acertos para passar no Simulado$q$),
+  ($q$mock_daily_rewarded$q$, 3, $q$Simulados por dia que rendem XP e moedas$q$)
 on conflict (key) do update set value = excluded.value, description = excluded.description;
 
 insert into public.titles (id, name, min_level) values

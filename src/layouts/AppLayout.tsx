@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import {
-  Backpack, ChartLine, Home, Map, Plus, ScrollText, Store, Swords, Trophy, User,
+  Backpack, BookOpen, ChartLine, Crosshair, Home, Map, Plus, ScrollText, Store, Swords, Timer, Trophy, User,
 } from 'lucide-react'
 import { Logo, Avatar } from '@/components/art/Emblems'
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
@@ -16,6 +16,9 @@ const SIDEBAR = [
   { to: '/', label: 'Início', icon: Home, end: true },
   { to: '/campanha', label: 'Campanha', icon: Map },
   { to: '/missoes', label: 'Missões', icon: Swords },
+  { to: '/grimorio', label: 'Grimório', icon: BookOpen },
+  { to: '/simulado', label: 'Simulado', icon: Timer },
+  { to: '/fraquezas', label: 'Fraquezas', icon: Crosshair },
   { to: '/progresso', label: 'Progresso', icon: ChartLine },
   { to: '/historico', label: 'Histórico', icon: ScrollText },
   { to: '/loja', label: 'Loja', icon: Store },

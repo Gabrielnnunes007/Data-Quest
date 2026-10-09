@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ChevronRight, Coins, Flame, Shield, Swords, Target, Zap } from 'lucide-react'
+import { BookOpen, Check, ChevronRight, Coins, Crosshair, Flame, Shield, Swords, Target, Timer, Zap } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { useStudyLog } from '@/features/study/StudyLogProvider'
 import { Avatar } from '@/components/art/Emblems'
@@ -9,6 +9,8 @@ import { BossArt } from '@/components/art/BossArt'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { CoinBadge, SectionTitle, XpBadge } from '@/components/ui/Misc'
 import { SubjectProgressList } from '@/components/game/SubjectProgressList'
+import { useAsync } from '@/hooks/useAsync'
+import { engine } from '@/services/engine'
 import {
   activeCampaign, bossStatus, campaignProgressPct, currentStage, levelProgress, nextBoss, nextMission, playableCampaigns, stageProgressPct,
   titleForLevel,
@@ -40,6 +42,8 @@ export function DashboardPage() {
         <DailyMinimumCard />
         <RecoveryCard />
       </div>
+
+      <StudyToolsCard />
 
       <section className="panel p-5">
         <SectionTitle eyebrow="Data Realm" title="Seu progresso geral" action={
@@ -292,6 +296,38 @@ function RecoveryCard() {
           )
         })}
       </div>
+    </section>
+  )
+}
+
+function StudyToolsCard() {
+  const { player } = useGame()
+  // Refetch when XP changes, so a finished review session updates the count.
+  const queue = useAsync(() => engine.getReviewQueue(1), [player.profile.xp_total])
+  const due = queue.data?.due ?? 0
+  return (
+    <section className="panel grid gap-3 p-5 sm:grid-cols-3">
+      <Link to="/grimorio" className={cx('flex items-center gap-3 rounded-xl p-3 ring-1 transition hover:bg-white/5', due > 0 ? 'bg-gold/10 ring-gold/40' : 'bg-void/40 ring-white/10')}>
+        <BookOpen size={20} className={due > 0 ? 'text-gold' : 'text-fog'} />
+        <div>
+          <p className="text-sm font-semibold">Grimório de Revisão</p>
+          <p className="text-xs text-mist">{queue.data ? (due > 0 ? `${due} ${due === 1 ? 'card' : 'cards'} para hoje` : 'Nada pendente hoje') : 'Carregando...'}</p>
+        </div>
+      </Link>
+      <Link to="/simulado" className="flex items-center gap-3 rounded-xl bg-void/40 p-3 ring-1 ring-white/10 transition hover:bg-white/5">
+        <Timer size={20} className="text-arcane-light" />
+        <div>
+          <p className="text-sm font-semibold">Simulado</p>
+          <p className="text-xs text-mist">Teste técnico com tempo</p>
+        </div>
+      </Link>
+      <Link to="/fraquezas" className="flex items-center gap-3 rounded-xl bg-void/40 p-3 ring-1 ring-white/10 transition hover:bg-white/5">
+        <Crosshair size={20} className="text-blood" />
+        <div>
+          <p className="text-sm font-semibold">Mapa de Fraquezas</p>
+          <p className="text-xs text-mist">Onde treinar agora</p>
+        </div>
+      </Link>
     </section>
   )
 }

@@ -30,6 +30,14 @@ export const gameConfig: Record<string, { value: number; description: string }> 
   recovery_required_exercises: { value: 2, description: 'Exercícios de revisão exigidos por Recovery Quest' },
   xp_boost_multiplier_pct: { value: 150, description: 'Multiplicador do XP Boost (150 = +50%)' },
   max_session_minutes: { value: 600, description: 'Duração máxima de uma sessão registrada' },
+  xp_review: { value: 5, description: 'XP por card acertado no Grimório de Revisão' },
+  coins_review: { value: 1, description: 'Moedas por card acertado no Grimório de Revisão' },
+  review_daily_rewarded: { value: 30, description: 'Cards do Grimório que rendem XP por dia (os demais só contam para a revisão)' },
+  xp_mock_correct: { value: 15, description: 'XP por acerto no Simulado de Teste Técnico' },
+  coins_mock_correct: { value: 3, description: 'Moedas por acerto no Simulado' },
+  xp_mock_pass_bonus: { value: 50, description: 'Bônus de XP ao passar no Simulado' },
+  mock_pass_pct: { value: 70, description: 'Percentual de acertos para passar no Simulado' },
+  mock_daily_rewarded: { value: 3, description: 'Simulados por dia que rendem XP e moedas' },
 }
 
 export const subjects = [
@@ -121,6 +129,10 @@ export const achievements: {
   { id: 'sql-master', name: 'SQL Master', description: 'Conclua todas as fases disponíveis do SQL Kingdom.', icon: 'castle', rarity: 'legendary', condition: { type: 'campaign_completed', campaign_id: 'sql-kingdom' }, xp: 300, coins: 150 },
   { id: 'python-explorer', name: 'Python Explorer', description: 'Registre 10 horas de estudo de Python.', icon: 'leaf', rarity: 'rare', condition: { type: 'subject_minutes', subject_id: 'python', gte: 600 }, xp: 50, coins: 30 },
   { id: 'dashboard-builder', name: 'Dashboard Builder', description: 'Registre 10 horas de estudo de Power BI.', icon: 'chart', rarity: 'rare', condition: { type: 'subject_minutes', subject_id: 'powerbi', gte: 600 }, xp: 50, coins: 30 },
+  { id: 'grimoire-50', name: 'Guardião do Grimório', description: 'Acerte 50 revisões no Grimório de Revisão.', icon: 'scroll', rarity: 'rare', condition: { type: 'reviews_correct', gte: 50 }, xp: 60, coins: 40 },
+  { id: 'grimoire-300', name: 'Memória de Arquimago', description: 'Acerte 300 revisões no Grimório de Revisão.', icon: 'scroll', rarity: 'epic', condition: { type: 'reviews_correct', gte: 300 }, xp: 150, coins: 100 },
+  { id: 'mock-pass', name: 'Aprovado no Simulado', description: 'Passe em um Simulado de Teste Técnico.', icon: 'star', rarity: 'rare', condition: { type: 'mock_tests_passed', gte: 1 }, xp: 50, coins: 30 },
+  { id: 'mock-10', name: 'Pronto para a Entrevista', description: 'Passe em 10 Simulados de Teste Técnico.', icon: 'crown', rarity: 'epic', condition: { type: 'mock_tests_passed', gte: 10 }, xp: 200, coins: 120 },
   { id: 'nightmare-legend', name: 'Lenda dos Dados', description: 'Derrote os 7 bosses do Modo Pesadelo. Desbloqueia o título Lenda dos Dados.', icon: 'crown', rarity: 'legendary', condition: { type: 'bosses_all', boss_ids: ['the-sovereign-nightmare', 'python-final-nightmare', 'powerbi-final-nightmare', 'portfolio-boss-nightmare', 'project-final-nightmare', 'interview-boss-nightmare', 'career-final-nightmare'] }, xp: 500, coins: 300 },
   { id: 'first-project', name: 'First Project', description: 'Conclua seu primeiro projeto.', icon: 'hammer', rarity: 'rare', condition: { type: 'projects_completed', gte: 1 }, xp: 50, coins: 30 },
   { id: 'first-github', name: 'First GitHub Project', description: 'Publique um projeto no GitHub.', icon: 'git', rarity: 'rare', condition: { type: 'projects_published', gte: 1 }, xp: 50, coins: 30 },

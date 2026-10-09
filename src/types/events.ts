@@ -51,3 +51,71 @@ export interface BossAttemptResult extends EngineResult {
   max_hp: number
   defeated: boolean
 }
+
+export interface ReviewCard {
+  exercise_id: string
+  box: number
+  due_on: string
+  reviews: number
+  lapses: number
+}
+
+export interface ReviewQueue {
+  today: string
+  due: number
+  total: number
+  next_due_on: string | null
+  /** Cards per Leitner box, keyed "1".."5". */
+  boxes: Record<string, number>
+  rewarded_today: number
+  cards: ReviewCard[]
+}
+
+export interface ReviewResult extends EngineResult {
+  correct: boolean
+  box: number
+  due_on: string
+  explanation?: string | null
+}
+
+export interface MockTest {
+  id: string
+  campaign_id: string
+  exercise_ids: string[]
+  minutes: number
+  started_at: string
+  deadline: string
+  finished_at: string | null
+  score: number | null
+  total: number
+  xp: number
+  answered: string[]
+  /** Only once the test is finished. */
+  results: { exercise_id: string; answered: boolean; correct: boolean; explanation?: string | null }[] | null
+}
+
+export interface MockFinishResult extends MockTest, EngineResult {
+  passed?: boolean
+  pass_pct?: number
+}
+
+export interface StageStats {
+  stage_id: string
+  mission_attempts: number
+  mission_solved: number
+  review_attempts: number
+  review_correct: number
+  exam_attempts: number
+  exam_best_pct: number | null
+  exam_last_pct: number | null
+  boss_attempts: number
+  boss_misses: number
+  mock_answers: number
+  mock_correct: number
+  reviews_due: number
+}
+
+export interface WeaknessMap {
+  stages: StageStats[]
+  weak_skills: { stage_id: string; skill: string; misses: number }[]
+}

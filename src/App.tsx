@@ -26,6 +26,10 @@ const AchievementsPage = lazy(() => import('@/pages/AchievementsPage'))
 const InventoryPage = lazy(() => import('@/pages/InventoryPage'))
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const FinalDestinationPage = lazy(() => import('@/pages/FinalDestinationPage'))
+const GrimorioPage = lazy(() => import('@/pages/GrimorioPage'))
+const SimuladoPage = lazy(() => import('@/pages/SimuladoPage'))
+const MockTestPage = lazy(() => import('@/pages/MockTestPage'))
+const FraquezasPage = lazy(() => import('@/pages/FraquezasPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 export function App() {
@@ -64,6 +68,10 @@ function Gate() {
               <Route path="prova/:stageId" element={<ExamPage />} />
               <Route path="boss/:bossId" element={<BossBattlePage />} />
               <Route path="missoes" element={<QuestsPage />} />
+              <Route path="grimorio" element={<GrimorioPage />} />
+              <Route path="simulado" element={<SimuladoPage />} />
+              <Route path="simulado/:testId" element={<MockTestPage />} />
+              <Route path="fraquezas" element={<FraquezasPage />} />
               <Route path="progresso" element={<ProgressPage />} />
               <Route path="historico" element={<HistoryPage />} />
               <Route path="loja" element={<ShopPage />} />

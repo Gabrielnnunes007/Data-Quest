@@ -39,7 +39,7 @@ Não é um checklist com tema de jogo. Missões são **resolvidas e verificadas*
 | Streak não punitiva + Daily Minimum + Streak Shield | ✅ |
 | Reward Shop (recompensas reais, editáveis) + histórico de resgates | ✅ |
 | Inventário (Streak Shield, Hint Token, XP Boost) | ✅ |
-| 34 conquistas, histórico filtrável, estatísticas com gráficos | ✅ |
+| 38 conquistas, histórico filtrável, estatísticas com gráficos | ✅ |
 | Level Up, Boss derrotado, toasts de recompensa | ✅ |
 | Mobile-first (bottom nav) e desktop (sidebar) | ✅ |
 
@@ -122,9 +122,10 @@ O build do Python baixa o Pyodide da CDN (precisa de internet). Sem internet, ap
    2. `supabase/migrations/20261008000200_game_engine.sql`
    3. `supabase/migrations/20261008000300_all_territories.sql`
    4. `supabase/migrations/20261009000400_nightmare.sql`
-   5. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
+   5. `supabase/migrations/20261009000500_study_tools.sql`
+   6. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
 
-   Já tinha a versão anterior instalada? Rode as migrations que faltam (`..._all_territories.sql` e `..._nightmare.sql`) e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
+   Já tinha a versão anterior instalada? Rode as migrations que faltam (`..._all_territories.sql`, `..._nightmare.sql` e `..._study_tools.sql`) e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
 
    **Opção B: Supabase CLI.**
    ```bash
@@ -188,7 +189,7 @@ O script cria um banco descartável, aplica um *stub* do Supabase (roles `anon`/
 ✓ anon locked out             ✓ full campaign: level 10, 4710 XP
 ✓ study session + daily min   ✓ shop, items and projects
 ✓ non-punitive streak         ✓ players are isolated
-✓ nightmare mode
+✓ nightmare mode              ✓ grimório, simulado, mapa
 ✓ sequential verified missions
 All database tests passed.
 ```
@@ -230,6 +231,9 @@ Boas práticas para novos bosses:
 - **Fases:** missões em sequência → **Modo Prova** (10 perguntas, 80% para passar; se reprovar, o app mostra as habilidades a revisar) → **Boss** → próxima fase.
 - **Boss:** HP 100, objetivos dão dano, tentativas ilimitadas, dicas pagas com coins ou Hint Token. Após 2 tentativas seguidas sem dano, abre uma **Recovery Quest** (refazer 2 exercícios da fase indicada, com +30 XP e 1 Hint Token).
 - **Modo Pesadelo:** depois de derrotar o boss final de um território, abre uma revanche opcional com 150 HP, sem dicas e com recompensa maior (+800 XP, +300 coins). Ela não muda a conclusão da fase. Vencer os 7 Pesadelos dá a conquista lendária e o título **Lenda dos Dados**.
+- **Grimório de Revisão:** todo exercício resolvido vira um card de repetição espaçada (sistema de Leitner, 5 caixas: 1, 3, 7, 14 e 30 dias). Acertou, o card sobe de caixa; errou, volta para a caixa 1. +5 XP por acerto, até 30 por dia.
+- **Simulado de Teste Técnico:** 5 a 20 questões sorteadas das missões já concluídas de um território, com cronômetro e sem feedback até entregar (as respostas ficam no schema `private`). Passa com 70%. Rende XP nos 3 primeiros do dia.
+- **Mapa de Fraquezas:** nota de domínio de 0 a 100 por fase, uma média ponderada das taxas de acerto em missões, revisões, provas, simulados e ataques ao boss, mais as habilidades que mais derrubaram você no Modo Prova.
 - **Sessões de estudo** (até 10 h): +20 XP a cada 30 min, por área e assunto.
 
 ---

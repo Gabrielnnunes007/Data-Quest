@@ -1,6 +1,8 @@
 import { supabase, unwrap } from '@/lib/supabase'
 import type { BossAttempt, BossHint } from '@/types/database'
-import type { BossAttemptResult, EngineResult, ExamResult, ExerciseResult } from '@/types/events'
+import type {
+  BossAttemptResult, EngineResult, ExamResult, ExerciseResult, MockFinishResult, MockTest, ReviewQueue, ReviewResult, WeaknessMap,
+} from '@/types/events'
 
 /**
  * Thin wrappers around the game engine RPCs. All rules (XP, unlocks,
@@ -56,5 +58,39 @@ export const engine = {
 
   async useItem(itemId: string): Promise<EngineResult> {
     return unwrap(await supabase.rpc('use_item', { p_item: itemId }))
+  },
+
+  async getReviewQueue(limit = 20): Promise<ReviewQueue> {
+    return unwrap(await supabase.rpc('get_review_queue', { p_limit: limit }))
+  },
+
+  async submitReview(exerciseId: string, fingerprint: string, query: string): Promise<ReviewResult> {
+    return unwrap(await supabase.rpc('submit_review', { p_exercise: exerciseId, p_fingerprint: fingerprint, p_query: query }))
+  },
+
+  /** Returns the open test when there is one, otherwise starts a new one. */
+  async startMockTest(campaignId: string, size: number, minutes: number): Promise<MockTest> {
+    return unwrap(await supabase.rpc('start_mock_test', { p_campaign: campaignId, p_size: size, p_minutes: minutes }))
+  },
+
+  async getMockTest(testId: string): Promise<MockTest> {
+    return unwrap(await supabase.rpc('get_mock_test', { p_test: testId }))
+  },
+
+  async submitMockAnswer(testId: string, exerciseId: string, fingerprint: string, answer: string): Promise<{ saved: boolean; answered: number }> {
+    return unwrap(await supabase.rpc('submit_mock_answer', { p_test: testId, p_exercise: exerciseId, p_fingerprint: fingerprint, p_answer: answer }))
+  },
+
+  async finishMockTest(testId: string): Promise<MockFinishResult> {
+    return unwrap(await supabase.rpc('finish_mock_test', { p_test: testId }))
+  },
+
+  async listMockTests(): Promise<Pick<MockTest, 'id' | 'campaign_id' | 'started_at' | 'deadline' | 'finished_at' | 'score' | 'total' | 'xp' | 'minutes'>[]> {
+    return unwrap(await supabase.from('mock_tests').select('id, campaign_id, started_at, deadline, finished_at, score, total, xp, minutes')
+      .order('started_at', { ascending: false }).limit(10))
+  },
+
+  async getWeaknessMap(): Promise<WeaknessMap> {
+    return unwrap(await supabase.rpc('get_weakness_map'))
   },
 }
