@@ -1,7 +1,8 @@
 import { supabase, unwrap } from '@/lib/supabase'
 import type { BossAttempt, BossHint } from '@/types/database'
 import type {
-  BossAttemptResult, EngineResult, ExamResult, ExerciseResult, MockFinishResult, MockTest, ReviewQueue, ReviewResult, WeaknessMap,
+  BossAttemptResult, DailyChallenge, DailyChallengeResult, DrillProgress, DrillStepResult, EngineResult, ExamResult, ExerciseResult,
+  MockFinishResult, MockTest, ReviewQueue, ReviewResult, WeaknessMap,
 } from '@/types/events'
 
 /**
@@ -92,5 +93,34 @@ export const engine = {
 
   async getWeaknessMap(): Promise<WeaknessMap> {
     return unwrap(await supabase.rpc('get_weakness_map'))
+  },
+
+  async submitDrillStep(exerciseId: string, fingerprint: string, answer: string): Promise<DrillStepResult> {
+    return unwrap(await supabase.rpc('submit_drill_step', { p_exercise: exerciseId, p_fingerprint: fingerprint, p_answer: answer }))
+  },
+
+  async getDrillProgress(): Promise<DrillProgress> {
+    const [steps, drills] = await Promise.all([
+      supabase.from('drill_attempts').select('exercise_id').eq('correct', true),
+      supabase.from('user_drills').select('drill_id'),
+    ])
+    return {
+      solvedSteps: new Set(unwrap<{ exercise_id: string }[]>(steps).map((r) => r.exercise_id)),
+      completed: new Set(unwrap<{ drill_id: string }[]>(drills).map((r) => r.drill_id)),
+    }
+  },
+
+  async getDailyChallenge(): Promise<DailyChallenge> {
+    return unwrap(await supabase.rpc('get_daily_challenge'))
+  },
+
+  async submitDailyChallenge(fingerprint: string, answer: string): Promise<DailyChallengeResult> {
+    return unwrap(await supabase.rpc('submit_daily_challenge', { p_fingerprint: fingerprint, p_answer: answer }))
+  },
+
+  /** The player's recent days, for the streak strip. */
+  async listDailyResults(limit = 14): Promise<{ day: string; solved_at: string | null }[]> {
+    return unwrap(await supabase.from('daily_challenge_results').select('day, solved_at')
+      .order('day', { ascending: false }).limit(limit))
   },
 }

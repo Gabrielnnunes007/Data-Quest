@@ -1,4 +1,4 @@
--- DATA QUEST seed, parte 7 de 7. GERADO por scripts/build-content.mts.
+-- DATA QUEST seed, parte 8 de 8. GERADO por scripts/build-content.mts.
 -- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.
 begin;
 insert into private.boss_objective_keys (objective_id, fingerprint) values
@@ -612,22 +612,26 @@ insert into public.achievements (id, name, description, icon, rarity, condition,
   ($q$grimoire-300$q$, $q$Memória de Arquimago$q$, $q$Acerte 300 revisões no Grimório de Revisão.$q$, $q$scroll$q$, $q$epic$q$, $q${"type":"reviews_correct","gte":300}$q$::jsonb, 150, 100, 20),
   ($q$mock-pass$q$, $q$Aprovado no Simulado$q$, $q$Passe em um Simulado de Teste Técnico.$q$, $q$star$q$, $q$rare$q$, $q${"type":"mock_tests_passed","gte":1}$q$::jsonb, 50, 30, 21),
   ($q$mock-10$q$, $q$Pronto para a Entrevista$q$, $q$Passe em 10 Simulados de Teste Técnico.$q$, $q$crown$q$, $q$epic$q$, $q${"type":"mock_tests_passed","gte":10}$q$::jsonb, 200, 120, 22),
-  ($q$nightmare-legend$q$, $q$Lenda dos Dados$q$, $q$Derrote os 7 bosses do Modo Pesadelo. Desbloqueia o título Lenda dos Dados.$q$, $q$crown$q$, $q$legendary$q$, $q${"type":"bosses_all","boss_ids":["the-sovereign-nightmare","python-final-nightmare","powerbi-final-nightmare","portfolio-boss-nightmare","project-final-nightmare","interview-boss-nightmare","career-final-nightmare"]}$q$::jsonb, 500, 300, 23),
-  ($q$first-project$q$, $q$First Project$q$, $q$Conclua seu primeiro projeto.$q$, $q$hammer$q$, $q$rare$q$, $q${"type":"projects_completed","gte":1}$q$::jsonb, 50, 30, 24),
-  ($q$first-github$q$, $q$First GitHub Project$q$, $q$Publique um projeto no GitHub.$q$, $q$git$q$, $q$rare$q$, $q${"type":"projects_published","gte":1}$q$::jsonb, 50, 30, 25),
-  ($q$portfolio-creator$q$, $q$Portfolio Creator$q$, $q$Publique 3 projetos.$q$, $q$gem$q$, $q$epic$q$, $q${"type":"projects_published","gte":3}$q$::jsonb, 150, 80, 26),
-  ($q$python-master$q$, $q$Python Master$q$, $q$Conclua todas as fases da Python Forest.$q$, $q$leaf$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"python-forest"}$q$::jsonb, 300, 150, 27),
-  ($q$powerbi-master$q$, $q$Power BI Master$q$, $q$Conclua todas as fases de Power BI City.$q$, $q$chart$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"powerbi-city"}$q$::jsonb, 300, 150, 28),
-  ($q$project-master$q$, $q$Master Builder$q$, $q$Conclua todas as fases do Project Realm.$q$, $q$hammer$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"project-realm"}$q$::jsonb, 300, 150, 29),
-  ($q$english-master$q$, $q$Fluent Analyst$q$, $q$Conclua todas as fases do English World.$q$, $q$globe$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"english-world"}$q$::jsonb, 300, 150, 30),
-  ($q$career-master$q$, $q$Ready to Hire$q$, $q$Conclua todas as fases do Career Realm.$q$, $q$briefcase$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"career-realm"}$q$::jsonb, 300, 150, 31),
-  ($q$first-pandas$q$, $q$First DataFrame$q$, $q$Complete a primeira missão de DataFrames na Python Forest.$q$, $q$leaf$q$, $q$common$q$, $q${"type":"mission_completed","mission_id":"py-dataframes-m1"}$q$::jsonb, 20, 15, 32),
-  ($q$first-dax$q$, $q$First Measure$q$, $q$Complete a primeira missão de DAX em Power BI City.$q$, $q$chart$q$, $q$common$q$, $q${"type":"mission_completed","mission_id":"pbi-dax-basics-m1"}$q$::jsonb, 20, 15, 33),
-  ($q$first-email$q$, $q$Inbox Zero$q$, $q$Complete a primeira missão de e-mails no English World.$q$, $q$mail$q$, $q$common$q$, $q${"type":"mission_completed","mission_id":"en-emails-m1"}$q$::jsonb, 20, 15, 34),
-  ($q$boss-5$q$, $q$Caçador de Guardiões$q$, $q$Derrote 5 bosses.$q$, $q$skull$q$, $q$rare$q$, $q${"type":"bosses_defeated","gte":5}$q$::jsonb, 80, 40, 35),
-  ($q$boss-10$q$, $q$Conquistador$q$, $q$Derrote 10 bosses.$q$, $q$flag$q$, $q$epic$q$, $q${"type":"bosses_defeated","gte":10}$q$::jsonb, 120, 60, 36),
-  ($q$boss-20$q$, $q$Lenda do Reino$q$, $q$Derrote 20 bosses.$q$, $q$skull$q$, $q$epic$q$, $q${"type":"bosses_defeated","gte":20}$q$::jsonb, 200, 100, 37),
-  ($q$final-boss$q$, $q$Final Boss$q$, $q$Derrote o guardião final de cada território e conquiste o First Data Job.$q$, $q$crown$q$, $q$legendary$q$, $q${"type":"bosses_all","boss_ids":["the-sovereign","python-final-boss","powerbi-final-boss","portfolio-boss","project-final-boss","interview-boss","career-final-boss"]}$q$::jsonb, 1000, 500, 38)
+  ($q$daily-7$q$, $q$Ritual Diário$q$, $q$Resolva o Desafio Diário 7 dias seguidos.$q$, $q$flame$q$, $q$rare$q$, $q${"type":"daily_streak","gte":7}$q$::jsonb, 80, 50, 23),
+  ($q$daily-30$q$, $q$Mente Afiada$q$, $q$Resolva 30 Desafios Diários.$q$, $q$target$q$, $q$epic$q$, $q${"type":"daily_solved","gte":30}$q$::jsonb, 200, 120, 24),
+  ($q$reviewer-5$q$, $q$Olho de Revisor$q$, $q$Conclua 5 treinos de Code Review de SQL.$q$, $q$eye$q$, $q$rare$q$, $q${"type":"drills_completed","mode":"review","gte":5}$q$::jsonb, 100, 60, 25),
+  ($q$stakeholder-5$q$, $q$Tradutor de Negócio$q$, $q$Conclua 5 Casos do Stakeholder.$q$, $q$briefcase$q$, $q$epic$q$, $q${"type":"drills_completed","mode":"stakeholder","gte":5}$q$::jsonb, 150, 80, 26),
+  ($q$nightmare-legend$q$, $q$Lenda dos Dados$q$, $q$Derrote os 7 bosses do Modo Pesadelo. Desbloqueia o título Lenda dos Dados.$q$, $q$crown$q$, $q$legendary$q$, $q${"type":"bosses_all","boss_ids":["the-sovereign-nightmare","python-final-nightmare","powerbi-final-nightmare","portfolio-boss-nightmare","project-final-nightmare","interview-boss-nightmare","career-final-nightmare"]}$q$::jsonb, 500, 300, 27),
+  ($q$first-project$q$, $q$First Project$q$, $q$Conclua seu primeiro projeto.$q$, $q$hammer$q$, $q$rare$q$, $q${"type":"projects_completed","gte":1}$q$::jsonb, 50, 30, 28),
+  ($q$first-github$q$, $q$First GitHub Project$q$, $q$Publique um projeto no GitHub.$q$, $q$git$q$, $q$rare$q$, $q${"type":"projects_published","gte":1}$q$::jsonb, 50, 30, 29),
+  ($q$portfolio-creator$q$, $q$Portfolio Creator$q$, $q$Publique 3 projetos.$q$, $q$gem$q$, $q$epic$q$, $q${"type":"projects_published","gte":3}$q$::jsonb, 150, 80, 30),
+  ($q$python-master$q$, $q$Python Master$q$, $q$Conclua todas as fases da Python Forest.$q$, $q$leaf$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"python-forest"}$q$::jsonb, 300, 150, 31),
+  ($q$powerbi-master$q$, $q$Power BI Master$q$, $q$Conclua todas as fases de Power BI City.$q$, $q$chart$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"powerbi-city"}$q$::jsonb, 300, 150, 32),
+  ($q$project-master$q$, $q$Master Builder$q$, $q$Conclua todas as fases do Project Realm.$q$, $q$hammer$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"project-realm"}$q$::jsonb, 300, 150, 33),
+  ($q$english-master$q$, $q$Fluent Analyst$q$, $q$Conclua todas as fases do English World.$q$, $q$globe$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"english-world"}$q$::jsonb, 300, 150, 34),
+  ($q$career-master$q$, $q$Ready to Hire$q$, $q$Conclua todas as fases do Career Realm.$q$, $q$briefcase$q$, $q$legendary$q$, $q${"type":"campaign_completed","campaign_id":"career-realm"}$q$::jsonb, 300, 150, 35),
+  ($q$first-pandas$q$, $q$First DataFrame$q$, $q$Complete a primeira missão de DataFrames na Python Forest.$q$, $q$leaf$q$, $q$common$q$, $q${"type":"mission_completed","mission_id":"py-dataframes-m1"}$q$::jsonb, 20, 15, 36),
+  ($q$first-dax$q$, $q$First Measure$q$, $q$Complete a primeira missão de DAX em Power BI City.$q$, $q$chart$q$, $q$common$q$, $q${"type":"mission_completed","mission_id":"pbi-dax-basics-m1"}$q$::jsonb, 20, 15, 37),
+  ($q$first-email$q$, $q$Inbox Zero$q$, $q$Complete a primeira missão de e-mails no English World.$q$, $q$mail$q$, $q$common$q$, $q${"type":"mission_completed","mission_id":"en-emails-m1"}$q$::jsonb, 20, 15, 38),
+  ($q$boss-5$q$, $q$Caçador de Guardiões$q$, $q$Derrote 5 bosses.$q$, $q$skull$q$, $q$rare$q$, $q${"type":"bosses_defeated","gte":5}$q$::jsonb, 80, 40, 39),
+  ($q$boss-10$q$, $q$Conquistador$q$, $q$Derrote 10 bosses.$q$, $q$flag$q$, $q$epic$q$, $q${"type":"bosses_defeated","gte":10}$q$::jsonb, 120, 60, 40),
+  ($q$boss-20$q$, $q$Lenda do Reino$q$, $q$Derrote 20 bosses.$q$, $q$skull$q$, $q$epic$q$, $q${"type":"bosses_defeated","gte":20}$q$::jsonb, 200, 100, 41),
+  ($q$final-boss$q$, $q$Final Boss$q$, $q$Derrote o guardião final de cada território e conquiste o First Data Job.$q$, $q$crown$q$, $q$legendary$q$, $q${"type":"bosses_all","boss_ids":["the-sovereign","python-final-boss","powerbi-final-boss","portfolio-boss","project-final-boss","interview-boss","career-final-boss"]}$q$::jsonb, 1000, 500, 42)
 on conflict (id) do update set name = excluded.name, description = excluded.description, icon = excluded.icon, rarity = excluded.rarity, condition = excluded.condition, xp_reward = excluded.xp_reward, coin_reward = excluded.coin_reward, sort_order = excluded.sort_order;
 
 insert into public.inventory_items (id, name, description, icon, price_coins, effect) values

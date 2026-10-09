@@ -30,6 +30,9 @@ const GrimorioPage = lazy(() => import('@/pages/GrimorioPage'))
 const SimuladoPage = lazy(() => import('@/pages/SimuladoPage'))
 const MockTestPage = lazy(() => import('@/pages/MockTestPage'))
 const FraquezasPage = lazy(() => import('@/pages/FraquezasPage'))
+const PraticaPage = lazy(() => import('@/pages/PraticaPage'))
+const DrillPage = lazy(() => import('@/pages/DrillPage'))
+const DesafioDiarioPage = lazy(() => import('@/pages/DesafioDiarioPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 export function App() {
@@ -72,6 +75,9 @@ function Gate() {
               <Route path="simulado" element={<SimuladoPage />} />
               <Route path="simulado/:testId" element={<MockTestPage />} />
               <Route path="fraquezas" element={<FraquezasPage />} />
+              <Route path="pratica" element={<PraticaPage />} />
+              <Route path="pratica/:drillId" element={<DrillPage />} />
+              <Route path="desafio-diario" element={<DesafioDiarioPage />} />
               <Route path="progresso" element={<ProgressPage />} />
               <Route path="historico" element={<HistoryPage />} />
               <Route path="loja" element={<ShopPage />} />

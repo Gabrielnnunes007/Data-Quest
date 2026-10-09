@@ -171,3 +171,27 @@ export interface CampaignDef {
   narrative: string
   stages: StageDef[]
 }
+
+type WithoutId<T> = T extends unknown ? Omit<T, 'id'> : never
+
+/** One step of a drill: any verifiable exercise. Its id is derived from the drill. */
+export type DrillStepDef = WithoutId<Exclude<ExerciseDef, DeliverableExerciseDef>>
+
+/**
+ * Practice outside the campaign, unlocked by a completed stage.
+ *  - review: a teammate's query with a bug; find it, fix it, measure the damage.
+ *  - stakeholder: a vague business ask; clarify it, answer it with data, tell the story.
+ */
+export interface DrillDef {
+  id: string
+  mode: 'review' | 'stakeholder'
+  title: string
+  briefing: string
+  context?: ContextDef
+  difficulty: Difficulty
+  requiresStage: string
+  skill: string
+  xpReward: number
+  coinReward: number
+  steps: DrillStepDef[]
+}

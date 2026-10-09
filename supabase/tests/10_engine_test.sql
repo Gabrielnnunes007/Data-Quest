@@ -540,6 +540,92 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
+-- 8d. Treinos (Code Review, Caso do Stakeholder) and Desafio Diário
+-- ---------------------------------------------------------------------------
+select test.act_as(:'B');
+do $$
+begin
+  perform public.submit_drill_step('cr-net-revenue-s1', 'x', 'B');
+  raise exception 'drill should be locked for B';
+exception when raise_exception then
+  if sqlerrm not like 'Conclua a fase%' then raise; end if;
+  raise notice '✓ drills: locked until the stage is completed';
+end $$;
+select test.act_as(:'A');
+
+do $$
+declare r jsonb; v_step record; v_xp int; v_drill text := 'cr-net-revenue'; v_ex text; v_fp text;
+  v_today date := private.today(auth.uid()); v_other text;
+begin
+  assert (select count(*) from public.drills where mode = 'review') >= 8 and (select count(*) from public.drills where mode = 'stakeholder') >= 6, 'drill content';
+  assert not exists (select 1 from public.drills d where not exists (select 1 from public.exercises e where e.drill_id = d.id)), 'every drill has steps';
+  assert not exists (select 1 from public.exercises e where e.drill_id is not null and not exists (
+    select 1 from private.exercise_keys k where k.exercise_id = e.id)), 'every step has a key';
+
+  begin
+    perform public.submit_drill_step(v_drill || '-s2', (select fingerprint from private.exercise_keys where exercise_id = v_drill || '-s2' limit 1), 'select 1');
+    raise exception 'step order should be enforced';
+  exception when raise_exception then
+    if sqlerrm <> 'Resolva a etapa anterior primeiro' then raise; end if;
+  end;
+
+  r := public.submit_drill_step(v_drill || '-s1', 'wrong', 'opção 1');
+  assert not (r->>'correct')::boolean and r->>'explanation' is null, 'wrong step, no explanation';
+
+  select xp_total into v_xp from public.profiles where id = auth.uid();
+  for v_step in select e.id, (select k.fingerprint from private.exercise_keys k where k.exercise_id = e.id limit 1) as fp
+                from public.exercises e where e.drill_id = v_drill order by e.position loop
+    r := public.submit_drill_step(v_step.id, v_step.fp, 'resposta');
+    assert (r->>'correct')::boolean, format('step %s accepted', v_step.id);
+  end loop;
+  assert (r->>'drill_completed')::boolean, 'last step completes the drill';
+  assert (select xp_total from public.profiles where id = auth.uid()) >= v_xp + 120, 'drill XP';
+  assert exists (select 1 from public.user_drills where user_id = auth.uid() and drill_id = v_drill);
+  r := public.submit_drill_step(v_drill || '-s1', (select fingerprint from private.exercise_keys where exercise_id = v_drill || '-s1' limit 1), 'de novo');
+  assert (r->>'review')::boolean and not (r->>'drill_completed')::boolean and private.sum_xp(r->'events') = 0, 'replay pays nothing';
+  assert exists (select 1 from public.activity_log where user_id = auth.uid() and kind = 'drill'), 'drill in the history';
+  raise notice '✓ drills: ordered steps, completion reward once';
+
+  -- Desafio Diário: the same exercise for everyone, one reward a day, streak bonus.
+  r := public.get_daily_challenge();
+  v_ex := r->>'exercise_id';
+  assert v_ex is not null and not (r->>'solved')::boolean, 'challenge of the day';
+  assert (select kind from public.exercises where id = v_ex) in ('sql', 'python', 'choice', 'answer');
+  assert private.daily_exercise(v_today) = v_ex and private.daily_exercise(v_today + 1) is not null;
+  select string_agg(private.daily_exercise(v_today + i), ',') into v_other from generate_series(0, 6) i;
+  assert (select count(distinct x) from unnest(string_to_array(v_other, ',')) x) >= 5, 'the challenge changes from day to day';
+
+  insert into public.daily_challenge_results (user_id, day, exercise_id, attempts, solved_at, xp) values
+    (auth.uid(), v_today - 2, v_ex, 1, now() - interval '2 days', 40),
+    (auth.uid(), v_today - 1, v_ex, 1, now() - interval '1 day', 45);
+  assert private.daily_streak(auth.uid()) = 2, 'streak still alive until today ends';
+
+  r := public.submit_daily_challenge('wrong', 'x');
+  assert not (r->>'correct')::boolean;
+  select fingerprint into v_fp from private.exercise_keys where exercise_id = v_ex limit 1;
+  r := public.submit_daily_challenge(v_fp, 'certo');
+  assert (r->>'correct')::boolean and (r->>'streak')::int = 3, format('solved with streak 3: %s', r);
+  assert (select xp from public.daily_challenge_results where user_id = auth.uid() and day = v_today) = 50, 'XP 40 + 2 x 5 streak bonus';
+  assert (select attempts from public.daily_challenge_results where user_id = auth.uid() and day = v_today) = 2;
+  r := public.submit_daily_challenge(v_fp, 'de novo');
+  assert (r->>'review')::boolean and private.sum_xp(r->'events') = 0, 'one reward a day';
+  r := public.get_daily_challenge();
+  assert (r->>'solved')::boolean and (r->>'streak')::int = 3 and (r->>'total_solved')::int = 3 and (r->>'solvers_today')::int = 1;
+
+  delete from public.daily_challenge_results where user_id = auth.uid() and day = v_today - 1;
+  assert private.daily_streak(auth.uid()) = 1, 'a missed day breaks the streak';
+  raise notice '✓ desafio diário: same exercise, single reward, streak bonus';
+end $$;
+
+select test.act_as(:'B');
+do $$
+begin
+  assert (public.get_daily_challenge()->>'exercise_id') = private.daily_exercise(private.today(auth.uid())), 'B gets the same challenge';
+  assert (public.get_daily_challenge()->>'solvers_today')::int = 1, 'A already solved today';
+end $$;
+select test.act_as(:'A');
+
+-- ---------------------------------------------------------------------------
 -- 9. Shop, items, projects
 -- ---------------------------------------------------------------------------
 do $$

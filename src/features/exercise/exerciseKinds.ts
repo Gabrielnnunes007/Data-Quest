@@ -1,6 +1,6 @@
-import type { Exercise } from '@/types/database'
+import type { ExerciseCore } from '@/types/database'
 
-export const KIND_LABEL: Record<Exercise['kind'], string> = {
+export const KIND_LABEL: Record<ExerciseCore['kind'], string> = {
   sql: 'SQL', python: 'Python', choice: 'Escolha', answer: 'Resposta', deliverable: 'Entrega',
 }
 

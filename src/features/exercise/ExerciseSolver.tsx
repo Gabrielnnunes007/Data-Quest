@@ -8,12 +8,12 @@ import { ContextBlock, RichText } from '@/features/content/ContextBlock'
 import { ChoiceList, answerHint, answerPlaceholder } from '@/features/content/AnswerInputs'
 import { answerFingerprint, choiceFingerprint, resultSetFingerprint } from '@/lib/sql/fingerprint'
 import { ErrorNote, Spinner } from '@/components/ui/Misc'
-import type { Exercise } from '@/types/database'
+import type { ExerciseCore } from '@/types/database'
 import { cx } from '@/utils/format'
 
 /**
  * The exercise screens (prompt + editor / options / answer box) shared by
- * missions, the Grimório de Revisão and the Simulado. Each caller decides
+ * missions, the Grimório de Revisão, the Simulado, drills and the Desafio Diário. Each caller decides
  * where an answer goes (`submit`) and how the outcome is shown (`renderFeedback`).
  */
 
@@ -31,7 +31,7 @@ export type Feedback =
   | { kind: 'saved' }
 
 export interface SolverProps {
-  exercise: Exercise
+  exercise: ExerciseCore
   submit: (fingerprint: string, evidence: string) => Promise<SubmitOutcome>
   renderFeedback: (feedback: Feedback | null) => ReactNode
   /** Where unsent work (code, choice, typed answer) is kept between visits. */
@@ -94,7 +94,7 @@ function useSubmission(submitFn: SolverProps['submit']) {
   return { submitting, feedback, submitError, submit, clear: () => setFeedback(null) }
 }
 
-export function ExercisePrompt({ exercise }: { exercise: Exercise }) {
+export function ExercisePrompt({ exercise }: { exercise: ExerciseCore }) {
   return (
     <section className="panel space-y-3 p-5">
       <p className="eyebrow flex items-center gap-1.5"><Info size={12} /> Objetivo</p>
@@ -185,7 +185,7 @@ function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind }:
 }
 
 /** Generic, non-spoiling hints about what is structurally off. */
-function diagnose(exercise: Exercise, fields: string[], rowCount: number): string[] {
+function diagnose(exercise: ExerciseCore, fields: string[], rowCount: number): string[] {
   const reasons: string[] = []
   if (fields.length !== exercise.expected_columns.length) {
     reasons.push(`Seu resultado tem ${fields.length} coluna(s); a missão pede ${exercise.expected_columns.length}.`)

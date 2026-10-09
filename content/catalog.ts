@@ -38,6 +38,9 @@ export const gameConfig: Record<string, { value: number; description: string }> 
   xp_mock_pass_bonus: { value: 50, description: 'Bônus de XP ao passar no Simulado' },
   mock_pass_pct: { value: 70, description: 'Percentual de acertos para passar no Simulado' },
   mock_daily_rewarded: { value: 3, description: 'Simulados por dia que rendem XP e moedas' },
+  xp_daily_challenge: { value: 40, description: 'XP por resolver o Desafio Diário' },
+  coins_daily_challenge: { value: 15, description: 'Moedas por resolver o Desafio Diário' },
+  xp_daily_streak_step: { value: 5, description: 'XP extra por dia de sequência no Desafio Diário (até +10 dias)' },
 }
 
 export const subjects = [
@@ -133,6 +136,10 @@ export const achievements: {
   { id: 'grimoire-300', name: 'Memória de Arquimago', description: 'Acerte 300 revisões no Grimório de Revisão.', icon: 'scroll', rarity: 'epic', condition: { type: 'reviews_correct', gte: 300 }, xp: 150, coins: 100 },
   { id: 'mock-pass', name: 'Aprovado no Simulado', description: 'Passe em um Simulado de Teste Técnico.', icon: 'star', rarity: 'rare', condition: { type: 'mock_tests_passed', gte: 1 }, xp: 50, coins: 30 },
   { id: 'mock-10', name: 'Pronto para a Entrevista', description: 'Passe em 10 Simulados de Teste Técnico.', icon: 'crown', rarity: 'epic', condition: { type: 'mock_tests_passed', gte: 10 }, xp: 200, coins: 120 },
+  { id: 'daily-7', name: 'Ritual Diário', description: 'Resolva o Desafio Diário 7 dias seguidos.', icon: 'flame', rarity: 'rare', condition: { type: 'daily_streak', gte: 7 }, xp: 80, coins: 50 },
+  { id: 'daily-30', name: 'Mente Afiada', description: 'Resolva 30 Desafios Diários.', icon: 'target', rarity: 'epic', condition: { type: 'daily_solved', gte: 30 }, xp: 200, coins: 120 },
+  { id: 'reviewer-5', name: 'Olho de Revisor', description: 'Conclua 5 treinos de Code Review de SQL.', icon: 'eye', rarity: 'rare', condition: { type: 'drills_completed', mode: 'review', gte: 5 }, xp: 100, coins: 60 },
+  { id: 'stakeholder-5', name: 'Tradutor de Negócio', description: 'Conclua 5 Casos do Stakeholder.', icon: 'briefcase', rarity: 'epic', condition: { type: 'drills_completed', mode: 'stakeholder', gte: 5 }, xp: 150, coins: 80 },
   { id: 'nightmare-legend', name: 'Lenda dos Dados', description: 'Derrote os 7 bosses do Modo Pesadelo. Desbloqueia o título Lenda dos Dados.', icon: 'crown', rarity: 'legendary', condition: { type: 'bosses_all', boss_ids: ['the-sovereign-nightmare', 'python-final-nightmare', 'powerbi-final-nightmare', 'portfolio-boss-nightmare', 'project-final-nightmare', 'interview-boss-nightmare', 'career-final-nightmare'] }, xp: 500, coins: 300 },
   { id: 'first-project', name: 'First Project', description: 'Conclua seu primeiro projeto.', icon: 'hammer', rarity: 'rare', condition: { type: 'projects_completed', gte: 1 }, xp: 50, coins: 30 },
   { id: 'first-github', name: 'First GitHub Project', description: 'Publique um projeto no GitHub.', icon: 'git', rarity: 'rare', condition: { type: 'projects_published', gte: 1 }, xp: 50, coins: 30 },

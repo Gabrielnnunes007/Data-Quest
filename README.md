@@ -123,9 +123,10 @@ O build do Python baixa o Pyodide da CDN (precisa de internet). Sem internet, ap
    3. `supabase/migrations/20261008000300_all_territories.sql`
    4. `supabase/migrations/20261009000400_nightmare.sql`
    5. `supabase/migrations/20261009000500_study_tools.sql`
-   6. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
+   6. `supabase/migrations/20261009000600_practice.sql`
+   7. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
 
-   Já tinha a versão anterior instalada? Rode as migrations que faltam (`..._all_territories.sql`, `..._nightmare.sql` e `..._study_tools.sql`) e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
+   Já tinha a versão anterior instalada? Rode as migrations que faltam (`..._all_territories.sql`, `..._nightmare.sql`, `..._study_tools.sql` e `..._practice.sql`) e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
 
    **Opção B: Supabase CLI.**
    ```bash
@@ -234,6 +235,9 @@ Boas práticas para novos bosses:
 - **Grimório de Revisão:** todo exercício resolvido vira um card de repetição espaçada (sistema de Leitner, 5 caixas: 1, 3, 7, 14 e 30 dias). Acertou, o card sobe de caixa; errou, volta para a caixa 1. +5 XP por acerto, até 30 por dia.
 - **Simulado de Teste Técnico:** 5 a 20 questões sorteadas das missões já concluídas de um território, com cronômetro e sem feedback até entregar (as respostas ficam no schema `private`). Passa com 70%. Rende XP nos 3 primeiros do dia.
 - **Mapa de Fraquezas:** nota de domínio de 0 a 100 por fase, uma média ponderada das taxas de acerto em missões, revisões, provas, simulados e ataques ao boss, mais as habilidades que mais derrubaram você no Modo Prova.
+- **Code Review de SQL** (8 treinos): a query de um colega roda sem erro, mas entrega o número errado (INNER no lugar de LEFT JOIN, filtro no WHERE em vez do HAVING, NULL, duplicação no JOIN, divisão inteira, intervalo de datas, RANK sem PARTITION BY, média das médias). Em etapas: achar o defeito, corrigir e medir o estrago. Abre com a fase que ensina o assunto.
+- **Caso do Stakeholder** (6 casos, SQL e pandas): um pedido vago de negócio. Primeiro escolher a pergunta certa, depois responder com dados e por fim decidir como comunicar o resultado. Cada treino concluído rende +120 (review) ou +180 XP (caso), uma vez só.
+- **Desafio Diário:** um exercício médio ou difícil por dia, o mesmo para todo mundo (sorteio determinístico por `md5(dia || id)` no banco). +40 XP, +5 XP por dia de sequência (até +50), e a sequência é calculada com *gaps and islands*.
 - **Sessões de estudo** (até 10 h): +20 XP a cada 30 min, por área e assunto.
 
 ---

@@ -1,6 +1,6 @@
 import { supabase, unwrap } from '@/lib/supabase'
 import type {
-  Achievement, Boss, BossObjective, Campaign, Dataset, ExamQuestion, Exercise,
+  Achievement, Boss, BossObjective, Campaign, Dataset, Drill, DrillStep, ExamQuestion, Exercise,
   GameConfigRow, InventoryItem, Mission, Stage, Subject, Title, Topic,
 } from '@/types/database'
 
@@ -13,7 +13,10 @@ export interface GameContent {
   campaigns: Campaign[]
   stages: Stage[]
   missions: Mission[]
+  /** Mission exercises only; drill steps live in drillSteps. */
   exercises: Exercise[]
+  drills: Drill[]
+  drillSteps: DrillStep[]
   examQuestions: ExamQuestion[]
   bosses: Boss[]
   objectives: BossObjective[]
@@ -22,7 +25,7 @@ export interface GameContent {
 }
 
 export async function fetchContent(): Promise<GameContent> {
-  const [config, titles, subjects, topics, campaigns, stages, missions, exercises, examQuestions, bosses, objectives, achievements, items] =
+  const [config, titles, subjects, topics, campaigns, stages, missions, exercises, practice, examQuestions, bosses, objectives, achievements, items] =
     await Promise.all([
       supabase.from('game_config').select('key, value'),
       supabase.from('titles').select('*').order('min_level'),
@@ -31,7 +34,8 @@ export async function fetchContent(): Promise<GameContent> {
       supabase.from('campaigns').select('*').order('sort_order'),
       supabase.from('campaign_stages').select('*').order('position'),
       supabase.from('missions').select('*').order('position'),
-      supabase.from('exercises').select('*').order('position'),
+      supabase.from('exercises').select('*').not('mission_id', 'is', null).order('position'),
+      fetchPractice(),
       supabase.from('exam_questions').select('*').order('position'),
       supabase.from('bosses').select('*'),
       supabase.from('boss_objectives').select('*').order('position'),
@@ -48,12 +52,26 @@ export async function fetchContent(): Promise<GameContent> {
     stages: unwrap(stages),
     missions: unwrap(missions),
     exercises: unwrap(exercises),
+    ...practice,
     examQuestions: unwrap(examQuestions),
     bosses: unwrap(bosses),
     objectives: unwrap(objectives),
     achievements: unwrap(achievements),
     items: unwrap(items),
   }
+}
+
+/**
+ * Drills and their steps. They arrive with migration 0006: until it runs on
+ * the database, the rest of the game keeps working and the practice hub is empty.
+ */
+async function fetchPractice(): Promise<{ drills: Drill[]; drillSteps: DrillStep[] }> {
+  const [drills, steps] = await Promise.all([
+    supabase.from('drills').select('*').order('position'),
+    supabase.from('exercises').select('*').not('drill_id', 'is', null).order('position'),
+  ])
+  if (drills.error || steps.error) return { drills: [], drillSteps: [] }
+  return { drills: drills.data as Drill[], drillSteps: steps.data as DrillStep[] }
 }
 
 const datasetCache = new Map<string, Dataset>()

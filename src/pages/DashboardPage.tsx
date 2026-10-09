@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, Check, ChevronRight, Coins, Crosshair, Flame, Shield, Swords, Target, Timer, Zap } from 'lucide-react'
+import { BookOpen, Check, ChevronRight, Coins, Crosshair, Dumbbell, Flame, Shield, Swords, Target, Timer, Zap } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { useStudyLog } from '@/features/study/StudyLogProvider'
 import { Avatar } from '@/components/art/Emblems'
@@ -305,8 +305,22 @@ function StudyToolsCard() {
   // Refetch when XP changes, so a finished review session updates the count.
   const queue = useAsync(() => engine.getReviewQueue(1), [player.profile.xp_total])
   const due = queue.data?.due ?? 0
+  // Missing until the practice migration runs: the tile then just links to the hub.
+  const daily = useAsync(() => engine.getDailyChallenge(), [player.profile.xp_total])
+  const d = daily.data
   return (
-    <section className="panel grid gap-3 p-5 sm:grid-cols-3">
+    <section className="panel grid gap-3 p-5 sm:grid-cols-2 xl:grid-cols-4">
+      <Link to={d ? '/desafio-diario' : '/pratica'}
+        className={cx('flex items-center gap-3 rounded-xl p-3 ring-1 transition hover:bg-white/5', d && !d.solved ? 'bg-ember/10 ring-ember/40' : 'bg-void/40 ring-white/10')}>
+        {d?.solved ? <Check size={20} className="text-life" /> : <Dumbbell size={20} className={d ? 'text-ember' : 'text-arcane-light'} />}
+        <div>
+          <p className="text-sm font-semibold">{d ? 'Desafio Diário' : 'Prática'}</p>
+          <p className="text-xs text-mist">
+            {d ? (d.solved ? `Feito hoje · ${d.streak} ${d.streak === 1 ? 'dia seguido' : 'dias seguidos'}` : d.streak > 0 ? `Mantenha a sequência de ${d.streak}` : 'Um exercício por dia')
+              : 'Code review e casos reais'}
+          </p>
+        </div>
+      </Link>
       <Link to="/grimorio" className={cx('flex items-center gap-3 rounded-xl p-3 ring-1 transition hover:bg-white/5', due > 0 ? 'bg-gold/10 ring-gold/40' : 'bg-void/40 ring-white/10')}>
         <BookOpen size={20} className={due > 0 ? 'text-gold' : 'text-fog'} />
         <div>

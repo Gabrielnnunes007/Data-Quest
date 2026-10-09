@@ -119,3 +119,37 @@ export interface WeaknessMap {
   stages: StageStats[]
   weak_skills: { stage_id: string; skill: string; misses: number }[]
 }
+
+export interface DrillStepResult extends EngineResult {
+  correct: boolean
+  /** The step had already been solved: no new reward. */
+  review: boolean
+  drill_completed: boolean
+  explanation?: string | null
+}
+
+/** Player progress in the drills, read straight from their tables (RLS: owner only). */
+export interface DrillProgress {
+  solvedSteps: Set<string>
+  completed: Set<string>
+}
+
+export interface DailyChallenge {
+  day: string
+  exercise_id: string | null
+  attempts: number
+  solved: boolean
+  xp: number
+  streak: number
+  total_solved: number
+  solvers_today: number
+  xp_base: number
+  coins: number
+}
+
+export interface DailyChallengeResult extends EngineResult {
+  correct: boolean
+  review: boolean
+  streak: number
+  explanation?: string | null
+}

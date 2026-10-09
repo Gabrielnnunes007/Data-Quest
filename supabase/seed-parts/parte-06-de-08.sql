@@ -1,4 +1,4 @@
--- DATA QUEST seed, parte 5 de 7. GERADO por scripts/build-content.mts.
+-- DATA QUEST seed, parte 6 de 8. GERADO por scripts/build-content.mts.
 -- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.
 begin;
 insert into public.exam_questions (id, stage_id, position, prompt, options, skill_tag) values

@@ -54,9 +54,9 @@ export interface ContentContext {
   code?: { language: 'sql' | 'python' | 'dax' | 'text'; source: string }
 }
 
-export interface Exercise {
+/** Fields every verifiable exercise has, whether a mission or a drill owns it. */
+export interface ExerciseCore {
   id: string
-  mission_id: string
   position: number
   prompt: string
   kind: ExerciseKind
@@ -71,6 +71,29 @@ export interface Exercise {
   answer_format: 'number' | 'text' | 'url' | null
   starter_code: string | null
   checklist: string[] | null
+}
+
+export interface Exercise extends ExerciseCore {
+  mission_id: string
+}
+
+/** A step of a drill (Code Review de SQL, Caso do Stakeholder). */
+export interface DrillStep extends ExerciseCore {
+  drill_id: string
+}
+
+export interface Drill {
+  id: string
+  mode: 'review' | 'stakeholder'
+  position: number
+  title: string
+  briefing: string
+  context: ContentContext | null
+  difficulty: Difficulty
+  requires_stage_id: string | null
+  skill_tag: string
+  xp_reward: number
+  coin_reward: number
 }
 
 export interface ExamQuestion {

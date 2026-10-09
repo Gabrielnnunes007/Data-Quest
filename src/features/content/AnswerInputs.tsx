@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react'
+import { InlineText } from '@/features/content/ContextBlock'
 import { cx } from '@/utils/format'
 
 const LETTERS = 'ABCDEFGH'
@@ -39,7 +40,7 @@ export function ChoiceList({
               isLocked ? 'bg-life text-void' : selected ? 'bg-arcane text-white' : 'bg-white/5 text-fog')}>
               {isLocked ? <Check size={13} strokeWidth={3} /> : LETTERS[i]}
             </span>
-            <span className="pt-0.5">{opt}</span>
+            <span className="pt-0.5"><InlineText text={opt} /></span>
           </button>
         )
       })}

@@ -19,6 +19,7 @@ import {
 import { PYTHON_PRELUDE } from '../src/lib/python/prelude.ts'
 import { datasets } from '../content/datasets/index.ts'
 import { campaigns } from '../content/campaigns.ts'
+import { drills } from '../content/drills.ts'
 import {
   achievements, defaultRewards, gameConfig, inventoryItems, starterInventory,
   subjects, territories, titles, topics,
@@ -218,6 +219,25 @@ async function exerciseKeys(e: ExerciseDef): Promise<string[]> {
   }
 }
 
+/** One public.exercises row; the parent (mission or drill) and position come from the caller. */
+function exerciseRow(e: ExerciseDef, parent: { mission_id: string | null; drill_id: string | null; position: number; difficulty: string }) {
+  const kind = e.kind ?? 'sql'
+  const coded = kind === 'sql' || kind === 'python'
+  return {
+    id: e.id, mission_id: parent.mission_id, drill_id: parent.drill_id, position: parent.position, prompt: e.prompt,
+    expected_columns: coded ? (e as { expectedColumns: string[] }).expectedColumns : [],
+    ordered: coded ? Boolean((e as { ordered?: boolean }).ordered) : false,
+    dataset_id: coded ? (e as { dataset: string }).dataset : null,
+    difficulty: parent.difficulty,
+    kind,
+    options: e.kind === 'choice' ? json(e.options) : null,
+    context: json(e.context),
+    answer_format: e.kind === 'answer' ? (e.format ?? 'text') : e.kind === 'deliverable' ? e.evidence : null,
+    starter_code: e.kind === 'python' ? (e.starter ?? null) : null,
+    checklist: e.kind === 'deliverable' ? json(e.checklist) : null,
+  }
+}
+
 /** Accepted answers that normalize to the same text produce the same key: keep one. */
 function uniqueRows<T extends Record<string, unknown>>(rows: T[], cols: string[]): T[] {
   const seen = new Set<string>()
@@ -319,7 +339,7 @@ async function main() {
   const objectiveKeys: Record<string, unknown>[] = []
   const hintSlots: Record<string, unknown>[] = []
   const hints: Record<string, unknown>[] = []
-  const counts = { stages: 0, exercises: 0, questions: 0, bosses: 0 }
+  const counts = { stages: 0, exercises: 0, questions: 0, bosses: 0, drills: 0 }
 
   // DQ_ONLY=<campaign-id> validates a single campaign and writes nothing.
   const only = process.env.DQ_ONLY
@@ -354,21 +374,7 @@ async function main() {
         for (const [ei, e] of m.exercises.entries()) {
           unique(e.id)
           counts.exercises++
-          const kind = e.kind ?? 'sql'
-          const coded = kind === 'sql' || kind === 'python'
-          exercises.push({
-            id: e.id, mission_id: m.id, position: ei + 1, prompt: e.prompt,
-            expected_columns: coded ? (e as { expectedColumns: string[] }).expectedColumns : [],
-            ordered: coded ? Boolean((e as { ordered?: boolean }).ordered) : false,
-            dataset_id: coded ? (e as { dataset: string }).dataset : null,
-            difficulty: e.difficulty ?? m.difficulty ?? 'easy',
-            kind,
-            options: e.kind === 'choice' ? json(e.options) : null,
-            context: json(e.context),
-            answer_format: e.kind === 'answer' ? (e.format ?? 'text') : e.kind === 'deliverable' ? e.evidence : null,
-            starter_code: e.kind === 'python' ? (e.starter ?? null) : null,
-            checklist: e.kind === 'deliverable' ? json(e.checklist) : null,
-          })
+          exercises.push(exerciseRow(e, { mission_id: m.id, drill_id: null, position: ei + 1, difficulty: e.difficulty ?? m.difficulty ?? 'easy' }))
           for (const fp of await exerciseKeys(e)) exerciseKeysRows.push({ exercise_id: e.id, fingerprint: fp })
           if (e.kind === 'choice' || e.kind === 'answer') explanations.push({ exercise_id: e.id, body: e.explanation })
         }
@@ -426,6 +432,29 @@ async function main() {
     }
   }
 
+  // Drills (Code Review, Caso do Stakeholder): steps are exercises owned by a drill.
+  const drillRows: Record<string, unknown>[] = []
+  const drillStageIds = new Set(stages.map((s) => s.id))
+  for (const [di, d] of (only ? [] : drills).entries()) {
+    unique(d.id)
+    if (!drillStageIds.has(d.requiresStage)) fail(`drill ${d.id}: unknown stage ${d.requiresStage}`)
+    if (d.steps.length < 2) fail(`drill ${d.id}: needs at least 2 steps`)
+    drillRows.push({
+      id: d.id, mode: d.mode, position: di + 1, title: d.title, briefing: d.briefing, context: json(d.context),
+      difficulty: d.difficulty, requires_stage_id: d.requiresStage, skill_tag: d.skill,
+      xp_reward: d.xpReward, coin_reward: d.coinReward,
+    })
+    for (const [si, step] of d.steps.entries()) {
+      const e = { ...step, id: `${d.id}-s${si + 1}` } as ExerciseDef
+      unique(e.id)
+      exercises.push(exerciseRow(e, { mission_id: null, drill_id: d.id, position: si + 1, difficulty: e.difficulty ?? d.difficulty }))
+      for (const fp of await exerciseKeys(e)) exerciseKeysRows.push({ exercise_id: e.id, fingerprint: fp })
+      if (e.kind === 'choice' || e.kind === 'answer') explanations.push({ exercise_id: e.id, body: e.explanation })
+    }
+    counts.drills++
+  }
+  if (drillRows.length) console.log(`\n▸ Treinos: ${drillRows.length} (${drills.filter((d) => d.mode === 'review').length} code reviews, ${drills.filter((d) => d.mode === 'stakeholder').length} casos)`)
+
   // Validate recovery stage references.
   const stageIds = new Set(stages.map((s) => s.id))
   for (const o of objectives) if (!stageIds.has(o.recovery_stage_id as string)) fail(`objective ${o.id}: unknown recovery stage ${o.recovery_stage_id}`)
@@ -452,6 +481,8 @@ async function main() {
   out.push(upsert('public.campaign_stages', stages))
   out.push('update public.missions set position = position + 10000 where position < 10000;')
   out.push(upsert('public.missions', missions))
+  out.push('update public.drills set position = position + 10000 where position < 10000;')
+  out.push(upsert('public.drills', drillRows))
   out.push('update public.exercises set position = position + 10000 where position < 10000;')
   out.push(upsert('public.exercises', exercises))
   out.push('delete from private.exercise_keys;')
@@ -500,7 +531,7 @@ async function main() {
     ].join('\n'))
   })
   console.log(`seed also split into ${parts.length} parts in supabase/seed-parts/`)
-  console.log(`\n${counts.stages} fases · ${counts.exercises} exercícios · ${counts.questions} questões de prova · ${counts.bosses} bosses`)
+  console.log(`\n${counts.stages} fases · ${counts.exercises} exercícios · ${counts.questions} questões de prova · ${counts.bosses} bosses · ${counts.drills} treinos`)
   console.log(`seed written to ${target}`)
   for (const d of dbs.values()) await d.close()
 }

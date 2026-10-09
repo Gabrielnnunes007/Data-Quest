@@ -20,9 +20,10 @@ Explicações técnicas de cada parte estão no [README](README.md).
   3. `supabase/migrations/20261008000300_all_territories.sql` (Python, quiz e entregas)
   4. `supabase/migrations/20261009000400_nightmare.sql` (Modo Pesadelo)
   5. `supabase/migrations/20261009000500_study_tools.sql` (Grimório, Simulado e Mapa de Fraquezas)
-  6. O conteúdo do jogo (fases, missões, bosses, conquistas e itens). Ele é grande demais para o SQL Editor de uma vez só, então está dividido em `supabase/seed-parts/`: rode `parte-01-de-07.sql`, depois `parte-02-de-07.sql`, e assim por diante até a última, **em ordem**.
+  6. `supabase/migrations/20261009000600_practice.sql` (Code Review, Caso do Stakeholder e Desafio Diário)
+  7. O conteúdo do jogo (fases, missões, bosses, conquistas e itens). Ele é grande demais para o SQL Editor de uma vez só, então está dividido em `supabase/seed-parts/`: rode `parte-01-de-08.sql`, depois `parte-02-de-08.sql`, e assim por diante até a última, **em ordem**.
 - Em cada um, o resultado esperado é "Success. No rows returned".
-- Para conferir, rode esta consulta. Tem que aparecer `740 | 56 | 38`:
+- Para conferir, rode esta consulta. Tem que aparecer `788 | 56 | 42`:
   ```sql
   select (select count(*) from exercises) as exercicios,
          (select count(*) from bosses) as bosses,
@@ -125,7 +126,7 @@ Se continuar com problema, me mande um print da tela e, se tiver, a mensagem de 
 
 ## Se você já tinha instalado a versão anterior
 Não precisa apagar nada nem refazer o projeto:
-1. No **SQL Editor**, rode `supabase/migrations/20261008000300_all_territories.sql` depois `supabase/migrations/20261009000400_nightmare.sql` e `supabase/migrations/20261009000500_study_tools.sql`.
+1. No **SQL Editor**, rode `supabase/migrations/20261008000300_all_territories.sql` depois `supabase/migrations/20261009000400_nightmare.sql`, `supabase/migrations/20261009000500_study_tools.sql` e `supabase/migrations/20261009000600_practice.sql`.
 2. Depois rode as partes de `supabase/seed-parts/`, em ordem.
 3. Suba os arquivos novos para o GitHub. O Netlify publica sozinho.
 4. Entre no app de novo: seu progresso continua e os territórios novos aparecem abertos.
@@ -135,6 +136,8 @@ Não precisa apagar nada nem refazer o projeto:
 **Atualização do Modo Pesadelo:** rode `supabase/migrations/20261009000400_nightmare.sql` no **SQL Editor** e depois as partes de `supabase/seed-parts/`, em ordem (a migration tem que vir antes, senão o seed reclama da coluna `requires_boss_id`). A consulta de conferência passa a mostrar `740 | 56 | 34`. Seu progresso não muda.
 
 **Atualização do Grimório, Simulado e Mapa de Fraquezas:** rode `supabase/migrations/20261009000500_study_tools.sql` no **SQL Editor** e depois as partes de `supabase/seed-parts/`, em ordem. Os exercícios que você já resolveu entram no Grimório espalhados pelos próximos 7 dias, para não chegar tudo de uma vez. A consulta de conferência passa a mostrar `740 | 56 | 38`.
+
+**Atualização da Prática (Code Review, Caso do Stakeholder e Desafio Diário):** rode `supabase/migrations/20261009000600_practice.sql` no **SQL Editor** e depois as partes de `supabase/seed-parts/` (agora são 8), em ordem. A migration tem que vir antes, senão o seed reclama da tabela `drills`. A consulta de conferência passa a mostrar `788 | 56 | 42` (os 48 exercícios a mais são as etapas dos treinos). Enquanto a migration não roda, o site continua funcionando: só a tela de Prática fica vazia.
 
 ---
 

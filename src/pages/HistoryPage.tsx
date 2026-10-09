@@ -12,6 +12,8 @@ const KINDS: Record<string, string> = {
   mission: 'Missão',
   review: 'Revisão',
   mock: 'Simulado',
+  drill: 'Treino',
+  daily: 'Desafio Diário',
   exam: 'Prova',
   boss: 'Batalha',
   boss_defeated: 'Boss derrotado',

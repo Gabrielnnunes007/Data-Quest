@@ -1,4 +1,4 @@
--- DATA QUEST seed, parte 6 de 7. GERADO por scripts/build-content.mts.
+-- DATA QUEST seed, parte 7 de 8. GERADO por scripts/build-content.mts.
 -- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.
 begin;
 insert into public.bosses (id, stage_id, name, epithet, theme, description, lore, problem, art_key, dataset_id, difficulty, max_hp, xp_reward, coin_reward, kind, context, requires_boss_id) values

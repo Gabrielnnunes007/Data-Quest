@@ -17,6 +17,11 @@ export function RichText({ text, className }: { text: string; className?: string
   )
 }
 
+/** One line with the same **bold** and `code` marks as RichText, for short labels like choice options. */
+export function InlineText({ text }: { text: string }) {
+  return <>{inline(text)}</>
+}
+
 function inline(text: string): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
   return parts.map((part, i) => {
