@@ -10,7 +10,7 @@
 
 | Item | Valor |
 |---|---|
-| Último commit | revisão geral (fix: brechas de farm, corridas e seed) |
+| Último commit | `d7ae2f5` fix: revisão geral (brechas de farm, corridas, seed e frontend) |
 | Última migration | `20261009000700_hardening.sql` |
 | Seed | `supabase/seed-parts/parte-01-de-08.sql` a `parte-08-de-08.sql` |
 | Conferência no banco | `788 \| 56 \| 42` (exercícios, bosses, conquistas) |
@@ -33,13 +33,13 @@
 | 09/10 | `63017c9` | feat | Modo Pesadelo nos 7 bosses finais | migration 0004 + seed |
 | 09/10 | `aabc0d9` | feat | Grimório de Revisão, Simulado e Mapa de Fraquezas | migration 0005 + seed |
 | 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
-| 09/10 | revisão | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
+| 09/10 | `d7ae2f5` | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
 
 ---
 
 ## 3. Entregas em detalhe
 
-### 09/10 · Revisão geral do código
+### 09/10 · `d7ae2f5` · Revisão geral do código
 **Pedido:** "voce conseguiu achar algum bug? quer dar uma revisada geral no codigo inteiro?". Quatro revisões em paralelo (frontend, motor, segurança do banco, conteúdo e build); cada achado foi reproduzido antes de corrigir.
 - **Segurança e farm (migration 0007):** projeto apagado e recriado pagava de novo; boss de quiz aceitava todas as alternativas num ataque só; fuso horário aceitava `+167h` e zerava os limites diários; Recovery Quest infinita dava Hint Tokens; dois envios paralelos pagavam duas vezes; prova reprovada revelava o gabarito em ~4 tentativas; sessão de estudo sem limite diário; tabelas novas com permissão de escrita padrão do Supabase. Detalhes em SPECS 5.8.
 - **Motor:** streak não volta para trás, histórico com o XP real do XP Boost, simulados vencidos fechados, ataques depois de derrotar o boss não contam como erro no Mapa de Fraquezas.

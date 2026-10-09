@@ -3,7 +3,7 @@
 > Documento de referência do projeto: o que o sistema faz, como está construído e quais regras ele segue.
 > O histórico de mudanças e decisões fica em [LOG.md](LOG.md). Instalação e uso estão no [README](../README.md) e no [PASSO-A-PASSO](../PASSO-A-PASSO.md).
 >
-> **Versão descrita:** revisão geral de 09/10/2026 · migrations até `20261009000700_hardening.sql`
+> **Versão descrita:** commit `d7ae2f5` (09/10/2026) · migrations até `20261009000700_hardening.sql`
 
 ---
 
