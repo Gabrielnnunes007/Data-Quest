@@ -12,9 +12,9 @@ export function Spinner({ className }: { className?: string }) {
   )
 }
 
-export function FullScreenLoader({ label = 'Abrindo o portal...' }: { label?: string }) {
+export function FullScreenLoader({ label = 'Abrindo o portal...', inline = false }: { label?: string; inline?: boolean }) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4">
+    <div className={cx('flex flex-col items-center justify-center gap-4', inline ? 'min-h-[50vh]' : 'min-h-dvh')}>
       <div className="relative size-14">
         <div className="absolute inset-0 animate-spin rounded-full border-2 border-arcane/20 border-t-arcane-light" />
         <div className="absolute inset-2 animate-[spin-slow_2.4s_linear_infinite_reverse] rounded-full border-2 border-violet/20 border-b-magenta" />

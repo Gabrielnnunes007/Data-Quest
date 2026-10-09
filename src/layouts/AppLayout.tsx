@@ -4,6 +4,7 @@ import {
   Backpack, ChartLine, Home, Map, Plus, ScrollText, Store, Swords, Trophy, User,
 } from 'lucide-react'
 import { Logo, Avatar } from '@/components/art/Emblems'
+import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { CoinCounter, StreakCounter } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { useGame } from '@/features/game/GameProvider'
@@ -41,7 +42,11 @@ export function AppLayout() {
       <Sidebar />
       <TopBar />
       <main className={cx('mx-auto w-full max-w-6xl px-4 pb-36 pt-4 sm:px-6 lg:pb-12', immersive && 'max-w-7xl')}>
-        <Outlet />
+        {/* Keyed by path so /missao/a -> /missao/b remounts the page instead of
+            carrying over the previous mission's local state. */}
+        <RouteErrorBoundary key={pathname}>
+          <Outlet />
+        </RouteErrorBoundary>
       </main>
       <BottomNav />
     </div>

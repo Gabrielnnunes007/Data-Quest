@@ -60,7 +60,9 @@ export function BossDefeatedOverlay({
             className="btn btn-blood w-full"
             onClick={() => {
               onClose()
-              navigate('/campanha/sql-kingdom')
+              // Go straight to the stage this victory opened; the final boss of a
+              // territory opens nothing, so fall back to the realm map.
+              navigate(unlocked ? `/fase/${unlocked.stage_id}` : '/campanha')
             }}
             autoFocus
           >
