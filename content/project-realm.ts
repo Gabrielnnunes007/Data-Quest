@@ -50,7 +50,6 @@ const planning: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: theScopeWraith,
   missions: [
     {
@@ -167,7 +166,6 @@ const data: StageDef = {
   published: true,
   xpReward: 95,
   coinReward: 34,
-  examPassScore: 4,
   boss: theCorruptedLedger,
   missions: [
     {
@@ -264,7 +262,6 @@ const analysis: StageDef = {
   published: true,
   xpReward: 110,
   coinReward: 38,
-  examPassScore: 4,
   boss: theInsightAutomaton,
   missions: [
     {
@@ -374,7 +371,6 @@ const dashboard: StageDef = {
   published: true,
   xpReward: 125,
   coinReward: 42,
-  examPassScore: 4,
   boss: theVanityMask,
   missions: [
     {
@@ -493,7 +489,6 @@ const portfolio: StageDef = {
   published: true,
   xpReward: 140,
   coinReward: 46,
-  examPassScore: 4,
   boss: portfolioBoss,
   missions: [
     {
@@ -604,7 +599,6 @@ const finalStage: StageDef = {
   published: true,
   xpReward: 150,
   coinReward: 50,
-  examPassScore: 4,
   boss: projectFinalBoss,
   missions: [
     {

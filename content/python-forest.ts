@@ -24,7 +24,6 @@ const basics: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: serpentOfIndentation,
   missions: [
     {
@@ -114,7 +113,6 @@ const dataframes: StageDef = {
   published: true,
   xpReward: 90,
   coinReward: 32,
-  examPassScore: 4,
   boss: columnGolem,
   missions: [
     {
@@ -204,7 +202,6 @@ const filters: StageDef = {
   published: true,
   xpReward: 95,
   coinReward: 34,
-  examPassScore: 4,
   boss: sieveWitch,
   missions: [
     {
@@ -294,7 +291,6 @@ const sorting: StageDef = {
   published: true,
   xpReward: 100,
   coinReward: 35,
-  examPassScore: 4,
   boss: knightOfOrder,
   missions: [
     {
@@ -384,7 +380,6 @@ const groupby: StageDef = {
   published: true,
   xpReward: 110,
   coinReward: 38,
-  examPassScore: 4,
   boss: aggregatorAutomaton,
   missions: [
     {
@@ -397,7 +392,7 @@ const groupby: StageDef = {
           prompt: 'Para cada store_id, mostre o faturamento (soma de total).',
           expectedColumns: ['store_id', 'faturamento'],
           starter: "resultado = sales.groupby('store_id')['total']...",
-          solution: "resultado = sales.groupby('store_id', as_index=False)['total'].sum()",
+          solution: "resultado = sales.groupby('store_id', as_index=False)['total'].sum()\nresultado.columns = ['store_id', 'faturamento']",
         },
         {
           id: 'py-groupby-m1-e2', kind: 'python', dataset: F,
@@ -441,7 +436,7 @@ const groupby: StageDef = {
           prompt: 'Para cada combinação de collector_id e zone, mostre o valor total colhido (valor). Uma linha por combinação existente.',
           expectedColumns: ['collector_id', 'zone', 'valor'],
           starter: "resultado = harvests.groupby([...], as_index=False)['value'].sum()",
-          solution: "resultado = harvests.groupby(['collector_id', 'zone'], as_index=False)['value'].sum()",
+          solution: "resultado = harvests.groupby(['collector_id', 'zone'], as_index=False)['value'].sum()\nresultado.columns = ['collector_id', 'zone', 'valor']",
         },
         {
           id: 'py-groupby-m3-e2', kind: 'python', dataset: F, difficulty: 'hard',
@@ -475,7 +470,6 @@ const cleaning: StageDef = {
   published: true,
   xpReward: 120,
   coinReward: 40,
-  examPassScore: 4,
   boss: swampWraith,
   missions: [
     {
@@ -539,7 +533,7 @@ const cleaning: StageDef = {
           prompt: 'Pipeline completo: remova duplicatas exatas, converta kg para número (como na missão anterior), descarte os registros sem kg válido e padronize species para o formato do catálogo (sem espaços nas pontas e só a primeira letra maiúscula, ex.: "Erva-de-orvalho"). Devolva species e kg_total (soma de kg por espécie).',
           expectedColumns: ['species', 'kg_total'],
           starter: "fl = field_log.drop_duplicates()\n# 1) kg numérico  2) dropna  3) species padronizada  4) groupby\nresultado = ...",
-          solution: "fl = field_log.drop_duplicates()\nfl['kg'] = pd.to_numeric(fl['kg'].str.strip().str.replace(',', '.'), errors='coerce')\nfl = fl.dropna(subset=['kg'])\nfl['species'] = fl['species'].str.strip().str.capitalize()\nresultado = fl.groupby('species', as_index=False)['kg'].sum()",
+          solution: "fl = field_log.drop_duplicates()\nfl['kg'] = pd.to_numeric(fl['kg'].str.strip().str.replace(',', '.'), errors='coerce')\nfl = fl.dropna(subset=['kg'])\nfl['species'] = fl['species'].str.strip().str.capitalize()\nresultado = fl.groupby('species', as_index=False)['kg'].sum()\nresultado.columns = ['species', 'kg_total']",
         },
       ],
     },
@@ -566,7 +560,6 @@ const merge: StageDef = {
   published: true,
   xpReward: 125,
   coinReward: 42,
-  examPassScore: 4,
   boss: twoFacedMask,
   missions: [
     {
@@ -623,14 +616,14 @@ const merge: StageDef = {
           prompt: 'Empilhe harvests_2025 e harvests com pd.concat e calcule, para cada collector_id, o valor total (soma de value) somando os dois períodos. Devolva collector_id e valor_total.',
           expectedColumns: ['collector_id', 'valor_total'],
           starter: "todas = pd.concat([harvests_2025, harvests], ignore_index=True)\nresultado = ...",
-          solution: "todas = pd.concat([harvests_2025, harvests], ignore_index=True)\nresultado = todas.groupby('collector_id', as_index=False)['value'].sum()",
+          solution: "todas = pd.concat([harvests_2025, harvests], ignore_index=True)\nresultado = todas.groupby('collector_id', as_index=False)['value'].sum()\nresultado.columns = ['collector_id', 'valor_total']",
         },
         {
           id: 'py-merge-m3-e2', kind: 'python', dataset: K, difficulty: 'hard',
           prompt: 'No reino, junte sales, stores e products para calcular o faturamento (soma de total) por region da loja e category do produto. Devolva region, category e faturamento, uma linha por combinação existente.',
           expectedColumns: ['region', 'category', 'faturamento'],
           starter: "m = (sales\n     .merge(stores[['store_id', 'region']], on='store_id')\n     .merge(...))\nresultado = ...",
-          solution: "m = sales.merge(stores[['store_id', 'region']], on='store_id').merge(products[['product_id', 'category']], on='product_id')\nresultado = m.groupby(['region', 'category'], as_index=False)['total'].sum()",
+          solution: "m = sales.merge(stores[['store_id', 'region']], on='store_id').merge(products[['product_id', 'category']], on='product_id')\nresultado = m.groupby(['region', 'category'], as_index=False)['total'].sum()\nresultado.columns = ['region', 'category', 'faturamento']",
         },
       ],
     },
@@ -657,7 +650,6 @@ const dates: StageDef = {
   published: true,
   xpReward: 130,
   coinReward: 44,
-  examPassScore: 4,
   boss: sapSerpent,
   missions: [
     {
@@ -670,7 +662,7 @@ const dates: StageDef = {
           prompt: 'Calcule o faturamento (soma de total) de sales por número do mês de sale_date (1 a 6). Devolva mes e faturamento.',
           expectedColumns: ['mes', 'faturamento'],
           starter: "sales['mes'] = sales['sale_date'].dt....\nresultado = ...",
-          solution: "sales['mes'] = sales['sale_date'].dt.month\nresultado = sales.groupby('mes', as_index=False)['total'].sum()",
+          solution: "sales['mes'] = sales['sale_date'].dt.month\nresultado = sales.groupby('mes', as_index=False)['total'].sum()\nresultado.columns = ['mes', 'faturamento']",
         },
         {
           id: 'py-dates-m1-e2', kind: 'python', dataset: F,
@@ -692,14 +684,14 @@ const dates: StageDef = {
           prompt: 'Calcule o valor colhido (soma de value) por mês de harvest_date, com o mês como texto no formato "AAAA-MM" (ex.: "2026-01"; dt.to_period("M") ou dt.strftime("%Y-%m")). Devolva mes e valor.',
           expectedColumns: ['mes', 'valor'],
           starter: "harvests['mes'] = harvests['harvest_date'].dt.to_period('M')\nresultado = ...",
-          solution: "harvests['mes'] = harvests['harvest_date'].dt.strftime('%Y-%m')\nresultado = harvests.groupby('mes', as_index=False)['value'].sum()",
+          solution: "harvests['mes'] = harvests['harvest_date'].dt.strftime('%Y-%m')\nresultado = harvests.groupby('mes', as_index=False)['value'].sum()\nresultado.columns = ['mes', 'valor']",
         },
         {
           id: 'py-dates-m2-e2', kind: 'python', dataset: F, difficulty: 'medium',
           prompt: 'Use resample semanal ("W", semanas terminando no domingo) sobre ordered_on de orders para somar amount por semana. Devolva semana (a data do domingo que fecha a semana) e total, incluindo semanas sem pedidos com total 0.',
           expectedColumns: ['semana', 'total'],
           starter: "resultado = orders.resample('W', on='ordered_on')['amount']...",
-          solution: "resultado = orders.resample('W', on='ordered_on')['amount'].sum().reset_index()",
+          solution: "resultado = orders.resample('W', on='ordered_on')['amount'].sum().reset_index()\nresultado.columns = ['semana', 'total']",
         },
       ],
     },
@@ -721,7 +713,7 @@ const dates: StageDef = {
           prompt: 'Para os pedidos entregues, calcule o prazo médio de entrega em dias (delivered_on - ordered_on) por client. Devolva client e media_dias, do cliente mais rápido (menor média) para o mais lento.',
           expectedColumns: ['client', 'media_dias'],
           starter: "e = orders[orders['status'] == 'entregue'].copy()\n# calcule os dias, agrupe por client e ordene\nresultado = ...",
-          solution: "e = orders[orders['status'] == 'entregue'].copy()\ne['dias'] = (e['delivered_on'] - e['ordered_on']).dt.days\nresultado = e.groupby('client', as_index=False)['dias'].mean().sort_values('dias')",
+          solution: "e = orders[orders['status'] == 'entregue'].copy()\ne['dias'] = (e['delivered_on'] - e['ordered_on']).dt.days\nresultado = e.groupby('client', as_index=False)['dias'].mean().sort_values('dias')\nresultado.columns = ['client', 'media_dias']",
         },
       ],
     },
@@ -748,7 +740,6 @@ const reshape: StageDef = {
   published: true,
   xpReward: 140,
   coinReward: 46,
-  examPassScore: 4,
   boss: loomGolem,
   missions: [
     {
@@ -839,7 +830,6 @@ const finalStage: StageDef = {
   published: true,
   xpReward: 150,
   coinReward: 50,
-  examPassScore: 4,
   boss: pythonFinalBoss,
   missions: [
     {
@@ -875,7 +865,7 @@ const finalStage: StageDef = {
           prompt: 'Calcule o valor colhido (soma de value) por mês de harvest_date (texto "AAAA-MM") e o crescimento percentual em relação ao mês anterior (crescimento_pct, de 0 a 100; no primeiro mês fica nulo). Devolva mes, valor e crescimento_pct em ordem cronológica.',
           expectedColumns: ['mes', 'valor', 'crescimento_pct'],
           starter: "harvests['mes'] = harvests['harvest_date'].dt.strftime('%Y-%m')\nm = harvests.groupby('mes', as_index=False)['value'].sum()\nresultado = ...",
-          solution: "harvests['mes'] = harvests['harvest_date'].dt.strftime('%Y-%m')\nm = harvests.groupby('mes', as_index=False)['value'].sum().sort_values('mes')\nm['crescimento_pct'] = m['value'].pct_change() * 100\nresultado = m",
+          solution: "harvests['mes'] = harvests['harvest_date'].dt.strftime('%Y-%m')\nm = harvests.groupby('mes', as_index=False)['value'].sum().sort_values('mes')\nm['crescimento_pct'] = m['value'].pct_change() * 100\nresultado = m\nresultado.columns = ['mes', 'valor', 'crescimento_pct']",
         },
         {
           id: 'py-final-m2-e2', kind: 'python', dataset: F, difficulty: 'hard',
@@ -904,7 +894,7 @@ const finalStage: StageDef = {
           prompt: 'Nível de serviço: considerando só os pedidos entregues, calcule por client o percentual (0 a 100) de pedidos entregues em até 10 dias após ordered_on (delivered_on - ordered_on <= 10 dias). Devolva client e pct_no_prazo.',
           expectedColumns: ['client', 'pct_no_prazo'],
           starter: "e = orders[orders['status'] == 'entregue'].copy()\ne['no_prazo'] = ...\nresultado = ...",
-          solution: "e = orders[orders['status'] == 'entregue'].copy()\ne['no_prazo'] = (e['delivered_on'] - e['ordered_on']).dt.days <= 10\nresultado = e.groupby('client', as_index=False)['no_prazo'].mean().assign(no_prazo=lambda d: d['no_prazo'] * 100)",
+          solution: "e = orders[orders['status'] == 'entregue'].copy()\ne['no_prazo'] = (e['delivered_on'] - e['ordered_on']).dt.days <= 10\nresultado = e.groupby('client', as_index=False)['no_prazo'].mean().assign(no_prazo=lambda d: d['no_prazo'] * 100)\nresultado.columns = ['client', 'pct_no_prazo']",
         },
       ],
     },

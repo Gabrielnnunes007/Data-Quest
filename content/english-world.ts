@@ -17,7 +17,6 @@ const vocabulary: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: lexiconWraith,
   missions: [
     {
@@ -124,7 +123,6 @@ const reading: StageDef = {
   published: true,
   xpReward: 90,
   coinReward: 33,
-  examPassScore: 4,
   boss: changelogGolem,
   missions: [
     {
@@ -287,7 +285,6 @@ const emails: StageDef = {
   published: true,
   xpReward: 100,
   coinReward: 36,
-  examPassScore: 4,
   boss: inboxSerpent,
   missions: [
     {
@@ -402,7 +399,6 @@ const meetings: StageDef = {
   published: true,
   xpReward: 110,
   coinReward: 39,
-  examPassScore: 4,
   boss: boardroomMask,
   missions: [
     {
@@ -524,7 +520,6 @@ const grammar: StageDef = {
   published: true,
   xpReward: 120,
   coinReward: 42,
-  examPassScore: 4,
   boss: syntaxAutomaton,
   missions: [
     {
@@ -615,7 +610,6 @@ const interview: StageDef = {
   published: true,
   xpReward: 135,
   coinReward: 46,
-  examPassScore: 4,
   boss: behavioralWitch,
   missions: [
     {
@@ -726,7 +720,6 @@ const finalStage: StageDef = {
   published: true,
   xpReward: 150,
   coinReward: 50,
-  examPassScore: 4,
   boss: interviewBoss,
   missions: [
     {

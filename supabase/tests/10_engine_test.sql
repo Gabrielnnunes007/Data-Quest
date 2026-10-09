@@ -40,6 +40,13 @@ begin
   return r;
 end $$;
 
+-- Answers with exactly p_right correct (the first ones), the rest wrong.
+create or replace function test.exam_answers(p_stage text, p_right int) returns int[] language sql as $$
+  select array_agg(case when q.position <= p_right then a.correct_index
+                        else (a.correct_index + 1) % jsonb_array_length(q.options) end order by q.position)
+  from public.exam_questions q join private.exam_answers a on a.question_id = q.id where q.stage_id = p_stage
+$$;
+
 create or replace function test.defeat_boss(p_boss text) returns jsonb language plpgsql as $$
 declare r jsonb;
 begin
@@ -219,7 +226,7 @@ begin
     if sqlerrm not like 'Esta fase%' then raise; end if;
   end;
   begin
-    perform public.submit_exam('sql-select', array[1,1,1,1,1]);
+    perform public.submit_exam('sql-select', test.exam_answers('sql-select', 10));
     raise exception 'exam should be locked';
   exception when raise_exception then
     if sqlerrm not like 'O Modo Prova%' then raise; end if;
@@ -246,13 +253,17 @@ end $$;
 do $$
 declare r jsonb;
 begin
-  r := public.submit_exam('sql-select', array[1,1,1,1,1]);
-  assert not (r->>'passed')::boolean, 'wrong exam fails';
+  assert (select count(*) from public.exam_questions where stage_id = 'sql-select') = 10, 'exam has 10 questions';
+  assert (select exam_pass_score from public.campaign_stages where id = 'sql-select') = 8, 'pass mark is 80%';
+  r := public.submit_exam('sql-select', test.exam_answers('sql-select', 7));
+  assert not (r->>'passed')::boolean, '7/10 fails';
+  assert (r->>'score')::int = 7, 'score counted';
   assert jsonb_array_length(r->'review_skills') > 0, 'skills to review returned';
   assert not exists (select 1 from jsonb_array_elements(r->'results') x where x ? 'explanation'), 'no answers leaked on fail';
   assert (select status from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-select') = 'exam', 'progress kept';
 
-  r := test.pass_exam('sql-select');
+  r := public.submit_exam('sql-select', test.exam_answers('sql-select', 8));
+  assert (r->>'passed')::boolean, '8/10 passes';
   assert test.has_event(r->'events', 'boss_unlocked'), 'exam opens the stage boss';
   assert not exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-filters'), 'next stage waits for the boss';
   r := test.defeat_boss('the-archivist');

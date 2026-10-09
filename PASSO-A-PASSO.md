@@ -20,7 +20,7 @@ Explicações técnicas de cada parte estão no [README](README.md).
   3. `supabase/migrations/20261008000300_all_territories.sql` (Python, quiz e entregas)
   4. `supabase/seed.sql` (fases, missões, bosses, conquistas e itens dos 6 territórios)
 - Em cada um, o resultado esperado é "Success. No rows returned".
-- Para conferir, rode esta consulta. Tem que aparecer `296 | 49 | 33`:
+- Para conferir, rode esta consulta. Tem que aparecer `740 | 49 | 33`:
   ```sql
   select (select count(*) from exercises) as exercicios,
          (select count(*) from bosses) as bosses,
@@ -114,7 +114,7 @@ A primeira missão demora alguns segundos para abrir, porque o navegador baixa o
 | Login pede para confirmar o e-mail | "Confirm email" está ativado (passo 3). Desative, ou confirme o usuário em **Authentication → Users** |
 | "E-mail ou senha não conferem" | Confira o e-mail em **Authentication → Users**; dá para redefinir a senha por lá |
 | Painel carrega mas sem fases | O `seed.sql` não rodou. Repita o item 4 do passo 2 e a consulta de conferência |
-| SQL Editor trava ao colar o `seed.sql` (o arquivo tem ~650 KB) | Use o botão de upload/abrir arquivo do editor, se houver, ou rode pelo terminal: `psql "<connection string>" -f supabase/seed.sql` (a connection string fica em **Connect** no topo do painel) |
+| SQL Editor trava ao colar o `seed.sql` (o arquivo tem ~1,1 MB) | Use o botão de upload/abrir arquivo do editor, se houver, ou rode pelo terminal: `psql "<connection string>" -f supabase/seed.sql` (a connection string fica em **Connect** no topo do painel) |
 | Editor SQL fica em "carregando" | Conexão lenta baixando o banco local. Espere ou recarregue a página |
 
 Se continuar com problema, me mande um print da tela e, se tiver, a mensagem de erro do log do Netlify.
@@ -127,6 +127,8 @@ Não precisa apagar nada nem refazer o projeto:
 2. Depois rode o `supabase/seed.sql` novo.
 3. Suba os arquivos novos para o GitHub. O Netlify publica sozinho.
 4. Entre no app de novo: seu progresso continua e os territórios novos aparecem abertos.
+
+**Atualização com 5 exercícios por missão e provas de 10 perguntas:** se você já rodou o `20261008000300_all_territories.sql` antes, basta rodar o `supabase/seed.sql` novo. As missões que você já concluiu continuam concluídas e ganham exercícios extras para revisar. As provas passam a exigir 80% (8 de 10).
 
 ---
 

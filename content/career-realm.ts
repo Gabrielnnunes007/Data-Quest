@@ -46,7 +46,6 @@ const github: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: theEmptyProfile,
   missions: [
     {
@@ -135,7 +134,6 @@ const resume: StageDef = {
   published: true,
   xpReward: 95,
   coinReward: 34,
-  examPassScore: 4,
   boss: theAtsSentinel,
   missions: [
     {
@@ -225,7 +223,6 @@ const linkedin: StageDef = {
   published: true,
   xpReward: 105,
   coinReward: 37,
-  examPassScore: 4,
   boss: theSilentNetwork,
   missions: [
     {
@@ -316,7 +313,6 @@ const technical: StageDef = {
   published: true,
   xpReward: 125,
   coinReward: 42,
-  examPassScore: 4,
   boss: theWhiteboardWraith,
   missions: [
     {
@@ -403,7 +399,6 @@ const behavioral: StageDef = {
   published: true,
   xpReward: 135,
   coinReward: 45,
-  examPassScore: 4,
   boss: theMirrorWitch,
   missions: [
     {
@@ -494,7 +489,6 @@ const final: StageDef = {
   published: true,
   xpReward: 150,
   coinReward: 50,
-  examPassScore: 4,
   boss: careerFinalBoss,
   missions: [
     {

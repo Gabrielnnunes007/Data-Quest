@@ -20,7 +20,6 @@ const model: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: theArchitect,
   missions: [
     {
@@ -141,7 +140,6 @@ const powerQuery: StageDef = {
   published: true,
   xpReward: 90,
   coinReward: 32,
-  examPassScore: 4,
   boss: theAlchemist,
   missions: [
     {
@@ -285,7 +283,6 @@ const daxBasics: StageDef = {
   published: true,
   xpReward: 100,
   coinReward: 35,
-  examPassScore: 4,
   boss: theAbacus,
   missions: [
     {
@@ -399,7 +396,6 @@ const calculate: StageDef = {
   published: true,
   xpReward: 110,
   coinReward: 38,
-  examPassScore: 4,
   boss: theWarden,
   missions: [
     {
@@ -521,7 +517,6 @@ const time: StageDef = {
   published: true,
   xpReward: 120,
   coinReward: 40,
-  examPassScore: 4,
   boss: theChronomancer,
   missions: [
     {
@@ -624,7 +619,6 @@ const visuals: StageDef = {
   published: true,
   xpReward: 130,
   coinReward: 42,
-  examPassScore: 4,
   boss: theMirage,
   missions: [
     {
@@ -733,7 +727,6 @@ const storytelling: StageDef = {
   published: true,
   xpReward: 140,
   coinReward: 45,
-  examPassScore: 4,
   boss: theHerald,
   missions: [
     {
@@ -866,7 +859,6 @@ const final: StageDef = {
   published: true,
   xpReward: 150,
   coinReward: 50,
-  examPassScore: 4,
   boss: powerbiFinalBoss,
   missions: [
     {

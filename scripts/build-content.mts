@@ -25,6 +25,12 @@ import {
 } from '../content/catalog.ts'
 import type { BossDef, ExerciseDef } from '../content/types.ts'
 
+/** Share of exam questions a player must get right, unless a stage overrides it. */
+const EXAM_PASS_RATIO = 0.8
+/** Content floor for published stages, so a stage never ships thin. */
+const MIN_MISSION_EXERCISES = 5
+const MIN_EXAM_QUESTIONS = 10
+
 // ---------------------------------------------------------------------------
 // SQL literal helpers
 // ---------------------------------------------------------------------------
@@ -173,6 +179,11 @@ async function exerciseKeys(e: ExerciseDef): Promise<string[]> {
       if (res.fields.length !== e.expectedColumns.length) {
         fail(`exercise ${e.id}: expected ${e.expectedColumns.length} columns, got ${res.fields.length} (${res.fields.join(', ')})`)
       }
+      // The grader ignores names, but the prompt shows them: they must match what the solution returns.
+      const names = res.fields.map((f) => f.toLowerCase())
+      if (e.expectedColumns.some((c, i) => c.toLowerCase() !== names[i])) {
+        fail(`exercise ${e.id}: expected columns ${e.expectedColumns.join(', ')}, solution returns ${res.fields.join(', ')}`)
+      }
       return [await resultSetFingerprint(res.rows, e.ordered ?? false)]
     }
   }
@@ -291,14 +302,19 @@ async function main() {
     for (const [si, stage] of campaign.stages.entries()) {
       unique(stage.id)
       counts.stages++
+      const passScore = stage.examPassScore ?? Math.ceil(EXAM_PASS_RATIO * stage.exam.length)
       stages.push({
         id: stage.id, campaign_id: campaign.id, position: si + 1, name: stage.name, subtitle: stage.subtitle,
         description: stage.description, narrative: stage.narrative, art_key: stage.artKey,
-        xp_reward: stage.xpReward, coin_reward: stage.coinReward, exam_pass_score: stage.examPassScore,
+        xp_reward: stage.xpReward, coin_reward: stage.coinReward, exam_pass_score: passScore,
         is_published: stage.published,
       })
       if (stage.published && (!stage.missions.length || !stage.exam.length)) fail(`stage ${stage.id} has no missions/exam`)
-      if (stage.exam.length && stage.examPassScore > stage.exam.length) fail(`stage ${stage.id}: pass score above question count`)
+      if (stage.published && stage.exam.length < MIN_EXAM_QUESTIONS) fail(`stage ${stage.id}: exam needs at least ${MIN_EXAM_QUESTIONS} questions`)
+      for (const m of stage.published ? stage.missions : []) {
+        if (m.exercises.length < MIN_MISSION_EXERCISES) fail(`mission ${m.id}: needs at least ${MIN_MISSION_EXERCISES} exercises`)
+      }
+      if (stage.exam.length && passScore > stage.exam.length) fail(`stage ${stage.id}: pass score above question count`)
 
       for (const [mi, m] of stage.missions.entries()) {
         unique(m.id)

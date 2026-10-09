@@ -30,7 +30,6 @@ const select: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: theArchivist,
   missions: [
     {
@@ -101,7 +100,6 @@ const filters: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: valdris,
   missions: [
     {
@@ -173,7 +171,6 @@ const orderBy: StageDef = {
   published: true,
   xpReward: 80,
   coinReward: 30,
-  examPassScore: 4,
   boss: theOrderKnight,
   missions: [
     {
@@ -245,7 +242,6 @@ const groupBy: StageDef = {
   published: true,
   xpReward: 120,
   coinReward: 40,
-  examPassScore: 4,
   boss: theMerchant,
   missions: [
     {
@@ -317,7 +313,6 @@ const join: StageDef = {
   published: true,
   xpReward: 120,
   coinReward: 40,
-  examPassScore: 4,
   boss: theGatekeeper,
   missions: [
     {
@@ -389,7 +384,6 @@ const caseNull: StageDef = {
   published: true,
   xpReward: 110,
   coinReward: 40,
-  examPassScore: 4,
   boss: theAlchemist,
   missions: [
     {
@@ -461,7 +455,6 @@ const dates: StageDef = {
   published: true,
   xpReward: 110,
   coinReward: 40,
-  examPassScore: 4,
   boss: theChronos,
   missions: [
     {
@@ -533,7 +526,6 @@ const subqueries: StageDef = {
   published: true,
   xpReward: 100,
   coinReward: 35,
-  examPassScore: 4,
   boss: theHydra,
   missions: [
     {
@@ -605,7 +597,6 @@ const cte: StageDef = {
   published: true,
   xpReward: 100,
   coinReward: 35,
-  examPassScore: 4,
   boss: theCartographer,
   missions: [
     {
@@ -678,7 +669,6 @@ const windowFunctions: StageDef = {
   published: true,
   xpReward: 150,
   coinReward: 50,
-  examPassScore: 4,
   boss: theOracle,
   missions: [
     {
@@ -768,7 +758,6 @@ const businessSql: StageDef = {
   published: true,
   xpReward: 200,
   coinReward: 80,
-  examPassScore: 4,
   boss: theCounselor,
   missions: [
     {
@@ -842,7 +831,6 @@ const sqlFinal: StageDef = {
   published: true,
   xpReward: 300,
   coinReward: 120,
-  examPassScore: 4,
   boss: theSovereign,
   missions: [
     {

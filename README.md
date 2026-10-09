@@ -26,13 +26,13 @@ Não é um checklist com tema de jogo. Missões são **resolvidas e verificadas*
 
 | Área | Estado |
 |---|---|
-| **SQL Kingdom** | 12 fases (SELECT → SQL FINAL BOSS), 74 exercícios SQL verificados no navegador |
-| **Python Forest** | 10 fases de pandas, 60 exercícios Python executados no navegador (Pyodide) |
+| **SQL Kingdom** | 12 fases (SELECT → SQL FINAL BOSS), 185 exercícios SQL verificados no navegador |
+| **Python Forest** | 10 fases de pandas, 150 exercícios Python executados no navegador (Pyodide) |
 | **Power BI City** | 8 fases (modelagem, Power Query, DAX, CALCULATE, inteligência de tempo, visuais, storytelling) |
 | **Project Realm** | 6 fases: planejamento, dados, análise (com SQL), dashboard, portfólio e projeto final |
 | **English World** | 7 fases de inglês para dados, da leitura técnica à entrevista em inglês |
 | **Career Realm** | 6 fases: GitHub, currículo, LinkedIn, entrevista técnica, comportamental e processo seletivo |
-| **Total** | 49 fases, 296 exercícios, 245 questões de prova e **49 bosses (um por fase)** |
+| **Total** | 49 fases, 740 exercícios (5 por missão), 490 questões de prova (10 por fase) e **49 bosses (um por fase)** |
 | **First Data Job** | Abre quando os 7 guardiões finais caem (SQL, Python, Power BI, Portfolio, Project, Interview e Career) |
 | **Desbloqueio** | Dentro de cada território, a fase seguinte só abre depois do boss da anterior. Os territórios correm em paralelo |
 | Personagem, níveis, títulos, XP, Data Coins | ✅ |
@@ -198,6 +198,7 @@ All database tests passed.
 | O que | Onde |
 |---|---|
 | Fases, missões, exercícios e provas de cada território | `content/sql-kingdom.ts`, `python-forest.ts`, `powerbi-city.ts`, `project-realm.ts`, `english-world.ts`, `career-realm.ts` |
+| Exercícios e perguntas extras (somados ao fim de cada missão/prova, ids gerados) | `content/extra/*.ts`, aplicados por `content/extra/apply.ts` |
 | Bosses (problema, objetivos, dicas, recompensas) | `content/bosses*.ts` (um arquivo por território) |
 | Lista de campanhas em jogo | `content/campaigns.ts` |
 | Datasets fictícios | `content/datasets/*.ts` |
@@ -224,7 +225,7 @@ Boas práticas para novos bosses:
 - **Nível:** XP acumulado para chegar ao nível L = `50 · L · (L − 1)`. Títulos nos níveis 1, 4, 8, 13, 19 e 26.
 - **Daily Minimum:** 15 minutos de estudo **ou** 1 exercício resolvido. Rende pouco XP, mas mantém a sequência.
 - **Streak não punitiva:** perdeu um dia? Um *dia de graça* a cada 7 dias ou um **Streak Shield** salva a sequência. Sem nenhum dos dois, ela recomeça em 1, mas a **melhor sequência** fica registrada para sempre.
-- **Fases:** missões em sequência → **Modo Prova** (4/5 para passar; se reprovar, o app mostra as habilidades a revisar) → **Boss** → próxima fase.
+- **Fases:** missões em sequência → **Modo Prova** (10 perguntas, 80% para passar; se reprovar, o app mostra as habilidades a revisar) → **Boss** → próxima fase.
 - **Boss:** HP 100, objetivos dão dano, tentativas ilimitadas, dicas pagas com coins ou Hint Token. Após 2 tentativas seguidas sem dano, abre uma **Recovery Quest** (refazer 2 exercícios da fase indicada, com +30 XP e 1 Hint Token).
 - **Sessões de estudo** (até 10 h): +20 XP a cada 30 min, por área e assunto.
 
