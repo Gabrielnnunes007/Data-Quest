@@ -833,7 +833,7 @@ export const extra: ContentExtra = {
           'Clientes Cat = CALCULATE ( [Clientes], ALL ( fVendas[Categoria] ) )',
         ],
         correct: 1,
-        explanation: 'SUMX percorre cada categoria visível e, pela transição de contexto, calcula [Clientes] dentro de cada uma; depois soma. Numa linha ele dá o mesmo valor de [Clientes]; no total dá 8. A última opção daria 4 em todas as linhas.',
+        explanation: 'SUMX percorre cada categoria visível e, pela transição de contexto, calcula [Clientes] dentro de cada uma; depois soma. Numa linha ele dá o mesmo valor de [Clientes]; no total dá 8. A versão com CALCULATE e ALL daria 4 em todas as linhas.',
       },
       {
         kind: 'answer', format: 'number', difficulty: 'hard',

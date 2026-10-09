@@ -15,3 +15,19 @@ export function unwrap<T>(res: { data: T | null; error: { message: string } | nu
   if (res.error) throw new Error(res.error.message)
   return res.data as T
 }
+
+type PageResult<T> = { data: T[] | null; error: { message: string } | null }
+
+/**
+ * Reads every row of a query. PostgREST caps each response (1000 rows on
+ * Supabase), so a plain select silently truncates: page through with range().
+ * The query must have a total order (end it with a unique column) so pages don't overlap.
+ */
+export async function fetchAll<T>(page: (from: number, to: number) => PromiseLike<PageResult<T>>, pageSize = 1000): Promise<T[]> {
+  const rows: T[] = []
+  for (let from = 0; ; from += pageSize) {
+    const chunk = unwrap(await page(from, from + pageSize - 1)) ?? []
+    rows.push(...chunk)
+    if (chunk.length < pageSize) return rows
+  }
+}

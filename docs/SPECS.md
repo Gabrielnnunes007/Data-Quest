@@ -3,7 +3,7 @@
 > Documento de referência do projeto: o que o sistema faz, como está construído e quais regras ele segue.
 > O histórico de mudanças e decisões fica em [LOG.md](LOG.md). Instalação e uso estão no [README](../README.md) e no [PASSO-A-PASSO](../PASSO-A-PASSO.md).
 >
-> **Versão descrita:** commit `6929650` (09/10/2026) · migrations até `20261009000600_practice.sql`
+> **Versão descrita:** revisão geral de 09/10/2026 · migrations até `20261009000700_hardening.sql`
 
 ---
 
@@ -93,6 +93,7 @@ As RPCs devolvem uma lista de eventos (`xp`, `coins`, `level_up`, `achievement`,
 | 4 | `20261009000400_nightmare.sql` | Modo Pesadelo (`bosses.requires_boss_id`) |
 | 5 | `20261009000500_study_tools.sql` | Grimório, Simulado e Mapa de Fraquezas |
 | 6 | `20261009000600_practice.sql` | Drills (Code Review e Stakeholder) e Desafio Diário |
+| 7 | `20261009000700_hardening.sql` | Fecha brechas de farm de XP e corridas: trava por jogador, limites diários, fuso validado, boss de quiz, Recovery Quest, prova reprovada sem gabarito |
 
 Todas podem ser executadas de novo sem quebrar nada (`if not exists`, `create or replace`).
 
@@ -163,6 +164,18 @@ Os valores numéricos vivem em `content/catalog.ts` (`gameConfig`) e vão para a
 ### 5.7 Conquistas
 São 42, definidas em `content/catalog.ts`. Tipos de condição: `mission_completed`, `bosses_defeated`, `boss_defeated`, `bosses_all`, `exercises_solved`, `exercises_total`, `perfect_exam`, `streak`, `study_minutes`, `subject_minutes`, `level`, `campaign_completed`, `projects_completed`, `projects_published`, `reviews_correct`, `mock_tests_passed`, `daily_streak`, `daily_solved` e `drills_completed` (com `mode` opcional).
 
+### 5.8 Limites anti-farm (migration 0007)
+Todos ficam em `game_config` (`content/catalog.ts`):
+- **Uma ação por jogador por vez:** `private.lock_player(uid)` (advisory lock) no início de `submit_exercise`, `submit_drill_step`, `submit_boss_attempt`, `log_study_session` e `claim_project_rewards`. Duas requisições paralelas não recebem duas vezes.
+- **Fuso horário:** só nomes reais (`pg_timezone_names`) e uma troca a cada `timezone_change_days` (7). O "hoje" de todos os limites diários depende dele.
+- **Sessões de estudo:** até `max_daily_study_minutes` (600) por dia e um Daily Minimum por dia.
+- **Projetos:** `max_project_rewards_per_day` (1) a cada 24 horas, então apagar e recriar não paga de novo.
+- **Boss de quiz:** no máximo uma resposta por pergunta em cada ataque, e `boss_attempt_cooldown_seconds` (3) entre ataques.
+- **Recovery Quest:** cada exercício conta uma vez, uma quest por objetivo e a sequência de erros zera quando a quest abre.
+- **Modo Prova reprovado:** mostra só as habilidades para revisar (sem o certo/errado por questão) e espera `exam_retry_cooldown_seconds` (120) para a próxima tentativa.
+- **Simulado:** entregue mais de 10 minutos depois do prazo não rende XP; os vencidos são fechados ao começar outro.
+- **Histórico:** `activity_log` registra o XP realmente creditado (com XP Boost).
+
 ---
 
 ## 6. Conteúdo
@@ -221,7 +234,7 @@ Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyod
 
 | Verificação | Como rodar | O que cobre |
 |---|---|---|
-| Testes do motor | `PGHOST=... ./scripts/test-db.sh` | Banco descartável, migrations + seed 2×, 20 blocos (RLS, campanha inteira, Pesadelo, Grimório, Simulado, Mapa, drills, Desafio Diário, loja, isolamento entre jogadores) |
+| Testes do motor | `PGHOST=... ./scripts/test-db.sh` | Banco descartável, migrations + seed 2×, 21 blocos (RLS, campanha inteira, Pesadelo, Grimório, Simulado, Mapa, drills, Desafio Diário, loja, limites anti-farm, isolamento entre jogadores) |
 | Build do conteúdo | `npm run content:build` | Todas as soluções executadas e validadas |
 | Tipos e build | `npm run build` | `tsc -b` + Vite |
 | Lint | `npm run lint` | ESLint (0 erros) |
@@ -233,7 +246,8 @@ Toda entrega também foi testada no caminho de **atualização** (banco no estad
 ## 9. Operação: como publicar uma atualização
 
 1. Código: push na `master` publica sozinho na Netlify.
-2. Banco: no **SQL Editor** do Supabase, rodar as migrations novas **em ordem** e depois todas as partes de `supabase/seed-parts/`, também em ordem.
+2. Banco: no **SQL Editor** do Supabase, rodar as migrations novas **em ordem** e depois **todas** as partes de `supabase/seed-parts/`, também em ordem. Uma parte sozinha pode depender da anterior; para repetir, repita a sequência inteira.
+   - O seed apaga exercícios, perguntas de prova, objetivos de boss e dicas que saíram de `/content` (as tentativas dos jogadores nesses itens vão junto). Bosses e missões removidos não são apagados.
 3. Conferência:
    ```sql
    select (select count(*) from exercises) as exercicios,

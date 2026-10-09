@@ -1,4 +1,4 @@
-import { supabase, unwrap } from '@/lib/supabase'
+import { fetchAll, supabase, unwrap } from '@/lib/supabase'
 import type { ActivityLog, ExamAttempt, StudySession } from '@/types/database'
 
 export interface HistoryFilters {
@@ -19,13 +19,17 @@ export const history = {
   },
 
   async listSessions(sinceDate?: string): Promise<StudySession[]> {
-    let query = supabase.from('study_sessions').select('*').order('session_date', { ascending: true })
-    if (sinceDate) query = query.gte('session_date', sinceDate)
-    return unwrap(await query)
+    return fetchAll<StudySession>((from, to) => {
+      let query = supabase.from('study_sessions').select('*').order('session_date', { ascending: true }).order('id')
+      if (sinceDate) query = query.gte('session_date', sinceDate)
+      return query.range(from, to)
+    })
   },
 
   async listXp(sinceIso: string): Promise<{ amount: number; created_at: string }[]> {
-    return unwrap(await supabase.from('xp_transactions').select('amount, created_at').gte('created_at', sinceIso).order('created_at'))
+    // One row per grant: a busy quarter passes the 1000-row cap, so page through it.
+    return fetchAll((from, to) => supabase.from('xp_transactions').select('amount, created_at')
+      .gte('created_at', sinceIso).order('created_at').order('id').range(from, to))
   },
 
   async listExamAttempts(stageId: string): Promise<ExamAttempt[]> {

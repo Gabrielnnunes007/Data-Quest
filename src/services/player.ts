@@ -1,4 +1,4 @@
-import { supabase, unwrap } from '@/lib/supabase'
+import { fetchAll, supabase, unwrap } from '@/lib/supabase'
 import type {
   DailyGoal, Profile, RecoveryQuest, StageProgress, Streak, UserAchievement, UserBoss, UserInventory,
 } from '@/types/database'
@@ -41,7 +41,9 @@ export async function fetchPlayer(userId: string): Promise<PlayerState> {
     supabase.from('daily_goals').select('*').eq('user_id', userId).eq('goal_date', today).maybeSingle(),
     supabase.from('user_stage_progress').select('*').eq('user_id', userId),
     supabase.from('user_missions').select('mission_id').eq('user_id', userId),
-    supabase.from('mission_attempts').select('exercise_id').eq('user_id', userId).eq('correct', true),
+    // First correct solve only (replays are is_review): one row per exercise, paged past the 1000-row cap.
+    fetchAll<{ exercise_id: string }>((from, to) => supabase.from('mission_attempts').select('exercise_id')
+      .eq('user_id', userId).eq('correct', true).eq('is_review', false).order('id').range(from, to)),
     supabase.from('user_bosses').select('*').eq('user_id', userId),
     supabase.from('user_achievements').select('achievement_id, unlocked_at').eq('user_id', userId),
     supabase.from('user_inventory').select('item_id, quantity').eq('user_id', userId),
@@ -56,7 +58,7 @@ export async function fetchPlayer(userId: string): Promise<PlayerState> {
     today: unwrap<DailyGoal | null>(goal),
     stageProgress: unwrap(stages),
     completedMissions: new Set(unwrap<{ mission_id: string }[]>(missions).map((m) => m.mission_id)),
-    solvedExercises: new Set(unwrap<{ exercise_id: string }[]>(solved).map((m) => m.exercise_id)),
+    solvedExercises: new Set(solved.map((m) => m.exercise_id)),
     bosses: unwrap(bosses),
     achievements: unwrap(achievements),
     inventory: unwrap(inventory),

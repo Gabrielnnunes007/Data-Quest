@@ -1,4 +1,4 @@
-import { supabase, unwrap } from '@/lib/supabase'
+import { fetchAll, supabase, unwrap } from '@/lib/supabase'
 import type {
   Achievement, Boss, BossObjective, Campaign, Dataset, Drill, DrillStep, ExamQuestion, Exercise,
   GameConfigRow, InventoryItem, Mission, Stage, Subject, Title, Topic,
@@ -34,9 +34,9 @@ export async function fetchContent(): Promise<GameContent> {
       supabase.from('campaigns').select('*').order('sort_order'),
       supabase.from('campaign_stages').select('*').order('position'),
       supabase.from('missions').select('*').order('position'),
-      supabase.from('exercises').select('*').not('mission_id', 'is', null).order('position'),
+      fetchAll<Exercise>((from, to) => supabase.from('exercises').select('*').not('mission_id', 'is', null).order('position').order('id').range(from, to)),
       fetchPractice(),
-      supabase.from('exam_questions').select('*').order('position'),
+      fetchAll<ExamQuestion>((from, to) => supabase.from('exam_questions').select('*').order('position').order('id').range(from, to)),
       supabase.from('bosses').select('*'),
       supabase.from('boss_objectives').select('*').order('position'),
       supabase.from('achievements').select('*').order('sort_order'),
@@ -51,9 +51,9 @@ export async function fetchContent(): Promise<GameContent> {
     campaigns: unwrap(campaigns),
     stages: unwrap(stages),
     missions: unwrap(missions),
-    exercises: unwrap(exercises),
+    exercises,
     ...practice,
-    examQuestions: unwrap(examQuestions),
+    examQuestions,
     bosses: unwrap(bosses),
     objectives: unwrap(objectives),
     achievements: unwrap(achievements),
@@ -66,12 +66,15 @@ export async function fetchContent(): Promise<GameContent> {
  * the database, the rest of the game keeps working and the practice hub is empty.
  */
 async function fetchPractice(): Promise<{ drills: Drill[]; drillSteps: DrillStep[] }> {
-  const [drills, steps] = await Promise.all([
-    supabase.from('drills').select('*').order('position'),
-    supabase.from('exercises').select('*').not('drill_id', 'is', null).order('position'),
-  ])
-  if (drills.error || steps.error) return { drills: [], drillSteps: [] }
-  return { drills: drills.data as Drill[], drillSteps: steps.data as DrillStep[] }
+  try {
+    const [drills, drillSteps] = await Promise.all([
+      fetchAll<Drill>((from, to) => supabase.from('drills').select('*').order('position').order('id').range(from, to)),
+      fetchAll<DrillStep>((from, to) => supabase.from('exercises').select('*').not('drill_id', 'is', null).order('position').order('id').range(from, to)),
+    ])
+    return { drills, drillSteps }
+  } catch {
+    return { drills: [], drillSteps: [] }
+  }
 }
 
 const datasetCache = new Map<string, Dataset>()

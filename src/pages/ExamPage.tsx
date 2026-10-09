@@ -125,6 +125,16 @@ function ExamOutcome({ result, bossId, stageId, onRetry }: { result: ExamResult;
         </p>
       </div>
 
+      {!result.passed && result.review_skills.length > 0 && (
+        <section className="panel space-y-2 p-4">
+          <p className="text-sm font-semibold">Habilidades para revisar</p>
+          <div className="flex flex-wrap gap-1.5">
+            {result.review_skills.map((s) => <span key={s} className="chip text-ember">{s}</span>)}
+          </div>
+          <p className="text-xs text-fog">O gabarito de cada desafio aparece quando você for aprovado. A nova tentativa abre em alguns minutos.</p>
+        </section>
+      )}
+
       <ul className="space-y-2">
         {result.results.map((r, i) => {
           const q = content.examQuestions.find((x) => x.id === r.question_id)

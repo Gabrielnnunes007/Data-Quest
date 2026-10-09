@@ -1,5 +1,6 @@
 -- DATA QUEST seed, parte 4 de 8. GERADO por scripts/build-content.mts.
--- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.
+-- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:
+-- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.
 begin;
 insert into public.exercises (id, mission_id, drill_id, position, prompt, expected_columns, ordered, dataset_id, difficulty, kind, options, context, answer_format, starter_code, checklist) values
   ($q$en-meetings-m3-e1$q$, $q$en-meetings-m3$q$, null, 1, $q$Na fala abaixo, o que Sarah quer dizer com "we can't put off the migration any longer"?$q$, array[]::text[], false, null, $q$hard$q$, $q$choice$q$, $q$["Não podemos cancelar a migração","Não podemos mais adiar a migração","Não podemos desligar o sistema durante a migração","Não podemos iniciar a migração ainda"]$q$::jsonb, $q${"text":"Sarah: \"Let's circle back to the pricing question next week. In the meantime, Diego, can you look into why the Northeast numbers dropped off? And we really can't put off the migration any longer, so let's set a date today.\""}$q$::jsonb, null, null, null),
@@ -852,6 +853,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$en-meetings-m3-e4$q$, $q$a11c17a1e022fe0969cf3d210dabe029dcfb3fe1f7d3277e50149e5792bd9e26$q$),
   ($q$en-meetings-m3-e4$q$, $q$1816dd8439ac06a9af3190c241f61f0cdd6fb2073cfd188f0d1e69dae7a6c297$q$),
   ($q$en-meetings-m3-e4$q$, $q$e52ffb421dbf82de5fcf302c1f63c0942a39d9d14e4fcec96bfd024b3dd81a2b$q$),
+  ($q$en-meetings-m3-e4$q$, $q$fcdd4451d6de7610d16256e81b38799afe9687d31dc7501dca3d134a3871a4a5$q$),
   ($q$en-meetings-m3-e5$q$, $q$85352190f1d6962eefff7608c4f7da7deee161c017390d85cbfc8e614ecdc672$q$),
   ($q$en-grammar-m1-e1$q$, $q$0622069340e89af55194870dd9852a0b72d9372e588bb01784062e579ffe442c$q$),
   ($q$en-grammar-m1-e2$q$, $q$b0ede361d981226f8fd3e9e3938df0d1996e45e72491e49851d3bf02988a1946$q$),
@@ -1018,11 +1020,11 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$cr-join-fanout-s1$q$, $q$da09b9912ef59a0affa658590df88793dd63790402ff76610cf6134e990e2f40$q$),
   ($q$cr-join-fanout-s2$q$, $q$86b95f9b5555d44d66989cda111db5e90f5c86414965724a93d2c0e14b6e48c1$q$),
   ($q$cr-join-fanout-s3$q$, $q$d26409804d2b8befebf0822d8b407dc14e2e34d518803379667c2d3c86c44e25$q$),
-  ($q$cr-integer-division-s1$q$, $q$e90ce35c95fb73f1836e431e1f5027e627a05d43eba46f4413a7a4280c2a68ad$q$),
-  ($q$cr-integer-division-s2$q$, $q$b6bd2596076992dd8b2eaa18d87e3166c2aaa1c6c9f1fa6a30cf705b9223aa17$q$)
+  ($q$cr-integer-division-s1$q$, $q$e90ce35c95fb73f1836e431e1f5027e627a05d43eba46f4413a7a4280c2a68ad$q$)
 on conflict (exercise_id, fingerprint) do nothing;
 
 insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$cr-integer-division-s2$q$, $q$b6bd2596076992dd8b2eaa18d87e3166c2aaa1c6c9f1fa6a30cf705b9223aa17$q$),
   ($q$cr-integer-division-s3$q$, $q$bf2553ab554b12ff1dfc00fa19ae6ee11e93a9a6262074f4bcc7e36dcf0c4e71$q$),
   ($q$cr-date-range-s1$q$, $q$ffd3ec6f25a30fbd8855372580729355f361d2507a040a5bfa5db277ba2237d0$q$),
   ($q$cr-date-range-s2$q$, $q$cd8f527a1c121b1d7884050c139dda5f12b59e1f232b5b427e5fbbf976d9733e$q$),

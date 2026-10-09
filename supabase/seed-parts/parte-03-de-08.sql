@@ -1,5 +1,6 @@
 -- DATA QUEST seed, parte 3 de 8. GERADO por scripts/build-content.mts.
--- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.
+-- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:
+-- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.
 begin;
 insert into public.exercises (id, mission_id, drill_id, position, prompt, expected_columns, ordered, dataset_id, difficulty, kind, options, context, answer_format, starter_code, checklist) values
   ($q$pbi-time-m2-e1$q$, $q$pbi-time-m2$q$, null, 1, $q$Qual valor [Vendas YTD] mostra em março de 2025?$q$, array[]::text[], false, null, $q$medium$q$, $q$answer$q$, null, $q${"table":{"caption":"[Vendas] por mês","columns":["Mês","2024","2025"],"rows":[["Jan",100,110],["Fev",120,150],["Mar",150,135],["Abr",130,160]]},"code":{"language":"dax","source":"Vendas YTD = TOTALYTD ( [Vendas], dCalendario[Data] )"}}$q$::jsonb, $q$number$q$, null, null),

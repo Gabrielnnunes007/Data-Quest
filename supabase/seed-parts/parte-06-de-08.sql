@@ -1,5 +1,6 @@
 -- DATA QUEST seed, parte 6 de 8. GERADO por scripts/build-content.mts.
--- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.
+-- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:
+-- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.
 begin;
 insert into public.exam_questions (id, stage_id, position, prompt, options, skill_tag) values
   ($q$py-reshape-q1$q$, $q$py-reshape$q$, 1, $q$Qual é a diferença entre pivot e pivot_table?$q$, $q$["pivot_table agrega valores repetidos (aggfunc); pivot falha se houver combinações duplicadas","pivot é mais nova","pivot_table não aceita fill_value","Não há diferença"]$q$::jsonb, $q$pivot vs pivot_table$q$),

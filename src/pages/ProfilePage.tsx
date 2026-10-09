@@ -19,6 +19,7 @@ export default function ProfilePage() {
   const [name, setName] = useState(profile.display_name)
   const [avatar, setAvatar] = useState(profile.avatar)
   const [timezone, setTimezone] = useState(profile.timezone)
+  const [saveError, setSaveError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState(false)
   const progress = levelProgress(profile.xp_total, profile.level)
@@ -30,10 +31,14 @@ export default function ProfilePage() {
     e.preventDefault()
     setBusy(true)
     setSaved(false)
+    setSaveError(null)
     try {
       await updateProfile(profile.id, { display_name: name.trim() || profile.display_name, avatar, timezone })
       await refresh()
       setSaved(true)
+    } catch (err) {
+      // e.g. the time zone can only change once every few days.
+      setSaveError(err instanceof Error ? err.message : String(err))
     } finally {
       setBusy(false)
     }
@@ -107,6 +112,7 @@ export default function ProfilePage() {
             <div className="flex items-center gap-3">
               <button className="btn btn-primary" disabled={busy}>{busy && <Spinner />} Salvar</button>
               {saved && <span className="text-sm text-life">Salvo!</span>}
+              {saveError && <span className="text-sm text-ember">{saveError}</span>}
             </div>
           </form>
         </section>

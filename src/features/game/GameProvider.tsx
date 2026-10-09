@@ -46,7 +46,12 @@ export function GameProvider({ userId, children }: { userId: string; children: R
 
   const act = useCallback<GameContextValue['act']>(async (action, options) => {
     const result = await action()
-    await refresh()
+    // The action already succeeded on the server: a failed refresh must not turn it into an error.
+    try {
+      await refresh()
+    } catch (err) {
+      console.warn('Falha ao atualizar o jogador depois da ação', err)
+    }
     if (!options?.deferEvents) emit(result.events ?? [])
     return result
   }, [emit, refresh])

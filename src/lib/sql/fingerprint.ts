@@ -108,10 +108,22 @@ export type AnswerFormat = 'number' | 'text'
  * are ignored. Numbers accept comma or dot as decimal separator, plus
  * optional "R$" / "%" decorations ("1.234,5" is not a number: no thousands).
  */
+/**
+ * Accepts thousands separators in both styles: "52.000" and "52.000,50"
+ * (Brazilian) or "50,000" and "50,000.50" (American). Otherwise a single comma
+ * is the decimal separator. Groups must be exactly 3 digits after a non-zero
+ * lead, so "0.125" and "3.5" stay decimals.
+ */
+function toPlainNumber(text: string): string {
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(text)) return text.replace(/\./g, '').replace(',', '.')
+  if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(text)) return text.replace(/,/g, '')
+  return text.replace(',', '.')
+}
+
 export function normalizeAnswer(raw: string | number, format: AnswerFormat = 'text'): string {
   const text = String(raw).trim()
   if (format === 'number') {
-    const compact = text.replace(/r\$|%|\s/gi, '').replace(',', '.')
+    const compact = toPlainNumber(text.replace(/r\$|%|\s/gi, ''))
     if (/^-?\d+(\.\d+)?$/.test(compact)) return roundTo2(Number(compact))
   }
   return text

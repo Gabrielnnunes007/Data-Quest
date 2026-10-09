@@ -473,30 +473,40 @@ async function main() {
     }
   }
 
-  // Positions are unique per parent: park the current ones out of the way so
-  // reordering content never collides (rows removed from /content keep a high
-  // position and simply stop showing up as "next").
+  // Positions are unique per parent: park the current ones above every
+  // existing position so reordering content never collides, not even with rows
+  // parked by an earlier run.
+  const park = (table: string, where = '') =>
+    `update ${table} set position = position + greatest(10000, (select max(position) from ${table})) + 1 where ${where}position < 10000;`
+  // Rows removed from /content are deleted (player attempts on them cascade):
+  // a leftover exercise without an answer key would make its mission impossible.
+  const prune = (table: string, ids: string[]) =>
+    `delete from ${table} where id <> all (array[${ids.map((id) => lit(id)).join(', ')}]::text[]);`
   const campaignList = campaigns.map((c) => lit(c.id)).join(', ')
-  out.push(`update public.campaign_stages set position = position + 10000 where campaign_id in (${campaignList}) and position < 10000;`)
+  out.push(park('public.campaign_stages', `campaign_id in (${campaignList}) and `))
   out.push(upsert('public.campaign_stages', stages))
-  out.push('update public.missions set position = position + 10000 where position < 10000;')
+  out.push(park('public.missions'))
   out.push(upsert('public.missions', missions))
-  out.push('update public.drills set position = position + 10000 where position < 10000;')
+  out.push(park('public.drills'))
   out.push(upsert('public.drills', drillRows))
-  out.push('update public.exercises set position = position + 10000 where position < 10000;')
+  out.push(prune('public.exercises', exercises.map((e) => e.id as string)))
+  out.push(park('public.exercises'))
   out.push(upsert('public.exercises', exercises))
   out.push('delete from private.exercise_keys;')
   out.push(upsert('private.exercise_keys', uniqueRows(exerciseKeysRows, ['exercise_id', 'fingerprint']), 'exercise_id, fingerprint'))
   out.push('delete from private.exercise_explanations;')
   out.push(upsert('private.exercise_explanations', explanations, 'exercise_id'))
-  out.push('update public.exam_questions set position = position + 10000 where position < 10000;')
+  out.push(prune('public.exam_questions', questions.map((q) => q.id as string)))
+  out.push(park('public.exam_questions'))
   out.push(upsert('public.exam_questions', questions))
   out.push(upsert('private.exam_answers', answers, 'question_id'))
   out.push(upsert('public.bosses', bosses))
-  out.push('update public.boss_objectives set position = position + 10000 where position < 10000;')
+  out.push(prune('public.boss_objectives', objectives.map((o) => o.id as string)))
+  out.push(park('public.boss_objectives'))
   out.push(upsert('public.boss_objectives', objectives))
   out.push('delete from private.boss_objective_keys;')
   out.push(upsert('private.boss_objective_keys', uniqueRows(objectiveKeys, ['objective_id', 'fingerprint']), 'objective_id, fingerprint'))
+  out.push(prune('public.boss_hint_slots', hintSlots.map((h) => h.id as string)))
   out.push(upsert('public.boss_hint_slots', hintSlots))
   out.push(upsert('private.boss_hints', hints, 'slot_id'))
 
@@ -526,7 +536,8 @@ async function main() {
     const name = `parte-${String(i + 1).padStart(2, '0')}-de-${String(parts.length).padStart(2, '0')}.sql`
     writeFileSync(`${partsDir}${name}`, [
       `-- DATA QUEST seed, parte ${i + 1} de ${parts.length}. GERADO por scripts/build-content.mts.`,
-      '-- Rode as partes em ordem no SQL Editor. Cada uma pode ser repetida sem duplicar nada.',
+      '-- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:',
+      '-- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.',
       'begin;', sql, 'commit;', '',
     ].join('\n'))
   })

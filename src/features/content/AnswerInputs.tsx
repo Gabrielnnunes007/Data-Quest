@@ -54,6 +54,6 @@ export function answerPlaceholder(format: string | null | undefined): string {
 
 export function answerHint(format: string | null | undefined): string {
   return format === 'number'
-    ? 'Use ponto ou vírgula para decimais, sem separador de milhar. "R$" e "%" são ignorados.'
+    ? 'Pode escrever 52000, 52.000 ou 52.000,50. "R$" e "%" são ignorados.'
     : 'Maiúsculas, acentos e espaços extras não importam.'
 }

@@ -10,12 +10,12 @@
 
 | Item | Valor |
 |---|---|
-| Último commit | `6929650` feat: Code Review de SQL, Caso do Stakeholder e Desafio Diário |
-| Última migration | `20261009000600_practice.sql` |
+| Último commit | revisão geral (fix: brechas de farm, corridas e seed) |
+| Última migration | `20261009000700_hardening.sql` |
 | Seed | `supabase/seed-parts/parte-01-de-08.sql` a `parte-08-de-08.sql` |
 | Conferência no banco | `788 \| 56 \| 42` (exercícios, bosses, conquistas) |
-| Testes | 20 blocos do motor passando, lint com 0 erros, build ok |
-| Produção | Gabriel atualizou o Supabase até a migration 0006 em 09/10 |
+| Testes | 21 blocos do motor passando, lint com 0 erros, build ok |
+| Produção | Gabriel atualizou o Supabase até a migration 0006 em 09/10. **Falta rodar a 0007 + seed** |
 
 ---
 
@@ -33,10 +33,20 @@
 | 09/10 | `63017c9` | feat | Modo Pesadelo nos 7 bosses finais | migration 0004 + seed |
 | 09/10 | `aabc0d9` | feat | Grimório de Revisão, Simulado e Mapa de Fraquezas | migration 0005 + seed |
 | 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
+| 09/10 | revisão | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 09/10 · Revisão geral do código
+**Pedido:** "voce conseguiu achar algum bug? quer dar uma revisada geral no codigo inteiro?". Quatro revisões em paralelo (frontend, motor, segurança do banco, conteúdo e build); cada achado foi reproduzido antes de corrigir.
+- **Segurança e farm (migration 0007):** projeto apagado e recriado pagava de novo; boss de quiz aceitava todas as alternativas num ataque só; fuso horário aceitava `+167h` e zerava os limites diários; Recovery Quest infinita dava Hint Tokens; dois envios paralelos pagavam duas vezes; prova reprovada revelava o gabarito em ~4 tentativas; sessão de estudo sem limite diário; tabelas novas com permissão de escrita padrão do Supabase. Detalhes em SPECS 5.8.
+- **Motor:** streak não volta para trás, histórico com o XP real do XP Boost, simulados vencidos fechados, ataques depois de derrotar o boss não contam como erro no Mapa de Fraquezas.
+- **Seed:** estacionar posições quebrava na segunda execução depois de remover conteúdo; exercícios removidos travavam a missão (agora são apagados); o cabeçalho das partes dizia que cada uma podia rodar sozinha, o que não é verdade.
+- **Frontend:** conteúdo e histórico paginados (a API corta em 1000 linhas); resposta antiga do `useAsync` não sobrescreve a nova; falha ao atualizar o jogador depois de uma ação não vira "resposta errada"; `END`/`ABORT` no editor SQL não escapam mais da transação do sandbox; datas `timestamp` lidas em UTC; erro ao salvar o perfil aparece na tela.
+- **Conteúdo:** respostas numéricas aceitam `52.000`, `52.000,50` e `50,000`; "on Thursday morning" aceito; explicação do Power BI não depende mais da ordem das opções. Todos os números dos 14 treinos e todas as chaves de quiz foram conferidos nos datasets: nenhum erro.
+- **Supabase:** migration 0007 e depois as 8 partes do seed, todas em ordem. A conferência continua `788 | 56 | 42`.
 
 ### 09/10 · `6929650` · Prática: Code Review, Stakeholder e Desafio Diário
 **Pedido:** "as que mais te ajudam a crescer são o Caso do Stakeholder e o Code review de SQL… o Desafio Diário… pode fazer essa parte tbm".
@@ -100,8 +110,9 @@
 - **Feedback de entregáveis por IA:** hoje as entregas são autoavaliadas pelo checklist.
 
 **Melhorias técnicas anotadas:**
+- O editor SQL roda no thread principal: uma query muito pesada (produto cartesiano grande) trava a aba. Mover o PGlite para um Web Worker com timeout.
+- Bosses e missões removidos de `/content` não são apagados pelo seed. Se um boss mudar de id, apagar o antigo à mão antes do seed.
 - `get_weakness_map` usa subconsultas correlacionadas por fase. Para muitos jogadores, reescrever com CTEs e um único `GROUP BY`.
-- O carregamento de conteúdo traz `exercises` inteiro. A API do Supabase limita a 1000 linhas por padrão e hoje são 740 de missão, então paginar quando o conteúdo crescer.
 - Desafio Diário: avaliar um sorteio por faixa de nível, mantendo o mesmo exercício para todos do mesmo nível.
 
 ---
@@ -111,3 +122,4 @@
 - Por que o "Ranking interno" do Soberano Desperto pede `RANK()` e não `ROW_NUMBER()`? (empates)
 - Como reescrever `get_weakness_map` com CTEs para 10 mil jogadores?
 - Por que `day - row_number()` agrupa dias consecutivos (*gaps and islands*)?
+- Por que ler `v_already` e depois inserir não basta para impedir pagamento duplo com duas requisições paralelas? (condição de corrida, *check-then-act*)

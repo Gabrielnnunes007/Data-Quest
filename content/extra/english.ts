@@ -503,7 +503,7 @@ Priya: "I'm swamped until Tuesday, but I can have them by Thursday at the latest
 Sarah: "Could we say Wednesday EOD?"
 Priya: "Hmm, that's tight. Thursday morning is more realistic."
 Sarah: "Fine, Thursday morning it is."` },
-        answers: ['Thursday', 'Thursday morning', 'on Thursday'],
+        answers: ['Thursday', 'Thursday morning', 'on Thursday', 'on Thursday morning'],
         explanation: `Sarah tenta antecipar para quarta, mas aceita a contraproposta: "Thursday morning it is" = fica combinado quinta de manhã. "Swamped" = atolada de trabalho; "tight" = apertado.`,
       },
       {

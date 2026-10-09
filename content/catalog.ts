@@ -41,6 +41,11 @@ export const gameConfig: Record<string, { value: number; description: string }> 
   xp_daily_challenge: { value: 40, description: 'XP por resolver o Desafio Diário' },
   coins_daily_challenge: { value: 15, description: 'Moedas por resolver o Desafio Diário' },
   xp_daily_streak_step: { value: 5, description: 'XP extra por dia de sequência no Desafio Diário (até +10 dias)' },
+  max_daily_study_minutes: { value: 600, description: 'Minutos de estudo registrado por dia que rendem XP' },
+  max_project_rewards_per_day: { value: 1, description: 'Projetos recompensados a cada 24 horas' },
+  boss_attempt_cooldown_seconds: { value: 3, description: 'Intervalo mínimo entre dois ataques ao mesmo boss' },
+  exam_retry_cooldown_seconds: { value: 120, description: 'Espera depois de reprovar no Modo Prova' },
+  timezone_change_days: { value: 7, description: 'Dias entre duas trocas de fuso horário' },
 }
 
 export const subjects = [

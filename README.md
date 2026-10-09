@@ -128,9 +128,10 @@ O build do Python baixa o Pyodide da CDN (precisa de internet). Sem internet, ap
    4. `supabase/migrations/20261009000400_nightmare.sql`
    5. `supabase/migrations/20261009000500_study_tools.sql`
    6. `supabase/migrations/20261009000600_practice.sql`
+   7. `supabase/migrations/20261009000700_hardening.sql`
    7. `supabase/seed-parts/parte-*.sql`, em ordem (ou `supabase/seed.sql` inteiro pelo psql)
 
-   Já tinha a versão anterior instalada? Rode as migrations que faltam (`..._all_territories.sql`, `..._nightmare.sql`, `..._study_tools.sql` e `..._practice.sql`) e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
+   Já tinha a versão anterior instalada? Rode as migrations que faltam (`..._all_territories.sql`, `..._nightmare.sql`, `..._study_tools.sql`, `..._practice.sql` e `..._hardening.sql`) e depois as partes do seed novo. O progresso é mantido, e as fases novas abrem no próximo login.
 
    **Opção B: Supabase CLI.**
    ```bash

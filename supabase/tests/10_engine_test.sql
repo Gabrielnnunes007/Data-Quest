@@ -6,6 +6,10 @@
 
 create schema if not exists test;
 
+-- The whole run happens in a few milliseconds: switch the anti-spam cooldowns
+-- off here and test them on their own in section 10.
+update public.game_config set value = 0 where key in ('boss_attempt_cooldown_seconds', 'exam_retry_cooldown_seconds');
+
 -- Act as a player (the engine reads auth.uid() from the JWT claim).
 create or replace function test.act_as(p_user uuid) returns void language sql as $$
   select set_config('request.jwt.claim.sub', p_user::text, false);
@@ -51,8 +55,11 @@ create or replace function test.defeat_boss(p_boss text) returns jsonb language 
 declare r jsonb;
 begin
   r := public.submit_boss_attempt(p_boss, 'select ...',
-    (select array_agg(k.fingerprint) from private.boss_objective_keys k
-     join public.boss_objectives o on o.id = k.objective_id where o.boss_id = p_boss));
+    -- One accepted answer per objective, like the client sends.
+    (select array_agg(fp) from (
+       select distinct on (k.objective_id) k.fingerprint as fp from private.boss_objective_keys k
+       join public.boss_objectives o on o.id = k.objective_id where o.boss_id = p_boss
+       order by k.objective_id, k.fingerprint) one));
   if not (r->>'defeated')::boolean then raise exception 'boss % not defeated: %', p_boss, r; end if;
   return r;
 end $$;
@@ -660,6 +667,129 @@ begin
   r := public.claim_project_rewards(v_project);
   assert private.sum_xp(r->'events') = 0, 'project rewards only once';
   raise notice '✓ shop, items and projects';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 10. Hardening: farming paths and races closed in the code review
+-- ---------------------------------------------------------------------------
+do $$
+declare r jsonb; v_project uuid; v_boss text; v_fps text[]; v_obj text; v_fp text;
+begin
+  -- Projects: deleting and re-creating a rewarded project does not pay again.
+  insert into public.projects (user_id, name, status, github_url) values (auth.uid(), 'Farm', 'completed', 'https://github.com/x/farm')
+  returning id into v_project;
+  begin
+    perform public.claim_project_rewards(v_project);
+    raise exception 'second project in 24h should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Você já recebeu a recompensa de um projeto%' then raise; end if;
+  end;
+
+  -- Time zone: only real names, and not twice in a row.
+  begin
+    update public.profiles set timezone = '<+167>-167' where id = auth.uid();
+    raise exception 'POSIX offset should be rejected';
+  exception when invalid_parameter_value then null;
+  end;
+  update public.profiles set timezone = 'Europe/Lisbon' where id = auth.uid();
+  begin
+    update public.profiles set timezone = 'Asia/Tokyo' where id = auth.uid();
+    raise exception 'second change in 7 days should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'O fuso horário só pode ser trocado%' then raise; end if;
+  end;
+
+  -- Study sessions: daily cap on minutes and one Daily Minimum per day.
+  begin
+    perform public.log_study_session('sql', null, 600, 0, null, false);
+    raise exception 'daily study cap should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Limite de 600 minutos%' then raise; end if;
+  end;
+  begin
+    perform public.log_study_session('sql', null, 5, 0, null, true);
+    raise exception 'second Daily Minimum should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'O Daily Minimum já foi registrado hoje%' then raise; end if;
+  end;
+
+  -- Streak never moves to a day before the last active one.
+  assert private.touch_streak(auth.uid(), (select last_active_date - 1 from public.streaks where user_id = auth.uid())) = '[]'::jsonb,
+    'streak ignores an earlier day';
+
+  -- Quiz boss: a list of guesses for one question is refused.
+  select o.boss_id, o.id into v_boss, v_obj from public.boss_objectives o
+  where o.mode = 'choice' order by o.boss_id, o.position limit 1;
+  insert into public.user_stage_progress (user_id, stage_id, status)
+  select auth.uid(), b.stage_id, 'boss' from public.bosses b where b.id = v_boss
+  on conflict (user_id, stage_id) do update set status = 'boss';
+  -- Start this boss from scratch (section 8 already defeated every boss).
+  delete from public.user_bosses where user_id = auth.uid() and boss_id = v_boss;
+  delete from public.recovery_quests where user_id = auth.uid() and boss_id = v_boss;
+  delete from public.boss_attempts where user_id = auth.uid() and boss_id = v_boss;
+  select array_agg(encode(sha256(convert_to('c|' || v_obj || '|' || i, 'UTF8')), 'hex')) into v_fps from generate_series(1, 2) i;
+  begin
+    perform public.submit_boss_attempt(v_boss, 'chute', v_fps);
+    raise exception 'two answers for one question should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Envie uma resposta por pergunta%' then raise; end if;
+  end;
+  begin
+    perform public.submit_boss_attempt(v_boss, 'chute',
+      (select array_agg(md5(i::text)) from generate_series(1, 50) i));
+    raise exception 'more answers than questions should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Envie uma resposta por pergunta%' then raise; end if;
+  end;
+
+  -- Boss cooldown: two attacks in the same instant.
+  update public.game_config set value = 3 where key = 'boss_attempt_cooldown_seconds';
+  perform public.submit_boss_attempt(v_boss, 'vazio', '{}');
+  begin
+    perform public.submit_boss_attempt(v_boss, 'vazio', '{}');
+    raise exception 'boss cooldown should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Calma, aventureiro%' then raise; end if;
+  end;
+  update public.game_config set value = 0 where key = 'boss_attempt_cooldown_seconds';
+
+  -- Recovery Quest: misses reset when the quest opens, and one quest per objective.
+  perform public.submit_boss_attempt(v_boss, 'vazio', '{}');
+  assert (select count(*) from public.recovery_quests where user_id = auth.uid() and boss_id = v_boss) = 1, 'quest after two misses';
+  assert (select misses_in_row from public.user_bosses where user_id = auth.uid() and boss_id = v_boss) = 0, 'misses reset';
+  update public.recovery_quests set status = 'completed' where user_id = auth.uid() and boss_id = v_boss;
+  perform public.submit_boss_attempt(v_boss, 'vazio', '{}');
+  perform public.submit_boss_attempt(v_boss, 'vazio', '{}');
+  assert (select count(*) from public.recovery_quests where user_id = auth.uid() and boss_id = v_boss and objective_id = v_obj) = 1,
+    'never a second quest for the same objective';
+
+  -- The same exercise counts once for a Recovery Quest.
+  insert into public.recovery_quests (user_id, boss_id, stage_id, title, description, required)
+  select auth.uid(), b.id, b.stage_id, 'Teste', 'Teste', 3 from public.bosses b where b.id = 'the-archivist';
+  select e.id, (select k.fingerprint from private.exercise_keys k where k.exercise_id = e.id limit 1) into v_obj, v_fp
+  from public.exercises e where e.mission_id = 'sql-select-m1' and e.kind <> 'deliverable' order by e.position limit 1;
+  r := public.submit_exercise(v_obj, v_fp, 'select 1');
+  r := public.submit_exercise(v_obj, v_fp, 'select 1');
+  assert (select progress from public.recovery_quests where user_id = auth.uid() and title = 'Teste') = 1, 'distinct exercises only';
+
+  -- Failed exam: no per-question key, and a cooldown before the next try.
+  update public.game_config set value = 120 where key = 'exam_retry_cooldown_seconds';
+  update public.exam_attempts set created_at = created_at - interval '1 hour' where user_id = auth.uid();
+  r := public.submit_exam('sql-select', test.exam_answers('sql-select', 0));
+  assert not (r->>'passed')::boolean and jsonb_array_length(r->'results') = 0, 'failed exam hides the per-question results';
+  assert jsonb_array_length(r->'review_skills') > 0, 'failed exam still lists the skills';
+  begin
+    perform public.submit_exam('sql-select', test.exam_answers('sql-select', 0));
+    raise exception 'exam cooldown should fail';
+  exception when raise_exception then
+    if sqlerrm not like 'Revise as habilidades indicadas%' then raise; end if;
+  end;
+  update public.game_config set value = 0 where key = 'exam_retry_cooldown_seconds';
+
+  -- New tables only readable by players.
+  assert not has_table_privilege('authenticated', 'public.mock_tests', 'insert'), 'mock_tests read-only';
+  assert not has_table_privilege('authenticated', 'public.daily_challenge_results', 'delete'), 'daily results read-only';
+  raise notice '✓ hardening: projects, time zone, study cap, quiz boss, recovery, exam';
 end $$;
 
 -- Player B is untouched by everything above.
