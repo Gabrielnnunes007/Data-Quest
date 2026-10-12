@@ -237,6 +237,7 @@ Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyod
 | `/simulado`, `/simulado/:testId` | Simulado |
 | `/fraquezas` | Mapa de Fraquezas |
 | `/progresso`, `/historico`, `/conquistas` | Estatísticas, histórico e conquistas |
+| `/ofensiva` | Calendário de dias válidos e protegidos |
 | `/loja`, `/inventario`, `/perfil` | Economia e perfil |
 | `/first-data-job` | Destino final |
 
@@ -245,6 +246,8 @@ Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyod
 - `src/services/content.ts`: carrega o conteúdo uma vez por sessão. Drills são opcionais, então se a migration 0006 não rodou o resto do jogo funciona. Filtra no cliente as linhas com `archived_at`; a tela da prova cai no modo antigo (banco inteiro) se `start_exam` ainda não existir.
 - `src/services/engine.ts`: wrappers das RPCs.
 - `src/lib/game.ts`, `mastery.ts` e `practice.ts`: regras puras de status, domínio e desbloqueio.
+- `src/layouts/AppLayout.tsx`: `NAV_GROUPS` é a fonte única dos destinos. Desktop: menu lateral agrupado. Celular: 5 abas fixas; "Estudar" e "Mais" abrem uma folha com os destinos do grupo.
+- `src/components/ui/PageTitle.tsx`: título centralizado "Seção: título" + descrição, usado em todas as telas de seção.
 - Arte 100% em SVG próprio, tokens de design no `@theme` do Tailwind e respeito a `prefers-reduced-motion`.
 
 ---
@@ -258,6 +261,7 @@ Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyod
 | Build do conteúdo | `npm run content:build` | Todas as soluções executadas e validadas |
 | Tipos e build | `npm run build` | `tsc -b` + Vite |
 | Lint | `npm run lint` | ESLint (0 erros) |
+| Layout | `PGHOST=... POSTGREST=... ./scripts/ui-check/run.sh` | 19 telas em 360×800 e 1366×768 sem rolagem horizontal nem erro de console; abas e folhas do celular alcançam todos os destinos |
 
 Toda entrega também foi testada no caminho de **atualização** (banco no estado anterior + migration nova + seed novo) e no navegador com Playwright.
 

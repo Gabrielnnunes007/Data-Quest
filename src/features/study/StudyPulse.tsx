@@ -3,6 +3,7 @@ import { matchPath, useLocation } from 'react-router-dom'
 import { useGame } from '@/features/game/GameProvider'
 import { engine } from '@/services/engine'
 import type { GameContent } from '@/services/content'
+import { saveLastActivity } from '@/lib/lastActivity'
 
 /** One pulse per minute of active study. */
 const PULSE_MS = 60_000
@@ -41,6 +42,11 @@ export function StudyPulse() {
   const route = STUDY_ROUTES.map((r) => ({ r, match: matchPath(r.pattern, pathname) })).find((x) => x.match)
   const activity = route?.r.activity ?? null
   const subject = route ? route.r.subject(content, route.match?.params.id) : null
+
+  // Missions, exams, bosses and drills are what "continue where you stopped" points at.
+  useEffect(() => {
+    if (activity && ['mission', 'exam', 'boss', 'drill'].includes(activity)) saveLastActivity(pathname)
+  }, [activity, pathname])
 
   useEffect(() => {
     const mark = () => { lastInput.current = Date.now() }

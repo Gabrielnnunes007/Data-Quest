@@ -10,6 +10,7 @@ import { EmptyState, ErrorNote, Spinner } from '@/components/ui/Misc'
 import type { Reward } from '@/types/database'
 import { cx, fmt, fmtDateTime } from '@/utils/format'
 import { inventoryCount } from '@/lib/game'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 type Tab = 'rewards' | 'items' | 'history'
 
@@ -17,13 +18,8 @@ export default function ShopPage() {
   const [tab, setTab] = useState<Tab>('rewards')
   return (
     <div className="space-y-5">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">Reward Shop</p>
-          <h1 className="title-display text-2xl font-bold sm:text-3xl">Loja de recompensas</h1>
-          <p className="text-sm text-mist">Troque suas Data Coins por recompensas reais que você mesmo define.</p>
-        </div>
-      </header>
+      <PageTitle section="Loja" title="Recompensas e itens"
+        description="Troque suas Data Coins por recompensas reais que você mesmo define." />
       <div className="inline-flex gap-1 rounded-xl bg-void/60 p-1 ring-1 ring-white/5">
         {([['rewards', 'Recompensas'], ['items', 'Itens'], ['history', 'Histórico']] as const).map(([k, label]) => (
           <button key={k} onClick={() => setTab(k)}

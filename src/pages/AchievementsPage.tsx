@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/Icon'
 import { RarityBadge } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { cx, fmtDate } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 const RING: Record<string, string> = {
   common: 'ring-white/20 text-mist',
@@ -24,14 +25,12 @@ export default function AchievementsPage() {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="eyebrow">Conquistas</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Salão dos Feitos</h1>
-        <div className="mt-3 flex max-w-sm items-center gap-3">
+      <PageTitle section="Conquistas" title="Salão dos Feitos">
+        <div className="flex w-full max-w-sm items-center gap-3">
           <ProgressBar value={(unlocked.size / content.achievements.length) * 100} tone="gold" className="flex-1" />
           <span className="text-sm tabular-nums text-mist">{unlocked.size}/{content.achievements.length}</span>
         </div>
-      </header>
+      </PageTitle>
       <div className="inline-flex gap-1 rounded-xl bg-void/60 p-1 ring-1 ring-white/5">
         {FILTERS.map(([k, label]) => (
           <button key={k} onClick={() => setFilter(k)}

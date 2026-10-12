@@ -10,6 +10,7 @@ import { engine } from '@/services/engine'
 import { EmptyState, ErrorNote, FullScreenLoader } from '@/components/ui/Misc'
 import type { ReviewCard, ReviewQueue, ReviewResult } from '@/types/events'
 import { cx, fmtDate } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 /** Leitner boxes: how long a card rests after a correct answer. */
 const BOXES = [
@@ -36,14 +37,8 @@ export default function GrimorioPage() {
 
   return (
     <div className="space-y-5">
-      <header className="animate-rise">
-        <p className="eyebrow">Grimório de Revisão</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">O que você aprendeu não pode se perder</h1>
-        <p className="mt-1 max-w-2xl text-sm text-mist">
-          Cada exercício resolvido vira um card. Acertou na revisão? Ele descansa mais tempo antes de voltar.
-          Errou? Volta para a caixa 1 e reaparece amanhã. É a repetição espaçada: revisar no momento em que você está quase esquecendo.
-        </p>
-      </header>
+      <PageTitle section="Grimório" title="O que você aprendeu não pode se perder"
+        description="Cada exercício resolvido vira um card. Acertou na revisão? Ele descansa mais tempo antes de voltar. Errou? Volta para a caixa 1 e reaparece amanhã. É a repetição espaçada: revisar no momento em que você está quase esquecendo." />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
         <TodayCard queue={q} onStart={() => setSession(q.cards)} />

@@ -36,12 +36,22 @@
 | 09/10 | `d7ae2f5` | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
 | 12/10 | `f47ef50` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
 | 12/10 | `758bc96` | feat | Etapa 1 da Especificação Mestra: conteúdo arquivado, histórico protegido, missões bônus, prova de 5 sorteadas | migration 0008 + seed (12 partes) |
+| 12/10 | `87dfd4f` | feat | Etapa 2: ofensiva recalculada, calendário, tempo medido, estudo externo retroativo e editável | migration 0009 |
+| 12/10 | — | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 
 ---
 
 ## 3. Entregas em detalhe
 
-### 12/10 · Etapa 2: ofensiva, calendário e tempo de estudo
+### 12/10 · Etapa 3: celular e títulos
+**Pedido:** seções 6 e 7 da Especificação Mestra (360 px sem rolagem lateral, tudo alcançável, títulos "Seção: título" centralizados).
+- **Navegação:** menu lateral agrupado em Jornada, Estudar, Evolução e Personagem. No celular, 5 abas com ícone e rótulo (Início, Campanha, Estudar, Personagem, Mais); Estudar e Mais abrem uma folha com os destinos, então qualquer tela fica a 2 toques.
+- **Exercícios no celular:** Executar e Enviar ficam numa barra fixa acima das abas; o botão flutuante de registrar estudo some nessas telas (ele cobria o Enviar) e o registro passa a ficar também na folha Estudar.
+- **Causa da rolagem lateral** em Fase e Progresso: itens de grid com `min-width: auto` cresciam com textos de uma linha só. `.panel` agora tem `min-width: 0`.
+- **Continuar de onde parou:** a última missão, prova, boss ou prática aberta neste aparelho aparece no Início enquanto não estiver concluída.
+- **Teste novo:** `scripts/ui-check/run.sh` sobe banco + PostgREST + app local e abre 19 telas em 360×800 e 1366×768: 0 rolagens horizontais e 0 erros de console.
+
+### 12/10 · `87dfd4f` · Etapa 2: ofensiva, calendário e tempo de estudo
 **Pedido:** seções 17 e 18 da Especificação Mestra; decisões D6 (prova e tentativas erradas com 5+ min contam) e D7 (registro até 7 dias atrás, edição por 24 h).
 - **Causa da ofensiva "presa":** só acertos e registros de hoje contavam, o número guardado nunca era recalculado e havia duas sequências na tela. Agora a ofensiva é recalculada dos dias válidos, as proteções ficam registradas por dia e o registro atrasado entra no dia certo.
 - **Tempo:** pulsos por minuto (sem duplicar em duas abas), gráfico app + externo por dia/semana/mês e por área, totais conferidos contra os registros no teste.

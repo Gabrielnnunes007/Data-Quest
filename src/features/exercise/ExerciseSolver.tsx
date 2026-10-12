@@ -134,13 +134,13 @@ function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind }:
         <ExercisePrompt exercise={exercise} />
         <section className="panel space-y-3 p-4">
           <CodeEditor language={language} value={wb.query} docVersion={wb.docVersion} onChange={wb.setQuery} onRun={() => void wb.run()} schema={wb.schema} />
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] text-fog">
+          <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex flex-wrap items-center justify-between gap-2 border-y border-white/5 bg-deep/95 px-4 py-2 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+            <p className="hidden text-[11px] text-fog sm:block">
               Ctrl/⌘ + Enter executa · {language === 'python'
                 ? 'Python + pandas rodando no seu navegador. Guarde a resposta em resultado (ou termine com uma expressão).'
                 : 'roda em um PostgreSQL local, no seu navegador'}
             </p>
-            <div className="flex gap-2">
+            <div className="flex w-full gap-2 sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
               <button className="btn btn-ghost" onClick={() => void wb.run()} disabled={wb.running || !wb.schema}>
                 {wb.running ? <Spinner /> : <Play size={15} />} Executar
               </button>

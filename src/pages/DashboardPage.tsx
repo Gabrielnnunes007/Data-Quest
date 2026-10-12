@@ -16,6 +16,8 @@ import {
   titleForLevel,
 } from '@/lib/game'
 import { cx, fmt } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
+import { readLastActivity } from '@/lib/lastActivity'
 
 export function DashboardPage() {
   const { player } = useGame()
@@ -23,10 +25,8 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-5">
-      <header className="animate-rise">
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Olá, {firstName}!</h1>
-        <p className="text-sm text-mist">Que tal continuar sua jornada hoje?</p>
-      </header>
+      <PageTitle title={<>Olá, {firstName}!</>} description="Que tal continuar sua jornada hoje?" />
+      <ResumeCard />
 
       <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
         <HeroCard />
@@ -52,6 +52,39 @@ export function DashboardPage() {
         <SubjectProgressList />
       </section>
     </div>
+  )
+}
+
+/** "Continue where you stopped": the last mission, exam, boss or drill opened on this device. */
+function ResumeCard() {
+  const { content, player } = useGame()
+  const last = readLastActivity()
+  if (!last) return null
+  const [, kind, id] = last.path.split('/')
+  let label: string | undefined
+  if (kind === 'missao') {
+    const m = content.missions.find((x) => x.id === id)
+    if (m && !player.completedMissions.has(m.id)) label = `Missão: ${m.title}`
+  } else if (kind === 'prova') {
+    const s = content.stages.find((x) => x.id === id)
+    if (s && !player.stageProgress.some((p) => p.stage_id === s.id && p.exam_passed_at)) label = `Prova: ${s.name}`
+  } else if (kind === 'boss') {
+    const b = content.bosses.find((x) => x.id === id)
+    if (b && !player.bosses.some((p) => p.boss_id === b.id && p.defeated_at)) label = `Boss: ${b.name}`
+  } else if (kind === 'pratica') {
+    const d = content.drills.find((x) => x.id === id)
+    if (d) label = `Prática: ${d.title}`
+  }
+  if (!label) return null
+  return (
+    <Link to={last.path} className="panel flex items-center gap-3 p-4 ring-1 ring-arcane/40 transition hover:bg-arcane/10">
+      <Zap size={18} className="shrink-0 text-arcane-light" />
+      <div className="min-w-0 flex-1">
+        <p className="eyebrow">Continuar de onde parou</p>
+        <p className="truncate font-semibold">{label}</p>
+      </div>
+      <ChevronRight size={16} className="text-fog" />
+    </Link>
   )
 }
 

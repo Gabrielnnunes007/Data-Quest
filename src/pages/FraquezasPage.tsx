@@ -8,6 +8,7 @@ import { engine } from '@/services/engine'
 import { EmptyState, ErrorNote, FullScreenLoader } from '@/components/ui/Misc'
 import type { StageStats } from '@/types/events'
 import { cx } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 const LEVEL_STYLE: Record<StageMastery['level'], { tile: string; text: string }> = {
   strong: { tile: 'bg-life/10 ring-life/40', text: 'text-life' },
@@ -34,13 +35,8 @@ export default function FraquezasPage() {
 
   return (
     <div className="space-y-5">
-      <header className="animate-rise">
-        <p className="eyebrow">Mapa de Fraquezas</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Onde você está forte e onde precisa treinar</h1>
-        <p className="mt-1 max-w-2xl text-sm text-mist">
-          Cada fase recebe uma nota de domínio de 0 a 100, calculada com tudo o que você já fez nela: missões, revisões do Grimório, provas, simulados e ataques ao boss.
-        </p>
-      </header>
+      <PageTitle section="Mapa de Fraquezas" title="Onde você está forte e onde precisa treinar"
+        description="Cada fase recebe uma nota de domínio de 0 a 100, calculada com tudo o que você já fez nela: missões, revisões do Grimório, provas, simulados e ataques ao boss." />
 
       {rows.every((r) => r.mastery.score === null) ? (
         <EmptyState icon={<Crosshair size={24} />} title="Ainda não há dados suficientes"

@@ -10,6 +10,7 @@ import { localDate } from '@/services/player'
 import { ErrorNote, SectionTitle, Spinner } from '@/components/ui/Misc'
 import type { DailyGoal, StreakProtection, StudyTimeRow } from '@/types/database'
 import { cx, fmtMinutes } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 const WEEKDAYS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
 
@@ -62,10 +63,7 @@ export default function OfensivaPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <header className="text-center">
-        <p className="eyebrow">Ofensiva</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Seu calendário de estudo</h1>
-      </header>
+      <PageTitle section="Ofensiva" title="Seu calendário de estudo" />
 
       <section className="grid grid-cols-3 gap-3">
         <div className="panel p-4 text-center">

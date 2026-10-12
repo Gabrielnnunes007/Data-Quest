@@ -10,6 +10,7 @@ import { SubjectProgressList } from '@/components/game/SubjectProgressList'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { ErrorNote, SectionTitle, Spinner } from '@/components/ui/Misc'
 import { fmt, fmtMinutes } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 interface Stats {
   sessions: { subject_id: string; minutes: number; exercises: number; session_date: string }[]
@@ -46,10 +47,7 @@ export default function ProgressPage() {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="eyebrow">Progresso</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Sua evolução</h1>
-      </header>
+      <PageTitle section="Progresso" title="Sua evolução" />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile icon={<Clock size={18} />} tone="text-electric" label="Horas registradas" value={fmtMinutes(minutes)} />

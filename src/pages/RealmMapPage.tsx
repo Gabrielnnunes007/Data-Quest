@@ -7,6 +7,7 @@ import { campaignProgressPct, campaignStages } from '@/lib/game'
 import { FINAL_DESTINATION, REALM, REALM_PATH, territoryMeta } from '@/data/realm'
 import type { Campaign } from '@/types/database'
 import { cx } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 export default function RealmMapPage() {
   const { content } = useGame()
@@ -14,13 +15,8 @@ export default function RealmMapPage() {
 
   return (
     <div className="space-y-5">
-      <header className="animate-rise">
-        <p className="eyebrow">Campanha</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Data Realm</h1>
-        <p className="mt-1 max-w-2xl text-sm text-mist">
-          Cada território guarda um conhecimento e um guardião. No fim da estrada, a cidadela do <span className="text-gold">First Data Job</span>.
-        </p>
-      </header>
+      <PageTitle section="Campanha" title="Data Realm"
+        description={<>Cada território guarda um conhecimento e um guardião. No fim da estrada, a cidadela do <span className="text-gold">First Data Job</span>.</>} />
 
       {/* Desktop map */}
       <div className="panel relative hidden aspect-[16/11] overflow-hidden md:block">

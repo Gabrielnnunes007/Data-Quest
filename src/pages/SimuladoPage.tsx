@@ -7,6 +7,7 @@ import { playableCampaigns } from '@/lib/game'
 import { engine } from '@/services/engine'
 import { ErrorNote, Spinner } from '@/components/ui/Misc'
 import { cx, fmtDateTime } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 const SIZES = [5, 10, 15, 20]
 const DURATIONS = [15, 30, 45, 60]
@@ -54,14 +55,8 @@ export default function SimuladoPage() {
 
   return (
     <div className="space-y-5">
-      <header className="animate-rise">
-        <p className="eyebrow">Simulado de Teste Técnico</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Treine como no processo seletivo</h1>
-        <p className="mt-1 max-w-2xl text-sm text-mist">
-          Questões sorteadas do que você já estudou, com tempo correndo e sem saber se acertou até entregar.
-          No fim, você vê a nota, o que errou e o que revisar. Passa quem acerta {content.config.mock_pass_pct ?? 70}% ou mais.
-        </p>
-      </header>
+      <PageTitle section="Simulado" title="Treine como no processo seletivo"
+        description={<>Questões sorteadas do que você já estudou, com tempo correndo e sem saber se acertou até entregar. No fim, você vê a nota, o que errou e o que revisar. Passa quem acerta {content.config.mock_pass_pct ?? 70}% ou mais.</>} />
 
       {open && (
         <section className="panel panel-gold flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">

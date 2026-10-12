@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/Icon'
 import { ErrorNote, Spinner } from '@/components/ui/Misc'
 import { inventoryCount } from '@/lib/game'
 import { cx, fmtDateTime } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 export default function InventoryPage() {
   const { content, player, act } = useGame()
@@ -28,13 +29,9 @@ export default function InventoryPage() {
 
   return (
     <div className="space-y-5">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">Inventário</p>
-          <h1 className="title-display text-2xl font-bold sm:text-3xl">Bolsa do aventureiro</h1>
-        </div>
+      <PageTitle section="Inventário" title="Bolsa do aventureiro">
         <Link to="/loja" className="btn btn-ghost btn-sm">Comprar itens</Link>
-      </header>
+      </PageTitle>
 
       {boostUntil && (
         <div className="panel panel-gold flex items-center gap-3 p-4">
