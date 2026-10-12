@@ -35,6 +35,13 @@ export interface ExerciseResult extends EngineResult {
   explanation?: string | null
 }
 
+/** The questions of one Modo Prova attempt, in the order they are shown. */
+export interface ExamDraw {
+  question_ids: string[]
+  total: number
+  pass_score: number
+}
+
 export interface ExamResult extends EngineResult {
   score: number
   total: number

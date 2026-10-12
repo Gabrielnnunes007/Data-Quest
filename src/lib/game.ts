@@ -45,16 +45,29 @@ export function stageNightmare(content: GameContent, stageId: string): Boss | un
   return content.bosses.find((b) => b.stage_id === stageId && !!b.requires_boss_id)
 }
 
+/** Missions that gate the Modo Prova; bonus missions (initial stages) do not. */
+export function requiredMissions(content: GameContent, stageId: string): Mission[] {
+  return stageMissions(content, stageId).filter((m) => !m.is_optional)
+}
+
 export type MissionStatus = 'locked' | 'available' | 'completed'
 
+/** Mirror of submit_exercise: a bonus mission also waits for the bonus missions before it. */
 export function missionStatus(content: GameContent, player: PlayerState, mission: Mission): MissionStatus {
   if (player.completedMissions.has(mission.id)) return 'completed'
   const stage = content.stages.find((s) => s.id === mission.stage_id)
   if (!stage || stageStatus(player, stage) === 'locked') return 'locked'
   const previousDone = stageMissions(content, mission.stage_id)
-    .filter((m) => m.position < mission.position)
+    .filter((m) => m.position < mission.position && (!m.is_optional || mission.is_optional))
     .every((m) => player.completedMissions.has(m.id))
   return previousDone ? 'available' : 'locked'
+}
+
+/** Questions drawn per Modo Prova attempt, out of the stage's bank. */
+export function examDrawSize(content: GameContent, stageId: string): number {
+  const bank = content.examQuestions.filter((q) => q.stage_id === stageId).length
+  const perAttempt = content.config.exam_questions_per_attempt || bank
+  return Math.min(perAttempt, bank)
 }
 
 /**
@@ -65,7 +78,8 @@ export function stageProgressPct(content: GameContent, player: PlayerState, stag
   const status = stageStatus(player, stage)
   if (status === 'completed') return 100
   if (status === 'locked') return 0
-  const missions = stageMissions(content, stage.id)
+  // Bonus missions are extra credit: they do not count towards the stage's progress.
+  const missions = requiredMissions(content, stage.id)
   const boss = stageBoss(content, stage.id)
   const total = missions.length + 1 + (boss ? 1 : 0)
   let done = missions.filter((m) => player.completedMissions.has(m.id)).length
@@ -133,7 +147,7 @@ export function nextMission(content: GameContent, player: PlayerState): Mission 
   const focus = activeCampaign(content, player)
   const order = [focus, ...playableCampaigns(content).filter((c) => c.id !== focus?.id)].filter((c) => c !== undefined)
   for (const c of order) {
-    const m = campaignMissions(content, c.id).find((x) => missionStatus(content, player, x) === 'available')
+    const m = campaignMissions(content, c.id).find((x) => !x.is_optional && missionStatus(content, player, x) === 'available')
     if (m) return m
   }
   return undefined

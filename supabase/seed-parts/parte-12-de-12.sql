@@ -1,4 +1,4 @@
--- DATA QUEST seed, parte 11 de 11. GERADO por scripts/build-content.mts.
+-- DATA QUEST seed, parte 12 de 12. GERADO por scripts/build-content.mts.
 -- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:
 -- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.
 begin;
@@ -350,4 +350,6 @@ insert into public.default_rewards (name, description, cost, category, icon) val
   ($q$Café especial$q$, $q$Aquele café da cafeteria favorita.$q$, 40, $q$comida$q$, $q$coffee$q$),
   ($q$Cinema$q$, $q$Um filme no cinema.$q$, 200, $q$lazer$q$, $q$film$q$),
   ($q$Sair para comer$q$, $q$Jantar fora em um lugar que você gosta.$q$, 300, $q$comida$q$, $q$pizza$q$);
+
+select private.reconcile_stage_progress();
 commit;

@@ -9,7 +9,7 @@
  * Python needs Pyodide's pandas package: by default it is downloaded from the
  * Pyodide CDN; set PYODIDE_INDEX_URL to a local Pyodide folder to work offline.
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { PGlite } from '@electric-sql/pglite'
 import { loadPyodide, type PyodideInterface } from 'pyodide'
@@ -25,9 +25,12 @@ import {
   subjects, territories, titles, topics,
 } from '../content/catalog.ts'
 import type { BossDef, ExerciseDef } from '../content/types.ts'
+import { STAGE_TIERS, TIERED_CAMPAIGNS, isOptionalMission } from '../content/tiers.ts'
 
-/** Share of exam questions a player must get right, unless a stage overrides it. */
-const EXAM_PASS_RATIO = 0.8
+/** Share of the drawn exam questions a player must get right (game_config exam_pass_percent). */
+const EXAM_PASS_RATIO = gameConfig.exam_pass_percent.value / 100
+/** Questions drawn per Modo Prova attempt (game_config exam_questions_per_attempt). */
+const EXAM_QUESTIONS_PER_ATTEMPT = gameConfig.exam_questions_per_attempt.value
 /** Content floor for published stages, so a stage never ships thin. */
 const MIN_MISSION_EXERCISES = 5
 const MIN_EXAM_QUESTIONS = 10
@@ -59,16 +62,16 @@ const STMT_BREAK = '\n-- dq:split\n'
 const PART_MAX_BYTES = 200_000
 
 /**
- * Splits the seed body into parts the SQL Editor accepts. A delete or a
- * "park positions" update stays glued to the insert that follows it, so each
- * part leaves the tables consistent.
+ * Splits the seed body into parts the SQL Editor accepts. A delete, an
+ * "archive" or a "park positions" update stays glued to the statement that
+ * follows it, so each part leaves the tables consistent.
  */
 function splitSeed(body: string[]): string[] {
   const statements = body.flatMap((block) => block.split(STMT_BREAK)).map((s) => s.trim()).filter(Boolean)
   const units: string[] = []
   for (const st of statements) {
     const prev = units.at(-1)
-    if (prev && /^(delete from|update public\.\w+ set position)/.test(prev.split('\n').at(-1) ?? '')) units[units.length - 1] = `${prev}\n${st}`
+    if (prev && /^(delete from|update public\.\w+ set (position|archived_at))/.test(prev.split('\n').at(-1) ?? '')) units[units.length - 1] = `${prev}\n${st}`
     else units.push(st)
   }
   const parts: string[][] = [[]]
@@ -101,6 +104,35 @@ function upsert(table: string, rows: Record<string, unknown>[], conflict = 'id')
 
 function fail(msg: string): never {
   throw new Error(`[content] ${msg}`)
+}
+
+// ---------------------------------------------------------------------------
+// Id registry: content ids are permanent. An id removed from /content is
+// retired (its rows are archived) and can never name new content, otherwise
+// old attempts and progress would silently point at a different exercise.
+// ---------------------------------------------------------------------------
+const REGISTRY_PATH = fileURLToPath(new URL('../content/id-registry.json', import.meta.url))
+type IdRegistry = Record<string, { active: string[]; retired: string[] }>
+
+function checkIdRegistry(current: Record<string, string[]>): void {
+  const registry: IdRegistry = existsSync(REGISTRY_PATH) ? JSON.parse(readFileSync(REGISTRY_PATH, 'utf8')) : {}
+  const next: IdRegistry = {}
+  for (const [kind, ids] of Object.entries(current)) {
+    const prev = registry[kind] ?? { active: [], retired: [] }
+    const now = new Set(ids)
+    const reused = prev.retired.filter((id) => now.has(id))
+    if (reused.length) {
+      fail(`${kind}: ids aposentados não podem ser reutilizados: ${reused.join(', ')}. ` +
+        'Use um id novo. Se for o MESMO conteúdo voltando, tire o id de "retired" em content/id-registry.json.')
+    }
+    const retiredNow = prev.active.filter((id) => !now.has(id))
+    if (retiredNow.length) console.log(`  ⚑ ${kind}: ${retiredNow.length} id(s) saíram do conteúdo e serão arquivados: ${retiredNow.join(', ')}`)
+    next[kind] = {
+      active: [...now].sort(),
+      retired: [...new Set([...prev.retired, ...retiredNow])].sort(),
+    }
+  }
+  writeFileSync(REGISTRY_PATH, `${JSON.stringify(next, null, 1)}\n`)
 }
 
 // ---------------------------------------------------------------------------
@@ -235,6 +267,7 @@ function exerciseRow(e: ExerciseDef, parent: { mission_id: string | null; drill_
     answer_format: e.kind === 'answer' ? (e.format ?? 'text') : e.kind === 'deliverable' ? e.evidence : null,
     starter_code: e.kind === 'python' ? (e.starter ?? null) : null,
     checklist: e.kind === 'deliverable' ? json(e.checklist) : null,
+    archived_at: null,
   }
 }
 
@@ -351,25 +384,28 @@ async function main() {
     for (const [si, stage] of campaign.stages.entries()) {
       unique(stage.id)
       counts.stages++
-      const passScore = stage.examPassScore ?? Math.ceil(EXAM_PASS_RATIO * stage.exam.length)
+      // Shown to the player: correct answers needed out of one draw.
+      const passScore = Math.ceil(EXAM_PASS_RATIO * Math.min(EXAM_QUESTIONS_PER_ATTEMPT, stage.exam.length))
+      const tier = STAGE_TIERS[stage.id] ?? null
+      if ((TIERED_CAMPAIGNS as readonly string[]).includes(campaign.id) !== Boolean(tier)) fail(`stage ${stage.id}: tier must be set exactly for the SQL, Python and Power BI stages`)
       stages.push({
         id: stage.id, campaign_id: campaign.id, position: si + 1, name: stage.name, subtitle: stage.subtitle,
         description: stage.description, narrative: stage.narrative, art_key: stage.artKey,
         xp_reward: stage.xpReward, coin_reward: stage.coinReward, exam_pass_score: passScore,
-        is_published: stage.published,
+        is_published: stage.published, tier,
       })
       if (stage.published && (!stage.missions.length || !stage.exam.length)) fail(`stage ${stage.id} has no missions/exam`)
       if (stage.published && stage.exam.length < MIN_EXAM_QUESTIONS) fail(`stage ${stage.id}: exam needs at least ${MIN_EXAM_QUESTIONS} questions`)
       for (const m of stage.published ? stage.missions : []) {
         if (m.exercises.length < MIN_MISSION_EXERCISES) fail(`mission ${m.id}: needs at least ${MIN_MISSION_EXERCISES} exercises`)
       }
-      if (stage.exam.length && passScore > stage.exam.length) fail(`stage ${stage.id}: pass score above question count`)
 
       for (const [mi, m] of stage.missions.entries()) {
         unique(m.id)
         missions.push({
           id: m.id, stage_id: stage.id, position: mi + 1, title: m.title, briefing: m.briefing,
           difficulty: m.difficulty ?? 'easy', xp_reward: 0, coin_reward: 0,
+          is_optional: isOptionalMission(stage.id, mi), archived_at: null,
         })
         for (const [ei, e] of m.exercises.entries()) {
           unique(e.id)
@@ -385,7 +421,7 @@ async function main() {
         unique(q.id)
         counts.questions++
         if (q.correct < 0 || q.correct >= q.options.length) fail(`question ${q.id}: invalid answer`)
-        questions.push({ id: q.id, stage_id: stage.id, position: qi + 1, prompt: q.prompt, options: json(q.options), skill_tag: q.skill })
+        questions.push({ id: q.id, stage_id: stage.id, position: qi + 1, prompt: q.prompt, options: json(q.options), skill_tag: q.skill, archived_at: null })
         // Stored 1-based: the client sends the chosen option as a 1-based index.
         answers.push({ question_id: q.id, correct_index: q.correct + 1, explanation: q.explanation })
       }
@@ -408,7 +444,7 @@ async function main() {
           description: b.description, lore: b.lore, problem: b.problem, art_key: b.artKey,
           dataset_id: b.dataset ?? null, difficulty: b.difficulty, max_hp: maxHp,
           xp_reward: b.xpReward, coin_reward: b.coinReward, kind, context: json(b.context),
-          requires_boss_id: requiresBossId,
+          requires_boss_id: requiresBossId, archived_at: null,
         })
         b.objectives.forEach((o, oi) => {
           unique(o.id)
@@ -420,11 +456,12 @@ async function main() {
             question: o.mode === 'choice' || o.mode === 'answer' ? o.question : null,
             options: o.mode === 'choice' ? json(o.options) : null,
             answer_format: o.mode === 'answer' ? (o.format ?? 'text') : null,
+            archived_at: null,
           })
         })
         objectiveKeys.push(...(await bossKeys(b)))
         b.hints.forEach((h, hi) => {
-          hintSlots.push({ id: `${b.id}-hint-${hi + 1}`, boss_id: b.id, level: hi + 1, title: h.title, cost: h.cost })
+          hintSlots.push({ id: `${b.id}-hint-${hi + 1}`, boss_id: b.id, level: hi + 1, title: h.title, cost: h.cost, archived_at: null })
           hints.push({ slot_id: `${b.id}-hint-${hi + 1}`, body: h.body })
         })
         console.log(`  ⚔ ${b.id} (${kind}): ${b.objectives.length} objetivos`)
@@ -478,35 +515,46 @@ async function main() {
   // parked by an earlier run.
   const park = (table: string, where = '') =>
     `update ${table} set position = position + greatest(10000, (select max(position) from ${table})) + 1 where ${where}position < 10000;`
-  // Rows removed from /content are deleted (player attempts on them cascade):
-  // a leftover exercise without an answer key would make its mission impossible.
-  const prune = (table: string, ids: string[]) =>
-    `delete from ${table} where id <> all (array[${ids.map((id) => lit(id)).join(', ')}]::text[]);`
+  // Rows removed from /content are archived, never deleted: they leave the game
+  // (missions, exams and bosses ignore them) while the player's history on them
+  // stays. A row that comes back to /content is restored by its upsert.
+  const archive = (table: string, ids: string[]) =>
+    `update ${table} set archived_at = now() where archived_at is null and id <> all (array[${ids.map((id) => lit(id)).join(', ')}]::text[]);`
+  checkIdRegistry({
+    missions: missions.map((m) => m.id as string),
+    exercises: exercises.map((e) => e.id as string),
+    exam_questions: questions.map((q) => q.id as string),
+    bosses: bosses.map((b) => b.id as string),
+    boss_objectives: objectives.map((o) => o.id as string),
+    boss_hint_slots: hintSlots.map((h) => h.id as string),
+  })
   const campaignList = campaigns.map((c) => lit(c.id)).join(', ')
   out.push(park('public.campaign_stages', `campaign_id in (${campaignList}) and `))
   out.push(upsert('public.campaign_stages', stages))
+  out.push(archive('public.missions', missions.map((m) => m.id as string)))
   out.push(park('public.missions'))
   out.push(upsert('public.missions', missions))
   out.push(park('public.drills'))
   out.push(upsert('public.drills', drillRows))
-  out.push(prune('public.exercises', exercises.map((e) => e.id as string)))
+  out.push(archive('public.exercises', exercises.map((e) => e.id as string)))
   out.push(park('public.exercises'))
   out.push(upsert('public.exercises', exercises))
   out.push('delete from private.exercise_keys;')
   out.push(upsert('private.exercise_keys', uniqueRows(exerciseKeysRows, ['exercise_id', 'fingerprint']), 'exercise_id, fingerprint'))
   out.push('delete from private.exercise_explanations;')
   out.push(upsert('private.exercise_explanations', explanations, 'exercise_id'))
-  out.push(prune('public.exam_questions', questions.map((q) => q.id as string)))
+  out.push(archive('public.exam_questions', questions.map((q) => q.id as string)))
   out.push(park('public.exam_questions'))
   out.push(upsert('public.exam_questions', questions))
   out.push(upsert('private.exam_answers', answers, 'question_id'))
+  out.push(archive('public.bosses', bosses.map((b) => b.id as string)))
   out.push(upsert('public.bosses', bosses))
-  out.push(prune('public.boss_objectives', objectives.map((o) => o.id as string)))
+  out.push(archive('public.boss_objectives', objectives.map((o) => o.id as string)))
   out.push(park('public.boss_objectives'))
   out.push(upsert('public.boss_objectives', objectives))
   out.push('delete from private.boss_objective_keys;')
   out.push(upsert('private.boss_objective_keys', uniqueRows(objectiveKeys, ['objective_id', 'fingerprint']), 'objective_id, fingerprint'))
-  out.push(prune('public.boss_hint_slots', hintSlots.map((h) => h.id as string)))
+  out.push(archive('public.boss_hint_slots', hintSlots.map((h) => h.id as string)))
   out.push(upsert('public.boss_hint_slots', hintSlots))
   out.push(upsert('private.boss_hints', hints, 'slot_id'))
 
@@ -521,6 +569,10 @@ async function main() {
   out.push(upsert('public.default_rewards', defaultRewards.map((r) => ({
     name: r.name, description: r.description, cost: r.cost, category: r.category, icon: r.icon })), 'id')
     .replace(/\non conflict \(id\) do .*;\n$/, ';\n'))
+
+  // Content changes (bonus or archived missions) can complete a stage's required
+  // missions for players already in it: move them forward, never back.
+  out.push('select private.reconcile_stage_progress();')
 
   const body = out.slice(out.indexOf('begin;') + 1).filter(Boolean)
   out.push('commit;')

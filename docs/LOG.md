@@ -6,15 +6,15 @@
 
 ---
 
-## 1. Estado atual (09/10/2026)
+## 1. Estado atual (12/10/2026)
 
 | Item | Valor |
 |---|---|
-| Último commit | `f47ef50` feat: 2 missões novas por fase (caso aplicado e armadilhas) |
-| Última migration | `20261009000700_hardening.sql` |
-| Seed | `supabase/seed-parts/parte-01-de-11.sql` a `parte-11-de-11.sql` |
-| Conferência no banco | `1278 \| 56 \| 42` (exercícios, bosses, conquistas) |
-| Testes | 21 blocos do motor passando, lint com 0 erros, build ok |
+| Último commit | `HASH_ETAPA1` feat: Etapa 1, conteúdo arquivado e Modo Prova sorteado |
+| Última migration | `20261009000800_content_lifecycle.sql` |
+| Seed | `supabase/seed-parts/parte-01-de-12.sql` a `parte-12-de-12.sql` |
+| Conferência no banco | `1278 \| 56 \| 42 \| 22 \| 5` (exercícios, bosses, conquistas, missões bônus, questões por prova) |
+| Testes | 22 blocos do motor + teste de atualização com progresso passando, lint com 0 erros, build ok |
 | Produção | Gabriel atualizou o Supabase até a migration 0006 em 09/10. **Falta rodar a 0007 + seed** |
 
 ---
@@ -35,10 +35,22 @@
 | 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
 | 09/10 | `d7ae2f5` | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
 | 12/10 | `f47ef50` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
+| 12/10 | `HASH_ETAPA1` | feat | Etapa 1 da Especificação Mestra: conteúdo arquivado, histórico protegido, missões bônus, prova de 5 sorteadas | migration 0008 + seed (12 partes) |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 12/10 · `HASH_ETAPA1` · Etapa 1: proteção do progresso e regras da prova
+**Pedido:** Especificação Mestra (DataQuest_Especificacao_Mestra.docx), auditoria e proposta aprovadas ("tudo aprovado!! pode seguir!!"). Decisões D1 (prova 5 de 10, passa com 4), D2 (sem espera), D3 (missões 4 e 5 das fases iniciais viram bônus) e a regra de nunca apagar progresso.
+- **Nada de conteúdo é apagado:** o seed arquiva (`archived_at`) o que saiu de `/content`, e o motor, os simulados, o Grimório, o Desafio Diário e o app ignoram o que está arquivado. Antes, remover um exercício apagava as tentativas dos jogadores em cascata.
+- **Histórico protegido no banco:** todas as FKs de tabelas de jogador para conteúdo viraram `on delete restrict`. Um `delete` de conteúdo já jogado agora falha.
+- **Ids permanentes:** `content/id-registry.json` registra ids ativos e aposentados; reusar um id aposentado quebra o build.
+- **Missões bônus:** nas 11 fases iniciais, as missões 4 e 5 continuam com os mesmos ids e o mesmo progresso, mas não bloqueiam mais a prova. Quem já tinha as 3 primeiras feitas tem a prova aberta pela própria migration (e de novo pelo seed, `private.reconcile_stage_progress()`).
+- **Modo Prova:** 5 perguntas sorteadas do banco de 10, aprovação com 4, nova tentativa na hora com outro sorteio. O sorteio fica guardado até a entrega (recarregar não troca as perguntas). App antigo continua funcionando (corrige o banco inteiro, 8 de 10).
+- **Frontend:** selo "Bônus" e contagem só das missões obrigatórias na fase, prova sorteada, link do mapa e voltar da fase apontam para o território certo (antes iam sempre para o SQL Kingdom).
+- **Testes:** 22 blocos do motor (novos: missões bônus, prova sorteada, arquivamento, FK restrita, reconcile) e o novo `scripts/test-upgrade.sh`, que sobe o banco na versão de produção com jogadores no meio da campanha, aplica a migration 2× e as 12 partes do seed 2× e confere que XP, moedas, missões e tentativas não mudaram.
+- **Supabase:** migration 0008 e depois as 12 partes do seed, todas em ordem. A conferência passa a dar `1278 | 56 | 42 | 22 | 5`.
 
 ### 12/10 · `f47ef50` · Mais missões por fase
 **Pedido:** "acho que seria interessante ter mais missões em cada fase".

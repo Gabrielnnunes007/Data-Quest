@@ -1,7 +1,7 @@
 import { supabase, unwrap } from '@/lib/supabase'
 import type { BossAttempt, BossHint } from '@/types/database'
 import type {
-  BossAttemptResult, DailyChallenge, DailyChallengeResult, DrillProgress, DrillStepResult, EngineResult, ExamResult, ExerciseResult,
+  BossAttemptResult, DailyChallenge, DailyChallengeResult, DrillProgress, DrillStepResult, EngineResult, ExamDraw, ExamResult, ExerciseResult,
   MockFinishResult, MockTest, ReviewQueue, ReviewResult, WeaknessMap,
 } from '@/types/events'
 
@@ -27,8 +27,13 @@ export const engine = {
     return unwrap(await supabase.rpc('submit_exercise', { p_exercise: exerciseId, p_fingerprint: fingerprint, p_query: query }))
   },
 
-  /** `answers` are 1-based option indexes, in question order. */
-  async submitExam(stageId: string, answers: number[]): Promise<ExamResult> {
+  /** Opens (or resumes, after a reload) a Modo Prova attempt: the drawn questions. */
+  async startExam(stageId: string): Promise<ExamDraw> {
+    return unwrap(await supabase.rpc('start_exam', { p_stage: stageId }))
+  },
+
+  /** `answers[position - 1]` is the 1-based option chosen for the question at that position (null if not drawn). */
+  async submitExam(stageId: string, answers: (number | null)[]): Promise<ExamResult> {
     return unwrap(await supabase.rpc('submit_exam', { p_stage: stageId, p_answers: answers }))
   },
 

@@ -94,6 +94,7 @@ As RPCs devolvem uma lista de eventos (`xp`, `coins`, `level_up`, `achievement`,
 | 5 | `20261009000500_study_tools.sql` | Grimório, Simulado e Mapa de Fraquezas |
 | 6 | `20261009000600_practice.sql` | Drills (Code Review e Stakeholder) e Desafio Diário |
 | 7 | `20261009000700_hardening.sql` | Fecha brechas de farm de XP e corridas: trava por jogador, limites diários, fuso validado, boss de quiz, Recovery Quest, prova reprovada sem gabarito |
+| 8 | `20261009000800_content_lifecycle.sql` | Conteúdo arquivado em vez de apagado (`archived_at`), histórico protegido (FKs `on delete restrict`), `campaign_stages.tier`, missões bônus (`missions.is_optional`), Modo Prova sorteado (`exam_draws`, `start_exam`) |
 
 Todas podem ser executadas de novo sem quebrar nada (`if not exists`, `create or replace`).
 
@@ -104,9 +105,12 @@ Todas podem ser executadas de novo sem quebrar nada (`if not exists`, `create or
 
 - `exercises` pertence a uma missão **ou** a um drill (`check ((mission_id is null) <> (drill_id is null))`).
 - `bosses.requires_boss_id` aponta para o boss base quando o boss é um Pesadelo. Os índices parciais garantem um boss regular e um Pesadelo por fase.
+- `archived_at` em `missions`, `exercises`, `exam_questions`, `bosses`, `boss_objectives` e `boss_hint_slots`: conteúdo que saiu de `/content` fica arquivado. O motor e o app ignoram linhas arquivadas; o histórico dos jogadores nelas continua.
+- Nenhuma tabela de jogador apaga em cascata a partir do conteúdo: as FKs são `on delete restrict` (migration 0008). Apagar um exercício já jogado falha em vez de levar as tentativas junto.
+- `campaign_stages.tier` (`inicial`, `intermediario`, `avancado`) nas 30 fases de SQL, Python e Power BI. `missions.is_optional` marca as missões bônus.
 
 **Jogador** (RLS `user_id = auth.uid()`, somente leitura; escrita só por RPC):
-`profiles`, `streaks`, `daily_goals`, `user_stage_progress`, `user_missions`, `mission_attempts`, `exam_attempts`, `user_bosses`, `boss_attempts`, `user_hints`, `recovery_quests`, `xp_transactions`, `coin_transactions`, `user_achievements`, `user_inventory`, `activity_log`, `study_sessions`, `user_reviews`, `mock_tests`, `drill_attempts`, `user_drills`, `daily_challenge_results`.
+`profiles`, `streaks`, `daily_goals`, `user_stage_progress`, `user_missions`, `mission_attempts`, `exam_attempts`, `exam_draws`, `user_bosses`, `boss_attempts`, `user_hints`, `recovery_quests`, `xp_transactions`, `coin_transactions`, `user_achievements`, `user_inventory`, `activity_log`, `study_sessions`, `user_reviews`, `mock_tests`, `drill_attempts`, `user_drills`, `daily_challenge_results`.
 
 **Do usuário** (CRUD do dono): `rewards`, `reward_redemptions`, `projects`, `project_tasks`, `career_tasks`.
 
@@ -116,7 +120,7 @@ Todas podem ser executadas de novo sem quebrar nada (`if not exists`, `create or
 
 | Área | Funções |
 |---|---|
-| Campanha | `submit_exercise`, `submit_exam`, `submit_boss_attempt`, `get_boss_hints`, `buy_hint` |
+| Campanha | `submit_exercise`, `start_exam(p_stage)`, `submit_exam`, `submit_boss_attempt`, `get_boss_hints`, `buy_hint` |
 | Estudo e economia | `log_study_session`, `redeem_reward`, `buy_item`, `use_item`, `claim_project_rewards`, `bootstrap_player` |
 | Grimório | `get_review_queue(p_limit)`, `submit_review(p_exercise, p_fingerprint, p_query)` |
 | Simulado | `start_mock_test(p_campaign, p_size, p_minutes)`, `get_mock_test`, `submit_mock_answer`, `finish_mock_test` |
@@ -132,7 +136,9 @@ Os valores numéricos vivem em `content/catalog.ts` (`gameConfig`) e vão para a
 
 ### 5.1 Progressão
 - **Territórios** correm em paralelo. Dentro de um território, a fase seguinte só abre depois do boss da anterior.
-- **Fase:** missões de 5 exercícios em sequência → **Modo Prova** (10 perguntas, 80% para passar) → **Boss** → próxima fase.
+- **Fase:** missões de 5 exercícios em sequência → **Modo Prova** → **Boss** → próxima fase.
+- **Missões bônus:** nas 11 fases iniciais (tier `inicial`), as missões 4 e 5 (caso aplicado e armadilhas) são bônus: pagam XP e moedas, mas não bloqueiam a prova. Uma missão bônus espera as obrigatórias e as bônus anteriores. Fases intermediárias e avançadas, e os territórios Projetos, Inglês e Carreira, não mudaram.
+- **Modo Prova:** cada fase tem um banco de 10 perguntas; cada tentativa sorteia `exam_questions_per_attempt` (5) e passa com `exam_pass_percent` (80%, ou seja 4 de 5). O sorteio fica em `exam_draws` até a entrega, então recarregar a página não troca as perguntas. Reprovou: pode tentar de novo na hora (`exam_retry_cooldown_seconds` = 0), com um novo sorteio. Um app antigo que não chama `start_exam` é corrigido no banco inteiro (8 de 10).
 - **First Data Job:** abre quando caem os 7 guardiões finais.
 - **Nível:** XP acumulado para o nível L = `50 · L · (L − 1)`. Títulos nos níveis 1, 4, 8, 13, 19 e 26.
 
@@ -172,7 +178,7 @@ Todos ficam em `game_config` (`content/catalog.ts`):
 - **Projetos:** `max_project_rewards_per_day` (1) a cada 24 horas, então apagar e recriar não paga de novo.
 - **Boss de quiz:** no máximo uma resposta por pergunta em cada ataque, e `boss_attempt_cooldown_seconds` (3) entre ataques.
 - **Recovery Quest:** cada exercício conta uma vez, uma quest por objetivo e a sequência de erros zera quando a quest abre.
-- **Modo Prova reprovado:** mostra só as habilidades para revisar (sem o certo/errado por questão) e espera `exam_retry_cooldown_seconds` (120) para a próxima tentativa.
+- **Modo Prova reprovado:** mostra só as habilidades para revisar (sem o certo/errado por questão). A espera `exam_retry_cooldown_seconds` existe, mas está em 0 desde a migration 0008: com 5 perguntas sorteadas de 10, repetir não revela o gabarito.
 - **Simulado:** entregue mais de 10 minutos depois do prazo não rende XP; os vencidos são fechados ao começar outro.
 - **Histórico:** `activity_log` registra o XP realmente creditado (com XP Boost).
 
@@ -188,15 +194,18 @@ Todos ficam em `game_config` (`content/catalog.ts`):
 | Project Realm | 6 | Inclui entregas com checklist |
 | English World | 7 | Inglês para dados |
 | Career Realm | 6 | GitHub, currículo, LinkedIn, entrevistas |
-| **Total** | **49** | 245 missões e 1230 exercícios de missão, 490 perguntas de prova, 49 bosses + 7 Pesadelos, 14 drills (48 etapas) |
+| **Total** | **49** | 246 missões (22 bônus) e 1230 exercícios de missão, 490 perguntas de prova, 49 bosses + 7 Pesadelos, 14 drills (48 etapas) |
 
 **Datasets** (`content/datasets/`): `kingdom` (lojas, vendedores, produtos, clientes, vendas e devoluções de jan a jun/2026), `gatekeeper` (arquivos Norte e Sul) e `forest` (colheitas, coletores, espécies e dados sujos para limpeza).
 
 **Build do conteúdo** (`npm run content:build`, script `scripts/build-content.mts`):
 1. Executa cada solução de referência (SQL no PGlite, Python no Pyodide) e falha se a solução quebrar, vier vazia ou devolver colunas diferentes das anunciadas.
 2. Valida ids únicos, dano dos bosses somando o HP, mínimos de conteúdo por fase e referências entre fases, conquistas e drills.
-3. Gera `supabase/seed.sql`, idempotente, e o mesmo conteúdo em `supabase/seed-parts/parte-NN-de-MM.sql` (hoje 11 partes), com até ~200 KB por parte por causa do limite do SQL Editor.
+3. Gera `supabase/seed.sql`, idempotente, e o mesmo conteúdo em `supabase/seed-parts/parte-NN-de-MM.sql` (hoje 12 partes), com até ~200 KB por parte por causa do limite do SQL Editor.
 4. Antes de cada upsert, move as posições para +10000, assim reordenar o conteúdo não colide com a restrição de unicidade.
+5. **Nunca apaga conteúdo:** o que saiu de `/content` recebe `archived_at`; o que volta é restaurado pelo upsert. No fim, `private.reconcile_stage_progress()` abre a prova para quem já cumpriu as missões obrigatórias (só avança, nunca volta).
+6. **Ids são permanentes:** `content/id-registry.json` (gerado e versionado) guarda os ids ativos e os aposentados. Reusar um id aposentado para outro conteúdo quebra o build; se for o mesmo conteúdo voltando, tire o id de `retired` à mão.
+7. O tier de cada fase fica em `content/tiers.ts`; o build exige tier em todas as fases de SQL, Python e Power BI e em nenhuma outra.
 
 Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyodide.
 
@@ -223,7 +232,7 @@ Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyod
 
 ### 7.2 Módulos principais
 - `src/features/exercise/ExerciseSolver.tsx`: telas de exercício compartilhadas por missão, Grimório, Simulado, drills e Desafio Diário. Cada tela decide para onde vai a resposta (`submit`) e como mostrar o retorno (`renderFeedback`). Rascunhos ficam no `localStorage` com a chave `dq-draft:<chave>`.
-- `src/services/content.ts`: carrega o conteúdo uma vez por sessão. Drills são opcionais, então se a migration 0006 não rodou o resto do jogo funciona.
+- `src/services/content.ts`: carrega o conteúdo uma vez por sessão. Drills são opcionais, então se a migration 0006 não rodou o resto do jogo funciona. Filtra no cliente as linhas com `archived_at`; a tela da prova cai no modo antigo (banco inteiro) se `start_exam` ainda não existir.
 - `src/services/engine.ts`: wrappers das RPCs.
 - `src/lib/game.ts`, `mastery.ts` e `practice.ts`: regras puras de status, domínio e desbloqueio.
 - Arte 100% em SVG próprio, tokens de design no `@theme` do Tailwind e respeito a `prefers-reduced-motion`.
@@ -234,7 +243,8 @@ Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyod
 
 | Verificação | Como rodar | O que cobre |
 |---|---|---|
-| Testes do motor | `PGHOST=... ./scripts/test-db.sh` | Banco descartável, migrations + seed 2×, 21 blocos (RLS, campanha inteira, Pesadelo, Grimório, Simulado, Mapa, drills, Desafio Diário, loja, limites anti-farm, isolamento entre jogadores) |
+| Testes do motor | `PGHOST=... ./scripts/test-db.sh` | Banco descartável, migrations + seed 2×, 22 blocos (RLS, campanha inteira, missões bônus, prova sorteada, Pesadelo, Grimório, Simulado, Mapa, drills, Desafio Diário, loja, limites anti-farm, arquivamento, isolamento entre jogadores) |
+| Atualização com progresso | `PGHOST=... ./scripts/test-upgrade.sh [ref-base]` | Banco na versão anterior (migrations + seed de `origin/master`) com jogadores no meio da campanha → migrations novas 2× → partes do seed 2× → confere XP, moedas, missões e tentativas intactos e a prova aberta |
 | Build do conteúdo | `npm run content:build` | Todas as soluções executadas e validadas |
 | Tipos e build | `npm run build` | `tsc -b` + Vite |
 | Lint | `npm run lint` | ESLint (0 erros) |
@@ -247,13 +257,15 @@ Toda entrega também foi testada no caminho de **atualização** (banco no estad
 
 1. Código: push na `master` publica sozinho na Netlify.
 2. Banco: no **SQL Editor** do Supabase, rodar as migrations novas **em ordem** e depois **todas** as partes de `supabase/seed-parts/`, também em ordem. Uma parte sozinha pode depender da anterior; para repetir, repita a sequência inteira.
-   - O seed apaga exercícios, perguntas de prova, objetivos de boss e dicas que saíram de `/content` (as tentativas dos jogadores nesses itens vão junto). Bosses e missões removidos não são apagados.
+   - O seed nunca apaga conteúdo: o que saiu de `/content` é arquivado (`archived_at`) e o histórico dos jogadores fica.
 3. Conferência:
    ```sql
-   select (select count(*) from exercises) as exercicios,
-          (select count(*) from bosses) as bosses,
-          (select count(*) from achievements) as conquistas;
-   -- esperado hoje: 1278 | 56 | 42
+   select (select count(*) from exercises where archived_at is null) as exercicios,
+          (select count(*) from bosses where archived_at is null) as bosses,
+          (select count(*) from achievements) as conquistas,
+          (select count(*) from missions where is_optional) as missoes_bonus,
+          (select value from game_config where key = 'exam_questions_per_attempt') as questoes_por_prova;
+   -- esperado hoje: 1278 | 56 | 42 | 22 | 5
    ```
 4. No navegador, **Ctrl+Shift+R**.
 

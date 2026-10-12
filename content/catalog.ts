@@ -44,7 +44,9 @@ export const gameConfig: Record<string, { value: number; description: string }> 
   max_daily_study_minutes: { value: 600, description: 'Minutos de estudo registrado por dia que rendem XP' },
   max_project_rewards_per_day: { value: 1, description: 'Projetos recompensados a cada 24 horas' },
   boss_attempt_cooldown_seconds: { value: 3, description: 'Intervalo mínimo entre dois ataques ao mesmo boss' },
-  exam_retry_cooldown_seconds: { value: 120, description: 'Espera depois de reprovar no Modo Prova' },
+  exam_retry_cooldown_seconds: { value: 0, description: 'Espera depois de reprovar no Modo Prova (0 = pode tentar de novo na hora)' },
+  exam_questions_per_attempt: { value: 5, description: 'Questões sorteadas em cada tentativa do Modo Prova' },
+  exam_pass_percent: { value: 80, description: 'Percentual de acertos para passar no Modo Prova' },
   timezone_change_days: { value: 7, description: 'Dias entre duas trocas de fuso horário' },
 }
 

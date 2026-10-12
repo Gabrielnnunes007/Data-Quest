@@ -34,12 +34,26 @@ begin
   return ev;
 end $$;
 
-create or replace function test.pass_exam(p_stage text) returns jsonb language plpgsql as $$
-declare v_answers int[]; r jsonb;
+-- Draws an attempt and answers it: the first p_right drawn questions right, the
+-- other drawn ones wrong. Indexed by question position, like the client sends.
+create or replace function test.draw_answers(p_stage text, p_right int) returns int[] language plpgsql as $$
+declare v_ids text[]; v_answers int[] := '{}'; q record; n int := 0;
 begin
-  select array_agg(a.correct_index order by q.position) into v_answers
-  from public.exam_questions q join private.exam_answers a on a.question_id = q.id where q.stage_id = p_stage;
-  r := public.submit_exam(p_stage, v_answers);
+  v_ids := array(select jsonb_array_elements_text(public.start_exam(p_stage)->'question_ids'));
+  for q in select x.id, x.position, x.options, a.correct_index from public.exam_questions x
+           join private.exam_answers a on a.question_id = x.id
+           where x.id = any (v_ids) order by x.position loop
+    n := n + 1;
+    v_answers[q.position] := case when n <= p_right then q.correct_index
+                                  else q.correct_index % jsonb_array_length(q.options) + 1 end;
+  end loop;
+  return v_answers;
+end $$;
+
+create or replace function test.pass_exam(p_stage text) returns jsonb language plpgsql as $$
+declare r jsonb;
+begin
+  r := public.submit_exam(p_stage, test.draw_answers(p_stage, 99));
   if not (r->>'passed')::boolean then raise exception 'exam % not passed: %', p_stage, r; end if;
   return r;
 end $$;
@@ -68,7 +82,7 @@ end $$;
 create or replace function test.clear_stage(p_stage text) returns void language plpgsql as $$
 declare m record; v_boss text;
 begin
-  for m in select id from public.missions where stage_id = p_stage order by position loop
+  for m in select id from public.missions where stage_id = p_stage and archived_at is null order by position loop
     perform test.solve_mission(m.id);
   end loop;
   perform test.pass_exam(p_stage);
@@ -249,11 +263,24 @@ begin
   assert private.sum_xp(r) = 0, 'no XP farming on review';
 
   perform test.solve_mission('sql-select-m2');
+  -- Initial stage: missions 4 (applied case) and 5 (pitfalls) are bonus missions.
+  assert (select tier from public.campaign_stages where id = 'sql-select') = 'inicial', 'initial tier';
+  assert (select array_agg(position order by position) from public.missions where stage_id = 'sql-select' and is_optional) = '{4,5}', 'bonus missions';
+  begin
+    perform public.submit_exercise('sql-select-m5-e1', 'x', 'select 1');
+    raise exception 'bonus mission 5 should wait for mission 4';
+  exception when raise_exception then
+    if sqlerrm not like 'Complete as missões%' then raise; end if;
+  end;
   r := test.solve_mission('sql-select-m3');
-  assert not test.has_event(r, 'exam_unlocked'), 'the applied case and pitfalls missions come before the exam';
-  perform test.solve_mission('sql-select-m4');
+  assert test.has_event(r, 'exam_unlocked'), 'exam unlocked after the required missions';
+  r := test.solve_mission('sql-select-m4');
+  assert test.has_event(r, 'mission_completed') and private.sum_xp(r) > 0, 'bonus mission still pays';
   r := test.solve_mission('sql-select-m5');
-  assert test.has_event(r, 'exam_unlocked'), 'exam unlocked after all missions';
+  assert not test.has_event(r, 'exam_unlocked'), 'exam opens once';
+  -- Intermediate stages keep every mission required.
+  assert not exists (select 1 from public.missions m join public.campaign_stages s on s.id = m.stage_id
+                     where m.is_optional and s.tier is distinct from 'inicial'), 'only initial stages have bonus missions';
   raise notice '✓ sequential verified missions';
 end $$;
 
@@ -263,17 +290,27 @@ end $$;
 do $$
 declare r jsonb;
 begin
-  assert (select count(*) from public.exam_questions where stage_id = 'sql-select') = 10, 'exam has 10 questions';
-  assert (select exam_pass_score from public.campaign_stages where id = 'sql-select') = 8, 'pass mark is 80%';
-  r := public.submit_exam('sql-select', test.exam_answers('sql-select', 7));
-  assert not (r->>'passed')::boolean, '7/10 fails';
-  assert (r->>'score')::int = 7, 'score counted';
+  assert (select count(*) from public.exam_questions where stage_id = 'sql-select') = 10, 'bank of 10 questions';
+  assert (select exam_pass_score from public.campaign_stages where id = 'sql-select') = 4, 'pass mark shown: 4 of 5';
+
+  -- Each attempt draws 5 questions; a reload returns the same draw.
+  r := public.start_exam('sql-select');
+  assert (r->>'total')::int = 5 and jsonb_array_length(r->'question_ids') = 5, '5 questions drawn';
+  assert (r->>'pass_score')::int = 4, '4 of 5 to pass';
+  assert public.start_exam('sql-select')->'question_ids' = r->'question_ids', 'reload keeps the draw';
+
+  r := public.submit_exam('sql-select', test.draw_answers('sql-select', 3));
+  assert not (r->>'passed')::boolean, '3/5 fails';
+  assert (r->>'score')::int = 3 and (r->>'total')::int = 5, 'score counted on the draw';
   assert jsonb_array_length(r->'review_skills') > 0, 'skills to review returned';
   assert not exists (select 1 from jsonb_array_elements(r->'results') x where x ? 'explanation'), 'no answers leaked on fail';
+  assert not exists (select 1 from public.exam_draws where user_id = auth.uid() and stage_id = 'sql-select'), 'draw closed after hand-in';
   assert (select status from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-select') = 'exam', 'progress kept';
 
-  r := public.submit_exam('sql-select', test.exam_answers('sql-select', 8));
-  assert (r->>'passed')::boolean, '8/10 passes';
+  -- Retry right away: no waiting time.
+  r := public.submit_exam('sql-select', test.draw_answers('sql-select', 4));
+  assert (r->>'passed')::boolean, '4/5 passes';
+  assert jsonb_array_length(r->'results') = 5, 'results of the drawn questions only';
   assert test.has_event(r->'events', 'boss_unlocked'), 'exam opens the stage boss';
   assert not exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-filters'), 'next stage waits for the boss';
   r := test.defeat_boss('the-archivist');
@@ -788,11 +825,69 @@ begin
     if sqlerrm not like 'Revise as habilidades indicadas%' then raise; end if;
   end;
   update public.game_config set value = 0 where key = 'exam_retry_cooldown_seconds';
+  -- A client without the draw (old app version) is graded on the whole bank, 80%.
+  r := public.submit_exam('sql-select', test.exam_answers('sql-select', 8));
+  assert (r->>'passed')::boolean and (r->>'total')::int = 10 and (r->>'pass_score')::int = 8, 'legacy client: 8 of 10';
 
   -- New tables only readable by players.
   assert not has_table_privilege('authenticated', 'public.mock_tests', 'insert'), 'mock_tests read-only';
   assert not has_table_privilege('authenticated', 'public.daily_challenge_results', 'delete'), 'daily results read-only';
   raise notice '✓ hardening: projects, time zone, study cap, quiz boss, recovery, exam';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Content lifecycle: archived, never deleted; history is protected.
+-- ---------------------------------------------------------------------------
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-00000000000c', 'c@example.com', '{}');
+select test.act_as('00000000-0000-0000-0000-00000000000c');
+do $$
+declare r jsonb; v_fp text;
+begin
+  perform test.solve_mission('sql-select-m1');
+  -- Player history can no longer be erased by deleting content.
+  begin
+    delete from public.exercises where id = 'sql-select-m1-e1';
+    raise exception 'deleting a played exercise should fail';
+  exception when foreign_key_violation then null;
+  end;
+  begin
+    delete from public.missions where id = 'sql-select-m1';
+    raise exception 'deleting a completed mission should fail';
+  exception when foreign_key_violation then null;
+  end;
+
+  -- An archived exercise cannot be played and no longer gates its mission.
+  update public.exercises set archived_at = now() where id = 'sql-select-m2-e5';
+  begin
+    perform public.submit_exercise('sql-select-m2-e5', 'x', 'select 1');
+    raise exception 'archived exercise should be rejected';
+  exception when raise_exception then
+    if sqlerrm not like 'Este exercício foi aposentado%' then raise; end if;
+  end;
+  for r in select to_jsonb(x) from (select e.id, (select k.fingerprint from private.exercise_keys k where k.exercise_id = e.id limit 1) as fp
+                                    from public.exercises e where e.mission_id = 'sql-select-m2' and e.archived_at is null order by e.position) x loop
+    perform public.submit_exercise(r->>'id', r->>'fp', 'select 1');
+  end loop;
+  assert exists (select 1 from public.user_missions where user_id = auth.uid() and mission_id = 'sql-select-m2'), 'mission completes without the archived exercise';
+  assert not exists (select 1 from jsonb_array_elements(public.get_review_queue(100)->'cards') c where c->>'exercise_id' = 'sql-select-m2-e5'), 'archived card leaves the review queue';
+
+  -- Archiving a required mission can complete the stage's requirements: the
+  -- reconcile run by the seed moves the player forward, never back.
+  update public.missions set archived_at = now() where id = 'sql-select-m3';
+  assert private.reconcile_stage_progress() >= 1, 'reconcile moved someone';
+  assert (select status from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-select') = 'exam', 'exam opened by reconcile';
+  assert private.reconcile_stage_progress() = 0, 'reconcile is idempotent';
+
+  -- Archived exam questions are never drawn.
+  update public.exam_questions set archived_at = now() where stage_id = 'sql-select' and position > 5;
+  assert (select count(*) from jsonb_array_elements_text(public.start_exam('sql-select')->'question_ids') q(id)
+          join public.exam_questions x on x.id = q.id where x.archived_at is null) = 5, 'only active questions drawn';
+
+  -- Undo, like a seed run that brings the content back.
+  update public.exercises set archived_at = null where id = 'sql-select-m2-e5';
+  update public.missions set archived_at = null where id = 'sql-select-m3';
+  update public.exam_questions set archived_at = null where stage_id = 'sql-select';
+  raise notice '✓ content lifecycle: archive instead of delete, protected history, reconcile';
 end $$;
 
 -- Player B is untouched by everything above.

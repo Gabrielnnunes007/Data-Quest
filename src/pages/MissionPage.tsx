@@ -107,7 +107,7 @@ function FeedbackPanel({ feedback, exercise, missionId, onNextExercise }: {
   let action: ReactNode
   if (onNextExercise) {
     action = <button className="btn btn-primary" onClick={onNextExercise}>Próximo exercício <ArrowRight size={15} /></button>
-  } else if (next) {
+  } else if (next && (mission.is_optional || !next.is_optional)) {
     action = <Link to={`/missao/${next.id}`} className="btn btn-primary">Próxima missão <ArrowRight size={15} /></Link>
   } else {
     action = <Link to={`/fase/${mission.stage_id}`} className="btn btn-gold">Voltar à fase <ArrowRight size={15} /></Link>

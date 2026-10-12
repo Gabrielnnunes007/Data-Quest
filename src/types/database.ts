@@ -30,8 +30,11 @@ export interface Stage {
   art_key: string
   xp_reward: number
   coin_reward: number
+  /** Correct answers needed out of one Modo Prova draw. */
   exam_pass_score: number
   is_published: boolean
+  /** SQL, Python and Power BI stages only (migration 0008). */
+  tier?: 'inicial' | 'intermediario' | 'avancado' | null
 }
 
 export interface Mission {
@@ -43,6 +46,9 @@ export interface Mission {
   difficulty: Difficulty
   xp_reward: number
   coin_reward: number
+  /** Bonus mission: pays XP and coins but does not gate the Modo Prova (migration 0008). */
+  is_optional?: boolean
+  archived_at?: string | null
 }
 
 export type ExerciseKind = 'sql' | 'python' | 'choice' | 'answer' | 'deliverable'
@@ -57,6 +63,7 @@ export interface ContentContext {
 /** Fields every verifiable exercise has, whether a mission or a drill owns it. */
 export interface ExerciseCore {
   id: string
+  archived_at?: string | null
   position: number
   prompt: string
   kind: ExerciseKind
@@ -103,6 +110,7 @@ export interface ExamQuestion {
   prompt: string
   options: string[]
   skill_tag: string
+  archived_at?: string | null
 }
 
 export interface Boss {
@@ -122,6 +130,7 @@ export interface Boss {
   max_hp: number
   /** Set on a Nightmare rematch: the base boss that must be defeated first. */
   requires_boss_id: string | null
+  archived_at?: string | null
   xp_reward: number
   coin_reward: number
 }
@@ -141,6 +150,7 @@ export interface BossObjective {
   question: string | null
   options: string[] | null
   answer_format: 'number' | 'text' | null
+  archived_at?: string | null
 }
 
 export interface BossHint {

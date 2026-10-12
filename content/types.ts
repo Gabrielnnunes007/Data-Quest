@@ -154,8 +154,6 @@ export interface StageDef {
   published: boolean
   xpReward: number
   coinReward: number
-  /** Correct answers needed; defaults to 80% of the exam (rounded up). */
-  examPassScore?: number
   missions: MissionDef[]
   exam: ExamQuestionDef[]
   boss?: BossDef
