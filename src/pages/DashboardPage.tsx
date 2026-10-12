@@ -83,7 +83,7 @@ function HeroCard() {
       </div>
       <div className="relative mt-5 grid grid-cols-3 gap-2">
         <Stat icon={<Coins size={18} />} tone="text-gold" value={fmt(profile.coins)} label="Data Coins" />
-        <Stat icon={<Flame size={18} />} tone="text-ember" value={`${streak.current_streak}`} label="Streak (dias)" />
+        <Stat icon={<Flame size={18} />} tone="text-ember" value={`${streak.current_streak}`} label="Ofensiva (dias)" />
         <Stat icon={<Target size={18} />} tone="text-arcane-light" value={`${player.completedMissions.size}`} label="Missões" />
       </div>
     </section>
@@ -239,7 +239,9 @@ function DailyMinimumCard() {
   const minExercises = content.config.daily_minimum_exercises ?? 1
   const today = player.today
   const met = today?.minimum_met ?? false
-  const pct = met ? 100 : Math.max(((today?.minutes_done ?? 0) / minMinutes) * 100, ((today?.exercises_done ?? 0) / minExercises) * 100)
+  // Logged minutes plus minutes measured in the app (migration 0009).
+  const minutesToday = (today?.minutes_done ?? 0) + (today?.internal_minutes ?? 0)
+  const pct = met ? 100 : Math.max((minutesToday / minMinutes) * 100, ((today?.exercises_done ?? 0) / minExercises) * 100)
 
   return (
     <section className={cx('panel p-5', met && 'ring-1 ring-life/30')}>
@@ -251,7 +253,7 @@ function DailyMinimumCard() {
       </p>
       <div className="mt-4 flex items-center gap-3">
         <ProgressBar value={pct} tone="life" className="flex-1" />
-        {met ? <Check className="text-life" size={20} /> : <span className="text-xs tabular-nums text-mist">{today?.minutes_done ?? 0}/{minMinutes} min</span>}
+        {met ? <Check className="text-life" size={20} /> : <span className="text-xs tabular-nums text-mist">{minutesToday}/{minMinutes} min</span>}
       </div>
       {!met && (
         <button className="btn btn-life btn-sm mt-4" onClick={() => study.open({ minimum: true })}>
@@ -316,7 +318,7 @@ function StudyToolsCard() {
         <div>
           <p className="text-sm font-semibold">{d ? 'Desafio Diário' : 'Prática'}</p>
           <p className="text-xs text-mist">
-            {d ? (d.solved ? `Feito hoje · ${d.streak} ${d.streak === 1 ? 'dia seguido' : 'dias seguidos'}` : d.streak > 0 ? `Mantenha a sequência de ${d.streak}` : 'Um exercício por dia')
+            {d ? (d.solved ? `Feito hoje · sequência do desafio: ${d.streak}` : d.streak > 0 ? `Sequência do desafio: ${d.streak}` : 'Um exercício por dia')
               : 'Code review e casos reais'}
           </p>
         </div>

@@ -29,7 +29,10 @@ create table test.snapshot as
 select p.id as user_id, p.xp_total, p.coins,
        (select count(*) from public.user_missions um where um.user_id = p.id) as missions,
        (select count(*) from public.mission_attempts a where a.user_id = p.id) as attempts,
-       (select count(*) from public.xp_transactions x where x.user_id = p.id) as xp_rows
+       (select count(*) from public.xp_transactions x where x.user_id = p.id) as xp_rows,
+       (select current_streak from public.streaks s where s.user_id = p.id) as streak,
+       (select best_streak from public.streaks s where s.user_id = p.id) as best_streak,
+       (select count(*) from public.daily_goals g where g.user_id = p.id and g.minimum_met) as valid_days
 from public.profiles p;
 
 do $$

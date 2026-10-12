@@ -1,8 +1,8 @@
 import { supabase, unwrap } from '@/lib/supabase'
-import type { BossAttempt, BossHint } from '@/types/database'
+import type { BossAttempt, BossHint, StudyTimeRow } from '@/types/database'
 import type {
   BossAttemptResult, DailyChallenge, DailyChallengeResult, DrillProgress, DrillStepResult, EngineResult, ExamDraw, ExamResult, ExerciseResult,
-  MockFinishResult, MockTest, ReviewQueue, ReviewResult, WeaknessMap,
+  MockFinishResult, MockTest, ReviewQueue, ReviewResult, StreakSummary, WeaknessMap,
 } from '@/types/events'
 
 /**
@@ -10,8 +10,9 @@ import type {
  * streaks...) run in Postgres; the client only renders the returned events.
  */
 export const engine = {
+  /** `date` (YYYY-MM-DD, up to 7 days back) is sent only when it is not today, so older databases keep working. */
   async logStudySession(input: {
-    subjectId: string; topic: string; minutes: number; exercises: number; notes: string; minimum: boolean
+    subjectId: string; topic: string; minutes: number; exercises: number; notes: string; minimum: boolean; date?: string
   }): Promise<EngineResult> {
     return unwrap(await supabase.rpc('log_study_session', {
       p_subject: input.subjectId,
@@ -20,7 +21,31 @@ export const engine = {
       p_exercises: input.exercises,
       p_notes: input.notes,
       p_minimum: input.minimum,
+      ...(input.date ? { p_date: input.date } : {}),
     }))
+  },
+
+  /** Corrects (or, with `remove`, deletes) a session logged in the last 24 hours. XP stays as paid. */
+  async updateStudySession(id: string, input: {
+    subjectId: string; topic: string; minutes: number; exercises: number; notes: string; remove?: boolean
+  }): Promise<EngineResult> {
+    return unwrap(await supabase.rpc('update_study_session', {
+      p_id: id, p_subject: input.subjectId, p_topic: input.topic, p_minutes: input.minutes,
+      p_exercises: input.exercises, p_notes: input.notes, p_delete: input.remove ?? false,
+    }))
+  },
+
+  async getStreak(): Promise<StreakSummary> {
+    return unwrap(await supabase.rpc('get_streak'))
+  },
+
+  /** One minute of active study in the app; the same minute is only counted once. */
+  async recordStudyPulse(subjectId: string | null, activity: string): Promise<EngineResult & { counted: boolean }> {
+    return unwrap(await supabase.rpc('record_study_pulse', { p_subject: subjectId, p_activity: activity }))
+  },
+
+  async getStudyTime(from: string, to: string): Promise<StudyTimeRow[]> {
+    return unwrap(await supabase.rpc('get_study_time', { p_from: from, p_to: to }))
   },
 
   async submitExercise(exerciseId: string, fingerprint: string, query: string): Promise<ExerciseResult> {

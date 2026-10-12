@@ -114,7 +114,7 @@ function StreakCard({ state, xpToday, step, days }: {
         <Flame size={30} className={state.streak > 0 ? 'text-ember' : 'text-fog'} />
         <div>
           <p className="title-display text-3xl font-extrabold tabular-nums">{state.streak}</p>
-          <p className="text-xs text-mist">{state.streak === 1 ? 'dia seguido' : 'dias seguidos'} · {state.total_solved} no total</p>
+          <p className="text-xs text-mist">{state.streak === 1 ? 'dia seguido no desafio' : 'dias seguidos no desafio'} · {state.total_solved} no total</p>
         </div>
       </div>
       <div className="flex gap-1" role="list" aria-label={`Últimos ${STRIP_DAYS} dias`}>

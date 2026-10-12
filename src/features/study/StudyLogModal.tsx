@@ -1,28 +1,43 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { BookOpen, Zap } from 'lucide-react'
+import { BookOpen, Trash2, Zap } from 'lucide-react'
 import { Modal } from '@/components/ui/Modal'
 import { Spinner } from '@/components/ui/Misc'
 import { useGame } from '@/features/game/GameProvider'
+import { useAsync } from '@/hooks/useAsync'
+import { addDays, fmtDay } from '@/lib/dates'
 import { engine } from '@/services/engine'
-import { cx } from '@/utils/format'
+import { localDate } from '@/services/player'
+import type { StudySession } from '@/types/database'
+import { cx, fmtMinutes } from '@/utils/format'
 
 const QUICK_MINUTES = [15, 30, 45, 60, 90]
 
-/** Registers a study session (full or Daily Minimum). XP is computed server-side. */
+/**
+ * Registers a study session done outside the app (full or Daily Minimum), for
+ * today or up to `study_backdate_days` back, or corrects one logged in the last
+ * 24 hours (`editing`). XP is computed server-side and paid once, when logged.
+ */
 export function StudyLogModal({
-  onClose, initialMinimum, initialSubject,
-}: { onClose: () => void; initialMinimum: boolean; initialSubject?: string }) {
-  const { content, act } = useGame()
-  const [minimum, setMinimum] = useState(initialMinimum)
-  const [subjectId, setSubjectId] = useState(initialSubject ?? content.subjects[0]?.id ?? 'sql')
-  const [topic, setTopic] = useState('')
-  const [minutes, setMinutes] = useState(initialMinimum ? 15 : 30)
-  const [exercises, setExercises] = useState(0)
-  const [notes, setNotes] = useState('')
+  onClose, initialMinimum, initialSubject, editing,
+}: { onClose: () => void; initialMinimum: boolean; initialSubject?: string; editing?: StudySession }) {
+  const { content, player, act } = useGame()
+  const today = localDate(player.profile.timezone)
+  const [minimum, setMinimum] = useState(editing ? editing.mode === 'minimum' : initialMinimum)
+  const [subjectId, setSubjectId] = useState(editing?.subject_id ?? initialSubject ?? content.subjects[0]?.id ?? 'sql')
+  const [topic, setTopic] = useState(editing?.topic ?? '')
+  const [minutes, setMinutes] = useState(editing?.minutes ?? (initialMinimum ? 15 : 30))
+  const [exercises, setExercises] = useState(editing?.exercises ?? 0)
+  const [notes, setNotes] = useState(editing?.notes ?? '')
+  const [date, setDate] = useState(editing?.session_date ?? today)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const cfg = content.config
+  const backdateDays = cfg.study_backdate_days ?? 0
+  const dates = Array.from({ length: backdateDays + 1 }, (_, i) => addDays(today, -i))
+  // Shown so the same time is not counted twice: minutes the app already measured that day.
+  const { data: measured } = useAsync(
+    () => engine.getStudyTime(date, date).then((rows) => rows.reduce((s, r) => s + r.internal, 0)).catch(() => 0), [date])
   const topics = content.topics.filter((t) => t.subject_id === subjectId)
   const preview = useMemo(() => {
     if (minimum) return { xp: cfg.xp_daily_minimum ?? 5, coins: 0 }
@@ -37,7 +52,25 @@ export function StudyLogModal({
     setBusy(true)
     setError(null)
     try {
-      await act(() => engine.logStudySession({ subjectId, topic, minutes, exercises, notes, minimum }))
+      if (editing) {
+        await act(() => engine.updateStudySession(editing.id, { subjectId, topic, minutes, exercises, notes }))
+      } else {
+        await act(() => engine.logStudySession({ subjectId, topic, minutes, exercises, notes, minimum, date: date === today ? undefined : date }))
+      }
+      onClose()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function remove() {
+    if (!editing || !window.confirm('Apagar este registro? Os minutos saem do dia; o XP já recebido continua.')) return
+    setBusy(true)
+    setError(null)
+    try {
+      await act(() => engine.updateStudySession(editing.id, { subjectId, topic, minutes, exercises, notes, remove: true }))
       onClose()
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -47,9 +80,10 @@ export function StudyLogModal({
   }
 
   return (
-    <Modal open onClose={onClose} title="Registrar estudo">
+    <Modal open onClose={onClose} title={editing ? 'Corrigir registro' : 'Registrar estudo externo'}>
       <form onSubmit={submit} className="space-y-4">
-        <div className="grid grid-cols-2 gap-2 rounded-xl bg-void/60 p-1 ring-1 ring-white/5">
+        {editing && <p className="rounded-xl bg-void/50 p-3 text-xs text-mist ring-1 ring-white/10">Correções valem por 24 horas depois do registro. O XP e as moedas continuam como foram pagos; o dia e a ofensiva seguem os novos valores.</p>}
+        <div className={cx('grid grid-cols-2 gap-2 rounded-xl bg-void/60 p-1 ring-1 ring-white/5', editing && 'hidden')}>
           <button type="button" onClick={() => setMinimum(false)}
             className={cx('flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold transition', !minimum ? 'bg-arcane/25 text-ink ring-1 ring-arcane/50' : 'text-mist hover:text-ink')}>
             <BookOpen size={16} /> Sessão completa
@@ -62,6 +96,23 @@ export function StudyLogModal({
         {minimum && (
           <p className="rounded-xl bg-life/10 p-3 text-sm text-mist ring-1 ring-life/30">
             Para os dias difíceis: {cfg.daily_minimum_minutes ?? 15} minutos ou {cfg.daily_minimum_exercises ?? 1} exercício já mantêm sua sequência viva. Rende menos XP, mas preserva a consistência.
+          </p>
+        )}
+
+        {!editing && backdateDays > 0 && (
+          <div>
+            <label className="label" htmlFor="date">Quando você estudou?</label>
+            <select id="date" className="input" value={date} onChange={(e) => setDate(e.target.value)}>
+              {dates.map((d, i) => (
+                <option key={d} value={d}>{i === 0 ? 'Hoje' : i === 1 ? 'Ontem' : fmtDay(d, { weekday: 'long', day: '2-digit', month: '2-digit' })}</option>
+              ))}
+            </select>
+            {date !== today && <p className="mt-1 text-xs text-fog">O estudo conta para o dia escolhido (e para a ofensiva). O XP é pago hoje.</p>}
+          </div>
+        )}
+        {!!measured && (
+          <p className="rounded-xl bg-electric/10 p-3 text-xs text-mist ring-1 ring-electric/30">
+            O app já mediu <span className="font-semibold text-ink">{fmtMinutes(measured)}</span> de estudo {date === today ? 'hoje' : 'nesse dia'}. Registre aqui só o tempo estudado fora do Data Quest, para não contar duas vezes.
           </p>
         )}
 
@@ -106,12 +157,16 @@ export function StudyLogModal({
         {error && <p className="text-sm text-blood">{error}</p>}
 
         <div className="flex items-center justify-between gap-3 pt-1">
-          <p className="text-sm text-mist">
-            Recompensa: <span className="font-semibold text-arcane-light">+{preview.xp} XP</span>
-            {preview.coins > 0 && <span className="font-semibold text-gold"> · +{preview.coins} coins</span>}
-          </p>
+          {editing ? (
+            <button type="button" className="btn btn-ghost btn-sm text-blood" onClick={() => void remove()} disabled={busy}><Trash2 size={14} /> Apagar</button>
+          ) : (
+            <p className="text-sm text-mist">
+              Recompensa: <span className="font-semibold text-arcane-light">+{preview.xp} XP</span>
+              {preview.coins > 0 && <span className="font-semibold text-gold"> · +{preview.coins} coins</span>}
+            </p>
+          )}
           <button className="btn btn-primary" disabled={busy || (minutes === 0 && exercises === 0)}>
-            {busy && <Spinner />} Registrar
+            {busy && <Spinner />} {editing ? 'Salvar correção' : 'Registrar'}
           </button>
         </div>
       </form>

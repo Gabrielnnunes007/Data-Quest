@@ -17,5 +17,5 @@ for file in supabase/tests/00_supabase_stub.sql supabase/migrations/*.sql supaba
 done
 
 echo "→ supabase/tests/10_engine_test.sql"
-"${PSQL[@]}" -d "$DB" -f supabase/tests/10_engine_test.sql 2>&1 | sed -n 's/.*NOTICE:  //p'
+"${PSQL[@]}" -d "$DB" -f supabase/tests/10_engine_test.sql 2>&1 | sed -n -e 's/.*NOTICE:  //p' -e '/ERROR/p' -e '/CONTEXT/p'
 echo "All database tests passed."

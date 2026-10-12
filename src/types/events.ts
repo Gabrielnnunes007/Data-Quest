@@ -35,6 +35,19 @@ export interface ExerciseResult extends EngineResult {
   explanation?: string | null
 }
 
+/** The streak recomputed by the server (get_streak). */
+export interface StreakSummary {
+  current: number
+  best: number
+  at_risk: boolean
+  missing_days: number
+  last_active_date: string | null
+  today: string
+  grace_available: boolean
+  shields: number
+  today_valid: boolean
+}
+
 /** The questions of one Modo Prova attempt, in the order they are shown. */
 export interface ExamDraw {
   question_ids: string[]

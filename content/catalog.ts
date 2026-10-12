@@ -48,6 +48,9 @@ export const gameConfig: Record<string, { value: number; description: string }> 
   exam_questions_per_attempt: { value: 5, description: 'Questões sorteadas em cada tentativa do Modo Prova' },
   exam_pass_percent: { value: 80, description: 'Percentual de acertos para passar no Modo Prova' },
   timezone_change_days: { value: 7, description: 'Dias entre duas trocas de fuso horário' },
+  daily_minimum_attempt_minutes: { value: 5, description: 'Minutos medidos que, com uma tentativa errada, também cumprem o mínimo diário' },
+  study_backdate_days: { value: 7, description: 'Dias para trás em que um estudo externo pode ser registrado' },
+  study_edit_hours: { value: 24, description: 'Horas em que um estudo registrado pode ser editado' },
 }
 
 export const subjects = [

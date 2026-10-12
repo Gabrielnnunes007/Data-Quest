@@ -9,6 +9,9 @@ begin
     assert (select count(*) from public.user_missions where user_id = s.user_id) = s.missions, 'missions kept';
     assert (select count(*) from public.mission_attempts where user_id = s.user_id) = s.attempts, 'attempts kept';
     assert (select count(*) from public.xp_transactions where user_id = s.user_id) = s.xp_rows, 'no XP paid by the upgrade';
+    assert (select current_streak from public.streaks where user_id = s.user_id) is not distinct from s.streak, 'streak kept';
+    assert (select best_streak from public.streaks where user_id = s.user_id) >= coalesce(s.best_streak, 0), 'best streak never goes down';
+    assert (select count(*) from public.daily_goals where user_id = s.user_id and minimum_met) = s.valid_days, 'studied days kept';
   end loop;
 
   -- The bonus missions no longer block: the exam opened for player 1.

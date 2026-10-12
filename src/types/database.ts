@@ -218,13 +218,36 @@ export interface Streak {
   last_active_date: string | null
   last_grace_date: string | null
   shields_used: number
+  /** From get_streak (migration 0009): the chain broke but a grace day or shield can still save it today. */
+  at_risk?: boolean
+  grace_available?: boolean
+  shields?: number
+  today_valid?: boolean
 }
 
 export interface DailyGoal {
   goal_date: string
+  /** Minutes logged by hand (external study). */
   minutes_done: number
   exercises_done: number
   minimum_met: boolean
+  /** Migration 0009: wrong attempts, Modo Prova hand-ins and minutes measured in the app. */
+  attempts_done?: number
+  exams_done?: number
+  internal_minutes?: number
+}
+
+export interface StreakProtection {
+  protected_date: string
+  kind: 'grace' | 'shield'
+}
+
+/** Minutes per day and area: measured in the app (internal) and logged by hand (external). */
+export interface StudyTimeRow {
+  day: string
+  subject_id: string | null
+  internal: number
+  external: number
 }
 
 export interface StageProgress {
@@ -326,4 +349,5 @@ export interface StudySession {
   session_date: string
   xp_awarded: number
   created_at: string
+  deleted_at?: string | null
 }

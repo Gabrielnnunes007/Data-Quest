@@ -22,6 +22,8 @@ alter table public.missions        add column if not exists archived_at timestam
 alter table public.bosses          add column if not exists archived_at timestamptz;
 
 alter table public.missions add column if not exists is_optional boolean not null default false;
+-- The questions each attempt was graded on (null for the old 10-question attempts).
+alter table public.exam_attempts add column if not exists question_ids text[];
 alter table public.campaign_stages add column if not exists tier text;
 do $$
 begin
@@ -354,8 +356,10 @@ begin
   v_needed := private.exam_needed(v_total);
   v_passed := v_score >= v_needed;
 
-  insert into public.exam_attempts (user_id, stage_id, score, total, passed, review_skills)
-  values (v_uid, p_stage, v_score, v_total, v_passed, coalesce(v_review, '{}'));
+  insert into public.exam_attempts (user_id, stage_id, score, total, passed, review_skills, question_ids)
+  values (v_uid, p_stage, v_score, v_total, v_passed, coalesce(v_review, '{}'),
+          (select array_agg(q.id order by q.position) from public.exam_questions q
+           where q.stage_id = p_stage and q.archived_at is null and (v_draw is null or q.id = any (v_draw))));
 
   if v_passed and v_status = 'exam' then
     v_gain := private.grant(v_uid, private.cfg('xp_exam_pass'), private.cfg('coins_exam_pass'),

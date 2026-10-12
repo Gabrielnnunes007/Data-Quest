@@ -41,6 +41,13 @@
 
 ## 3. Entregas em detalhe
 
+### 12/10 · Etapa 2: ofensiva, calendário e tempo de estudo
+**Pedido:** seções 17 e 18 da Especificação Mestra; decisões D6 (prova e tentativas erradas com 5+ min contam) e D7 (registro até 7 dias atrás, edição por 24 h).
+- **Causa da ofensiva "presa":** só acertos e registros de hoje contavam, o número guardado nunca era recalculado e havia duas sequências na tela. Agora a ofensiva é recalculada dos dias válidos, as proteções ficam registradas por dia e o registro atrasado entra no dia certo.
+- **Tempo:** pulsos por minuto (sem duplicar em duas abas), gráfico app + externo por dia/semana/mês e por área, totais conferidos contra os registros no teste.
+- **Calendário** `/ofensiva` com dias válidos, protegidos (graça ou escudo), começados sem o mínimo e vazios, com ícone além da cor.
+- **Testes:** ofensiva com lacunas, graça, escudo, devolução do escudo, risco, reinício; virada do dia em São Paulo × UTC; minuto duplicado; prova e tentativa errada validando o dia; limites do registro retroativo; edição e exclusão; totais do gráfico. Teste de atualização confere ofensiva e dias estudados intactos.
+
 ### 12/10 · `758bc96` · Etapa 1: proteção do progresso e regras da prova
 **Pedido:** Especificação Mestra (DataQuest_Especificacao_Mestra.docx), auditoria e proposta aprovadas ("tudo aprovado!! pode seguir!!"). Decisões D1 (prova 5 de 10, passa com 4), D2 (sem espera), D3 (missões 4 e 5 das fases iniciais viram bônus) e a regra de nunca apagar progresso.
 - **Nada de conteúdo é apagado:** o seed arquiva (`archived_at`) o que saiu de `/content`, e o motor, os simulados, o Grimório, o Desafio Diário e o app ignoram o que está arquivado. Antes, remover um exercício apagava as tentativas dos jogadores em cascata.

@@ -125,7 +125,7 @@ function DailyBanner() {
           <p className="eyebrow text-gold">Desafio Diário</p>
           <p className="font-semibold">{d.solved ? 'Resolvido hoje. Volte amanhã para manter a sequência.' : 'Um exercício por dia, o mesmo para todo mundo.'}</p>
           <p className="text-xs text-mist">
-            Sequência: {d.streak} {d.streak === 1 ? 'dia' : 'dias'} · {d.solvers_today} {d.solvers_today === 1 ? 'aventureiro resolveu' : 'aventureiros resolveram'} hoje
+            Sequência do desafio: {d.streak} {d.streak === 1 ? 'dia' : 'dias'} · {d.solvers_today} {d.solvers_today === 1 ? 'aventureiro resolveu' : 'aventureiros resolveram'} hoje
           </p>
         </div>
       </div>

@@ -202,27 +202,65 @@ begin
   raise notice '✓ study session + daily minimum';
 end $$;
 
--- Streak: one missed day is forgiven (grace), the next uses a shield, then restart keeps best.
+-- Streak: recomputed from daily_goals; a grace day and a shield bridge a gap,
+-- a late log gives the shield back, a long gap restarts and the best is kept.
+create or replace function test.studied(p_user uuid, p_days int[]) returns void language sql as $$
+  insert into public.daily_goals (user_id, goal_date, minutes_done, minimum_met)
+  select p_user, private.today(p_user) - d, 30, true from unnest(p_days) d
+  on conflict (user_id, goal_date) do update set minutes_done = 30, minimum_met = true;
+$$;
+create or replace function test.reset_days(p_user uuid) returns void language sql as $$
+  delete from public.daily_goals where user_id = p_user;
+  delete from public.streak_protections where user_id = p_user;
+  update public.streaks set current_streak = 0, last_grace_date = null where user_id = p_user;
+$$;
+
 do $$
-declare v_uid uuid := auth.uid(); r jsonb; today date := private.today(auth.uid());
+declare v_uid uuid := auth.uid(); r jsonb; today date := private.today(auth.uid()); v_best int;
 begin
-  update public.streaks set current_streak = 6, best_streak = 6, last_active_date = today - 2, last_grace_date = null where user_id = v_uid;
-  delete from public.daily_goals where user_id = v_uid;
-  r := private.register_activity(v_uid, 20, 0);
-  assert (select current_streak from public.streaks where user_id = v_uid) = 7, 'grace preserved streak';
-  assert exists (select 1 from jsonb_array_elements(r) e where e->>'status' = 'preserved' and (e->>'grace_used')::boolean), 'grace event';
+  -- 7 days in a row = 7.
+  perform test.reset_days(v_uid);
+  perform test.studied(v_uid, array[6, 5, 4, 3, 2, 1, 0]);
+  assert (public.get_streak()->>'current')::int = 7, 'seven straight days';
 
-  update public.streaks set last_active_date = today - 2 where user_id = v_uid;
-  delete from public.daily_goals where user_id = v_uid;
-  perform private.register_activity(v_uid, 20, 0);
-  assert (select current_streak from public.streaks where user_id = v_uid) = 8, 'shield preserved streak';
+  -- Studied 8..3 days ago, missed 2 and 1 days ago: today's study uses the
+  -- grace day and the starter shield.
+  perform test.reset_days(v_uid);
+  perform test.studied(v_uid, array[8, 7, 6, 5, 4, 3]);
+  r := private.record_day(v_uid, today, 20, 0);
+  assert (select current_streak from public.streaks where user_id = v_uid) = 7, format('gap bridged: %s', r);
+  assert exists (select 1 from jsonb_array_elements(r) e where e->>'status' = 'preserved' and (e->>'grace_used')::boolean
+                 and (e->>'shields_used')::int = 1), 'grace + shield event';
+  assert (select array_agg(kind order by protected_date) from public.streak_protections where user_id = v_uid) = '{grace,shield}', 'protections recorded';
   assert (select quantity from public.user_inventory where user_id = v_uid and item_id = 'streak-shield') = 0, 'shield consumed';
+  assert not exists (select 1 from public.daily_goals where user_id = v_uid and goal_date in (today - 1, today - 2) and minimum_met),
+    'a protected day is never a studied day';
 
-  update public.streaks set last_active_date = today - 5 where user_id = v_uid;
-  delete from public.daily_goals where user_id = v_uid;
-  perform private.register_activity(v_uid, 20, 0);
+  -- Logged late: yesterday was studied after all. The shield comes back.
+  r := public.log_study_session('sql', 'atrasado', 20, 0, null, false, today - 1);
+  assert (select quantity from public.user_inventory where user_id = v_uid and item_id = 'streak-shield') = 1, 'shield refunded';
+  assert (select current_streak from public.streaks where user_id = v_uid) = 8, 'late log extends the streak';
+  v_best := (select best_streak from public.streaks where user_id = v_uid);
+  assert v_best >= 8, 'best streak';
+
+  -- Not studied yet today, yesterday studied: still alive.
+  perform test.reset_days(v_uid);
+  perform test.studied(v_uid, array[3, 2, 1]);
+  r := public.get_streak();
+  assert (r->>'current')::int = 3 and not (r->>'at_risk')::boolean, 'alive until today ends';
+  -- Missed yesterday: at risk while a grace day or shield can still save it.
+  perform test.reset_days(v_uid);
+  perform test.studied(v_uid, array[4, 3, 2]);
+  r := public.get_streak();
+  assert (r->>'current')::int = 3 and (r->>'at_risk')::boolean, format('at risk: %s', r);
+  -- Long gap: lost, then a restart at 1; the best streak never goes down.
+  perform test.reset_days(v_uid);
+  perform test.studied(v_uid, array[10, 9, 8]);
+  assert (public.get_streak()->>'current')::int = 0, 'lost after a long gap';
+  r := private.record_day(v_uid, today, 20, 0);
+  assert exists (select 1 from jsonb_array_elements(r) e where e->>'status' = 'restarted'), 'restart event';
   assert (select current_streak from public.streaks where user_id = v_uid) = 1, 'restart after long gap';
-  assert (select best_streak from public.streaks where user_id = v_uid) = 8, 'best streak kept';
+  assert (select best_streak from public.streaks where user_id = v_uid) = v_best, 'best streak kept';
   raise notice '✓ non-punitive streak';
 end $$;
 
@@ -311,6 +349,7 @@ begin
   r := public.submit_exam('sql-select', test.draw_answers('sql-select', 4));
   assert (r->>'passed')::boolean, '4/5 passes';
   assert jsonb_array_length(r->'results') = 5, 'results of the drawn questions only';
+  assert (select cardinality(question_ids) from public.exam_attempts where user_id = auth.uid() and stage_id = 'sql-select' order by created_at desc limit 1) = 5, 'attempt records its 5 questions';
   assert test.has_event(r->'events', 'boss_unlocked'), 'exam opens the stage boss';
   assert not exists (select 1 from public.user_stage_progress where user_id = auth.uid() and stage_id = 'sql-filters'), 'next stage waits for the boss';
   r := test.defeat_boss('the-archivist');
@@ -746,11 +785,17 @@ begin
   exception when raise_exception then
     if sqlerrm not like 'Limite de 600 minutos%' then raise; end if;
   end;
+  -- The time zone just changed, so "today" may be a new day: make sure one
+  -- Daily Minimum exists today before checking the second one fails.
+  begin
+    perform public.log_study_session('sql', null, 5, 0, null, true);
+  exception when raise_exception then null;
+  end;
   begin
     perform public.log_study_session('sql', null, 5, 0, null, true);
     raise exception 'second Daily Minimum should fail';
   exception when raise_exception then
-    if sqlerrm not like 'O Daily Minimum já foi registrado hoje%' then raise; end if;
+    if sqlerrm not like 'O Daily Minimum já foi registrado%' then raise; end if;
   end;
 
   -- Streak never moves to a day before the last active one.
@@ -888,6 +933,98 @@ begin
   update public.missions set archived_at = null where id = 'sql-select-m3';
   update public.exam_questions set archived_at = null where stage_id = 'sql-select';
   raise notice '✓ content lifecycle: archive instead of delete, protected history, reconcile';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Valid day, measured time, late logs and edits (Etapa 2)
+-- ---------------------------------------------------------------------------
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-00000000000d', 'd@example.com', '{}');
+select test.act_as('00000000-0000-0000-0000-00000000000d');
+do $$
+declare
+  v_uid uuid := auth.uid(); r jsonb; v_today date; v_id uuid; v_fp text;
+begin
+  update public.profiles set timezone = 'America/Sao_Paulo', timezone_changed_at = null where id = v_uid;
+  v_today := private.today(v_uid);
+
+  -- The study day follows the player's time zone: 23:59 and 00:00 in São Paulo
+  -- are two days, and 01:30 UTC is still the day before there.
+  assert private.local_day(v_uid, '2026-03-10 23:59:00-03') = '2026-03-10' and private.local_day(v_uid, '2026-03-11 00:00:00-03') = '2026-03-11', 'midnight in São Paulo';
+  assert private.local_day(v_uid, '2026-03-11 01:30:00+00') = '2026-03-10', 'UTC 01:30 is the previous day in São Paulo';
+
+  -- A wrong attempt alone does not make the day...
+  perform public.submit_exercise('sql-select-m1-e1', 'wrong', 'select 1');
+  assert not coalesce((select minimum_met from public.daily_goals where user_id = v_uid and goal_date = v_today), false), 'one wrong attempt is not a day';
+  assert (select attempts_done from public.daily_goals where user_id = v_uid and goal_date = v_today) = 1, 'wrong attempt counted';
+  -- ...but with 5 measured minutes it does. The same minute twice counts once.
+  r := public.record_study_pulse('sql', 'mission');
+  assert (r->>'counted')::boolean, 'first pulse counted';
+  r := public.record_study_pulse('sql', 'mission');
+  assert not (r->>'counted')::boolean, 'same minute, second tab: not counted';
+  insert into public.study_minutes (user_id, minute, day, subject_id, activity)
+  select v_uid, date_trunc('minute', now()) - make_interval(mins => i), v_today, 'sql', 'mission' from generate_series(1, 3) i;
+  perform private.record_day(v_uid, v_today, p_internal => 3);
+  assert not (select minimum_met from public.daily_goals where user_id = v_uid and goal_date = v_today), '4 minutes are not enough';
+  insert into public.study_minutes (user_id, minute, day, subject_id, activity)
+  values (v_uid, date_trunc('minute', now()) - interval '10 minutes', v_today, 'sql', 'mission');
+  perform private.record_day(v_uid, v_today, p_internal => 1);
+  assert (select minimum_met from public.daily_goals where user_id = v_uid and goal_date = v_today), 'wrong attempt + 5 measured minutes = valid day';
+  assert (select current_streak from public.streaks where user_id = v_uid) = 1, 'streak 1';
+
+  -- A handed-in Modo Prova makes a day too (yesterday, through the trigger path).
+  perform private.record_day(v_uid, v_today - 1, p_exams => 1);
+  assert (select minimum_met from public.daily_goals where user_id = v_uid and goal_date = v_today - 1), 'exam day is valid';
+  assert (select current_streak from public.streaks where user_id = v_uid) = 2, 'streak 2';
+
+  -- External study: up to 7 days back, never in the future.
+  begin
+    perform public.log_study_session('python', null, 30, 0, null, false, v_today - 8);
+    raise exception 'logging 8 days back should fail';
+  exception when raise_exception then if sqlerrm not like 'Data inválida%' then raise; end if;
+  end;
+  begin
+    perform public.log_study_session('python', null, 30, 0, null, false, v_today + 1);
+    raise exception 'logging tomorrow should fail';
+  exception when raise_exception then if sqlerrm not like 'Data inválida%' then raise; end if;
+  end;
+  r := public.log_study_session('python', 'pandas', 30, 0, null, false, v_today - 2);
+  assert (select current_streak from public.streaks where user_id = v_uid) = 3, 'late log for 2 days ago: streak 3';
+  assert (select coins_awarded from public.study_sessions where user_id = v_uid and session_date = v_today - 2) = 3, 'late log pays like a normal one';
+
+  -- Chart totals reconcile with the records: measured minutes + logged minutes.
+  r := public.get_study_time(v_today - 7, v_today);
+  assert (select sum((x->>'internal')::int) from jsonb_array_elements(r) x) = (select count(*) from public.study_minutes where user_id = v_uid), 'internal total';
+  assert (select sum((x->>'external')::int) from jsonb_array_elements(r) x)
+       = (select sum(minutes) from public.study_sessions where user_id = v_uid and deleted_at is null), 'external total';
+
+  -- Editing: within 24 hours; taking a day below the minimum un-validates it.
+  select id into v_id from public.study_sessions where user_id = v_uid and session_date = v_today - 2;
+  r := public.update_study_session(v_id, 'python', 'pandas', 10, 0, 'corrigido');
+  assert not (select minimum_met from public.daily_goals where user_id = v_uid and goal_date = v_today - 2), 'edited below the minimum';
+  assert (select current_streak from public.streaks where user_id = v_uid) = 2, 'streak follows the correction';
+  assert (select xp_awarded from public.study_sessions where id = v_id) > 0, 'XP stays as paid';
+  r := public.update_study_session(v_id, 'python', 'pandas', 20, 0, null);
+  assert (select current_streak from public.streaks where user_id = v_uid) = 3, 'fixed back';
+  assert (select count(*) from public.coin_transactions where user_id = v_uid and source_type = 'daily_minimum' and source_id = (v_today - 2)::text) = 1,
+    'daily minimum coins paid once per day';
+  r := public.update_study_session(v_id, null, null, null, null, null, true);
+  assert (select deleted_at is not null from public.study_sessions where id = v_id), 'soft delete';
+  -- The cap still counts the deleted session: deleting does not free XP.
+  assert (select sum(rewarded_minutes) from public.study_sessions where user_id = v_uid) = 30, 'rewarded minutes kept';
+  perform public.log_study_session('sql', null, 15, 0, null, false);
+  update public.study_sessions set created_at = now() - interval '25 hours' where user_id = v_uid;
+  select id into v_id from public.study_sessions where user_id = v_uid and deleted_at is null;
+  begin
+    perform public.update_study_session(v_id, 'python', null, 40, 0, null);
+    raise exception 'edit after 24h should fail';
+  exception when raise_exception then if sqlerrm not like 'Registros só podem ser editados%' then raise; end if;
+  end;
+
+  -- Players only read their own new rows.
+  assert has_table_privilege('authenticated', 'public.study_minutes', 'select')
+     and not has_table_privilege('authenticated', 'public.study_minutes', 'insert')
+     and not has_table_privilege('authenticated', 'public.streak_protections', 'insert'), 'new tables read-only';
+  raise notice '✓ valid day, measured minutes, late logs, edits and time zones';
 end $$;
 
 -- Player B is untouched by everything above.

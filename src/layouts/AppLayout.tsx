@@ -8,6 +8,7 @@ import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { CoinCounter, StreakCounter } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { useGame } from '@/features/game/GameProvider'
+import { StudyPulse } from '@/features/study/StudyPulse'
 import { useStudyLog } from '@/features/study/StudyLogProvider'
 import { hasLegendTitle, LEGEND_TITLE, levelProgress, titleForLevel } from '@/lib/game'
 import { cx, fmt } from '@/utils/format'
@@ -47,6 +48,7 @@ export function AppLayout() {
 
   return (
     <div className="min-h-dvh lg:pl-64">
+      <StudyPulse />
       <Sidebar />
       <TopBar />
       <main className={cx('mx-auto w-full max-w-6xl px-4 pb-36 pt-4 sm:px-6 lg:pb-12', immersive && 'max-w-7xl')}>
@@ -87,7 +89,7 @@ function Sidebar() {
         <Plus size={16} /> Registrar estudo
       </button>
       <p className="mt-4 px-2 text-center text-[11px] text-fog">
-        Sequência atual: <span className="text-ember">{player.streak.current_streak} {player.streak.current_streak === 1 ? 'dia' : 'dias'}</span>
+        <NavLink to="/ofensiva" className="hover:text-ink">Ofensiva: <span className="text-ember">{player.streak.current_streak} {player.streak.current_streak === 1 ? 'dia' : 'dias'}</span></NavLink>
       </p>
     </aside>
   )
@@ -118,7 +120,10 @@ function TopBar() {
           </div>
         </NavLink>
         <div className="flex items-center gap-3 sm:gap-4">
-          <StreakCounter value={player.streak.current_streak} />
+          <NavLink to="/ofensiva" aria-label="Ofensiva e calendário" title={player.streak.at_risk ? 'Ofensiva em risco: estude hoje' : 'Ofensiva e calendário'}
+            className={cx(player.streak.at_risk && 'animate-pulse')}>
+            <StreakCounter value={player.streak.current_streak} />
+          </NavLink>
           <CoinCounter value={profile.coins} />
           <button className="btn btn-primary btn-sm hidden sm:inline-flex lg:hidden" onClick={() => study.open()}>
             <Plus size={14} /> Estudo

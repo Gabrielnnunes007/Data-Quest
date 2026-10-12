@@ -94,6 +94,7 @@ As RPCs devolvem uma lista de eventos (`xp`, `coins`, `level_up`, `achievement`,
 | 5 | `20261009000500_study_tools.sql` | Grimório, Simulado e Mapa de Fraquezas |
 | 6 | `20261009000600_practice.sql` | Drills (Code Review e Stakeholder) e Desafio Diário |
 | 7 | `20261009000700_hardening.sql` | Fecha brechas de farm de XP e corridas: trava por jogador, limites diários, fuso validado, boss de quiz, Recovery Quest, prova reprovada sem gabarito |
+| 9 | `20261012000900_streak_time.sql` | Dia válido único (`private.day_is_valid`), ofensiva recalculada (`get_streak`, `streak_protections`), tempo medido por minuto (`study_minutes`, `record_study_pulse`), gráfico (`get_study_time`), estudo externo retroativo (7 dias) e editável (24 h) |
 | 8 | `20261009000800_content_lifecycle.sql` | Conteúdo arquivado em vez de apagado (`archived_at`), histórico protegido (FKs `on delete restrict`), `campaign_stages.tier`, missões bônus (`missions.is_optional`), Modo Prova sorteado (`exam_draws`, `start_exam`) |
 
 Todas podem ser executadas de novo sem quebrar nada (`if not exists`, `create or replace`).
@@ -147,7 +148,16 @@ Os valores numéricos vivem em `content/catalog.ts` (`gameConfig`) e vão para a
 - **Recovery Quest:** depois de 2 tentativas seguidas sem dano, o jogador refaz 2 exercícios da fase indicada e ganha +30 XP e 1 Hint Token.
 - **Pesadelo** (7 bosses finais): abre depois do boss normal, tem 150 HP (6 × 25), não tem dicas e dá +800 XP e +300 moedas. Não muda a conclusão da fase. Vencer os 7 dá a conquista `nightmare-legend` e o título **Lenda dos Dados**.
 
-### 5.3 Streak e mínimo diário
+### 5.3 Ofensiva, mínimo diário e tempo de estudo (migration 0009)
+- **Dia de estudo:** a data no fuso do perfil (`private.local_day`). Todos os limites diários, o mínimo e a ofensiva usam essa regra.
+- **Dia válido** (`private.day_is_valid` sobre `daily_goals`): 15 min (registrados + medidos no app) **ou** 1 exercício resolvido **ou** 1 Modo Prova entregue **ou** tentativa errada com 5+ min medidos. Tentativas erradas, ataques sem dano e provas entram por trigger.
+- **Ofensiva recalculada:** dias válidos consecutivos terminando hoje (ou ontem, enquanto hoje está aberto). Dias sem estudo podem ser cobertos por `streak_protections` (`grace`: 1 a cada 7 dias; `shield`: escudo do inventário), gravados no momento em que a falta é coberta. Se o jogador registra estudo num dia protegido, o escudo volta. Quando a corrente quebrou mas as proteções livres ainda cobrem a falta, `get_streak` devolve `at_risk`. O recorde nunca diminui. `streaks` virou cache.
+- **Tempo no app:** o cliente (`StudyPulse`) manda 1 pulso por minuto numa tela de estudo visível e com interação nos últimos 2 min. `study_minutes` tem PK (usuário, minuto): duas abas ou recarregar não duplicam. Cada minuto vai para o dia local em que aconteceu (sessão que atravessa a meia-noite se divide).
+- **Estudo externo:** até `study_backdate_days` (7) para trás, XP pago no dia do registro, limite diário de XP contado pelos minutos registrados hoje (`rewarded_minutes`, não diminui ao editar). Correção ou exclusão (soft delete) por `study_edit_hours` (24); o dia e a ofensiva seguem os valores corrigidos, as moedas do mínimo são pagas uma vez por dia.
+- **Telas:** `/ofensiva` (calendário mensal, legenda com ícones, proteções, detalhe do dia) e painel de tempo em `/progresso` (dia/semana/mês, por área, barras empilhadas app + externo, toque lista os registros).
+- A sequência do Desafio Diário passou a se chamar "sequência do desafio".
+
+### 5.3.1 Regras anteriores (referência)
 - **Mínimo diário:** 15 minutos de estudo **ou** 1 exercício resolvido.
 - **Streak não punitiva:** um dia de graça a cada 7 dias ou um **Streak Shield** salva a sequência. A melhor sequência fica registrada.
 
