@@ -10,7 +10,7 @@
 
 | Item | Valor |
 |---|---|
-| Último commit | `d7ae2f5` fix: revisão geral (brechas de farm, corridas, seed e frontend) |
+| Último commit | `f47ef50` feat: 2 missões novas por fase (caso aplicado e armadilhas) |
 | Última migration | `20261009000700_hardening.sql` |
 | Seed | `supabase/seed-parts/parte-01-de-11.sql` a `parte-11-de-11.sql` |
 | Conferência no banco | `1278 \| 56 \| 42` (exercícios, bosses, conquistas) |
@@ -34,13 +34,13 @@
 | 09/10 | `aabc0d9` | feat | Grimório de Revisão, Simulado e Mapa de Fraquezas | migration 0005 + seed |
 | 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
 | 09/10 | `d7ae2f5` | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
-| 12/10 | `NOVO` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
+| 12/10 | `f47ef50` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
 
 ---
 
 ## 3. Entregas em detalhe
 
-### 12/10 · `NOVO` · Mais missões por fase
+### 12/10 · `f47ef50` · Mais missões por fase
 **Pedido:** "acho que seria interessante ter mais missões em cada fase".
 - Cada uma das 49 fases ganhou **2 missões novas** de 5 exercícios: 98 missões e 490 exercícios.
   - **Caso aplicado:** um pedido real de um time de dados resolvido com a habilidade da fase, junto com as das fases anteriores.
