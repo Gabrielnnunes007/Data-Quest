@@ -22,9 +22,9 @@ Explicações técnicas de cada parte estão no [README](README.md).
   5. `supabase/migrations/20261009000500_study_tools.sql` (Grimório, Simulado e Mapa de Fraquezas)
   6. `supabase/migrations/20261009000600_practice.sql` (Code Review, Caso do Stakeholder e Desafio Diário)
   7. `supabase/migrations/20261009000700_hardening.sql` (correções de segurança da revisão geral)
-  7. O conteúdo do jogo (fases, missões, bosses, conquistas e itens). Ele é grande demais para o SQL Editor de uma vez só, então está dividido em `supabase/seed-parts/`: rode `parte-01-de-08.sql`, depois `parte-02-de-08.sql`, e assim por diante até a última, **em ordem**.
+  7. O conteúdo do jogo (fases, missões, bosses, conquistas e itens). Ele é grande demais para o SQL Editor de uma vez só, então está dividido em `supabase/seed-parts/`: rode `parte-01-de-11.sql`, depois `parte-02-de-11.sql`, e assim por diante até a última, **em ordem**.
 - Em cada um, o resultado esperado é "Success. No rows returned".
-- Para conferir, rode esta consulta. Tem que aparecer `788 | 56 | 42`:
+- Para conferir, rode esta consulta. Tem que aparecer `1278 | 56 | 42`:
   ```sql
   select (select count(*) from exercises) as exercicios,
          (select count(*) from bosses) as bosses,
@@ -140,7 +140,9 @@ Não precisa apagar nada nem refazer o projeto:
 
 **Atualização da Prática (Code Review, Caso do Stakeholder e Desafio Diário):** rode `supabase/migrations/20261009000600_practice.sql` no **SQL Editor** e depois as partes de `supabase/seed-parts/` (agora são 8), em ordem. A migration tem que vir antes, senão o seed reclama da tabela `drills`. A consulta de conferência passa a mostrar `788 | 56 | 42` (os 48 exercícios a mais são as etapas dos treinos). Enquanto a migration não roda, o site continua funcionando: só a tela de Prática fica vazia.
 
-**Atualização de segurança (revisão geral):** rode `supabase/migrations/20261009000700_hardening.sql` no **SQL Editor** e depois as 8 partes de `supabase/seed-parts/`, **todas e em ordem** (01 a 08). A conferência continua `788 | 56 | 42`. A migration pode ser rodada mais de uma vez sem problema.
+**Atualização de segurança (revisão geral):** rode `supabase/migrations/20261009000700_hardening.sql` no **SQL Editor** e depois as partes de `supabase/seed-parts/`, **todas e em ordem**. A migration pode ser rodada mais de uma vez sem problema.
+
+**Mais missões (2 novas por fase):** não tem migration. Rode as 11 partes de `supabase/seed-parts/`, **todas e em ordem** (01 a 11). A conferência passa a dar `1278 | 56 | 42`. Fases que você já concluiu continuam concluídas, e as missões novas ficam abertas para jogar; nas fases em andamento, elas entram antes do Modo Prova.
 
 ---
 

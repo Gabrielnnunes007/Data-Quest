@@ -250,6 +250,9 @@ begin
 
   perform test.solve_mission('sql-select-m2');
   r := test.solve_mission('sql-select-m3');
+  assert not test.has_event(r, 'exam_unlocked'), 'the applied case and pitfalls missions come before the exam';
+  perform test.solve_mission('sql-select-m4');
+  r := test.solve_mission('sql-select-m5');
   assert test.has_event(r, 'exam_unlocked'), 'exam unlocked after all missions';
   raise notice '✓ sequential verified missions';
 end $$;
@@ -284,13 +287,13 @@ end $$;
 -- 6. Boss: lock, damage, recovery quest, hints, defeat
 -- ---------------------------------------------------------------------------
 do $$
-declare r jsonb; fps text[]; v_coins int; v_tokens int;
+declare r jsonb; fps text[]; v_coins int; v_tokens int; m record;
 begin
   perform test.clear_stage('sql-filters');
   perform test.clear_stage('sql-order-by');
-  perform test.solve_mission('sql-group-by-m1');
-  perform test.solve_mission('sql-group-by-m2');
-  perform test.solve_mission('sql-group-by-m3');
+  for m in select id from public.missions where stage_id = 'sql-group-by' order by position loop
+    perform test.solve_mission(m.id);
+  end loop;
 
   begin
     perform public.submit_boss_attempt('the-merchant', 'select 1', array['x']);

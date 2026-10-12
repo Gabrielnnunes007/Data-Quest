@@ -188,14 +188,14 @@ Todos ficam em `game_config` (`content/catalog.ts`):
 | Project Realm | 6 | Inclui entregas com checklist |
 | English World | 7 | Inglês para dados |
 | Career Realm | 6 | GitHub, currículo, LinkedIn, entrevistas |
-| **Total** | **49** | 740 exercícios de missão, 490 perguntas de prova, 49 bosses + 7 Pesadelos, 14 drills (48 etapas) |
+| **Total** | **49** | 245 missões e 1230 exercícios de missão, 490 perguntas de prova, 49 bosses + 7 Pesadelos, 14 drills (48 etapas) |
 
 **Datasets** (`content/datasets/`): `kingdom` (lojas, vendedores, produtos, clientes, vendas e devoluções de jan a jun/2026), `gatekeeper` (arquivos Norte e Sul) e `forest` (colheitas, coletores, espécies e dados sujos para limpeza).
 
 **Build do conteúdo** (`npm run content:build`, script `scripts/build-content.mts`):
 1. Executa cada solução de referência (SQL no PGlite, Python no Pyodide) e falha se a solução quebrar, vier vazia ou devolver colunas diferentes das anunciadas.
 2. Valida ids únicos, dano dos bosses somando o HP, mínimos de conteúdo por fase e referências entre fases, conquistas e drills.
-3. Gera `supabase/seed.sql`, idempotente, e o mesmo conteúdo em `supabase/seed-parts/parte-NN-de-08.sql`, com até ~200 KB por parte por causa do limite do SQL Editor.
+3. Gera `supabase/seed.sql`, idempotente, e o mesmo conteúdo em `supabase/seed-parts/parte-NN-de-MM.sql` (hoje 11 partes), com até ~200 KB por parte por causa do limite do SQL Editor.
 4. Antes de cada upsert, move as posições para +10000, assim reordenar o conteúdo não colide com a restrição de unicidade.
 
 Sem internet, defina `PYODIDE_INDEX_URL` apontando para uma cópia local do Pyodide.
@@ -253,7 +253,7 @@ Toda entrega também foi testada no caminho de **atualização** (banco no estad
    select (select count(*) from exercises) as exercicios,
           (select count(*) from bosses) as bosses,
           (select count(*) from achievements) as conquistas;
-   -- esperado hoje: 788 | 56 | 42
+   -- esperado hoje: 1278 | 56 | 42
    ```
 4. No navegador, **Ctrl+Shift+R**.
 

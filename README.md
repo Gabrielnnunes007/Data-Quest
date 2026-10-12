@@ -28,13 +28,13 @@ Não é um checklist com tema de jogo. Missões são **resolvidas e verificadas*
 
 | Área | Estado |
 |---|---|
-| **SQL Kingdom** | 12 fases (SELECT → SQL FINAL BOSS), 185 exercícios SQL verificados no navegador |
-| **Python Forest** | 10 fases de pandas, 150 exercícios Python executados no navegador (Pyodide) |
+| **SQL Kingdom** | 12 fases (SELECT → SQL FINAL BOSS), 305 exercícios SQL verificados no navegador |
+| **Python Forest** | 10 fases de pandas, 250 exercícios Python executados no navegador (Pyodide) |
 | **Power BI City** | 8 fases (modelagem, Power Query, DAX, CALCULATE, inteligência de tempo, visuais, storytelling) |
 | **Project Realm** | 6 fases: planejamento, dados, análise (com SQL), dashboard, portfólio e projeto final |
 | **English World** | 7 fases de inglês para dados, da leitura técnica à entrevista em inglês |
 | **Career Realm** | 6 fases: GitHub, currículo, LinkedIn, entrevista técnica, comportamental e processo seletivo |
-| **Total** | 49 fases, 740 exercícios (5 por missão), 490 questões de prova (10 por fase) e **49 bosses (um por fase)**, mais **7 bosses do Modo Pesadelo** nas fases finais |
+| **Total** | 49 fases, 1230 exercícios de missão (5 missões por fase, incluindo um caso aplicado e uma missão de armadilhas; 5 exercícios por missão), 490 questões de prova (10 por fase) e **49 bosses (um por fase)**, mais **7 bosses do Modo Pesadelo** nas fases finais |
 | **First Data Job** | Abre quando os 7 guardiões finais caem (SQL, Python, Power BI, Portfolio, Project, Interview e Career) |
 | **Desbloqueio** | Dentro de cada território, a fase seguinte só abre depois do boss da anterior. Os territórios correm em paralelo |
 | Personagem, níveis, títulos, XP, Data Coins | ✅ |

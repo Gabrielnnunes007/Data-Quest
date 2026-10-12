@@ -14,13 +14,21 @@ import { extra as powerbi } from './extra/powerbi.ts'
 import { extra as project } from './extra/project.ts'
 import { extra as english } from './extra/english.ts'
 import { extra as career } from './extra/career.ts'
+import { extra as sqlMissionsA } from './extra/missions-sql-a.ts'
+import { extra as sqlMissionsB } from './extra/missions-sql-b.ts'
+import { extra as pyMissionsA } from './extra/missions-py-a.ts'
+import { extra as pyMissionsB } from './extra/missions-py-b.ts'
+import { extra as powerbiMissions } from './extra/missions-powerbi.ts'
+import { extra as projectMissions } from './extra/missions-project.ts'
+import { extra as englishMissions } from './extra/missions-english.ts'
+import { extra as careerMissions } from './extra/missions-career.ts'
 
 /** Every playable campaign, in map order, with the extra exercises and exam questions merged in. */
 export const campaigns: CampaignDef[] = [
-  applyExtras(sqlKingdom, sql1, sql2),
-  applyExtras(pythonForest, py1, py2),
-  applyExtras(powerbiCity, powerbi),
-  applyExtras(projectRealm, project),
-  applyExtras(englishWorld, english),
-  applyExtras(careerRealm, career),
+  applyExtras(sqlKingdom, sql1, sql2, sqlMissionsA, sqlMissionsB),
+  applyExtras(pythonForest, py1, py2, pyMissionsA, pyMissionsB),
+  applyExtras(powerbiCity, powerbi, powerbiMissions),
+  applyExtras(projectRealm, project, projectMissions),
+  applyExtras(englishWorld, english, englishMissions),
+  applyExtras(careerRealm, career, careerMissions),
 ]

@@ -12,8 +12,8 @@
 |---|---|
 | Último commit | `d7ae2f5` fix: revisão geral (brechas de farm, corridas, seed e frontend) |
 | Última migration | `20261009000700_hardening.sql` |
-| Seed | `supabase/seed-parts/parte-01-de-08.sql` a `parte-08-de-08.sql` |
-| Conferência no banco | `788 \| 56 \| 42` (exercícios, bosses, conquistas) |
+| Seed | `supabase/seed-parts/parte-01-de-11.sql` a `parte-11-de-11.sql` |
+| Conferência no banco | `1278 \| 56 \| 42` (exercícios, bosses, conquistas) |
 | Testes | 21 blocos do motor passando, lint com 0 erros, build ok |
 | Produção | Gabriel atualizou o Supabase até a migration 0006 em 09/10. **Falta rodar a 0007 + seed** |
 
@@ -34,10 +34,20 @@
 | 09/10 | `aabc0d9` | feat | Grimório de Revisão, Simulado e Mapa de Fraquezas | migration 0005 + seed |
 | 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
 | 09/10 | `d7ae2f5` | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
+| 12/10 | `NOVO` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 12/10 · `NOVO` · Mais missões por fase
+**Pedido:** "acho que seria interessante ter mais missões em cada fase".
+- Cada uma das 49 fases ganhou **2 missões novas** de 5 exercícios: 98 missões e 490 exercícios.
+  - **Caso aplicado:** um pedido real de um time de dados resolvido com a habilidade da fase, junto com as das fases anteriores.
+  - **Armadilhas:** os erros que entrevista e trabalho cobram (NULL, divisão inteira, JOIN que duplica, empate no top N, filtro do LEFT JOIN no WHERE, falsos amigos em inglês, eixo que não começa no zero, CLT × PJ...). Em Python, o código do colega já vem com o erro para você consertar.
+- As missões novas entram depois das antigas (`content/extra/missions-*.ts`, campo `missions` do `applyExtras`), então nenhum id mudou e o progresso fica intacto. Fases já concluídas continuam concluídas.
+- Todas as soluções SQL e Python foram executadas no build; os números das questões de escolha e resposta foram calculados a partir dos dados e conferidos.
+- **Supabase:** sem migration. As 11 partes do seed, todas em ordem. A conferência passa a dar `1278 | 56 | 42`.
 
 ### 09/10 · `d7ae2f5` · Revisão geral do código
 **Pedido:** "voce conseguiu achar algum bug? quer dar uma revisada geral no codigo inteiro?". Quatro revisões em paralelo (frontend, motor, segurança do banco, conteúdo e build); cada achado foi reproduzido antes de corrigir.
@@ -90,6 +100,7 @@
 | Gabarito como hash no schema `private` | A resposta nunca trafega até o navegador | Enviar a solução e comparar no cliente |
 | Conteúdo em TypeScript e build que executa as soluções | Conteúdo versionado, revisável e testado | Editar o banco na mão |
 | Manter 5 exercícios por missão (não 25 por fase) | Fase mais longa não é fase mais profunda | Aumentar o número de missões |
+| 12/10: 2 missões a mais por fase, com papel definido (caso aplicado e armadilhas) | Gabriel pediu mais missões; com papel definido, a fase fica mais profunda e não só mais longa | +1 missão por fase, ou mais missões só em SQL e Python |
 | Pesadelo só nos 7 bosses finais e opcional | Desafio extra sem travar a progressão | Pesadelo nos 49 bosses |
 | No Mapa, questão do simulado em branco conta como erro | Sem isso, quem responde só o que sabe tira nota alta | Ignorar as questões em branco |
 | Desafio Diário sorteia entre todos os territórios | Ser igual para todo mundo | Sortear só do que o jogador já liberou |
