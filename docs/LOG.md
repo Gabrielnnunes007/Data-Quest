@@ -10,7 +10,7 @@
 
 | Item | Valor |
 |---|---|
-| Último commit | `HASH_ETAPA1` feat: Etapa 1, conteúdo arquivado e Modo Prova sorteado |
+| Último commit | `758bc96` feat: Etapa 1, conteúdo arquivado e Modo Prova sorteado |
 | Última migration | `20261009000800_content_lifecycle.sql` |
 | Seed | `supabase/seed-parts/parte-01-de-12.sql` a `parte-12-de-12.sql` |
 | Conferência no banco | `1278 \| 56 \| 42 \| 22 \| 5` (exercícios, bosses, conquistas, missões bônus, questões por prova) |
@@ -35,13 +35,13 @@
 | 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
 | 09/10 | `d7ae2f5` | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
 | 12/10 | `f47ef50` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
-| 12/10 | `HASH_ETAPA1` | feat | Etapa 1 da Especificação Mestra: conteúdo arquivado, histórico protegido, missões bônus, prova de 5 sorteadas | migration 0008 + seed (12 partes) |
+| 12/10 | `758bc96` | feat | Etapa 1 da Especificação Mestra: conteúdo arquivado, histórico protegido, missões bônus, prova de 5 sorteadas | migration 0008 + seed (12 partes) |
 
 ---
 
 ## 3. Entregas em detalhe
 
-### 12/10 · `HASH_ETAPA1` · Etapa 1: proteção do progresso e regras da prova
+### 12/10 · `758bc96` · Etapa 1: proteção do progresso e regras da prova
 **Pedido:** Especificação Mestra (DataQuest_Especificacao_Mestra.docx), auditoria e proposta aprovadas ("tudo aprovado!! pode seguir!!"). Decisões D1 (prova 5 de 10, passa com 4), D2 (sem espera), D3 (missões 4 e 5 das fases iniciais viram bônus) e a regra de nunca apagar progresso.
 - **Nada de conteúdo é apagado:** o seed arquiva (`archived_at`) o que saiu de `/content`, e o motor, os simulados, o Grimório, o Desafio Diário e o app ignoram o que está arquivado. Antes, remover um exercício apagava as tentativas dos jogadores em cascata.
 - **Histórico protegido no banco:** todas as FKs de tabelas de jogador para conteúdo viraram `on delete restrict`. Um `delete` de conteúdo já jogado agora falha.
