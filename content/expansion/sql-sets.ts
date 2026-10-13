@@ -269,21 +269,21 @@ const stage: NewStage = {
         },
         {
           dataset: G,
-          prompt: 'A lista de pedidos de março (order_id, customer_id, amount) dos dois arquivos saiu com clientes que não existem e pedidos com números estranhos. Corrija a consulta do contexto.',
+          prompt: 'A lista de pedidos de abril (order_id, customer_id, amount) dos dois arquivos saiu com números de cliente estranhos e sem um pedido do Sul cujo código antigo não está cadastrado. Corrija a consulta do contexto: todos os pedidos de abril devem entrar, e o pedido órfão fica com customer_id vazio.',
           context: {
-            code: { language: 'sql', source: "SELECT order_id, customer_id, amount\nFROM north_orders\nWHERE order_date >= '2026-03-01' AND order_date < '2026-04-01'\nUNION ALL\nSELECT c.customer_id, s.order_id, s.amount\nFROM south_orders s\nJOIN customers c ON c.legacy_code = s.client_code\nWHERE s.order_date >= '2026-03-01' AND s.order_date < '2026-04-01'" },
+            code: { language: 'sql', source: "SELECT order_id, customer_id, amount\nFROM north_orders\nWHERE order_date >= '2026-04-01' AND order_date < '2026-05-01'\nUNION ALL\nSELECT c.customer_id, s.order_id, s.amount\nFROM south_orders s\nJOIN customers c ON c.legacy_code = s.client_code\nWHERE s.order_date >= '2026-04-01' AND s.order_date < '2026-05-01'" },
           },
           expectedColumns: ['order_id', 'customer_id', 'amount'],
-          solution: "SELECT order_id, customer_id, amount FROM north_orders WHERE order_date >= '2026-03-01' AND order_date < '2026-04-01' UNION ALL SELECT s.order_id, c.customer_id, s.amount FROM south_orders s JOIN customers c ON c.legacy_code = s.client_code WHERE s.order_date >= '2026-03-01' AND s.order_date < '2026-04-01'",
-          skills: ['sql.debug', 'sql.set-ops'],
+          solution: "SELECT order_id, customer_id, amount FROM north_orders WHERE order_date >= '2026-04-01' AND order_date < '2026-05-01' UNION ALL SELECT s.order_id, c.customer_id, s.amount FROM south_orders s LEFT JOIN customers c ON c.legacy_code = s.client_code WHERE s.order_date >= '2026-04-01' AND s.order_date < '2026-05-01'",
+          skills: ['sql.debug', 'sql.set-ops', 'sql.left-join'],
           hints: [
-            'Compare, posição por posição, as colunas do primeiro SELECT com as do segundo.',
-            'UNION ALL casa colunas pela posição, não pelo nome. Como order_id e customer_id são inteiros, a troca passa sem erro.',
-            'No segundo SELECT, coloque s.order_id em primeiro e c.customer_id em segundo, na mesma ordem do primeiro.',
+            'Compare, posição por posição, as colunas do primeiro SELECT com as do segundo. Depois pergunte: o JOIN do Sul pode perder alguma linha?',
+            'UNION ALL casa colunas pela posição, não pelo nome. E um JOIN comum descarta o pedido cujo client_code não existe em customers.',
+            'No segundo SELECT, coloque s.order_id antes de c.customer_id e troque JOIN por LEFT JOIN a partir de south_orders.',
           ],
-          explanation: "SELECT order_id, customer_id, amount FROM north_orders\nWHERE order_date >= '2026-03-01' AND order_date < '2026-04-01'\nUNION ALL\nSELECT s.order_id, c.customer_id, s.amount\nFROM south_orders s JOIN customers c ON c.legacy_code = s.client_code\nWHERE s.order_date >= '2026-03-01' AND s.order_date < '2026-04-01'\n\nOs nomes do resultado vêm da primeira consulta, e as demais só são encaixadas por posição. Com tipos compatíveis, uma troca de colunas não gera erro: só dados embaralhados.",
+          explanation: "SELECT order_id, customer_id, amount FROM north_orders\nWHERE order_date >= '2026-04-01' AND order_date < '2026-05-01'\nUNION ALL\nSELECT s.order_id, c.customer_id, s.amount\nFROM south_orders s LEFT JOIN customers c ON c.legacy_code = s.client_code\nWHERE s.order_date >= '2026-04-01' AND s.order_date < '2026-05-01'\n\nOs nomes do resultado vêm da primeira consulta, e as demais só são encaixadas por posição: com tipos compatíveis, uma troca de colunas não gera erro, só dados embaralhados. Além disso, o JOIN comum descartava o pedido 2009, de um código sem cadastro; o LEFT JOIN o mantém com customer_id NULL.",
           commonErrors: [
-            { solution: "SELECT order_id, customer_id, amount FROM north_orders WHERE order_date >= '2026-03-01' AND order_date < '2026-04-01' UNION ALL SELECT c.customer_id AS customer_id, s.order_id AS order_id, s.amount FROM south_orders s JOIN customers c ON c.legacy_code = s.client_code WHERE s.order_date >= '2026-03-01' AND s.order_date < '2026-04-01'", message: 'Dar o alias certo não resolve: UNION ALL ignora os nomes do segundo SELECT e encaixa por posição. Troque a ordem das colunas.' },
+            { solution: "SELECT order_id, customer_id, amount FROM north_orders WHERE order_date >= '2026-04-01' AND order_date < '2026-05-01' UNION ALL SELECT s.order_id, c.customer_id, s.amount FROM south_orders s JOIN customers c ON c.legacy_code = s.client_code WHERE s.order_date >= '2026-04-01' AND s.order_date < '2026-05-01'", message: 'As colunas agora estão na ordem certa, mas o JOIN comum ainda descarta o pedido do Sul com código sem cadastro. Preserve-o com LEFT JOIN a partir de south_orders.' },
           ],
         },
         {

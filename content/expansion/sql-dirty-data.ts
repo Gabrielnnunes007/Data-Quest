@@ -702,7 +702,7 @@ const stage: NewStage = {
           ],
           explanation: `WITH ${ULT},\n${CANON}\nSELECT COUNT(DISTINCT u.client_id) AS registros, COUNT(DISTINCT k.cliente) AS pessoas\nFROM ult u\nJOIN canon k ON k.client_id = u.client_id\nWHERE LOWER(TRIM(u.status)) = 'pago'\n\nContar client_id superestima a base de clientes, porque registros duplicados de uma mesma pessoa contam como pessoas diferentes. O INNER JOIN com o mapa já descarta os órfãos, como o enunciado pede.`,
           commonErrors: [
-            { solution: `WITH ${ULT}, canon AS (SELECT client_id, MIN(client_id) OVER (PARTITION BY LOWER(TRIM(email))) AS cliente FROM clients) SELECT COUNT(DISTINCT u.client_id) AS registros, COUNT(DISTINCT k.cliente) AS pessoas FROM ult u JOIN canon k ON k.client_id = u.client_id WHERE LOWER(TRIM(u.status)) = 'pago'`, message: 'No mapa de identidades, os clientes sem email ficaram na mesma partição e foram fundidos em uma pessoa só. Trate o email ausente com um CASE antes da janela.' },
+            { solution: `WITH ${ULT}, canon AS (SELECT client_id, CASE WHEN NULLIF(TRIM(email), '') IS NULL THEN client_id ELSE MIN(client_id) OVER (PARTITION BY email) END AS cliente FROM clients) SELECT COUNT(DISTINCT u.client_id) AS registros, COUNT(DISTINCT k.cliente) AS pessoas FROM ult u JOIN canon k ON k.client_id = u.client_id WHERE LOWER(TRIM(u.status)) = 'pago'`, message: 'Particionar pelo email cru deixa de fundir os registros que só diferem por maiúsculas ou espaços, e a contagem de pessoas fica alta demais. Padronize com LOWER(TRIM(email)) antes de particionar.' },
           ],
         },
       ],

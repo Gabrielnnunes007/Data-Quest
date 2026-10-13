@@ -1216,8 +1216,9 @@ resultado = ...`,
           explanation: exp(M7E3, 'A contagem independente mostra quais regras mais pesam no lote, o que ajuda a priorizar correções no posto. Ela é diferente da quarentena, que atribui cada linha a uma única regra.'),
           commonErrors: [
             { solution: py`${BASE7}
-df['motivo'] = np.select([r1, r2, r3, r4, r5], ['R1', 'R2', 'R3', 'R4', 'R5'], default='ok')
-resultado = df[df['motivo'] != 'ok'].groupby('motivo').size().reset_index(name='reprovadas')`, message: 'Você contou o motivo principal (com prioridade). O pedido é contar cada regra de forma independente sobre o lote inteiro.' },
+r1 = df.duplicated('chave', keep=False)
+regras = {'R1': r1, 'R2': r2, 'R3': r3, 'R4': r4, 'R5': r5}
+resultado = pd.DataFrame({'regra': list(regras), 'reprovadas': [int(r.sum()) for r in regras.values()]})`, message: 'R1 ficou com 2 reprovadas: duplicated(keep=False) marca as duas cópias, inclusive a primeira ocorrência, que vale. A regra reprova só a segunda ocorrência da chave.' },
           ],
         },
         {
