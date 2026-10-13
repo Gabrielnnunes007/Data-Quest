@@ -64,6 +64,17 @@
 - **Celular:** a barra fixa ganhou o botão Dica; "Enviar resposta" vira "Enviar" abaixo de 640 px para caber em 360 px.
 - **Publicação por etapa:** a partir daqui cada etapa sobe e é testada antes da próxima. O trabalho já começado das Etapas 5 e 6 ficou guardado fora da branch.
 
+### 13/10 · Etapa 5: expansão de SQL, Python e Power BI
+**Pedido:** seções 3, 4 e 11 a 13 da Especificação Mestra (mais fases, 3/5/7 missões por nível, mais exercícios, progressão real de complexidade).
+- **Fases novas (24, entre as existentes):** SQL 10 (texto e conversão, vários JOINs, agregação condicional, EXISTS, conjuntos, validação, janelas com frame, coortes, dados sujos, investigação), Python 9 (laços, funções, arquivos, exceções, apply, EDA, depuração, dados sujos, pipeline), Power BI 5 (relacionamentos, contexto, Power Query avançado, o inesperado, requisitos).
+- **Fases existentes ampliadas:** todas as intermediárias e avançadas chegam a 5/7 missões obrigatórias com pelo menos 6 exercícios por missão (`content/expansion/ext-*.ts`). Ids existentes nunca mudam; o conteúdo novo entra depois do antigo.
+- **Totais:** 54 fases com nível (22 SQL, 19 Python, 13 Power BI), 393 missões, 2249 exercícios, 80 chefes. Seed em 30 partes.
+- **Migration 0011:** `private.open_inserted_stages()`. Fase nova no meio da trilha abre como reforço para quem já passou do ponto; quem ainda não chegou encontra a fase na ordem normal. Nada é fechado, movido para trás ou apagado.
+- **Build:** agora exige os tamanhos (3/5/7 missões, 5/6 exercícios) em todas as fases com nível. Pares de enunciados parecidos que já existiam em fases antigas (5 em Power BI) viram aviso; nas fases novas continuam bloqueando.
+- **Correção:** `applyExtras` aplica cada extensão em sequência (uma extensão pode ampliar uma missão criada por outra anterior).
+- **Testes:** o teste de banco deixou de fixar números que dependem do conteúdo (nº de fases no mapa de fraquezas, 54 fases com nível no teste de atualização).
+- **Pendências de conteúdo:** padronizar o arredondamento de py-reshape-m3-e2 e py-final-m3-e2; o chefe de py-pipeline mostra variações muito grandes (657%), válidas mas estranhas; 5 pares de enunciados parecidos antigos em Power BI.
+
 ### 13/10 · Etapa 8: Masmorras e cenários
 **Pedido:** seções 22 e 23 da Especificação Mestra (dungeons com regras reais e identidade visual).
 - **Masmorras (migration 0014):** 2 masmorras de 6 salas (Catacumbas do Esquema, nível 5; Labirinto dos Três Reinos, nível 20). Monstro perdoa erro; armadilha e chefe gastam uma das 3 tochas; baú abre sozinho. Os desafios saem de fases que o jogador já abriu e a correção é feita no servidor (mesmo mecanismo da Memória).

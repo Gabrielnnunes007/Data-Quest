@@ -377,6 +377,7 @@ declare r jsonb; fps text[]; v_coins int; v_tokens int; m record;
 begin
   perform test.clear_stage('sql-filters');
   perform test.clear_stage('sql-order-by');
+  perform test.clear_stage('sql-text');
   for m in select id from public.missions where stage_id = 'sql-group-by' order by position loop
     perform test.solve_mission(m.id);
   end loop;
@@ -472,7 +473,8 @@ begin
   end if;
 
   -- Quiz boss: one objective per correct answer.
-  select b.id, b.stage_id into v_boss, v_stage from public.bosses b where b.kind = 'quiz' limit 1;
+  select b.id, b.stage_id into v_boss, v_stage from public.bosses b where b.kind = 'quiz'
+    and exists (select 1 from public.user_stage_progress p where p.user_id = auth.uid() and p.stage_id = b.stage_id) order by b.id limit 1;
   if v_boss is not null then
     perform test.solve_mission(m.id) from public.missions m where m.stage_id = v_stage order by m.position;
     perform test.pass_exam(v_stage);
@@ -629,7 +631,8 @@ begin
   raise notice '✓ simulado: timed test, hidden answers, score and rewards';
 
   r := public.get_weakness_map();
-  assert jsonb_array_length(r->'stages') = 49, 'every reached stage on the map';
+  assert jsonb_array_length(r->'stages') = (select count(*) from public.user_stage_progress p join public.campaign_stages s on s.id = p.stage_id
+                                            where p.user_id = auth.uid() and s.is_published), format('every reached stage on the map: %s', jsonb_array_length(r->'stages'));
   assert (select (s->>'mission_solved')::int from jsonb_array_elements(r->'stages') s where s->>'stage_id' = 'sql-select') > 0;
   assert (select sum((s->>'mock_answers')::int) from jsonb_array_elements(r->'stages') s) = 10, 'mock answers counted';
   raise notice '✓ mapa de fraquezas';

@@ -1,314 +1,30 @@
--- DATA QUEST seed, parte 14 de 16. GERADO por scripts/build-content.mts.
+-- DATA QUEST seed, parte 28 de 30. GERADO por scripts/build-content.mts.
 -- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:
 -- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.
 begin;
-insert into public.exam_questions (id, stage_id, position, prompt, options, skill_tag, archived_at) values
-  ($q$en-grammar-q1$q$, $q$en-grammar$q$, 1, $q$Qual frase está correta?$q$, $q$["\"We have launched the dashboard yesterday.\"","\"We launched the dashboard yesterday.\"","\"We have launch the dashboard yesterday.\"","\"We did launched the dashboard yesterday.\""]$q$::jsonb, $q$Past simple x present perfect$q$, null),
-  ($q$en-grammar-q2$q$, $q$en-grammar$q$, 2, $q$"I have worked here ___ three years." / "I have worked here ___ 2023."$q$, $q$["since / for","for / for","during / since","for / since"]$q$::jsonb, $q$Since x for$q$, null),
-  ($q$en-grammar-q3$q$, $q$en-grammar$q$, 3, $q$Qual frase expressa uma hipótese irreal no presente?$q$, $q$["\"If we had more data, we would build a better model.\"","\"If we have more data, we would build a better model.\"","\"If we had more data, we will build a better model.\"","\"If we would have more data, we build a better model.\""]$q$::jsonb, $q$Condicionais$q$, null),
-  ($q$en-grammar-q4$q$, $q$en-grammar$q$, 4, $q$Complete: "This change will ______ the monthly KPIs, so let the finance team know."$q$, $q$["effect","affection","affect","effecting"]$q$::jsonb, $q$Affect x effect$q$, null),
-  ($q$en-grammar-q5$q$, $q$en-grammar$q$, 5, $q$Qual frase de documentação está na voz passiva correta?$q$, $q$["\"The data is validate before loading.\"","\"The data validated before loading.\"","\"The data are validating before loading.\"","\"The data is validated before loading.\""]$q$::jsonb, $q$Voz passiva$q$, null),
-  ($q$en-grammar-q6$q$, $q$en-grammar$q$, 6, $q$Qual frase usa "fewer" e "less" corretamente?$q$, $q$["\"This version has less errors and uses fewer memory.\"","\"This version has fewer errors and uses less memory.\"","\"This version has less errors and uses less memory.\"","\"This version has fewer errors and uses fewer memory.\""]$q$::jsonb, $q$Fewer x less$q$, null),
-  ($q$en-grammar-q7$q$, $q$en-grammar$q$, 7, $q$Complete: "How ______ rows does the table have?"$q$, $q$["many","more","lot","much"]$q$::jsonb, $q$Much x many$q$, null),
-  ($q$en-grammar-q8$q$, $q$en-grammar$q$, 8, $q$No code review, alguém escreve: "You should have checked the filters before publishing." O que a frase expressa?$q$, $q$["Um elogio pelo cuidado com os filtros","Uma pergunta sobre os filtros","Uma instrução para o futuro","Uma crítica: era melhor ter checado os filtros, mas isso não foi feito"]$q$::jsonb, $q$Modais no passado$q$, null),
-  ($q$en-grammar-q9$q$, $q$en-grammar$q$, 9, $q$Qual pergunta direta está correta?$q$, $q$["\"Where stored is the file?\"","\"Where the file is stored?\"","\"Where is stored the file?\"","\"Where is the file stored?\""]$q$::jsonb, $q$Formação de perguntas$q$, null),
-  ($q$en-grammar-q10$q$, $q$en-grammar$q$, 10, $q$Complete: "The table lost ___ index after the migration, and ___ now much slower."$q$, $q$["its / it's","its / its","it's / it's","it's / its"]$q$::jsonb, $q$Its x it's$q$, null),
-  ($q$en-interview-q1$q$, $q$en-interview$q$, 1, $q$No fim da entrevista: "Do you have any questions for us?". Qual é a melhor resposta?$q$, $q$["\"No, I think you covered everything.\"","\"What does success look like for this role in the first six months?\"","\"How many vacation days do I get?\" (como única pergunta)","\"Did I get the job?\""]$q$::jsonb, $q$Perguntas ao entrevistador$q$, null),
-  ($q$en-interview-q2$q$, $q$en-interview$q$, 2, $q$Em respostas STAR, por que é importante dizer "I" em vez de só "we"?$q$, $q$["Porque \"we\" é gramaticalmente errado","Porque o entrevistador precisa saber qual foi a SUA contribuição","Porque trabalho em equipe é malvisto","Porque \"I\" soa mais formal"]$q$::jsonb, $q$Método STAR$q$, null),
-  ($q$en-interview-q3$q$, $q$en-interview$q$, 3, $q$"What are your salary expectations?" Qual resposta é mais profissional?$q$, $q$["\"Based on my research for mid-level data analyst roles and my experience, I'm looking for something in the range of X to Y, but I'm open to discussing the full package.\"","\"As much as possible.\"","\"Whatever you want to pay.\"","\"I don't talk about money.\""]$q$::jsonb, $q$Negociação$q$, null),
-  ($q$en-interview-q4$q$, $q$en-interview$q$, 4, $q$Qual frase mostra melhor uma qualidade com evidência?$q$, $q$["\"I'm a fast learner.\"","\"I'm very passionate about data.\"","\"I'm a hard worker and a team player.\"","\"I learned Power BI in three weeks to deliver a dashboard my team needed, and it's still used by 30 people.\""]$q$::jsonb, $q$Evidências$q$, null),
-  ($q$en-interview-q5$q$, $q$en-interview$q$, 5, $q$Você não entendeu a pergunta do entrevistador por causa do sotaque. O que fazer?$q$, $q$["Responder qualquer coisa para não parecer perdido","Ficar em silêncio até ele repetir","\"Sorry, could you rephrase the question?\" ou \"Just to make sure I understood, are you asking about...?\"","Pedir para trocar a entrevista para português"]$q$::jsonb, $q$Clarificação$q$, null),
-  ($q$en-interview-q6$q$, $q$en-interview$q$, 6, $q$"What's your greatest weakness?" Qual resposta é mais eficaz?$q$, $q$["\"I used to struggle with presenting to large groups, so I started volunteering to present our team's monthly results. It's still a growth area, but I'm much more confident now.\"","\"I'm always late for meetings.\"","\"I'm a perfectionist and I work too hard.\"","\"I don't have weaknesses.\""]$q$::jsonb, $q$Perguntas comportamentais$q$, null),
-  ($q$en-interview-q7$q$, $q$en-interview$q$, 7, $q$"Why are you leaving your current job?" Qual resposta é mais profissional?$q$, $q$["\"I got bored.\"","\"My boss is terrible and the company is a mess.\"","\"I've learned a lot there, but I'm looking for a role where I can work more deeply with data and grow into analytics engineering.\"","\"I just want more money.\""]$q$::jsonb, $q$Perguntas de motivação$q$, null),
-  ($q$en-interview-q8$q$, $q$en-interview$q$, 8, $q$O entrevistador diz: "Walk me through a project you're proud of." O que ele espera?$q$, $q$["Que você descreva o projeto passo a passo: contexto, o que você fez, as decisões e o resultado","Que você mostre o código-fonte inteiro","Que você fale só do resultado em uma frase","Que você faça um tour pelo escritório"]$q$::jsonb, $q$Perguntas de projeto$q$, null),
-  ($q$en-interview-q9$q$, $q$en-interview$q$, 9, $q$Uma recrutadora pergunta: "What's your notice period?". O que ela quer saber?$q$, $q$["Quanto tempo de aviso prévio você precisa cumprir antes de começar","Em que horário você prefere trabalhar","Quanto tempo você levou para se formar","Quanto tempo de férias você quer"]$q$::jsonb, $q$Vocabulário de contratação$q$, null),
-  ($q$en-interview-q10$q$, $q$en-interview$q$, 10, $q$Depois da entrevista, qual e-mail de agradecimento é o melhor?$q$, $q$["Não mandar nada para não incomodar","\"Thanks. When will I hear back?\"","\"Hi Sam, thank you for your time today. I enjoyed learning about how your team is rebuilding the pricing dashboards, and it made me even more excited about the role. Please let me know if you need anything else from me. Best regards,\"","\"Hi Sam, I think I did great. Hire me!\""]$q$::jsonb, $q$E-mail pós-entrevista$q$, null),
-  ($q$en-final-q1$q$, $q$en-final$q$, 1, $q$Um stakeholder pergunta em inglês por que dois relatórios mostram números diferentes. Qual é o melhor primeiro passo?$q$, $q$["Dizer que o outro relatório está errado","Esperar que ele esqueça","Pedir que ele escolha o número de que mais gosta","\"Thanks for flagging this. Let me check the definitions and filters behind each report and get back to you today.\""]$q$::jsonb, $q$Comunicação com stakeholders$q$, null),
-  ($q$en-final-q2$q$, $q$en-final$q$, 2, $q$Num README: "This script must not be run in production." O que isso significa?$q$, $q$["O script não deve ser executado em produção","O script pode ser executado em produção, se quiser","O script precisa ser executado em produção","O script não foi testado em produção ainda"]$q$::jsonb, $q$Leitura técnica$q$, null),
-  ($q$en-final-q3$q$, $q$en-final$q$, 3, $q$Qual frase descreve corretamente um dado?$q$, $q$["\"Sales has increased of 15% on last month.\"","\"Sales increased by 15% compared to last month.\"","\"Sales increased in 15% than last month.\"","\"Sales was increase 15% from last month.\""]$q$::jsonb, $q$Descrever resultados$q$, null),
-  ($q$en-final-q4$q$, $q$en-final$q$, 4, $q$Num e-mail ao cliente, qual frase pede confirmação de forma educada?$q$, $q$["\"Confirm this now.\"","\"You need to answer me.\"","\"Could you confirm whether the June 30 date still works for you?\"","\"Why didn't you answer?\""]$q$::jsonb, $q$E-mails$q$, null),
-  ($q$en-final-q5$q$, $q$en-final$q$, 5, $q$Numa entrevista, perguntam algo técnico que você não sabe. O que funciona melhor?$q$, $q$["Inventar uma resposta confiante","\"I haven't worked with that directly, but here's how I would approach it...\" e explicar seu raciocínio","Mudar de assunto","Dizer só \"I don't know\" e ficar em silêncio"]$q$::jsonb, $q$Entrevista$q$, null),
-  ($q$en-final-q6$q$, $q$en-final$q$, 6, $q$Na apresentação final, o cliente pergunta: "Could you walk us through your methodology?". Qual é o próximo passo?$q$, $q$["Mostrar de novo o slide de conclusão","Dizer que a metodologia é confidencial","Pedir que leiam as consultas SQL sozinhos","Explicar passo a passo como a análise foi feita: dados usados, filtros, definições e limitações"]$q$::jsonb, $q$Apresentação de resultados$q$, null),
-  ($q$en-final-q7$q$, $q$en-final$q$, 7, $q$O cliente vai acrescentando "só mais uma análise" a cada semana, sem mudar prazo nem orçamento. Como isso se chama em inglês?$q$, $q$["Sign-off","Kickoff","Scope creep","Deadline"]$q$::jsonb, $q$Gestão de escopo$q$, null),
-  ($q$en-final-q8$q$, $q$en-final$q$, 8, $q$Karen escreve: "We need sign-off from Legal before sharing the deck externally." O que isso significa?$q$, $q$["O deck deve ser enviado só para o jurídico","O jurídico precisa assinar o deck como autor","É preciso a aprovação formal do jurídico antes de compartilhar o deck fora da empresa","O jurídico vai desligar o acesso ao deck"]$q$::jsonb, $q$Vocabulário de projeto$q$, null),
-  ($q$en-final-q9$q$, $q$en-final$q$, 9, $q$Você termina o e-mail para o cliente com "I'll keep you posted." O que você está prometendo?$q$, $q$["Enviar o relatório pelo correio","Manter o cliente informado sobre o andamento","Publicar o resultado nas redes sociais","Encerrar o projeto"]$q$::jsonb, $q$Expressões de trabalho$q$, null),
-  ($q$en-final-q10$q$, $q$en-final$q$, 10, $q$Qual frase está correta para falar de um plano que depende da aprovação do cliente?$q$, $q$["\"If the client will approve the scope, we start on Monday.\"","\"If the client approves the scope, we will start on Monday.\"","\"If the client approved the scope, we will start on Monday.\"","\"If the client approve the scope, we would started on Monday.\""]$q$::jsonb, $q$Condicionais$q$, null),
-  ($q$car-github-q1$q$, $q$car-github$q$, 1, $q$Você encontrou uma senha no histórico de commits de um repositório público. Apagar o arquivo em um novo commit resolve?$q$, $q$["Sim, se o repositório for renomeado","Só se o commit for de ontem","Sim, o arquivo some","Não: a senha continua no histórico. Troque a senha imediatamente e, se necessário, reescreva o histórico"]$q$::jsonb, $q$Segurança no Git$q$, null),
-  ($q$car-github-q2$q$, $q$car-github$q$, 2, $q$Para que serve o arquivo .gitignore?$q$, $q$["Para impedir que arquivos como .env, dados grandes e saídas temporárias entrem no repositório","Para esconder o repositório","Para ignorar erros do Python","Para listar colaboradores"]$q$::jsonb, $q$.gitignore$q$, null),
-  ($q$car-github-q3$q$, $q$car-github$q$, 3, $q$Quantos quadradinhos verdes de contribuição um recrutador espera ver?$q$, $q$["Todos os dias do ano","Não existe número mágico: projetos bons e bem documentados pesam mais que constância artificial","Pelo menos 1.000 por ano","Nenhum"]$q$::jsonb, $q$Gráfico de contribuições$q$, null),
-  ($q$car-github-q4$q$, $q$car-github$q$, 4, $q$Qual é a diferença entre git commit e git push?$q$, $q$["commit apaga arquivos","São a mesma coisa","commit grava a mudança no repositório local; push envia os commits para o repositório remoto (GitHub)","push grava localmente e commit envia"]$q$::jsonb, $q$Fluxo do Git$q$, null),
-  ($q$car-github-q5$q$, $q$car-github$q$, 5, $q$Um projeto de vitrine deve ter no README, no mínimo:$q$, $q$["O código inteiro colado","A lista de cursos feitos","Só o título","O problema de negócio, os dados usados, como reproduzir, os principais resultados e as ferramentas"]$q$::jsonb, $q$README de projeto$q$, null),
-  ($q$car-github-q6$q$, $q$car-github$q$, 6, $q$Qual é a diferença entre fazer um fork e um clone de um repositório?$q$, $q$["Fork apaga o repositório original","São a mesma coisa","Fork cria uma cópia do repositório na sua conta do GitHub; clone baixa um repositório para o seu computador","Clone cria a cópia no GitHub e fork baixa para o computador"]$q$::jsonb, $q$Fork e clone$q$, null),
-  ($q$car-github-q7$q$, $q$car-github$q$, 7, $q$Um recrutador consegue ver o código dos seus repositórios privados?$q$, $q$["Sim, sempre","Não: projetos de vitrine precisam ser públicos para serem avaliados","Sim, se ele tiver conta paga","Só se ele seguir você"]$q$::jsonb, $q$Visibilidade$q$, null),
-  ($q$car-github-q8$q$, $q$car-github$q$, 8, $q$Para que serve o arquivo requirements.txt em um projeto Python?$q$, $q$["Para listar as bibliotecas (e versões) necessárias para reproduzir o projeto","Para guardar senhas","Para descrever o problema de negócio","Para listar os requisitos da vaga"]$q$::jsonb, $q$Reprodutibilidade$q$, null),
-  ($q$car-github-q9$q$, $q$car-github$q$, 9, $q$Seu projeto usa uma base com nome, e-mail e CPF de clientes reais. Como publicá-lo no GitHub?$q$, $q$["Subir e colocar o repositório no fim da lista","Trocar só os nomes e manter CPFs e e-mails","Subir a base completa: dados reais impressionam","Não publicar dados pessoais: usar dados públicos, anonimizados ou sintéticos e descrever a estrutura no README"]$q$::jsonb, $q$Dados pessoais e LGPD$q$, null),
-  ($q$car-github-q10$q$, $q$car-github$q$, 10, $q$O que mostra o comando git status?$q$, $q$["O histórico completo de commits","Os seguidores do repositório","A velocidade da internet","Quais arquivos foram modificados, quais estão preparados para o commit (staged) e quais não são rastreados"]$q$::jsonb, $q$Fluxo do Git$q$, null),
-  ($q$car-resume-q1$q$, $q$car-resume$q$, 1, $q$O que é um ATS?$q$, $q$["Um tipo de entrevista","Uma certificação","Um teste de inglês","Um sistema que recebe e filtra candidaturas, extraindo o texto do currículo e buscando palavras-chave"]$q$::jsonb, $q$ATS$q$, null),
-  ($q$car-resume-q2$q$, $q$car-resume$q$, 2, $q$Você tem um projeto de Python com pandas e estuda há 3 meses. Como descrever?$q$, $q$["\"Python (pandas): análise de churn com 50 mil linhas, link no GitHub\"","Não mencionar","\"Especialista em IA\"","\"Python avançado\""]$q$::jsonb, $q$Honestidade$q$, null),
-  ($q$car-resume-q3$q$, $q$car-resume$q$, 3, $q$Foto, idade, estado civil e CPF no currículo:$q$, $q$["São obrigatórios","Não são necessários e podem expor dados pessoais; deixe de fora","Ajudam o ATS","Devem ficar no topo"]$q$::jsonb, $q$Dados pessoais$q$, null),
-  ($q$car-resume-q4$q$, $q$car-resume$q$, 4, $q$Qual é o melhor uso da seção de Projetos para quem não tem experiência em dados?$q$, $q$["Colocar só o link do GitHub","Listar nomes de cursos","Descrever 2 ou 3 projetos como se fossem experiências: problema, ferramentas, resultado e link","Deixar vazia"]$q$::jsonb, $q$Projetos$q$, null),
-  ($q$car-resume-q5$q$, $q$car-resume$q$, 5, $q$Ajustar o currículo para cada vaga significa:$q$, $q$["Mudar só a cor","Mandar o mesmo arquivo para todas","Inventar experiências","Reordenar e reescrever com as palavras da vaga, destacando o que é mais relevante para ela"]$q$::jsonb, $q$Personalização$q$, null),
-  ($q$car-resume-q6$q$, $q$car-resume$q$, 6, $q$Como descrever o seu inglês no currículo?$q$, $q$["Com um nível honesto e específico, por exemplo: \"Inglês intermediário: leitura técnica fluente, conversação em desenvolvimento\"","Não mencionar idiomas","\"Inglês: sim\"","\"Fluente\", mesmo sem conseguir conversar"]$q$::jsonb, $q$Idiomas$q$, null),
-  ($q$car-resume-q7$q$, $q$car-resume$q$, 7, $q$Qual é o melhor resumo (objetivo) no topo do currículo para quem busca a primeira vaga em dados?$q$, $q$["\"Pessoa proativa, resiliente e comunicativa\"","\"Aceito qualquer vaga\"","\"Busco uma oportunidade para crescer\"","\"Analista de Dados Júnior com projetos em SQL, Python e Power BI aplicados a varejo; 3 anos de experiência em vendas e foco em transformar dados em decisões comerciais\""]$q$::jsonb, $q$Resumo profissional$q$, null),
-  ($q$car-resume-q8$q$, $q$car-resume$q$, 8, $q$Você fez 25 cursos online. Como colocá-los no currículo?$q$, $q$["Colocar os certificados em anexo","Listar os 25 com carga horária","Selecionar os poucos mais relevantes para a vaga (ou agrupá-los) e deixar o espaço para projetos","Não citar nenhum"]$q$::jsonb, $q$Cursos e certificações$q$, null),
-  ($q$car-resume-q9$q$, $q$car-resume$q$, 9, $q$Esconder palavras-chave da vaga em texto branco no currículo para enganar o ATS:$q$, $q$["Aumenta muito suas chances","É desonesto e arriscado: o recrutador costuma ver o texto extraído e isso pode eliminar você","É uma prática recomendada","Só funciona em PDF"]$q$::jsonb, $q$ATS$q$, null),
-  ($q$car-resume-q10$q$, $q$car-resume$q$, 10, $q$A vaga pede "ETL" e você escreveu "rotinas de extração, transformação e carga de dados". O que é melhor?$q$, $q$["Manter só por extenso","Usar o termo exato da vaga junto da explicação, por exemplo \"processos de ETL (extração, transformação e carga) em Python\"","Trocar por \"mexi com dados\"","Remover a experiência"]$q$::jsonb, $q$Palavras-chave$q$, null),
-  ($q$car-linkedin-q1$q$, $q$car-linkedin$q$, 1, $q$Por que a maioria das vagas não chega aos sites de emprego ou é preenchida antes?$q$, $q$["Porque indicações e redes de contato preenchem muitas vagas antes ou junto da divulgação","Porque recrutadores não gostam de sites","Isso não acontece","Porque é proibido divulgar"]$q$::jsonb, $q$Networking$q$, null),
-  ($q$car-linkedin-q2$q$, $q$car-linkedin$q$, 2, $q$Uma recrutadora respondeu sua mensagem dizendo que não há vagas agora. A melhor resposta é:$q$, $q$["Não responder","Agradecer, perguntar se pode acompanhar as próximas oportunidades e manter contato com conteúdo relevante","Insistir todo dia","Pedir indicação para outra empresa imediatamente"]$q$::jsonb, $q$Relacionamento$q$, null),
-  ($q$car-linkedin-q3$q$, $q$car-linkedin$q$, 3, $q$O recurso "Open to Work" deve ser usado:$q$, $q$["Só por quem tem 10 anos de experiência","Nunca","Com cargos e localidades específicos; a moldura pública é opcional e pode ser trocada pela visibilidade só para recrutadores","Com \"qualquer vaga\""]$q$::jsonb, $q$Open to Work$q$, null),
-  ($q$car-linkedin-q4$q$, $q$car-linkedin$q$, 4, $q$Recomendações no LinkedIn são mais fortes quando:$q$, $q$["São longas e genéricas","São trocadas com desconhecidos","Vêm de familiares","Vêm de quem acompanhou seu trabalho (gestor, colega, professor de projeto) e citam algo concreto que você fez"]$q$::jsonb, $q$Recomendações$q$, null),
-  ($q$car-linkedin-q5$q$, $q$car-linkedin$q$, 5, $q$Com que frequência faz sentido publicar quando você está começando?$q$, $q$["Com constância sustentável (ex.: 1 vez por semana) e conteúdo do que você está construindo ou aprendendo","Uma vez por ano","Só quando conseguir o emprego","Dez vezes por dia"]$q$::jsonb, $q$Constância$q$, null),
-  ($q$car-linkedin-q6$q$, $q$car-linkedin$q$, 6, $q$Alguém da área aceitou conversar com você por 20 minutos. Como se preparar?$q$, $q$["Pedir uma vaga logo no início","Pesquisar a trajetória da pessoa e a empresa, levar 3 ou 4 perguntas específicas, respeitar o tempo e agradecer depois","Improvisar tudo","Enviar o currículo antes sem pedir"]$q$::jsonb, $q$Conversas de networking$q$, null),
-  ($q$car-linkedin-q7$q$, $q$car-linkedin$q$, 7, $q$Comentar em posts de profissionais de dados ajuda quando:$q$, $q$["O comentário acrescenta algo: uma pergunta, uma experiência ou um ponto de vista sobre o tema","O comentário pede vaga","Nunca ajuda","O comentário é \"Top!\" em 50 posts por dia"]$q$::jsonb, $q$Visibilidade$q$, null),
-  ($q$car-linkedin-q8$q$, $q$car-linkedin$q$, 8, $q$Foto e capa (banner) do perfil:$q$, $q$["Melhor não ter foto","Uma foto de paisagem","Qualquer foto serve, inclusive de festa","Foto com o rosto bem visível e aparência profissional; a capa pode reforçar o cargo-alvo ou as ferramentas"]$q$::jsonb, $q$Perfil$q$, null),
-  ($q$car-linkedin-q9$q$, $q$car-linkedin$q$, 9, $q$Você está em transição de carreira (veio do atendimento). Como descrever a experiência anterior no LinkedIn?$q$, $q$["Escrever só o nome da empresa","Apagar a experiência para não confundir","Manter e destacar o que conversa com dados: indicadores que acompanhava, planilhas, relatórios, problemas que ajudou a resolver","Mudar o cargo antigo para \"Analista de Dados\""]$q$::jsonb, $q$Transição de carreira$q$, null),
-  ($q$car-linkedin-q10$q$, $q$car-linkedin$q$, 10, $q$Você se candidatou pela candidatura simplificada a uma vaga que tem muito a ver com você. Qual passo extra aumenta suas chances?$q$, $q$["Enviar uma mensagem curta ao recrutador ou a alguém do time, mostrando em uma ou duas frases por que você tem aderência","Candidatar-se dez vezes na mesma vaga","Comentar \"tenho interesse\" no post da vaga e mais nada","Nenhum: basta esperar"]$q$::jsonb, $q$Candidatura ativa$q$, null),
-  ($q$car-technical-q1$q$, $q$car-technical$q$, 1, $q$Você não sabe a resposta de uma pergunta técnica. Qual é a melhor atitude?$q$, $q$["Mudar de assunto","Inventar com confiança","Dizer o que sabe, explicar como chegaria à resposta e o que pesquisaria","Ficar em silêncio"]$q$::jsonb, $q$Pensar em voz alta$q$, null),
-  ($q$car-technical-q2$q$, $q$car-technical$q$, 2, $q$Diferença entre WHERE e HAVING:$q$, $q$["HAVING é mais rápido","WHERE só funciona com números","Nenhuma","WHERE filtra linhas antes da agregação; HAVING filtra grupos depois da agregação"]$q$::jsonb, $q$SQL$q$, null),
-  ($q$car-technical-q3$q$, $q$car-technical$q$, 3, $q$Em um teste A/B, por que olhar a significância estatística?$q$, $q$["Para avaliar se a diferença observada pode ser explicada pelo acaso","Porque é obrigatório por lei","Para escolher a cor do botão","Para deixar o relatório mais longo"]$q$::jsonb, $q$Testes A/B$q$, null),
-  ($q$car-technical-q4$q$, $q$car-technical$q$, 4, $q$Qual métrica é mais robusta a valores extremos?$q$, $q$["Média","Mediana","Soma","Máximo"]$q$::jsonb, $q$Estatística descritiva$q$, null),
-  ($q$car-technical-q5$q$, $q$car-technical$q$, 5, $q$Ao receber um case, qual é a primeira coisa a fazer?$q$, $q$["Desenhar um gráfico","Começar a calcular","Fazer perguntas de esclarecimento: objetivo, período, métrica e definição de sucesso","Pedir o gabarito"]$q$::jsonb, $q$Cases$q$, null),
-  ($q$car-technical-q6$q$, $q$car-technical$q$, 6, $q$Depois de um JOIN entre pedidos e itens do pedido, a soma do valor do frete ficou muito maior que o real. Qual é a causa mais provável?$q$, $q$["A relação é 1 para N: cada pedido aparece uma vez por item, e o frete do pedido é somado várias vezes","O JOIN sempre soma em dobro","Faltou ORDER BY","Erro do banco de dados"]$q$::jsonb, $q$SQL: granularidade$q$, null),
-  ($q$car-technical-q7$q$, $q$car-technical$q$, 7, $q$Qual é a diferença entre COUNT(*) e COUNT(coluna)?$q$, $q$["COUNT(coluna) é sempre maior","COUNT(*) ignora linhas duplicadas","Nenhuma","COUNT(*) conta todas as linhas; COUNT(coluna) conta só as linhas em que a coluna não é NULL"]$q$::jsonb, $q$SQL$q$, null),
-  ($q$car-technical-q8$q$, $q$car-technical$q$, 8, $q$"Como você trataria valores ausentes em uma base?" Qual é a melhor resposta?$q$, $q$["Ignorar, pois não fazem diferença","Sempre apagar as linhas","Depende: entender por que faltam, medir quanto faltam, escolher (excluir, imputar ou tratar como categoria) conforme o impacto e documentar a decisão","Sempre preencher com zero"]$q$::jsonb, $q$Qualidade de dados$q$, null),
-  ($q$car-technical-q9$q$, $q$car-technical$q$, 9, $q$O tempo de resposta do suporte tem percentil 90 de 48 horas. O que isso significa?$q$, $q$["A média é 48 horas","90% dos atendimentos foram respondidos em até 48 horas","90 atendimentos levaram 48 horas","10% dos atendimentos foram respondidos em até 48 horas"]$q$::jsonb, $q$Estatística descritiva$q$, null),
-  ($q$car-technical-q10$q$, $q$car-technical$q$, 10, $q$Em um teste de SQL ao vivo, você terminou a consulta. O que fazer antes de dizer "pronto"?$q$, $q$["Nada: se rodou, está certo","Validar o resultado: conferir totais e contagens, olhar alguns casos de borda (NULL, duplicados) e explicar o que a consulta faz","Apagar e reescrever do zero","Pedir ao entrevistador que confira"]$q$::jsonb, $q$Validação$q$, null),
-  ($q$car-behavioral-q1$q$, $q$car-behavioral$q$, 1, $q$"Qual é o seu maior defeito?" Qual abordagem é a melhor?$q$, $q$["\"Não tenho defeitos\"","Um defeito grave para parecer sincero","\"Sou perfeccionista\" sem exemplo","Um ponto real e não eliminatório, com o que você já está fazendo para melhorar"]$q$::jsonb, $q$Pergunta de ponto fraco$q$, null),
-  ($q$car-behavioral-q2$q$, $q$car-behavioral$q$, 2, $q$Qual é a duração ideal de "Fale sobre você"?$q$, $q$["Entre 1 e 2 minutos: presente, passado relevante e por que esta vaga","15 minutos","O tempo que for necessário para contar a vida toda","10 segundos"]$q$::jsonb, $q$Pitch pessoal$q$, null),
-  ($q$car-behavioral-q3$q$, $q$car-behavioral$q$, 3, $q$Você discordou de um colega sobre a análise. Qual história conta melhor sua maturidade?$q$, $q$["Você impôs sua opinião","Vocês compararam os dados, testaram as duas hipóteses e decidiram pelo que os dados mostraram","Você deixou para lá","Você reclamou com o chefe"]$q$::jsonb, $q$Conflito$q$, null),
-  ($q$car-behavioral-q4$q$, $q$car-behavioral$q$, 4, $q$Depois da entrevista, o follow-up ideal é:$q$, $q$["Mandar o currículo de novo","Nenhum","Um e-mail curto no mesmo dia agradecendo e retomando um ponto da conversa","Ligar no dia seguinte"]$q$::jsonb, $q$Follow-up$q$, null),
-  ($q$car-behavioral-q5$q$, $q$car-behavioral$q$, 5, $q$Perguntas sobre "trabalho em equipe" avaliam principalmente:$q$, $q$["Se você gosta de futebol","Sua formação acadêmica","Quantos amigos você tem","Como você comunica, colabora, lida com conflitos e assume responsabilidades"]$q$::jsonb, $q$Trabalho em equipe$q$, null),
-  ($q$car-behavioral-q6$q$, $q$car-behavioral$q$, 6, $q$"Por que você quer trabalhar na nossa empresa?" Qual resposta é a melhor?$q$, $q$["Citar algo específico que você pesquisou (produto, desafio de dados, cultura) e ligar com sua experiência e o que quer aprender","\"Porque a empresa é grande.\"","\"Tanto faz a empresa, quero trabalhar com dados.\"","\"Porque vocês estão contratando.\""]$q$::jsonb, $q$Motivação$q$, null),
-  ($q$car-behavioral-q7$q$, $q$car-behavioral$q$, 7, $q$Qual é a melhor forma de se preparar para várias perguntas comportamentais diferentes?$q$, $q$["Improvisar na hora","Usar a mesma história para todas as perguntas","Decorar respostas palavra por palavra","Montar um banco com 5 ou 6 histórias STAR reais (conflito, erro, prazo, iniciativa, aprendizado) que podem ser adaptadas a várias perguntas"]$q$::jsonb, $q$Preparação$q$, null),
-  ($q$car-behavioral-q8$q$, $q$car-behavioral$q$, 8, $q$Você foi chamado para uma entrevista em inglês em uma empresa global. Como se preparar?$q$, $q$["Decorar um texto longo","Traduzir as respostas na hora","Treinar em voz alta o pitch e as principais histórias STAR em inglês, revisar o vocabulário técnico dos seus projetos e aceitar pedir para repetir uma pergunta","Pedir para fazer em português"]$q$::jsonb, $q$Entrevista em inglês$q$, null),
-  ($q$car-behavioral-q9$q$, $q$car-behavioral$q$, 9, $q$Para uma entrevista por vídeo, qual preparação faz mais diferença?$q$, $q$["Nenhuma: é mais informal","Testar câmera, áudio e internet antes, escolher um lugar silencioso e iluminado e ter o currículo e anotações à mão","Deixar a câmera desligada","Entrar 1 minuto atrasado para não parecer ansioso"]$q$::jsonb, $q$Entrevista online$q$, null),
-  ($q$car-behavioral-q10$q$, $q$car-behavioral$q$, 10, $q$"Por que você está saindo do seu emprego atual?" Qual abordagem é a melhor?$q$, $q$["Contar tudo de ruim sobre o chefe","Focar no que você busca (crescimento, trabalhar com dados) sem falar mal da empresa atual","Dizer que foi demitido injustamente e reclamar","Mentir sobre o emprego atual"]$q$::jsonb, $q$Motivo de saída$q$, null),
-  ($q$car-final-q1$q$, $q$car-final$q$, 1, $q$Quantas vagas faz sentido aplicar por semana?$q$, $q$["O máximo possível, sem ler a descrição","Um número sustentável de vagas aderentes, com currículo ajustado, acompanhando a taxa de resposta","Uma por mês","Só vagas sênior"]$q$::jsonb, $q$Estratégia de busca$q$, null),
-  ($q$car-final-q2$q$, $q$car-final$q$, 2, $q$Usar IA ou ajuda de terceiros para fazer o teste técnico por você:$q$, $q$["Melhora suas chances a longo prazo","É aceitável se ninguém descobrir","É desonesto e costuma ser descoberto na entrevista seguinte, quando pedem para explicar o código","É obrigatório"]$q$::jsonb, $q$Integridade$q$, null),
-  ($q$car-final-q3$q$, $q$car-final$q$, 3, $q$Você recebeu uma oferta e ainda espera resposta de outra empresa de que gosta mais. O que fazer?$q$, $q$["Ignorar a oferta","Mentir sobre o salário oferecido","Aceitar e depois desistir","Pedir um prazo razoável para a primeira e avisar a segunda que tem uma proposta, perguntando sobre o cronograma"]$q$::jsonb, $q$Gestão de ofertas$q$, null),
-  ($q$car-final-q4$q$, $q$car-final$q$, 4, $q$Depois de uma reprovação, a atitude mais útil é:$q$, $q$["Pedir feedback de forma educada, registrar o que aprendeu e ajustar a preparação","Reclamar publicamente da empresa","Aplicar de novo no dia seguinte para a mesma vaga","Desistir da área"]$q$::jsonb, $q$Resiliência$q$, null),
-  ($q$car-final-q5$q$, $q$car-final$q$, 5, $q$Na comparação de uma oferta PJ com uma CLT, o que precisa entrar na conta?$q$, $q$["Só o valor mensal","Impostos e custos do PJ, 13º, férias, FGTS e benefícios da CLT, além de estabilidade e aprendizado","Só o plano de saúde","Só a distância de casa"]$q$::jsonb, $q$Comparar ofertas$q$, null),
-  ($q$car-final-q6$q$, $q$car-final$q$, 6, $q$Uma vaga "júnior" pede 3 anos de experiência, e você atende bem ao resto dos requisitos. O que fazer?$q$, $q$["Ignorar a vaga","Candidatar-se mesmo assim com o currículo ajustado e projetos fortes: requisitos de tempo costumam ser flexíveis","Mentir sobre o tempo de experiência","Reclamar com a empresa"]$q$::jsonb, $q$Leitura de vagas$q$, null),
-  ($q$car-final-q7$q$, $q$car-final$q$, 7, $q$Uma empresa pede, como teste técnico, um projeto que parece exigir mais de 40 horas e se parece com trabalho real do negócio dela. O que considerar?$q$, $q$["Perguntar o tempo esperado e o escopo mínimo, e avaliar se o esforço é razoável; pedido de trabalho real e extenso sem remuneração é um sinal de alerta","Recusar todo e qualquer teste técnico","Entregar sem documentação para economizar tempo","Fazer sem questionar"]$q$::jsonb, $q$Avaliar processos$q$, null),
-  ($q$car-final-q8$q$, $q$car-final$q$, 8, $q$Uma "vaga" de Analista de Dados pede que você pague um curso ou uma taxa para seguir no processo. O que isso indica?$q$, $q$["É uma forma de testar seu interesse","Indica que a vaga é muito disputada","É normal em vagas júnior","Muito provavelmente é golpe: empresas sérias não cobram para contratar"]$q$::jsonb, $q$Segurança na busca$q$, null),
-  ($q$car-final-q9$q$, $q$car-final$q$, 9, $q$Você aceitou uma oferta. O que fazer com os outros processos em andamento?$q$, $q$["Pedir para as outras empresas cobrirem a oferta sem intenção de aceitar","Sumir sem avisar","Avisar educadamente as outras empresas que aceitou uma proposta e agradecer, mantendo a porta aberta","Continuar nos processos para ter opções"]$q$::jsonb, $q$Profissionalismo$q$, null),
-  ($q$car-final-q10$q$, $q$car-final$q$, 10, $q$Na CLT, o contrato de experiência pode durar, no máximo:$q$, $q$["90 dias","180 dias","1 ano","30 dias"]$q$::jsonb, $q$Regras da CLT$q$, null)
-on conflict (id) do update set stage_id = excluded.stage_id, position = excluded.position, prompt = excluded.prompt, options = excluded.options, skill_tag = excluded.skill_tag, archived_at = excluded.archived_at;
-
 insert into private.exam_answers (question_id, correct_index, explanation) values
-  ($q$sql-select-q1$q$, 3, $q$Selecionar só as colunas necessárias deixa a consulta mais clara e mais leve.$q$),
-  ($q$sql-select-q2$q$, 2, $q$Expressões no SELECT criam colunas no resultado; AS dá um nome a elas.$q$),
-  ($q$sql-select-q3$q$, 1, $q$SELECT é uma operação de leitura e não altera a tabela.$q$),
-  ($q$sql-select-q4$q$, 4, $q$DISTINCT remove linhas duplicadas do resultado.$q$),
-  ($q$sql-select-q5$q$, 3, $q$Um bom nome transforma um número em informação de negócio.$q$),
-  ($q$sql-select-q6$q$, 2, $q$Primeiro vem SELECT com as colunas, depois FROM com a tabela de origem.$q$),
-  ($q$sql-select-q7$q$, 1, $q$DISTINCT vale para a linha inteira do resultado: remove combinações repetidas de todas as colunas listadas.$q$),
-  ($q$sql-select-q8$q$, 4, $q$Sem AS, o banco inventa um nome genérico para expressões. Um alias deixa o resultado legível.$q$),
-  ($q$sql-select-q9$q$, 3, $q$Listar as colunas deixa a consulta mais leve, explícita e estável quando novas colunas surgem na tabela.$q$),
-  ($q$sql-select-q10$q$, 4, $q$Tirar 15% é multiplicar por 0,85; ROUND(x, 2) arredonda para 2 casas decimais.$q$),
-  ($q$sql-filters-q1$q$, 3, $q$NULL não é igual a nada, nem a si mesmo; use IS NULL.$q$),
-  ($q$sql-filters-q2$q$, 1, $q$AND é avaliado antes de OR. Use parênteses para deixar a intenção explícita.$q$),
-  ($q$sql-filters-q3$q$, 4, $q$IN compara contra uma lista de valores de forma clara.$q$),
-  ($q$sql-filters-q4$q$, 3, $q$BETWEEN inclui os dois limites (para colunas do tipo date).$q$),
-  ($q$sql-filters-q5$q$, 2, $q$% representa qualquer sequência de caracteres; 'A%' significa começa com A.$q$),
-  ($q$sql-filters-q6$q$, 4, $q$NOT IN exclui todos os valores da lista. A versão com OR é sempre verdadeira, pois todo valor é diferente de pelo menos um dos dois.$q$),
-  ($q$sql-filters-q7$q$, 1, $q$Com % dos dois lados, 'ar' pode aparecer no início, no meio ou no fim. O = não interpreta curingas.$q$),
-  ($q$sql-filters-q8$q$, 3, $q$Comparações com NULL não são verdadeiras. Para incluí-los, use city <> 'Eldoria' OR city IS NULL.$q$),
-  ($q$sql-filters-q9$q$, 2, $q$Com timestamps, BETWEEN até o dia 31 corta os registros após a meia-noite; o intervalo semiaberto evita isso.$q$),
-  ($q$sql-filters-q10$q$, 2, $q$Com AND, a linha precisa atender às duas condições ao mesmo tempo.$q$),
-  ($q$sql-order-by-q1$q$, 1, $q$Sem ASC ou DESC, a ordenação é crescente.$q$),
-  ($q$sql-order-by-q2$q$, 1, $q$Sem ORDER BY, o banco não garante nenhuma ordem.$q$),
-  ($q$sql-order-by-q3$q$, 3, $q$Uma coluna de desempate (como o id) torna o resultado determinístico.$q$),
-  ($q$sql-order-by-q4$q$, 2, $q$Cada coluna do ORDER BY tem sua própria direção.$q$),
-  ($q$sql-order-by-q5$q$, 1, $q$Ordene de forma decrescente e limite o resultado.$q$),
-  ($q$sql-order-by-q6$q$, 4, $q$No PostgreSQL, NULL é tratado como maior que qualquer valor: fica no fim em ASC e no início em DESC. NULLS FIRST/LAST muda isso.$q$),
-  ($q$sql-order-by-q7$q$, 3, $q$OFFSET 3 pula os 3 primeiros e LIMIT 3 pega os 3 seguintes, sempre sobre a ordenação decrescente.$q$),
-  ($q$sql-order-by-q8$q$, 3, $q$Primeiro filtra as linhas, depois ordena o que sobrou e só então corta a quantidade pedida.$q$),
-  ($q$sql-order-by-q9$q$, 4, $q$ORDER BY é avaliado depois do SELECT, por isso pode usar os aliases criados nele (ao contrário do WHERE).$q$),
-  ($q$sql-order-by-q10$q$, 3, $q$Sem desempate, a escolha entre linhas empatadas não é garantida. Adicione uma coluna de desempate ou reveja a pergunta.$q$),
-  ($q$sql-group-by-q1$q$, 4, $q$WHERE atua nas linhas; HAVING atua no resultado das agregações.$q$),
-  ($q$sql-group-by-q2$q$, 3, $q$Toda coluna não agregada precisa estar no GROUP BY.$q$),
-  ($q$sql-group-by-q3$q$, 2, $q$COUNT(coluna) ignora NULL; COUNT(*) conta todas as linhas.$q$),
-  ($q$sql-group-by-q4$q$, 1, $q$Clientes que compraram várias vezes só devem contar uma vez.$q$),
-  ($q$sql-group-by-q5$q$, 4, $q$Ticket médio é o valor médio por venda: AVG(total) ou SUM(total)/COUNT(*).$q$),
-  ($q$sql-group-by-q6$q$, 4, $q$WHERE filtra as linhas, GROUP BY forma os grupos e HAVING filtra os grupos já agregados.$q$),
-  ($q$sql-group-by-q7$q$, 2, $q$O WHERE roda antes da agregação, quando SUM ainda não foi calculado. Filtros sobre agregados vão no HAVING.$q$),
-  ($q$sql-group-by-q8$q$, 1, $q$Sem GROUP BY, a tabela inteira vira um único grupo e a agregação devolve uma linha.$q$),
-  ($q$sql-group-by-q9$q$, 1, $q$Cada combinação distinta das colunas do GROUP BY vira um grupo.$q$),
-  ($q$sql-group-by-q10$q$, 4, $q$Arredonde o resultado da agregação, não cada valor antes dela, para não acumular erro.$q$),
-  ($q$sql-join-q1$q$, 1, $q$LEFT JOIN preserva todas as linhas da tabela da esquerda.$q$),
-  ($q$sql-join-q2$q$, 4, $q$Filtrar a tabela da direita no WHERE remove as linhas sem correspondência.$q$),
-  ($q$sql-join-q3$q$, 3, $q$Duas relações 1:N juntas multiplicam linhas. Agregue antes de juntar.$q$),
-  ($q$sql-join-q4$q$, 2, $q$Um LEFT JOIN seguido de IS NULL encontra linhas sem correspondência (ou use NOT EXISTS).$q$),
-  ($q$sql-join-q5$q$, 1, $q$ON descreve como uma linha de uma tabela se relaciona com a outra.$q$),
-  ($q$sql-join-q6$q$, 4, $q$INNER JOIN só mantém as linhas que têm correspondência nas duas tabelas.$q$),
-  ($q$sql-join-q7$q$, 3, $q$Clientes sem compras aparecem com uma linha de NULLs; COUNT(*) contaria 1, mas COUNT(s.sale_id) ignora o NULL e dá 0.$q$),
-  ($q$sql-join-q8$q$, 2, $q$Quando as duas tabelas têm colunas com o mesmo nome (como name), o prefixo evita ambiguidade.$q$),
-  ($q$sql-join-q9$q$, 3, $q$Sem condição de junção, cada linha de uma tabela combina com todas da outra: 120 x 15 = 1800.$q$),
-  ($q$sql-join-q10$q$, 3, $q$No ON, o filtro só restringe quais linhas da direita casam; as linhas da esquerda continuam todas no resultado.$q$),
-  ($q$sql-case-q1$q$, 3, $q$O CASE para na primeira condição verdadeira. Por isso, ordene da condição mais restrita para a mais ampla.$q$),
-  ($q$sql-case-q2$q$, 2, $q$COALESCE retorna o primeiro valor não nulo da lista.$q$),
-  ($q$sql-case-q3$q$, 4, $q$NULLIF(dias, 0) vira NULL quando dias é 0, e dividir por NULL resulta em NULL em vez de erro.$q$),
-  ($q$sql-case-q4$q$, 4, $q$Funções de agregação ignoram NULL. Se o vazio significa zero, use COALESCE antes de agregar.$q$),
-  ($q$sql-case-q5$q$, 3, $q$A agregação condicional cria várias métricas na mesma linha. No PostgreSQL, COUNT(*) FILTER (WHERE ...) faz o mesmo.$q$),
-  ($q$sql-case-q6$q$, 2, $q$Sem ELSE, o CASE devolve NULL quando nenhuma condição é verdadeira. Declare um ELSE para não deixar lacunas.$q$),
-  ($q$sql-case-q7$q$, 2, $q$Qualquer operação aritmética com NULL resulta em NULL. Use COALESCE se o vazio deve valer zero.$q$),
-  ($q$sql-case-q8$q$, 4, $q$COUNT(coluna) ignora NULL. COUNT(*) - COUNT(reason) dá exatamente quantas devoluções estão sem motivo.$q$),
-  ($q$sql-case-q9$q$, 3, $q$COALESCE avalia os argumentos da esquerda para a direita e devolve o primeiro que não for NULL.$q$),
-  ($q$sql-case-q10$q$, 1, $q$O CASE devolve o valor quando a condição vale e 0 caso contrário; somando, só as vendas grandes entram. COUNT contaria vendas, não somaria valores.$q$),
-  ($q$sql-dates-q1$q$, 4, $q$EXTRACT(campo FROM data) devolve partes da data: YEAR, MONTH, DAY, DOW, QUARTER...$q$),
-  ($q$sql-dates-q2$q$, 2, $q$Subtrair duas datas do tipo date retorna um inteiro de dias.$q$),
-  ($q$sql-dates-q3$q$, 1, $q$date_trunc('month', ...) leva cada data ao primeiro dia do mês, ótimo para agrupar e ordenar.$q$),
-  ($q$sql-dates-q4$q$, 1, $q$Com timestamp, o limite superior BETWEEN é 31/01 00:00. Intervalos semiabertos (>= início e < fim) são mais seguros.$q$),
-  ($q$sql-dates-q5$q$, 4, $q$No PostgreSQL, DOW vai de 0 (domingo) a 6 (sábado).$q$),
-  ($q$sql-dates-q6$q$, 2, $q$QUARTER é uma das partes aceitas por EXTRACT. Dividir o mês por 3 erra vários meses (janeiro daria 0, março daria 1, abril daria 1...).$q$),
-  ($q$sql-dates-q7$q$, 1, $q$Somar um inteiro a um date avança aquele número de dias, respeitando a virada de mês e de ano.$q$),
-  ($q$sql-dates-q8$q$, 4, $q$AGE devolve um intervalo em anos, meses e dias, considerando o calendário real. Dividir dias por 360 ou 365 gera erros nas bordas.$q$),
-  ($q$sql-dates-q9$q$, 4, $q$O número do mês ignora o ano. Use date_trunc('month', ...) ou to_char(..., 'YYYY-MM') para separar os anos.$q$),
-  ($q$sql-dates-q10$q$, 4, $q$date_trunc arredonda a data para baixo até a unidade pedida e devolve uma data/hora, ótima para agrupar e ordenar. Use ::date se quiser só a data.$q$),
-  ($q$sql-subqueries-q1$q$, 1, $q$Ela pode ser usada onde se espera um único valor, como em WHERE preco > (...).$q$),
-  ($q$sql-subqueries-q2$q$, 4, $q$Ela depende da linha atual da consulta de fora.$q$),
-  ($q$sql-subqueries-q3$q$, 3, $q$EXISTS para na primeira linha encontrada.$q$),
-  ($q$sql-subqueries-q4$q$, 2, $q$Prefira NOT EXISTS quando a coluna pode ter NULL.$q$),
-  ($q$sql-subqueries-q5$q$, 1, $q$Ela permite tratar um resultado intermediário como se fosse uma tabela.$q$),
-  ($q$sql-subqueries-q6$q$, 4, $q$Com = a subquery precisa ser escalar. Para uma lista de valores, use IN ou EXISTS.$q$),
-  ($q$sql-subqueries-q7$q$, 3, $q$valor IN (subquery) é verdadeiro quando o valor aparece em alguma linha do resultado.$q$),
-  ($q$sql-subqueries-q8$q$, 2, $q$EXISTS só testa a existência de linhas; o que vai no SELECT da subquery é irrelevante.$q$),
-  ($q$sql-subqueries-q9$q$, 4, $q$Uma subquery escalar não correlacionada é calculada uma vez e o valor aparece em todas as linhas.$q$),
-  ($q$sql-subqueries-q10$q$, 3, $q$> ALL exige superar todos os valores da lista (equivale a > MAX); > ANY basta superar um deles (equivale a > MIN).$q$),
-  ($q$sql-cte-q1$q$, 3, $q$CTEs deixam a lógica de negócio explícita, etapa por etapa.$q$),
-  ($q$sql-cte-q2$q$, 2, $q$A CTE é parte da consulta e deixa de existir quando ela termina.$q$),
-  ($q$sql-cte-q3$q$, 1, $q$CTEs separadas por vírgula podem referenciar as anteriores.$q$),
-  ($q$sql-cte-q4$q$, 4, $q$Primeiro agregue, depois compare cada parte com o todo.$q$),
-  ($q$sql-cte-q5$q$, 3, $q$Divisão entre inteiros trunca. Use 100.0 ou CAST para obter decimais.$q$),
-  ($q$sql-cte-q6$q$, 1, $q$A CTE é declarada em WITH nome AS (...) e usada logo em seguida pela consulta principal.$q$),
-  ($q$sql-cte-q7$q$, 1, $q$Esse reuso é uma grande vantagem: define-se a etapa uma vez e usa-se no FROM e numa subquery, por exemplo.$q$),
-  ($q$sql-cte-q8$q$, 4, $q$A CTE recursiva tem uma parte inicial e uma parte que se refere a ela mesma, ideal para árvores e hierarquias.$q$),
-  ($q$sql-cte-q9$q$, 3, $q$Agregando cada lado no mesmo grão (mês) antes do JOIN, cada mês aparece uma vez de cada lado e nada é contado em dobro.$q$),
-  ($q$sql-cte-q10$q$, 1, $q$COALESCE devolve o primeiro valor não nulo da lista, transformando NULL em 0.$q$),
-  ($q$sql-window-functions-q1$q$, 1, $q$A window function preserva o detalhe enquanto enxerga o grupo.$q$),
-  ($q$sql-window-functions-q2$q$, 4, $q$RANK pula posições após empates; DENSE_RANK não pula.$q$),
-  ($q$sql-window-functions-q3$q$, 3, $q$Cada partição é uma janela independente.$q$),
-  ($q$sql-window-functions-q4$q$, 2, $q$LAG acessa a linha anterior dentro da janela ordenada.$q$),
-  ($q$sql-window-functions-q5$q$, 2, $q$WHERE é avaliado antes das janelas. Calcule em uma CTE e filtre depois.$q$),
-  ($q$sql-window-functions-q6$q$, 3, $q$DENSE_RANK dá a mesma posição aos empatados e não pula a posição seguinte.$q$),
-  ($q$sql-window-functions-q7$q$, 3, $q$OVER() sem partição nem ordem considera todas as linhas como uma janela só.$q$),
-  ($q$sql-window-functions-q8$q$, 2, $q$Com ORDER BY dentro de OVER, a moldura padrão é RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.$q$),
-  ($q$sql-window-functions-q9$q$, 4, $q$ROWS BETWEEN 2 PRECEDING AND CURRENT ROW limita a janela às duas linhas anteriores mais a atual.$q$),
-  ($q$sql-window-functions-q10$q$, 3, $q$LEAD olha para a frente (próxima linha); LAG olha para trás.$q$),
-  ($q$sql-business-q1$q$, 3, $q$Antes do SQL vem a definição: o que é crescer e em qual nível.$q$),
-  ($q$sql-business-q2$q$, 2, $q$Totais inflados quase sempre indicam fan-out em JOINs.$q$),
-  ($q$sql-business-q3$q$, 1, $q$Top N por grupo = agregação + window function + filtro.$q$),
-  ($q$sql-business-q4$q$, 4, $q$Faturamento = ticket médio x número de vendas.$q$),
-  ($q$sql-business-q5$q$, 3, $q$Granularidade clara evita interpretações erradas em dashboards e decisões.$q$),
-  ($q$sql-business-q6$q$, 2, $q$Taxa pede numerador e denominador no mesmo grão: vendas devolvidas sobre vendas da loja.$q$),
-  ($q$sql-business-q7$q$, 1, $q$O LEFT JOIN mantém todas as vendas; as sem devolução ficam com return_id NULL, e COUNT(return_id) conta só as devolvidas.$q$),
-  ($q$sql-business-q8$q$, 4, $q$AVG(total) é o ticket médio por compra. Gasto por cliente divide o faturamento pelo número de clientes distintos.$q$),
-  ($q$sql-business-q9$q$, 3, $q$Sem COALESCE a comparação com NULL é desconhecida e a loja some sem explicação. Ausência de vendas é faturamento zero.$q$),
-  ($q$sql-business-q10$q$, 1, $q$Um ranking diz quem venceu; a diferença e a participação dizem por quanto, e isso muda a decisão.$q$),
-  ($q$sql-final-boss-q1$q$, 3, $q$Quando um lado do JOIN tem várias linhas por chave, as linhas do outro lado se repetem e as somas inflam.$q$),
-  ($q$sql-final-boss-q2$q$, 2, $q$ROW_NUMBER desempata arbitrariamente; RANK e DENSE_RANK dão a mesma posição a valores iguais.$q$),
-  ($q$sql-final-boss-q3$q$, 4, $q$SUM(...) OVER () traz o total geral para cada linha agregada, sem subquery.$q$),
-  ($q$sql-final-boss-q4$q$, 4, $q$Coortes agrupam clientes pelo momento em que começaram, para comparar como cada grupo se comporta depois.$q$),
-  ($q$sql-final-boss-q5$q$, 3, $q$Diagnostique com EXPLAIN, filtre cedo e, para dashboards, considere pré-agregar.$q$),
-  ($q$sql-final-boss-q6$q$, 2, $q$A curva ABC aplica o princípio de Pareto: a classe A concentra o grosso do faturamento em poucos itens.$q$),
-  ($q$sql-final-boss-q7$q$, 1, $q$O numerador acumula do maior para o menor; o denominador traz o total geral para cada linha.$q$),
-  ($q$sql-final-boss-q8$q$, 4, $q$A coorte nasce da primeira compra; tudo o que vem depois (retenção, receita) é medido em relação a ela.$q$),
-  ($q$sql-final-boss-q9$q$, 3, $q$Agregar, ranquear, filtrar e só então enriquecer com nomes mantém a lógica clara e o volume de dados pequeno.$q$),
-  ($q$sql-final-boss-q10$q$, 1, $q$ROW_NUMBER nunca repete números; em empates a escolha é arbitrária. Use RANK quando empates precisam aparecer, ou desempate com uma segunda coluna.$q$),
-  ($q$py-basics-q1$q$, 1, $q$A list comprehension [expressão for item in iterável] cria uma nova lista aplicando a expressão a cada item.$q$),
-  ($q$py-basics-q2$q$, 2, $q$dict.get(chave, padrão) devolve o padrão quando a chave não existe, sem levantar KeyError.$q$),
-  ($q$py-basics-q3$q$, 3, $q$Sem return explícito, toda função Python devolve None; por isso .apply com uma função sem return gera uma coluna vazia.$q$),
-  ($q$py-basics-q4$q$, 4, $q$Listas podem ser alteradas (append, remoção); tuplas não, o que as torna boas para registros fixos como df.shape.$q$),
-  ($q$py-basics-q5$q$, 2, $q$Métodos vetorizados rodam em código otimizado e expressam a intenção em uma linha; laços são para lógica que não tem equivalente vetorizado.$q$),
-  ($q$py-basics-q6$q$, 2, $q$range(início, fim, passo) começa no início e para antes do fim: 2, 4 e 6.$q$),
-  ($q$py-basics-q7$q$, 2, $q$Índices negativos contam do fim: -2 é o penúltimo item, e a fatia [-2:] vai até o final.$q$),
-  ($q$py-basics-q8$q$, 4, $q$items() devolve pares (chave, valor); iterar o dicionário direto devolve só as chaves.$q$),
-  ($q$py-basics-q9$q$, 4, $q$Parâmetros com valor padrão são opcionais: se não forem passados, usam o padrão definido na assinatura.$q$),
-  ($q$py-basics-q10$q$, 1, $q$filter mantém os itens em que a função devolve True; a list comprehension com if faz o mesmo de forma mais legível.$q$),
-  ($q$py-dataframes-q1$q$, 2, $q$shape é a tupla (linhas, colunas).$q$),
-  ($q$py-dataframes-q2$q$, 1, $q$loc seleciona por rótulo e inclui o limite final; iloc seleciona por posição e exclui o limite final, como fatias de lista.$q$),
-  ($q$py-dataframes-q3$q$, 3, $q$Para várias colunas, passe uma lista dentro dos colchetes: df[[...]] devolve um DataFrame.$q$),
-  ($q$py-dataframes-q4$q$, 4, $q$info() lista cada coluna com seu dtype e a contagem de não nulos; describe() resume estatísticas numéricas.$q$),
-  ($q$py-dataframes-q5$q$, 1, $q$np.where(condição, valor_se_verdadeiro, valor_se_falso) cria a coluna de forma vetorizada.$q$),
-  ($q$py-dataframes-q6$q$, 1, $q$Um nome entre colchetes simples devolve a Series da coluna; uma lista de nomes devolve sempre um DataFrame.$q$),
-  ($q$py-dataframes-q7$q$, 3, $q$head() mostra as primeiras linhas (5 por padrão); tail() mostra as últimas.$q$),
-  ($q$py-dataframes-q8$q$, 1, $q$loc inclui o rótulo final (0 a 4 = 5 linhas); iloc segue as fatias do Python e exclui a posição final (0 a 3 = 4 linhas).$q$),
-  ($q$py-dataframes-q9$q$, 1, $q$rename recebe um dicionário {nome antigo: nome novo} no parâmetro columns e devolve um novo DataFrame.$q$),
-  ($q$py-dataframes-q10$q$, 2, $q$object indica texto ou tipos mistos; contas sobre essa coluna falham ou concatenam strings até convertê-la com pd.to_numeric ou astype.$q$),
-  ($q$py-filters-q1$q$, 1, $q$Em pandas, combine máscaras com & (e), | (ou) e ~ (não), sempre com parênteses por causa da precedência.$q$),
-  ($q$py-filters-q2$q$, 3, $q$O padrão é inclusive="both"; mude o parâmetro inclusive para excluir limites.$q$),
-  ($q$py-filters-q3$q$, 2, $q$~ inverte a máscara booleana; notin não existe e "not" não funciona elemento a elemento.$q$),
-  ($q$py-filters-q4$q$, 1, $q$O parâmetro na define o valor da máscara para nulos; na=False exclui essas linhas sem erro.$q$),
-  ($q$py-filters-q5$q$, 4, $q$Dentro de query, @nome referencia uma variável do ambiente Python.$q$),
-  ($q$py-filters-q6$q$, 2, $q$A comparação gera uma máscara booleana; só ao passá-la dentro de df[...] as linhas são filtradas.$q$),
-  ($q$py-filters-q7$q$, 4, $q$True vale 1 e False vale 0, então somar a máscara conta as linhas que atendem à condição.$q$),
-  ($q$py-filters-q8$q$, 4, $q$Comparar com None não funciona elemento a elemento; use isna() ou notna() para testar valores ausentes.$q$),
-  ($q$py-filters-q9$q$, 3, $q$contains testa se o trecho aparece em qualquer posição; case=False ignora a caixa. Para o começo, use str.startswith.$q$),
-  ($q$py-filters-q10$q$, 1, $q$Um recorte pode ser uma visão do original; .copy() deixa explícito que é independente e loc com máscara altera o original de forma segura.$q$),
-  ($q$py-sorting-q1$q$, 2, $q$Sem atribuição (ou inplace=True), o DataFrame original continua igual.$q$),
-  ($q$py-sorting-q2$q$, 3, $q$ascending aceita uma lista com uma direção para cada coluna.$q$),
-  ($q$py-sorting-q3$q$, 4, $q$dense não pula posições após empates; min daria 1, 1, 1, 4 e average daria 2, 2, 2, 4.$q$),
-  ($q$py-sorting-q4$q$, 1, $q$nlargest ordena de forma decrescente pela coluna e pega as primeiras n linhas, de forma mais eficiente.$q$),
-  ($q$py-sorting-q5$q$, 3, $q$reset_index(drop=True) descarta o índice antigo e cria um novo sequencial.$q$),
-  ($q$py-sorting-q6$q$, 3, $q$Por padrão os NaN vão para o fim; use na_position="first" para colocá-los no início.$q$),
-  ($q$py-sorting-q7$q$, 2, $q$sort_index ordena pelos rótulos do índice; é útil, por exemplo, depois de um groupby ou para voltar à ordem original.$q$),
-  ($q$py-sorting-q8$q$, 2, $q$method="min" dá aos empatados a menor posição do grupo e pula a seguinte; dense daria 1, 2, 2, 3 e average daria 1, 2.5, 2.5, 4.$q$),
-  ($q$py-sorting-q9$q$, 4, $q$O padrão keep="first" corta em n linhas pela ordem de aparição; keep="all" manteria todos os empatados.$q$),
-  ($q$py-sorting-q10$q$, 3, $q$O parâmetro key recebe uma função aplicada à coluna antes de comparar, sem alterar os valores exibidos.$q$),
-  ($q$py-groupby-q1$q$, 1, $q$count desconsidera NaN da coluna escolhida, enquanto size conta linhas, com ou sem nulos.$q$),
-  ($q$py-groupby-q2$q$, 3, $q$Named aggregation define nome, coluna de origem e função de uma vez, evitando colunas MultiIndex.$q$),
-  ($q$py-groupby-q3$q$, 4, $q$transform devolve um resultado do mesmo tamanho do DataFrame original, alinhado ao índice.$q$),
-  ($q$py-groupby-q4$q$, 1, $q$reset_index devolve as chaves do índice para colunas; as_index=False faz isso já no groupby.$q$),
-  ($q$py-groupby-q5$q$, 2, $q$groupby.filter avalia uma condição por grupo e devolve as linhas originais dos grupos aprovados.$q$),
-  ($q$py-groupby-q6$q$, 4, $q$Agrupar por várias chaves gera um MultiIndex; reset_index ou as_index=False transforma os níveis em colunas.$q$),
-  ($q$py-groupby-q7$q$, 4, $q$agg resume cada grupo em uma linha; transform repete o resultado do grupo em cada linha, alinhado ao índice original.$q$),
-  ($q$py-groupby-q8$q$, 3, $q$nunique conta valores distintos; count contaria todas as colheitas, repetindo o mesmo coletor.$q$),
-  ($q$py-groupby-q9$q$, 2, $q$O padrão dropna=True descarta chaves nulas; use groupby(..., dropna=False) para manter um grupo para elas.$q$),
-  ($q$py-groupby-q10$q$, 1, $q$pivot_table agrupa por duas chaves e espalha uma delas em colunas; equivale a groupby([...]).sum().unstack().$q$),
-  ($q$py-cleaning-q1$q$, 3, $q$errors="coerce" converte o que der e transforma o resto em NaN, que depois pode ser tratado com dropna ou fillna.$q$),
-  ($q$py-cleaning-q2$q$, 2, $q$O padrão compara todas as colunas e keep="first"; use subset para comparar só algumas.$q$),
-  ($q$py-cleaning-q3$q$, 4, $q$strip remove espaços das pontas e title deixa a primeira letra de cada palavra maiúscula.$q$),
-  ($q$py-cleaning-q4$q$, 1, $q$Apagar linhas descarta informação válida das outras colunas; marcar a ausência mantém o volume e a transparência.$q$),
-  ($q$py-cleaning-q5$q$, 3, $q$subset limita a verificação de nulos às colunas indicadas.$q$),
-  ($q$py-cleaning-q6$q$, 2, $q$Trocar a vírgula só muda o texto; a coluna continua com dtype de texto até ser convertida para número.$q$),
-  ($q$py-cleaning-q7$q$, 4, $q$duplicated() marca com True cada repetição (keep="first"); somar os True conta as cópias.$q$),
-  ($q$py-cleaning-q8$q$, 1, $q$subset define as colunas comparadas e keep="last" preserva a última ocorrência; keep=False apagaria todas as cópias.$q$),
-  ($q$py-cleaning-q9$q$, 1, $q$strip só remove espaços das pontas; a regex \s+ troca qualquer sequência de espaços por um só.$q$),
-  ($q$py-cleaning-q10$q$, 1, $q$Para o pandas, "Ayla Musgo" e "ayla musgo " são valores diferentes; sem padronizar, uma pessoa vira vários grupos.$q$),
-  ($q$py-merge-q1$q$, 2, $q$how="left" preserva a tabela da esquerda inteira; inner mantém só as chaves presentes nas duas.$q$),
-  ($q$py-merge-q2$q$, 1, $q$Chaves duplicadas do lado direito geram uma linha para cada par; use validate="many_to_one" para pegar isso cedo.$q$),
-  ($q$py-merge-q3$q$, 3, $q$Colunas repetidas que não são chave recebem sufixos; suffixes=("_loja", "_produto") deixa os nomes claros.$q$),
-  ($q$py-merge-q4$q$, 4, $q$concat empilha linhas (axis=0); merge combina colunas a partir de chaves.$q$),
-  ($q$py-merge-q5$q$, 2, $q$left_on e right_on indicam a chave de cada lado quando os nomes diferem.$q$),
-  ($q$py-merge-q6$q$, 2, $q$indicator=True cria _merge com both, left_only ou right_only; left_only é o anti-join usado para achar órfãos.$q$),
-  ($q$py-merge-q7$q$, 3, $q$validate confere a cardinalidade esperada e levanta erro se a chave da direita não for única.$q$),
-  ($q$py-merge-q8$q$, 3, $q$O left preserva as linhas sem par com NaN; fillna(0) transforma a ausência em zero. dropna ou inner descartariam essas linhas.$q$),
-  ($q$py-merge-q9$q$, 3, $q$Marcar cada parte com assign (ou usar keys=) antes do concat preserva a origem; axis=1 colocaria as tabelas lado a lado.$q$),
-  ($q$py-merge-q10$q$, 4, $q$concat preserva os índices de cada parte; ignore_index=True gera um índice novo e contínuo.$q$),
-  ($q$py-dates-q1$q$, 2, $q$O acessor .dt só existe em colunas datetime; pd.to_datetime faz a conversão.$q$),
-  ($q$py-dates-q2$q$, 3, $q$A subtração gera timedelta64; .dt.days extrai a parte de dias.$q$),
-  ($q$py-dates-q3$q$, 1, $q$O número do mês ignora o ano; períodos mensais preservam a linha do tempo.$q$),
-  ($q$py-dates-q4$q$, 4, $q$resample gera todos os períodos entre a primeira e a última data; groupby por semana só gera as semanas existentes.$q$),
-  ($q$py-dates-q5$q$, 3, $q$Subtrair um Timedelta de uma data de referência cria o limite da janela.$q$),
-  ($q$py-dates-q6$q$, 1, $q$dt.quarter devolve o trimestre; dt.month, o mês; dt.dayofweek, o dia da semana.$q$),
-  ($q$py-dates-q7$q$, 1, $q$dayofweek começa em 0 = segunda-feira, então sábado é 5 e domingo é 6.$q$),
-  ($q$py-dates-q8$q$, 1, $q$%Y é o ano com 4 dígitos e %m o mês com 2 dígitos; o texto "AAAA-MM" ordena corretamente em ordem cronológica.$q$),
-  ($q$py-dates-q9$q$, 1, $q$Somar um Timedelta a uma coluna datetime gera outra data; somar um inteiro não tem unidade definida.$q$),
-  ($q$py-dates-q10$q$, 4, $q$Operações com NaT resultam em NaT/NaN; agregações como mean ignoram esses valores, por isso filtre o status se quiser deixar a regra explícita.$q$)
-on conflict (question_id) do update set correct_index = excluded.correct_index, explanation = excluded.explanation;
-
-insert into private.exam_answers (question_id, correct_index, explanation) values
-  ($q$py-reshape-q1$q$, 1, $q$pivot só reorganiza e exige pares únicos; pivot_table agrega com aggfunc (média por padrão).$q$),
-  ($q$py-reshape-q2$q$, 4, $q$melt transforma colunas em pares (variável, valor), gerando o formato longo.$q$),
-  ($q$py-reshape-q3$q$, 3, $q$Sem aggfunc, pivot_table calcula a média; para totais, informe aggfunc="sum".$q$),
-  ($q$py-reshape-q4$q$, 1, $q$normalize="index" divide cada célula pelo total da sua linha; "columns" pela coluna; True pelo total geral.$q$),
-  ($q$py-reshape-q5$q$, 2, $q$Dados "tidy" permitem que a mesma tabela seja agrupada e filtrada por qualquer dimensão sem reescrever colunas.$q$),
-  ($q$py-reshape-q6$q$, 3, $q$margins aplica a mesma agregação a cada linha e coluna inteira, gerando os totais; margins_name muda o rótulo.$q$),
-  ($q$py-reshape-q7$q$, 3, $q$var_name recebe o nome da coluna de origem de cada valor; value_name recebe o conteúdo da célula.$q$),
-  ($q$py-reshape-q8$q$, 4, $q$O formato longo tem uma linha por célula da matriz: 3 categorias x 4 zonas = 12.$q$),
-  ($q$py-reshape-q9$q$, 2, $q$Por padrão crosstab conta; com values e aggfunc ele agrega a coluna informada, como uma pivot_table.$q$),
-  ($q$py-reshape-q10$q$, 4, $q$normalize="all" divide cada célula pelo total geral, então a tabela inteira soma 1; multiplique por 100 para percentuais.$q$),
+  ($q$py-dirty-q2$q$, 1, $q$O pandas 2 infere um formato único a partir da primeira data. Com errors="coerce", o que não segue esse formato vira NaT em silêncio.$q$),
+  ($q$py-dirty-q3$q$, 1, $q$NaN <= 0 é False, então "não existe nenhum <= 0" é verdade mesmo com NaN. As demais dão False para NaN do lado que precisa ser True.$q$),
+  ($q$py-dirty-q4$q$, 3, $q$O merge interno descarta linhas sem par sem avisar. Com how="left", elas aparecem com nulos e uma checagem (assert ou isna) as revela.$q$),
+  ($q$py-dirty-q5$q$, 2, $q$astype(str) transforma o ausente em um texto de verdade. Os acessores .str já ignoram nulos, então o astype é desnecessário e perigoso.$q$),
+  ($q$py-dirty-q6$q$, 1, $q$keep="last" é posicional: só depois de ordenar por data a última posição corresponde à versão mais recente.$q$),
+  ($q$py-dirty-q7$q$, 1, $q$Duplicata exata pode ser removida automaticamente; conflito de conteúdo exige decisão de alguém que conheça o processo. Escolher uma versão por regra arbitrária esconde o problema.$q$),
+  ($q$py-dirty-q8$q$, 3, $q$O funil é cumulativo: cada etapa filtra o que sobrou da anterior, e as diferenças entre etapas mostram quanto cada regra removeu.$q$),
+  ($q$py-dirty-q9$q$, 2, $q$Em regex o ponto casa com qualquer caractere e apagaria o texto inteiro. Com regex=False o ponto é literal.$q$),
+  ($q$py-dirty-q10$q$, 2, $q$Um erro isolado repetido em várias pessoas aponta para uma causa comum, como um campo livre sem validação. Percentuais altos sobre bases pequenas enganam.$q$),
+  ($q$py-pipeline-q1$q$, 3, $q$Entrada e saída definidas, sem efeito colateral, é o que permite encadear, testar e reordenar etapas.$q$),
+  ($q$py-pipeline-q2$q$, 2, $q$pipe passa o DataFrame como primeiro argumento da função, seguido pelos argumentos extras.$q$),
+  ($q$py-pipeline-q3$q$, 1, $q$Uma função sem return devolve None, e o erro costuma aparecer na etapa seguinte com uma mensagem confusa.$q$),
+  ($q$py-pipeline-q4$q$, 4, $q$O valor padrão é avaliado na definição da função, e uma lista mutável acumula resíduos entre chamadas. Use None como padrão.$q$),
+  ($q$py-pipeline-q5$q$, 3, $q$Entradas externas pedem exceções explícitas e acionáveis. assert serve para suposições internas e pode ser desligado.$q$),
+  ($q$py-pipeline-q6$q$, 2, $q$Chaves repetidas do outro lado criam várias linhas para cada linha original. Compare len antes e depois ou use validate="m:1".$q$),
+  ($q$py-pipeline-q7$q$, 1, $q$Perdas silenciosas viram decisões conscientes quando são medidas e explicadas.$q$),
+  ($q$py-pipeline-q8$q$, 4, $q$Converter unidade acumula a cada execução. Limpezas de texto e remoção de duplicatas convergem.$q$),
+  ($q$py-pipeline-q9$q$, 3, $q$Sem desempate, itens empatados podem aparecer em ordens diferentes, e o relatório muda sem que os dados tenham mudado.$q$),
+  ($q$py-pipeline-q10$q$, 3, $q$Agregações e filtros reduzem linhas por natureza. Um merge que aumenta o número de linhas multiplicou registros.$q$),
+  ($q$py-pipeline-q11$q$, 2, $q$Com o try dentro do laço, um item inválido é marcado e o processamento segue. Fora do laço, o primeiro erro encerra tudo.$q$),
+  ($q$py-pipeline-q12$q$, 1, $q$Código igual e resultado diferente aponta para os dados; contagens por etapa localizam onde a diferença nasce.$q$),
+  ($q$py-pipeline-q13$q$, 4, $q$Funções são valores: uma lista de etapas é uma receita editável, sem alterar o motor que a executa.$q$),
   ($q$py-final-q1$q$, 2, $q$Agregue cada tabela no nível certo antes de juntar, ou valide a cardinalidade com validate=.$q$),
   ($q$py-final-q2$q$, 4, $q$Sem valor anterior não há variação; decida explicitamente se o relatório mostra vazio ou 0.$q$),
   ($q$py-final-q3$q$, 3, $q$Poucos itens (classe A) concentram a maior parte do faturamento; o acumulado mostra onde cortar.$q$),
@@ -349,6 +65,16 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$pbi-dax-basics-q8$q$, 3, $q$A primeira é a média por venda; a segunda, a média por cliente. Respondem a perguntas diferentes.$q$),
   ($q$pbi-dax-basics-q9$q$, 3, $q$Colunas criadas antes do modelo comprimem melhor e deixam o DAX para os cálculos que dependem de contexto.$q$),
   ($q$pbi-dax-basics-q10$q$, 3, $q$COUNTROWS conta linhas; DISTINCTCOUNT conta valores únicos e inclui o vazio como um valor. Use DISTINCTCOUNTNOBLANK para ignorá-lo e obter 300.$q$),
+  ($q$pbi-relationships-q1$q$, 3, $q$RELATED sobe da linha atual até o lado "um" de uma cadeia de relacionamentos muitos-para-um, onde existe um único valor para devolver.$q$),
+  ($q$pbi-relationships-q2$q$, 4, $q$O lado "um" exige valores únicos. Com duplicatas, sobra apenas a cardinalidade muitos-para-muitos.$q$),
+  ($q$pbi-relationships-q3$q$, 4, $q$Entre duas tabelas só pode haver um caminho ativo. Os demais ficam disponíveis para medidas com USERELATIONSHIP.$q$),
+  ($q$pbi-relationships-q4$q$, 1, $q$O relacionamento precisa existir no modelo. A função só o liga durante a avaliação da expressão.$q$),
+  ($q$pbi-relationships-q5$q$, 3, $q$Uma direção Ambas no modelo afeta tudo e pode gerar caminhos ambíguos. CROSSFILTER limita o efeito a um cálculo.$q$),
+  ($q$pbi-relationships-q6$q$, 4, $q$Segmentadores usam sempre o caminho ativo. Para filtros independentes por papel, cada papel precisa da sua cópia da dimensão.$q$),
+  ($q$pbi-relationships-q7$q$, 4, $q$Um relacionamento liga uma coluna de cada lado. Chaves compostas viram uma coluna só, de preferência no Power Query.$q$),
+  ($q$pbi-relationships-q8$q$, 1, $q$Chaves só se encontram com valores idênticos. Separe a data da hora no Power Query antes de relacionar.$q$),
+  ($q$pbi-relationships-q9$q$, 3, $q$Linhas sem par ficam ligadas à linha em branco da dimensão. O valor some em silêncio, por isso vale conferir chaves órfãs.$q$),
+  ($q$pbi-relationships-q10$q$, 3, $q$O filtro de Categoria chega a fVendas, mas não sobe até dCliente. Contar os IDs distintos na fato respeita o filtro.$q$),
   ($q$pbi-calculate-q1$q$, 2, $q$CALCULATE é a função que altera o contexto de filtro antes de calcular a expressão.$q$),
   ($q$pbi-calculate-q2$q$, 4, $q$REMOVEFILTERS() sem argumentos remove todos os filtros do modelo (exceto RLS).$q$),
   ($q$pbi-calculate-q3$q$, 2, $q$Filtros booleanos são atalhos para FILTER(ALL(coluna), ...). FILTER sobre a tabela inteira respeita o contexto atual e é mais pesado: prefira filtrar colunas.$q$),
@@ -359,6 +85,16 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$pbi-calculate-q8$q$, 1, $q$IN (ou ||) aceita vários valores na mesma coluna. Dois argumentos separados viram E e não retornam nada.$q$),
   ($q$pbi-calculate-q9$q$, 1, $q$Com ALLSELECTED, as barras somam 100% dentro do que está selecionado, ao contrário de ALL, que ignora também os segmentadores.$q$),
   ($q$pbi-calculate-q10$q$, 3, $q$KEEPFILTERS mantém o filtro atual e adiciona o novo; onde os dois não se cruzam, o resultado fica em branco.$q$),
+  ($q$pbi-context-q1$q$, 3, $q$Para uma linha virar filtro é preciso transição de contexto (CALCULATE ou uma medida).$q$),
+  ($q$pbi-context-q2$q$, 4, $q$CALCULATE ( SUM ( fVendas[Valor] ) ) transforma a linha do cliente em filtro e calcula o total de cada um.$q$),
+  ($q$pbi-context-q3$q$, 4, $q$Toda referência a medida é envolvida por CALCULATE, por isso há transição de contexto em cada linha.$q$),
+  ($q$pbi-context-q4$q$, 1, $q$Um sobe até um valor único; o outro desce até um conjunto de linhas, que pode ser contado ou iterado.$q$),
+  ($q$pbi-context-q5$q$, 3, $q$EARLIER ainda funciona, mas a VAR é mais legível e menos sujeita a erro: é avaliada uma vez, onde é declarada.$q$),
+  ($q$pbi-context-q6$q$, 4, $q$Variáveis são avaliadas onde são declaradas e depois funcionam como constantes. Por isso evitam transições de contexto indesejadas.$q$),
+  ($q$pbi-context-q7$q$, 4, $q$O total recalcula a fórmula sem filtro de cliente. Iterar os clientes aplica a regra a cada um e soma os resultados.$q$),
+  ($q$pbi-context-q8$q$, 1, $q$A transição de contexto filtra por todas as colunas. Linhas idênticas passam no mesmo filtro.$q$),
+  ($q$pbi-context-q9$q$, 3, $q$A fato só tem quem comprou. Só a dimensão enxerga os clientes sem vendas.$q$),
+  ($q$pbi-context-q10$q$, 3, $q$Em cálculos linha a linha, referencie as colunas da própria linha dentro do iterador.$q$),
   ($q$pbi-time-q1$q$, 2, $q$A data automática cria uma tabela oculta por coluna de data; uma dCalendario única é mais leve e flexível.$q$),
   ($q$pbi-time-q2$q$, 3, $q$SAMEPERIODLASTYEAR desloca as datas do contexto exatamente um ano para trás.$q$),
   ($q$pbi-time-q3$q$, 1, $q$SAMEPERIODLASTYEAR equivale a DATEADD(datas, -1, YEAR).$q$),
@@ -369,6 +105,16 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$pbi-time-q8$q$, 3, $q$TOTALMTD, TOTALQTD e TOTALYTD acumulam do início do mês, trimestre ou ano até a data do contexto.$q$),
   ($q$pbi-time-q9$q$, 4, $q$Compare período parcial com período parcial: limite as datas à última data com vendas antes de deslocar.$q$),
   ($q$pbi-time-q10$q$, 1, $q$Marcar a tabela garante que as funções de tempo funcionem de forma confiável, mesmo quando o relacionamento não usa uma coluna do tipo data.$q$),
+  ($q$pbi-pq-advanced-q1$q$, 3, $q$A externa completa une os pares encontrados com as linhas sem par dos dois lados.$q$),
+  ($q$pbi-pq-advanced-q2$q$, 1, $q$A anti direita devolve as linhas da segunda tabela que não encontraram par na primeira.$q$),
+  ($q$pbi-pq-advanced-q3$q$, 2, $q$Uma chave repetida do lado direito multiplica as linhas da esquerda. Garanta chave única antes de mesclar.$q$),
+  ($q$pbi-pq-advanced-q4$q$, 2, $q$Chaves de texto precisam ser padronizadas (maiúsculas, espaços) antes da mesclagem.$q$),
+  ($q$pbi-pq-advanced-q5$q$, 3, $q$O acréscimo casa colunas pelo nome exato, e nomes em M diferenciam maiúsculas e minúsculas.$q$),
+  ($q$pbi-pq-advanced-q6$q$, 1, $q$Sem agregação, cada célula do resultado só pode receber um valor.$q$),
+  ($q$pbi-pq-advanced-q7$q$, 2, $q$Numa tabela de pedidos, Contar Linhas conta pedidos. Clientes distintos pedem uma contagem distinta da chave.$q$),
+  ($q$pbi-pq-advanced-q8$q$, 2, $q$Um parâmetro troca o valor em todas as consultas que o usam e pode ser ajustado no serviço.$q$),
+  ($q$pbi-pq-advanced-q9$q$, 3, $q$Consultas nativas costumam encerrar o folding. "Exibir Consulta Nativa" ajuda a verificar até onde ele vai.$q$),
+  ($q$pbi-pq-advanced-q10$q$, 4, $q$Sem carga, a consulta segue disponível como etapa e não vira tabela no modelo.$q$),
   ($q$pbi-visuals-q1$q$, 2, $q$Ângulos são difíceis de comparar; pizza só funciona com poucas fatias e diferenças claras.$q$),
   ($q$pbi-visuals-q2$q$, 3, $q$Drill down navega níveis (ano > mês); drill through abre uma página de detalhe filtrada.$q$),
   ($q$pbi-visuals-q3$q$, 1, $q$A dispersão mostra correlação entre duas variáveis numéricas, com um ponto por item.$q$),
@@ -379,6 +125,26 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$pbi-visuals-q8$q$, 1, $q$Grandezas em escalas diferentes pedem dois eixos: colunas para o valor e linha para o percentual.$q$),
   ($q$pbi-visuals-q9$q$, 1, $q$O filtro Top N é recalculado a cada mudança de contexto, então o ranking se atualiza sozinho.$q$),
   ($q$pbi-visuals-q10$q$, 4, $q$Uma página configurada como dica de ferramenta é exibida no hover, já filtrada pelo item apontado.$q$),
+  ($q$pbi-unexpected-q1$q$, 3, $q$Totais em DAX não somam as células: a medida é calculada de novo com menos filtros. Para razões, o resultado é a razão dos totais.$q$),
+  ($q$pbi-unexpected-q2$q$, 1, $q$O Power BI cria um membro em branco na dimensão para as linhas da fato cuja chave não encontra par (ou é nula).$q$),
+  ($q$pbi-unexpected-q3$q$, 2, $q$A expansão gera uma linha para cada correspondência. Chaves repetidas na tabela da direita duplicam as linhas da esquerda.$q$),
+  ($q$pbi-unexpected-q4$q$, 4, $q$Com filtro único, o filtro vai da dimensão para a fato. Para contar clientes que compraram, conte na fato (DISTINCTCOUNT) ou ajuste a direção só na medida.$q$),
+  ($q$pbi-unexpected-q5$q$, 4, $q$USERELATIONSHIP ativa o relacionamento inativo dentro do CALCULATE; filtrar a coluna de entrega não troca o relacionamento usado pelo eixo.$q$),
+  ($q$pbi-unexpected-q6$q$, 4, $q$Na comparação com =, BLANK é convertido para 0 e o resultado é TRUE. O operador estrito == devolve FALSE.$q$),
+  ($q$pbi-unexpected-q7$q$, 4, $q$Contagens distintas não são aditivas: quem comprou em vários meses entra em cada mês, mas uma vez no período inteiro.$q$),
+  ($q$pbi-unexpected-q8$q$, 4, $q$O filtro de visual define o contexto de todas as células, incluindo o Total.$q$),
+  ($q$pbi-unexpected-q9$q$, 4, $q$Comparar um período parcial com um completo exagera a queda. Use intervalos equivalentes e informe a data dos dados.$q$),
+  ($q$pbi-unexpected-q10$q$, 3, $q$Filtros de coluna no CALCULATE substituem os filtros existentes na mesma coluna. KEEPFILTERS faria a interseção.$q$),
+  ($q$pbi-requirements-q1$q$, 2, $q$Médias dependem do denominador e do conjunto considerado. A mesma frase pode gerar números muito diferentes.$q$),
+  ($q$pbi-requirements-q2$q$, 2, $q$Fatos de grãos diferentes se comparam no grão comum mais alto. Descer abaixo dele exige uma regra de rateio.$q$),
+  ($q$pbi-requirements-q3$q$, 3, $q$Churn mede a perda sobre quem podia ser perdido: a base do início do período.$q$),
+  ($q$pbi-requirements-q4$q$, 4, $q$6 - 5 = 1 p.p.; 6 / 5 - 1 = 20% de variação relativa.$q$),
+  ($q$pbi-requirements-q5$q$, 3, $q$Colunas calculadas são fixadas na atualização e não enxergam segmentadores; medidas são avaliadas no contexto do visual.$q$),
+  ($q$pbi-requirements-q6$q$, 1, $q$A meta proporcional (pro rata) compara grandezas do mesmo período e mostra se o ritmo está adequado.$q$),
+  ($q$pbi-requirements-q7$q$, 2, $q$Numerador e denominador precisam cobrir o mesmo conjunto; a regra para lojas sem meta deve estar no requisito.$q$),
+  ($q$pbi-requirements-q8$q$, 2, $q$A polaridade faz parte da definição do KPI e precisa guiar a formatação condicional.$q$),
+  ($q$pbi-requirements-q9$q$, 3, $q$A taxa geral é ponderada pelo volume de cada canal; mudanças de composição podem inverter a tendência (paradoxo de Simpson).$q$),
+  ($q$pbi-requirements-q10$q$, 2, $q$Comparar com uma referência independente e com quem vive a operação é o que mostra se o número responde à pergunta certa.$q$),
   ($q$pbi-storytelling-q1$q$, 3, $q$Um título-conclusão diz ao leitor o que olhar e o que concluir.$q$),
   ($q$pbi-storytelling-q2$q$, 1, $q$Ele mostra quanto tempo cada visual gasta em consulta DAX, exibição e outros, e permite copiar a consulta para análise.$q$),
   ($q$pbi-storytelling-q3$q$, 2, $q$"Exibir como" simula a visão de uma função ou usuário no próprio Desktop.$q$),
@@ -436,7 +202,10 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$proj-dashboard-q5$q$, 4, $q$Cor é um sinal. Se tudo é colorido, nada se destaca. Lembre também de daltonismo: não dependa só de vermelho/verde.$q$),
   ($q$proj-dashboard-q6$q$, 3, $q$Poucos indicadores, bem escolhidos e com contexto, permitem leitura em segundos. Excesso de números dilui a atenção.$q$),
   ($q$proj-dashboard-q7$q$, 2, $q$Dispersão mostra a relação entre duas variáveis numéricas e revela padrões e outliers.$q$),
-  ($q$proj-dashboard-q8$q$, 1, $q$O efeito 3D faz as fatias da frente parecerem maiores. Se precisar de partes de um todo, prefira barras ou uma pizza simples com poucas fatias.$q$),
+  ($q$proj-dashboard-q8$q$, 1, $q$O efeito 3D faz as fatias da frente parecerem maiores. Se precisar de partes de um todo, prefira barras ou uma pizza simples com poucas fatias.$q$)
+on conflict (question_id) do update set correct_index = excluded.correct_index, explanation = excluded.explanation;
+
+insert into private.exam_answers (question_id, correct_index, explanation) values
   ($q$proj-dashboard-q9$q$, 4, $q$O título deve dizer o tema, o período e a atualização, para o leitor saber o que está vendo.$q$),
   ($q$proj-dashboard-q10$q$, 4, $q$Painéis são usados quando ajudam uma decisão recorrente. Valide as perguntas com o usuário antes de desenhar.$q$),
   ($q$proj-portfolio-q1$q$, 3, $q$Arquivos listados no .gitignore não entram no staging. Atenção: ele não remove o que já foi commitado.$q$),
@@ -498,10 +267,7 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$en-meetings-q7$q$, 3, $q$YoY = year over year. MoM = month over month; YTD = year to date (acumulado no ano).$q$),
   ($q$en-meetings-q8$q$, 3, $q$Elaborate on = desenvolver, detalhar. Responda com o porquê ou um exemplo concreto.$q$),
   ($q$en-meetings-q9$q$, 3, $q$In line with = em linha com, de acordo com. Acima seria "beat/exceeded expectations"; abaixo, "fell short of/missed expectations".$q$),
-  ($q$en-meetings-q10$q$, 3, $q$Spike = pico súbito e curto. Dip = queda pequena e temporária; plateau = estabilização; decline = queda gradual.$q$)
-on conflict (question_id) do update set correct_index = excluded.correct_index, explanation = excluded.explanation;
-
-insert into private.exam_answers (question_id, correct_index, explanation) values
+  ($q$en-meetings-q10$q$, 3, $q$Spike = pico súbito e curto. Dip = queda pequena e temporária; plateau = estabilização; decline = queda gradual.$q$),
   ($q$en-grammar-q1$q$, 2, $q$Com marcadores de tempo encerrado (yesterday, last week, in 2024) usa-se past simple.$q$),
   ($q$en-grammar-q2$q$, 4, $q$For + duração (for three years); since + ponto de início (since 2023).$q$),
   ($q$en-grammar-q3$q$, 1, $q$Segunda condicional: if + past simple, would + verbo. Usada para situações hipotéticas.$q$),
@@ -594,7 +360,7 @@ insert into private.exam_answers (question_id, correct_index, explanation) value
   ($q$car-final-q10$q$, 1, $q$O contrato de experiência tem limite de 90 dias (pode ser prorrogado uma vez dentro desse limite). É o período em que empresa e pessoa avaliam a relação.$q$)
 on conflict (question_id) do update set correct_index = excluded.correct_index, explanation = excluded.explanation;
 
-update public.bosses set archived_at = now() where archived_at is null and id <> all (array[$q$the-archivist$q$, $q$valdris$q$, $q$the-order-knight$q$, $q$the-merchant$q$, $q$the-gatekeeper$q$, $q$the-alchemist$q$, $q$the-chronos$q$, $q$the-hydra$q$, $q$the-cartographer$q$, $q$the-oracle$q$, $q$the-counselor$q$, $q$the-sovereign$q$, $q$the-sovereign-nightmare$q$, $q$serpent-of-indentation$q$, $q$column-golem$q$, $q$sieve-witch$q$, $q$knight-of-order$q$, $q$aggregator-automaton$q$, $q$swamp-wraith$q$, $q$two-faced-mask$q$, $q$sap-serpent$q$, $q$loom-golem$q$, $q$python-final-boss$q$, $q$python-final-nightmare$q$, $q$pbi-the-architect$q$, $q$pbi-the-alchemist$q$, $q$pbi-the-abacus$q$, $q$pbi-the-warden$q$, $q$pbi-the-chronomancer$q$, $q$pbi-the-mirage$q$, $q$pbi-the-herald$q$, $q$powerbi-final-boss$q$, $q$powerbi-final-nightmare$q$, $q$proj-scope-wraith$q$, $q$proj-corrupted-ledger$q$, $q$proj-insight-automaton$q$, $q$proj-vanity-mask$q$, $q$portfolio-boss$q$, $q$portfolio-boss-nightmare$q$, $q$project-final-boss$q$, $q$project-final-nightmare$q$, $q$en-lexicon-wraith$q$, $q$en-changelog-golem$q$, $q$en-inbox-serpent$q$, $q$en-boardroom-mask$q$, $q$en-syntax-automaton$q$, $q$en-behavioral-witch$q$, $q$interview-boss$q$, $q$interview-boss-nightmare$q$, $q$the-empty-profile$q$, $q$the-ats-sentinel$q$, $q$the-silent-network$q$, $q$the-whiteboard-wraith$q$, $q$the-mirror-witch$q$, $q$career-final-boss$q$, $q$career-final-nightmare$q$]::text[]);
+update public.bosses set archived_at = now() where archived_at is null and id <> all (array[$q$the-archivist$q$, $q$valdris$q$, $q$the-order-knight$q$, $q$sql-text-boss$q$, $q$the-merchant$q$, $q$the-gatekeeper$q$, $q$sql-multi-join-boss$q$, $q$the-alchemist$q$, $q$sql-conditional-agg-boss$q$, $q$the-chronos$q$, $q$the-hydra$q$, $q$sql-exists-boss$q$, $q$sql-sets-boss$q$, $q$the-cartographer$q$, $q$sql-validation-boss$q$, $q$the-oracle$q$, $q$sql-window-frames-boss$q$, $q$sql-cohorts-boss$q$, $q$sql-dirty-data-boss$q$, $q$sql-investigation-boss$q$, $q$the-counselor$q$, $q$the-sovereign$q$, $q$the-sovereign-nightmare$q$, $q$serpent-of-indentation$q$, $q$py-loops-boss$q$, $q$py-functions-boss$q$, $q$column-golem$q$, $q$sieve-witch$q$, $q$knight-of-order$q$, $q$aggregator-automaton$q$, $q$swamp-wraith$q$, $q$two-faced-mask$q$, $q$sap-serpent$q$, $q$py-io-boss$q$, $q$py-exceptions-boss$q$, $q$py-apply-boss$q$, $q$loom-golem$q$, $q$py-eda-boss$q$, $q$py-debug-boss$q$, $q$py-dirty-boss$q$, $q$py-pipeline-boss$q$, $q$python-final-boss$q$, $q$python-final-nightmare$q$, $q$pbi-the-architect$q$, $q$pbi-the-alchemist$q$, $q$pbi-the-abacus$q$, $q$pbi-relationships-boss$q$, $q$pbi-the-warden$q$, $q$pbi-context-boss$q$, $q$pbi-the-chronomancer$q$, $q$pbi-pq-advanced-boss$q$, $q$pbi-the-mirage$q$, $q$pbi-unexpected-boss$q$, $q$pbi-requirements-boss$q$, $q$pbi-the-herald$q$, $q$powerbi-final-boss$q$, $q$powerbi-final-nightmare$q$, $q$proj-scope-wraith$q$, $q$proj-corrupted-ledger$q$, $q$proj-insight-automaton$q$, $q$proj-vanity-mask$q$, $q$portfolio-boss$q$, $q$portfolio-boss-nightmare$q$, $q$project-final-boss$q$, $q$project-final-nightmare$q$, $q$en-lexicon-wraith$q$, $q$en-changelog-golem$q$, $q$en-inbox-serpent$q$, $q$en-boardroom-mask$q$, $q$en-syntax-automaton$q$, $q$en-behavioral-witch$q$, $q$interview-boss$q$, $q$interview-boss-nightmare$q$, $q$the-empty-profile$q$, $q$the-ats-sentinel$q$, $q$the-silent-network$q$, $q$the-whiteboard-wraith$q$, $q$the-mirror-witch$q$, $q$career-final-boss$q$, $q$career-final-nightmare$q$]::text[]);
 insert into public.bosses (id, stage_id, name, epithet, theme, description, lore, problem, art_key, dataset_id, difficulty, max_hp, xp_reward, coin_reward, kind, context, requires_boss_id, archived_at) values
   ($q$the-archivist$q$, $q$sql-select$q$, $q$O Arquivista$q$, $q$Guardião dos Registros Adormecidos$q$, $q$SELECT / colunas calculadas / DISTINCT$q$, $q$Um espectro feito de fichas antigas. Ele só devolve a memória do reino a quem pede exatamente o que precisa.$q$, $q$O Arquivista guardou cada registro do reino enquanto todos dormiam. Ele não tolera SELECT * nem colunas sem nome: para ele, uma pergunta mal feita é um insulto aos arquivos.$q$, $q$O Arquivista vai reabrir os arquivos, mas exige provas de que você sabe ler cada tabela.
 
@@ -622,6 +388,13 @@ A ordem das linhas não importa, mas nenhuma pode faltar ou sobrar.$q$, $q$golem
 3. seller_id dos 2 vendedores contratados mais recentemente.
 4. customer_id dos 3 clientes mais antigos (data de cadastro).
 5. sale_id das 5 vendas de menor total feitas em junho de 2026.$q$, $q$knight:sql:TOP$q$, $q$kingdom$q$, $q$easy$q$, 100, 210, 85, $q$sql$q$, null, null, null),
+  ($q$sql-text-boss$q$, $q$sql-text$q$, $q$O Escriba Velado$q$, $q$Guardião das Letras Gastas$q$, $q$UPPER / LOWER / SUBSTRING / LENGTH / || / CAST$q$, $q$Uma máscara de pergaminho que fala por anagramas. Ela só devolve a voz a quem escreve cada registro no formato exato.$q$, $q$O Escriba Velado copiou todos os livros do Scriptório e decidiu que nenhum texto sairia dali sem a sua aprovação. Ele não aceita letra fora da caixa, código sem hífen nem data escrita do jeito errado.$q$, $q$O Escriba Velado exige cinco transcrições. Cada uma deve trazer a chave pedida ao lado do valor.
+
+• Por loja (store_id): a sigla da cidade, com as 3 primeiras letras em maiúsculas ('ELD' para Eldoria).
+• Por cliente (customer_id): o login, com o nome em minúsculas e o espaço trocado por ponto ('alda.ventoforte').
+• Por produto (product_id): a quantidade de caracteres do nome, contando os espaços.
+• Por venda (sale_id): o mês da venda como texto no formato 'AAAA-MM'.
+• Por produto (product_id): o código da vitrine, com as 3 primeiras letras da categoria em maiúsculas, um hífen e o product_id ('ARM-8').$q$, $q$mask:sql:Aa$q$, $q$kingdom$q$, $q$easy$q$, 100, 215, 85, $q$sql$q$, null, null, null),
   ($q$the-merchant$q$, $q$sql-group-by$q$, $q$The Merchant$q$, $q$Senhor das Caravanas$q$, $q$GROUP BY / agregações$q$, $q$Um mercador ancestral que pesa cada moeda do reino. Ele só respeita quem consegue transformar milhares de transações em decisões.$q$, $q$Dizem que The Merchant nunca leu uma venda individual. Ele enxerga o reino em totais, médias e tendências, e devora aventureiros que se perdem nos detalhes.$q$, $q$O Mestre Comerciante precisa decidir quais lojas recebem a próxima caravana de mercadorias.
 
 Para cada loja (identificada por store_id), ele quer entender:
@@ -647,6 +420,13 @@ O conselho do reino precisa de uma visão única por cliente (customer_id):
 Todo cliente do cadastro deve aparecer, mesmo quem não comprou em alguma região (use 0 ou vazio).
 
 Além disso, o tesoureiro desconfia que existem pedidos do Sul cujo código de cliente não existe mais no cadastro. Liste order_id e client_code desses pedidos.$q$, $q$gatekeeper$q$, $q$gatekeeper$q$, $q$hard$q$, 100, 250, 100, $q$sql$q$, null, null, null),
+  ($q$sql-multi-join-boss$q$, $q$sql-multi-join$q$, $q$A Tecelã de Pontes$q$, $q$Senhora do Labirinto$q$, $q$Várias tabelas / auto-join / anti-join$q$, $q$Uma serpente feita de cordas e tábuas que se enrola em cada corredor do labirinto. Ela muda as pontes de lugar e espera alguém atravessar errado.$q$, $q$A Tecelã de Pontes ergueu o labirinto para guardar os laços do reino: quem trabalha com quem, quem comprou onde e quem nunca apareceu. Ela não teme quem conhece uma ponte só; teme quem sabe quais pontes ligam e quais apagam.$q$, $q$A Tecelã exige cinco travessias pelo labirinto.
+
+• Por vendedor (seller_id): o nome do colega que trabalha na mesma loja.
+• Os seller_id dos vendedores que não fizeram nenhuma venda em junho de 2026 (uma coluna).
+• Por devolução (return_id): o nível (tier) do cliente que fez a compra devolvida.
+• Por loja (store_id): quantos clientes diferentes que moram na cidade da loja compraram nela.
+• Os customer_id dos clientes que nunca tiveram uma devolução, incluindo os que nunca compraram (uma coluna).$q$, $q$serpent:sql:ABC$q$, $q$kingdom$q$, $q$medium$q$, 100, 255, 100, $q$sql$q$, null, null, null),
   ($q$the-alchemist$q$, $q$sql-case$q$, $q$A Alquimista$q$, $q$Senhora das Lacunas$q$, $q$CASE WHEN / COALESCE / NULLIF / contagem condicional$q$, $q$Ela transforma dados crus em categorias e faz o vazio explodir nas mãos de quem não o respeita.$q$, $q$A Alquimista coleciona NULLs como outros colecionam gemas. Cada lacuna esconde uma armadilha: uma média que mente, uma contagem que some, um rótulo que não aparece.$q$, $q$A Alquimista propõe cinco transmutações. Todas devem trazer a chave pedida ao lado do valor.
 
 • Por loja (store_id): quantas vendas foram "grandes" (total de 500 ou mais). Lojas sem venda grande teriam 0.
@@ -654,6 +434,15 @@ Além disso, o tesoureiro desconfia que existem pedidos do Sul cujo código de c
 • Por devolução (return_id): o motivo, com 'Sem motivo' quando estiver vazio.
 • Por categoria (category): quantos produtos são "caros" (preço unitário acima de 150).
 • Por nível (tier): o percentual de clientes sem cidade registrada (0 a 100).$q$, $q$witch:sql:NUL$q$, $q$kingdom$q$, $q$medium$q$, 100, 240, 95, $q$sql$q$, null, null, null),
+  ($q$sql-conditional-agg-boss$q$, $q$sql-conditional-agg$q$, $q$A Balança Viva$q$, $q$Juíza dos Pratos Desiguais$q$, $q$FILTER / SUM(CASE) / taxas e percentuais$q$, $q$Uma balança de bronze com cinco pratos que se movem sozinhos. Ela só se acalma diante de quem pesa cada segmento sem esquecer o todo.$q$, $q$A Balança Viva foi forjada para acabar com as disputas entre regiões: cada uma jurava ter a maior fatia. Ela mede tudo em proporções e desmascara quem compara números de tamanhos diferentes sem dividir.$q$, $q$A Balança Viva exige cinco pesagens. Cada uma deve trazer a chave pedida ao lado do valor.
+
+• Por loja (store_id): quantas vendas foram grandes, com total de 500 ou mais.
+• Por categoria (category): a taxa de devolução, em percentual de 0 a 100, com 1 casa decimal.
+• Por nível de cliente (tier): o faturamento das vendas de Poções.
+• Por região (region): o percentual do faturamento que veio de Artefatos, com 1 casa decimal.
+• Por loja (store_id): o ticket médio das vendas de 500 ou mais, com 2 casas decimais.
+
+Cada pesagem correta causa dano.$q$, $q$mask:sql:%$q$, $q$kingdom$q$, $q$medium$q$, 100, 270, 105, $q$sql$q$, null, null, null),
   ($q$the-chronos$q$, $q$sql-dates$q$, $q$Chronos$q$, $q$O Dragão do Calendário$q$, $q$Datas: DATE_TRUNC / EXTRACT / intervalos / períodos$q$, $q$Um dragão que devora quem confunde dia, mês e trimestre. Cada escama é um carimbo de data.$q$, $q$Chronos dorme sobre o calendário do reino. Quem soma meses errados ou esquece um fim de semana vira cinza antes do próximo trimestre.$q$, $q$Chronos quer a linha do tempo do reino.
 
 • Por mês (mes, no formato 'YYYY-MM'): o faturamento total.
@@ -668,6 +457,26 @@ Além disso, o tesoureiro desconfia que existem pedidos do Sul cujo código de c
 3. Lista (uma coluna, seller_id): vendedores que venderam pelo menos um produto da categoria 'Artefatos'.
 4. Por loja (store_id): quantas vendas da loja ficaram acima do ticket médio da PRÓPRIA loja.
 5. Por cliente (customer_id): o gasto total, mas só para os clientes cujo gasto total supera a média de gasto entre os clientes que compraram.$q$, $q$serpent:sql:IN$q$, $q$kingdom$q$, $q$medium$q$, 100, 260, 100, $q$sql$q$, null, null, null),
+  ($q$sql-exists-boss$q$, $q$sql-exists$q$, $q$A Sentinela Velada$q$, $q$Guardiã do Sim e do Não$q$, $q$EXISTS / NOT EXISTS / subconsultas correlacionadas$q$, $q$Uma armadura vazia que responde apenas sim ou não. Ela não conta ninguém duas vezes e não perdoa quem confunde ausência com vazio.$q$, $q$A Sentinela Velada guardava os portões de Eldoria antes dos censos. Ela não sabe quantos passaram, só se alguém passou. Diz a lenda que caiu uma única vez, diante de um escriba que percebeu um NULL escondido na lista de nomes.$q$, $q$A Sentinela só deixa passar quem prova saber perguntar pela presença e pela ausência.
+
+Ela quer:
+• a lista de customer_id dos clientes que compraram e nunca tiveram uma venda devolvida (uma coluna);
+• por loja (store_id): quantos vendedores da loja têm pelo menos uma venda devolvida (lojas sem nenhum também devem aparecer, com 0);
+• a lista de product_id dos produtos vendidos em todas as regiões do reino (uma coluna);
+• a lista de sale_id das vendas que foram a última compra do cliente, ou seja, sem venda do mesmo cliente em data posterior (uma coluna);
+• por nível (tier): quantos clientes cadastrados nunca compraram um produto da categoria Poções.
+
+Cada informação correta causa dano.$q$, $q$knight:sql:EX$q$, $q$kingdom$q$, $q$medium$q$, 100, 260, 100, $q$sql$q$, null, null, null),
+  ($q$sql-sets-boss$q$, $q$sql-sets$q$, $q$O Escrivão Bifronte$q$, $q$Guardião dos Arquivos Partidos$q$, $q$UNION / INTERSECT / EXCEPT / DISTINCT ON$q$, $q$Uma máscara de duas faces: uma lê o arquivo do Norte, a outra o do Sul. Nenhuma das duas fala com a outra.$q$, $q$Na Grande Cisão, o Escrivão Bifronte jurou proteger os dois arquivos e acabou preso entre eles. Ele só descansa quando alguém une os registros sem perder um pedido e sem contar ninguém duas vezes.$q$, $q$O Escrivão exige provas de que você une e separa os dois arquivos com precisão. No Sul, o cliente é o customer cujo legacy_code é o client_code.
+
+Ele quer:
+• a lista de customer_id dos clientes que compraram no Sul e nunca no Norte (uma coluna);
+• por região (name de regions): o faturamento somando os dois arquivos, apenas pedidos de clientes cadastrados;
+• por cliente (customer_id): a data do último pedido em qualquer arquivo;
+• por mês (mes, 'YYYY-MM'): o número de pedidos somando os dois arquivos, incluindo os de código órfão;
+• por cliente (customer_id): em quantos meses diferentes ele fez pedido, em qualquer arquivo.
+
+Cada informação correta causa dano.$q$, $q$mask:sql:U$q$, $q$gatekeeper$q$, $q$medium$q$, 100, 265, 100, $q$sql$q$, null, null, null),
   ($q$the-cartographer$q$, $q$sql-cte$q$, $q$O Cartógrafo$q$, $q$Autômato dos Mapas em Camadas$q$, $q$CTE / WITH / consultas em etapas$q$, $q$Uma máquina que desenha o reino em camadas. Ela exige que cada etapa do raciocínio tenha nome.$q$, $q$O Cartógrafo não aceita consultas em um bloco só. Cada mapa dele é feito de camadas nomeadas: primeiro o terreno, depois as estradas, por fim as cidades.$q$, $q$O Cartógrafo quer cinco mapas. Construa cada um em etapas (CTEs ajudam muito).
 
 • Por loja (store_id): a participação da loja no faturamento total do reino, em % (0 a 100).
@@ -675,6 +484,15 @@ Além disso, o tesoureiro desconfia que existem pedidos do Sul cujo código de c
 • Por categoria (category): o product_id do produto de maior faturamento da categoria.
 • Por mês (mes, 'YYYY-MM'): quantos clientes fizeram a PRIMEIRA compra naquele mês.
 • Por região (region): o faturamento médio por loja da região.$q$, $q$automaton:sql:WITH$q$, $q$kingdom$q$, $q$medium$q$, 100, 270, 105, $q$sql$q$, null, null, null),
+  ($q$sql-validation-boss$q$, $q$sql-validation$q$, $q$O Selo Partido$q$, $q$Guardião dos Totais Perdidos$q$, $q$Validação / EXCEPT / agregar antes de juntar$q$, $q$Um selo de cera partido ao meio, cujas metades nunca coincidem. Ele só se recompõe diante de quem concilia os arquivos sem perder nem multiplicar nada.$q$, $q$O Selo Partido autenticava os registros dos dois arquivos. Quando eles se separaram, cada metade passou a afirmar um total diferente, e o selo se rachou. Diz a lenda que só um auditor que encontra cada linha divergente consegue unir as metades.$q$, $q$O Selo Partido exige cinco conciliações entre o arquivo do Norte, o do Sul e o cadastro de clientes.
+
+• A lista de order_id dos pedidos do Sul sem cliente cadastrado (uma coluna).
+• Por cliente (customer_id): o número de pedidos nos dois arquivos somados, com o Sul ligado pelo código antigo.
+• Por cliente (customer_id): o valor total gasto nos dois arquivos, sem duplicar nenhum pedido.
+• A lista de customer_id dos clientes que compraram em apenas um dos arquivos (uma coluna).
+• Por mês (AAAA-MM): a diferença entre o total do Norte e o total do Sul.
+
+Cada conciliação correta causa dano.$q$, $q$mask:sql:CHK$q$, $q$gatekeeper$q$, $q$medium$q$, 100, 270, 105, $q$sql$q$, null, null, null),
   ($q$the-oracle$q$, $q$sql-window-functions$q$, $q$The Oracle$q$, $q$Vidente das Linhas do Tempo$q$, $q$WINDOW FUNCTIONS$q$, $q$Uma figura encapuzada que observa todas as linhas do tempo ao mesmo tempo. Ela vê cada venda e, ao mesmo tempo, o todo ao qual ela pertence.$q$, $q$The Oracle nunca agrupa. Ela enxerga cada registro sem perder de vista a janela que o cerca: o que veio antes, o que vem depois e o peso de cada momento no destino de quem o viveu.$q$, $q$O gerente do reino quer analisar o desempenho dos vendedores sem perder o detalhe de cada venda.
 
 Para cada venda (sale_id), ele quer ver:
@@ -687,6 +505,42 @@ Para cada venda (sale_id), ele quer ver:
 
 Na primeira venda de cada vendedor não existe venda anterior: deixe vazio (NULL) ou 0 na venda anterior e na diferença.
 O resultado deve ter uma linha por venda.$q$, $q$oracle$q$, $q$kingdom$q$, $q$hard$q$, 100, 300, 120, $q$sql$q$, null, null, null),
+  ($q$sql-window-frames-boss$q$, $q$sql-window-frames$q$, $q$O Relojoeiro Partido$q$, $q$Autômato da Ampulheta$q$, $q$Molduras ROWS e RANGE, médias móveis, LAG e variação entre períodos$q$, $q$Um autômato feito de engrenagens e areia que mede o tempo do reino. Uma de suas molduras rachou, e agora ele mistura dias, meses e vendas.$q$, $q$O Relojoeiro construiu a Ampulheta de Eldoria e conhece cada moldura de cor. Quando uma engrenagem rachou, ele passou a ver meses que não existem e a esquecer dias inteiros. Só quem escolhe a moldura certa para cada pergunta consegue pará-lo.$q$, $q$O Relojoeiro exige cinco medições do tempo do reino. Escolha a moldura certa para cada uma.
+
+• Por mês (mes, 'YYYY-MM'): a média móvel de 3 meses do faturamento do reino (o mês e os 2 anteriores, ou os que existirem).
+• Por dia com vendas (dia, a data): a soma do faturamento do reino nos últimos 7 dias corridos (o dia e os 6 anteriores).
+• Por loja e mês (store_id e mes, 'YYYY-MM'), nas 36 combinações de janeiro a junho com mês sem venda valendo 0: a variação percentual sobre o mês anterior (NULL ou 0 em janeiro e quando o anterior for 0).
+• Por venda (sale_id): a média do total das outras vendas do mesmo vendedor no semestre, sem a própria venda.
+• Por mês (mes, 'YYYY-MM'): quantos clientes distintos o reino já tinha conquistado até aquele mês.$q$, $q$automaton:sql:RNG$q$, $q$kingdom$q$, $q$hard$q$, 100, 310, 120, $q$sql$q$, null, null, null),
+  ($q$sql-cohorts-boss$q$, $q$sql-cohorts$q$, $q$A Astrônoma das Gerações$q$, $q$Cartógrafa das Curvas de Vida$q$, $q$Coortes / retenção / recorrência$q$, $q$Uma astrônoma de cobre que lê gerações inteiras em constelações de pontos. Ela só responde a quem sabe dizer quando uma geração nasceu e quantos ainda brilham.$q$, $q$A Astrônoma passou a vida registrando quando cada cliente do reino apareceu pela primeira vez. Ela recusa qualquer relatório em que o nascimento não seja a primeira compra e em que a retenção divida por outra coisa que não o tamanho da coorte.$q$, $q$A Astrônoma exige cinco leituras da base de vendas.
+
+• Por cliente comprador (customer_id): a data da primeira compra.
+• Por coorte (mês da primeira compra, AAAA-MM): quantos clientes nasceram nele.
+• Por coorte e idade (coorte, mes_indice): quantos clientes distintos compraram naquele mês de idade.
+• Por mês (AAAA-MM): quantos clientes recorrentes compraram, isto é, os que já tinham comprado em meses anteriores (cada cliente uma vez por mês).
+• Por cliente com pelo menos 2 compras (customer_id): quantos dias passaram entre a primeira e a segunda compra (segunda = a de número 2 em ordem de data e sale_id).
+
+Cada leitura correta causa dano.$q$, $q$mask:sql:COH$q$, $q$kingdom$q$, $q$hard$q$, 100, 300, 115, $q$sql$q$, null, null, null),
+  ($q$sql-dirty-data-boss$q$, $q$sql-dirty-data$q$, $q$A Tecelã de Ruído$q$, $q$Senhora dos Registros Remendados$q$, $q$Dados sujos: duplicatas, órfãos, textos, datas e valores fora de faixa$q$, $q$Uma tecelã que costura registros falsos entre os verdadeiros. Cada fio de ruído que ela tece parece um dado legítimo até alguém conferir os totais.$q$, $q$Quando a guilda fundiu seus livros, a Tecelã se escondeu entre as linhas: duplicou pedidos, trocou letras de códigos e plantou datas de outros séculos. Ela só desfaz o feitiço diante de quem prova, número por número, que sabe separar o registro do ruído.$q$, $q$A Tecelã exige o livro-razão limpo. Use as regras da guilda:
+• pedido válido: o lançamento mais recente de cada order_ref (maior entry_id), status pago em qualquer grafia, quantity entre 1 e 100, amount preenchido e order_date em 2026;
+• id canônico de um cliente: o menor client_id com o mesmo email padronizado (minúsculas, sem espaços nas pontas); sem email utilizável, o próprio client_id;
+• pagamentos: paid_on vem como 'YYYY-MM-DD' ou 'DD/MM/YYYY', e amount_text como '240.00' ou 'R$ 240,00'.
+
+Ela quer:
+1. Por client_id: o id canônico.
+2. Por order_ref (pedidos que receberam pagamento): o total recebido, convertido para número.
+3. A lista de order_ref (uma coluna) dos pedidos cuja versão mais recente tem status pago e cujo amount é diferente do total recebido (sem pagamento conta como 0; amount ausente conta como diferente).
+4. Por mês do pedido (mes, 'YYYY-MM'): o faturamento dos pedidos válidos.
+5. Por cidade padronizada do registro canônico (cidade; NULL, vazio ou 'N/A' viram 'Não informada'): quantas pessoas distintas têm pedidos válidos. Pedidos sem cliente existente ficam de fora.$q$, $q$witch:sql:RAW$q$, $q$ledger$q$, $q$hard$q$, 100, 285, 110, $q$sql$q$, null, null, null),
+  ($q$sql-investigation-boss$q$, $q$sql-investigation$q$, $q$O Juiz das Duas Balanças$q$, $q$Sentença dos Totais Divergentes$q$, $q$Investigação / ponte de conciliação / decomposição$q$, $q$Um juiz de ferro que carrega duas balanças que nunca marcam o mesmo peso. Ele só profere a sentença quando cada grama de diferença tem um dono.$q$, $q$O Juiz das Duas Balanças presidiu o Tribunal da Guilda por décadas. Dizem que nunca condenou ninguém por suspeita: pedia sempre a lista de linhas que explicavam a diferença, e só aceitava o caso quando o resíduo era zero.$q$, $q$O Juiz exige as peças de uma investigação do livro-razão. Considere como pedido válido o lançamento mais recente de cada order_ref, com status pago em qualquer grafia, quantity entre 1 e 100, amount preenchido e order_date em 2026. Os valores e datas de payments são texto de dois sistemas.
+
+• A lista de order_ref com mais de uma linha de pagamento (uma coluna).
+• A lista de order_ref dos pagamentos que não têm pedido em orders (uma coluna).
+• Por mês do pedido (AAAA-MM): o faturamento dos pedidos válidos.
+• Por order_ref de pedido válido: o valor pago, considerando um só pagamento por pedido (a primeira linha).
+• Por mês do pagamento (AAAA-MM): o valor recebido dos pedidos válidos, um pagamento por pedido.
+
+Cada peça correta causa dano.$q$, $q$mask:sql:INV$q$, $q$ledger$q$, $q$hard$q$, 100, 320, 125, $q$sql$q$, null, null, null),
   ($q$the-counselor$q$, $q$sql-business$q$, $q$O Conselheiro$q$, $q$A Máscara do Conselho$q$, $q$SQL de negócio: KPIs, taxas, crescimento$q$, $q$Atrás da máscara, um estrategista que não aceita números sem significado. Ele pergunta o que importa para o negócio.$q$, $q$O Conselheiro sobreviveu a três reis porque nunca levou ao trono um número que não soubesse explicar. Ele não quer consultas: quer indicadores.$q$, $q$O Conselho quer o painel de indicadores do semestre.
 
 • Por loja (store_id): a taxa de devolução, em % (vendas da loja que tiveram devolução / vendas da loja x 100).
@@ -720,6 +574,19 @@ Cuidado com JOINs que multiplicam linhas: o Conselheiro confere os totais.$q$, $
 • Uma lista (uma coluna) com as zonas que aparecem em harvests, sem repetição.
 
 Deixe cada resposta em `resultado`. Envie quantas tentativas quiser.$q$, $q$serpent:python:def$q$, $q$forest$q$, $q$easy$q$, 100, 200, 80, $q$python$q$, null, null, null),
+  ($q$py-loops-boss$q$, $q$py-loops$q$, $q$O Autômato das Voltas$q$, $q$O Que Nunca Sai do Círculo$q$, $q$Laços, conjuntos e acumuladores$q$, $q$Um autômato de engrenagens de madeira que anda em círculos pela trilha, contando passos que ninguém pediu.$q$, $q$O Autômato foi construído para contar colheitas, mas perdeu o comando de parada. Ele só para de girar quando alguém mostra que sabe quando um laço deve começar, pular e terminar.$q$, $q$O Autômato desafia você com perguntas que se resolvem percorrendo os registros da floresta (harvests, harvests_2025). Use laços, conjuntos e dicionários; cada resposta vai em `resultado`.
+
+• Percorrendo harvests na ordem, quantas colheitas são necessárias para o kg acumulado passar de 300 (contando a que passa do limite).
+• A lista de species_id que aparecem tanto em harvests quanto em harvests_2025.
+• Um dicionário {zona: quantidade de coletores diferentes} com os coletores que colheram em cada zona em harvests.
+• A lista com os harvest_id das 3 colheitas de maior value.
+• O harvest_id da primeira colheita de harvests (na ordem da tabela) da zona "Pântano Antigo" com value acima de 1000.$q$, $q$automaton:python:for$q$, $q$forest$q$, $q$easy$q$, 100, 205, 82, $q$python$q$, null, null, null),
+  ($q$py-functions-boss$q$, $q$py-functions$q$, $q$A Alquimista das Receitas Gêmeas$q$, $q$Senhora do Copia e Cola$q$, $q$Funções, parâmetros, valores padrão e reutilização$q$, $q$Uma alquimista que escreve a mesma receita dez vezes, cada uma com um erro diferente. Ela se alimenta de código repetido.$q$, $q$A Alquimista das Receitas Gêmeas nunca escreveu uma função na vida: copia o mesmo caldeirão de linhas para cada pedido. Ela só se desfaz diante de quem resolve tudo com poucas receitas bem parametrizadas.$q$, $q$A Alquimista lança quatro encomendas sobre os dados da floresta (harvests, harvests_2025, collectors, species, field_log). Escreva funções e reaproveite-as; cada resposta vai em `resultado`.
+
+• Um dicionário {guild: kg total colhido em harvests}, usando collectors para saber a guild de cada coletor.
+• A comissão total da guilda sobre as colheitas de harvests, arredondada a 2 casas, com uma função comissao(valor, limite=1000, taxa_alta=0.07, taxa_baixa=0.04): 7% para value acima de limite e 4% nos outros casos.
+• Um dicionário {collector_id: variação percentual do value total de harvests_2025 para harvests}, arredondada a 1 casa, para os coletores que aparecem em harvests_2025.
+• Um dicionário {espécie padronizada: registros} contando as linhas de field_log, com o nome da espécie padronizado por uma função que tira os espaços das pontas e deixa tudo em minúsculas.$q$, $q$witch:python:def$q$, $q$forest$q$, $q$easy$q$, 100, 210, 84, $q$python$q$, null, null, null),
   ($q$column-golem$q$, $q$py-dataframes$q$, $q$O Golem das Colunas$q$, $q$Feito de Séries Empilhadas$q$, $q$DataFrames: seleção, colunas calculadas, inspeção$q$, $q$Cada bloco do golem é uma coluna. Selecione a errada e ele desaba sobre você.$q$, $q$O Golem foi montado com as primeiras planilhas da guilda. Ele só obedece a quem sabe exatamente qual coluna pegar e como criar uma nova.$q$, $q$O Golem testa sua leitura dos DataFrames da floresta.
 
 • Por colheita (harvest_id): o valor efetivo por kg (value / kg).
@@ -769,6 +636,31 @@ Deixe cada resposta em `resultado`. Envie quantas tentativas quiser.$q$, $q$serp
 • Por coletor (collector_id): a data da primeira colheita.
 • Por status do pedido (status): a média de dias entre ordered_on e shipped_on, considerando só os pedidos já enviados.
 • Por zona (zone): quantas colheitas aconteceram em sábado ou domingo.$q$, $q$serpent:python:dt$q$, $q$forest$q$, $q$medium$q$, 100, 280, 105, $q$python$q$, null, null, null),
+  ($q$py-io-boss$q$, $q$py-io$q$, $q$O Escriba Trocado$q$, $q$Aquele que Escreve em Mil Línguas$q$, $q$read_csv com sep, decimal, na_values e datas; json_normalize; to_csv com formato$q$, $q$Um escriba de mãos manchadas de tinta que mistura formatos de propósito. Ele entrega pergaminhos em ponto e vírgula, números com vírgula e um registro de coletores em chaves aninhadas.$q$, $q$O Escriba Trocado foi o primeiro a receber arquivos de todos os postos. Perdeu o juízo quando percebeu que ninguém tinha combinado o formato. Só desiste de confundir quem lê cada arquivo do jeito que ele foi escrito.$q$, $q$O Escriba entrega dois arquivos do posto Vale (em texto, abaixo). O arquivo CSV usa ";", vírgula decimal, "n/d" como nulo e datas dia/mês/ano. O JSON traz o cadastro dos coletores com o nome e a guilda dentro de "perfil". Use io.StringIO, pd.read_csv, json.loads e pd.json_normalize, e o catálogo species do banco.
+
+• Lista (uma coluna, coletor_id): as entregas com kg nulo.
+• Por categoria da espécie (category, ligando especie_id ao catálogo species): o kg total válido.
+• Por data (data, texto AAAA-MM-DD): o valor total, tratando o nulo como ausente.
+• O texto CSV (uma célula) das entregas com kg válido, só as colunas data e kg, em ordem de data (e, na mesma data, de kg), com ";" e vírgula decimal, sem índice. Formate as datas como AAAA-MM-DD antes de gravar.
+• Por guilda (guilda, ligando coletor_id ao id do cadastro em JSON): o kg total válido.$q$, $q$serpent:python:csv$q$, $q$forest$q$, $q$medium$q$, 100, 255, 96, $q$python$q$, $q${"code":{"language":"text","source":"# CSV do posto Vale\nposto;data;coletor_id;especie_id;kg;valor\nVale;03/06/2026;3;5;12,5;348,75\nVale;04/06/2026;8;9;n/d;\nVale;05/06/2026;4;3;1,2;258,00\nVale;05/06/2026;6;1;\"4,8\";204,00\nVale;06/06/2026;7;8;2,75;330,00\n\n# JSON do cadastro\n[{\"id\": 3, \"perfil\": {\"nome\": \"Cora Samambaia\", \"guilda\": \"Musgo\"}}, {\"id\": 4, \"perfil\": {\"nome\": \"Davi Junco\", \"guilda\": \"Raiz\"}}, {\"id\": 6, \"perfil\": {\"nome\": \"Fausto Liquen\", \"guilda\": \"Musgo\"}}, {\"id\": 7, \"perfil\": {\"nome\": \"Gaia Orvalho\", \"guilda\": \"Raiz\"}}, {\"id\": 8, \"perfil\": {\"nome\": \"Heron Seiva\", \"guilda\": \"Copa\"}}]"}}$q$::jsonb, null, null),
+  ($q$py-exceptions-boss$q$, $q$py-exceptions$q$, $q$O Espectro dos Imprevistos$q$, $q$Aquele que Nunca Avisa$q$, $q$try/except, exceções específicas, mensagens de erro, validação e contagem de falhas$q$, $q$Uma névoa que toma forma na clareira e testa quem confia demais no chão. Cada passo em falso vira uma nova sombra: só quem espera o erro e dá nome a ele atravessa.$q$, $q$O Espectro dos Imprevistos nasceu do primeiro programa que parou sem explicar por quê. Desde então persegue quem usa except vazios e zeros no lugar de erros. Só recua diante de quem classifica cada falha.$q$, $q$O Espectro quer a auditoria do caderno (field_log) e um conferente de preços das colheitas (harvests). Sempre use laços com try/except (não a conversão vetorizada do pandas).
+
+Para o caderno, use as linhas sem duplicatas exatas e converta cada kg com float(v.strip().replace(",", ".")).
+
+Para as colheitas, o mapa de preços é preco = dict(zip(species["species_id"], species["price_kg"])) e o valor de referência de uma colheita é kg x preco[species_id].
+
+• Por registro (log_id): o kg como número, ou nulo se a conversão falhar.
+• Por tipo de erro (tipo): quantos registros falharam, com o nome da exceção (type(e).__name__). Só os que falharam.
+• Uma linha (uma coluna): a média de kg dos registros válidos.
+• Lista (uma coluna, harvest_id): as colheitas cuja espécie não tem preço no mapa (KeyError).
+• Por coletor (collector_id): a soma do valor de referência das colheitas que têm preço.$q$, $q$wraith:python:try$q$, $q$forest$q$, $q$medium$q$, 100, 255, 96, $q$python$q$, null, null, null),
+  ($q$py-apply-boss$q$, $q$py-apply$q$, $q$O Autômato do Moinho$q$, $q$Aquele que Gira Linha por Linha$q$, $q$apply, map, np.where, np.select e acessor .str$q$, $q$Um autômato de madeira e engrenagens que só sabe girar uma pá de cada vez. Ele range, mas não para, e desafia quem acha que existe caminho mais rápido.$q$, $q$Construído pelo primeiro moleiro da floresta, o Autômato trata cada linha como um grão separado. Ele só cede a quem mostra que a correnteza inteira pode moer tudo de uma vez, sem perder um único grão.$q$, $q$O Autômato quer ver o moinho inteiro funcionando sobre harvests, species, collectors e field_log.
+
+• Por colheita (harvest_id): a categoria da espécie (category de species), com "Fora do catálogo" para espécies ausentes.
+• Por colheita (harvest_id): a faixa de value: "alto" de 800 em diante, "médio" de 300 até menos de 800, "baixo" abaixo de 300.
+• Por registro do caderno (log_id, contando cada registro duplicado uma vez): kg como número; vírgula vira ponto, "n/d" e nulos ficam nulos.
+• Por coletor (collector_id): o crachá no formato "A. MUSGO" (inicial do nome, ponto, espaço, sobrenome em maiúsculas).
+• Por coletor (collector_id, só quem colheu): a comissão total, com taxas Fungo 12%, Resina 10%, Erva 6%, Fruto 6% e 8% fora do catálogo.$q$, $q$automaton:python:λ$q$, $q$forest$q$, $q$medium$q$, 100, 285, 108, $q$python$q$, null, null, null),
   ($q$loom-golem$q$, $q$py-reshape$q$, $q$O Golem do Tear$q$, $q$Tecelão de Linhas e Colunas$q$, $q$pivot_table, crosstab, melt$q$, $q$Ele tece tabelas largas em compridas e compridas em largas. Quem perde o fio vira parte do tecido.$q$, $q$O Golem do Tear monta os quadros que o Conselho da floresta pendura na parede: zonas nas linhas, categorias nas colunas, nenhum buraco sem um zero.$q$, $q$O Golem quer uma tabela dinâmica: zonas nas linhas e categorias de espécie nas colunas, com a soma de kg (junte harvests com species; colheitas de espécies fora do catálogo ficam de fora; use 0 onde não houver colheita).
 
 • Por zona (zone): kg de Fungo.
@@ -777,6 +669,36 @@ Deixe cada resposta em `resultado`. Envie quantas tentativas quiser.$q$, $q$serp
 • Por zona (zone): kg de Fruto.
 
 E uma tabela cruzada: por categoria (category), o número de colheitas no 'Bosque Norte'.$q$, $q$golem:python:⊞$q$, $q$forest$q$, $q$medium$q$, 100, 290, 110, $q$python$q$, null, null, null),
+  ($q$py-eda-boss$q$, $q$py-eda$q$, $q$O Astrônomo Cego$q$, $q$Aquele que Não Olha Antes de Medir$q$, $q$Exploração: cercas do IQR, outliers, nulos, correlação por grupo e concentração$q$, $q$Um gigante de lentes quebradas que mede o céu sem nunca olhá-lo. Ele aponta para qualquer ponto de luz, conta qualquer número como estrela e afirma conclusões que nenhum telescópio sustenta.$q$, $q$O Astrônomo Cego jura ter descoberto mil estrelas, mas metade era poeira na lente. Só cai diante de quem prova, com régua e conta, o que é estrela de verdade, o que é erro e o que ainda não se pode afirmar.$q$, $q$O Astrônomo exige a exploração de harvests e orders com ferramentas da fase (resultados arredondados a 2 casas quando forem decimais):
+
+• Cerca superior do IQR (Q3 + 1,5 x IQR) do value das colheitas: uma linha, uma coluna.
+• Os outliers de value segundo essa cerca (value acima dela): lista de harvest_id (uma coluna).
+• Em orders, por coluna que tenha algum nulo (coluna), o percentual de nulos (0 a 100).
+• Por categoria da espécie (category, com merge interno de harvests e species), a correlação entre kg e value.
+• O percentual do valor total de harvests que vem dos 3 coletores de maior valor: uma linha, uma coluna.$q$, $q$golem:python:EDA$q$, $q$forest$q$, $q$hard$q$, 100, 330, 125, $q$python$q$, null, null, null),
+  ($q$py-debug-boss$q$, $q$py-debug$q$, $q$O Verme da Casca$q$, $q$Aquele que Corrói em Silêncio$q$, $q$Bugs silenciosos: atribuições perdidas, índices desalinhados, fan-out, tipos e totais que não fecham$q$, $q$Um verme pálido que vive sob a casca da árvore e rói o código sem fazer barulho. Nenhum erro vermelho o denuncia: só um total que não fecha.$q$, $q$O Verme da Casca nunca derruba o programa. Ele muda um número, uma linha, uma ordem, e deixa o Conselho decidir com base na mentira. Só se rende diante de quem reproduz o defeito, isola a causa e prova a correção.$q$, $q$O Verme deixou cinco trechos defeituosos (em "Contexto"). Entregue o resultado CORRETO de cada um:
+
+• Por colheita (harvest_id): a posição no ranking de value (1 = a mais valiosa) das 5 primeiras colheitas, com a posição atribuída à tabela ordenada.
+• Uma linha (uma coluna): quantas colheitas, depois de zerar o value das colheitas da espécie 13 com .loc, têm value zero.
+• Uma linha (duas colunas pedidos e valor): o número de pedidos e a soma de amount de orders depois do merge com a lista de contatos, ficando com uma linha por cliente em contatos (o primeiro responsável).
+• Por mês (mes, texto AAAA-MM, "sem data" para registros sem data): o kg total do caderno (sem cópias exatas, kg convertido com strip, vírgula vira ponto e coerce).
+• Uma linha (uma coluna): o percentual (0 a 100, 2 casas) de pedidos entregues sobre todos os pedidos de orders.$q$, $q$wraith:python:bug$q$, $q$forest$q$, $q$hard$q$, 100, 330, 125, $q$python$q$, $q${"code":{"language":"python","source":"# 1. ranking\nordenado = harvests.sort_values('value', ascending=False)\nharvests['posicao'] = range(1, len(ordenado) + 1)\n\n# 2. zerar espécie 13\nharvests[harvests['species_id'] == 13]['value'] = 0\n\n# 3. merge com contatos\ncontatos = pd.DataFrame({\n    'client': ['Alquimista Vesna', 'Botica do Corvo', 'Botica do Corvo', 'Casa Mirtilo', 'Laboratório Faísca', 'Ordem da Névoa', 'Torre de Ébano', 'Torre de Ébano'],\n    'responsavel': ['Vesna', 'Corvo', 'Corvo (substituto)', 'Mirtilo', 'Faísca', 'Névoa', 'Ébano', 'Ébano (substituto)'],\n})\nm = orders.merge(contatos, on='client')\n\n# 4. kg por mês\nfl = field_log.drop_duplicates().copy()\nfl['mes'] = pd.to_datetime(fl['logged_on'], errors='coerce').dt.strftime('%Y-%m')\nfl.groupby('mes')['kg'].sum()\n\n# 5. percentual de entregues\npct = (orders['status'] == 'entregue').sum() // len(orders) * 100"}}$q$::jsonb, null, null),
+  ($q$py-dirty-boss$q$, $q$py-dirty$q$, $q$O Golem de Lama$q$, $q$Feito de Todas as Fontes$q$, $q$Dados sujos de ponta a ponta: tipos, textos, datas, duplicatas, chaves órfãs e faixas$q$, $q$Um gigante moldado com a lama de três fontes: o caderno de campo, o cadastro da guilda e o sistema de colheitas. Cada registro torto é uma pedra no corpo dele.$q$, $q$Dizem que o Golem nasceu quando alguém juntou fontes sem limpá-las. Ele só desmorona diante de quem prova, número por número, que os dados fecham.$q$, $q$O Golem exige o caderno de campo (field_log) passado a limpo e ligado às outras fontes. Em todos os itens, parta de field_log sem as duplicatas exatas e padronize: collector com strip + title; species com strip + capitalize; zone com strip, espaços repetidos trocados por um só, title e "B. Norte" virando "Bosque Norte"; kg com strip, vírgula trocada por ponto e pd.to_numeric(errors="coerce"); logged_on com pd.to_datetime(errors="coerce").
+
+Um registro é "problemático" se tiver pelo menos um destes defeitos: kg inválido (nulo depois da conversão ou fora da faixa maior que 0 e até 50), logged_on sem data válida ou quality nula.
+
+• Lista (uma coluna, log_id): os registros problemáticos.
+• Por guilda (guild, ligando collector ao collectors.name): o total de kg válido.
+• Por mês (mes, texto AAAA-MM de logged_on, com "sem data" para os registros sem data): a quantidade de registros.
+• Por zona padronizada (zone): o percentual (0 a 100) de registros problemáticos.
+• Por categoria (category) de harvests: o total de value, com as colheitas cuja espécie não está no catálogo agrupadas como "Sem catálogo".$q$, $q$golem:python:NaT$q$, $q$forest$q$, $q$hard$q$, 100, 300, 115, $q$python$q$, null, null, null),
+  ($q$py-pipeline-boss$q$, $q$py-pipeline$q$, $q$O Mestre da Esteira$q$, $q$Aquele que Nunca Parou para Conferir$q$, $q$Pipelines: limpeza encadeada, portão de qualidade, reconciliação de merge e comparação entre anos$q$, $q$Um cavaleiro de engrenagens que comanda a esteira da clareira. Nenhum lote é conferido, nenhuma perda é anotada e, no fim da linha, os relatórios saem lindos e errados.$q$, $q$O Mestre da Esteira se gaba de que a linha dele nunca para. É verdade: nunca parou nem quando duplicou um lote, perdeu três colheitas num merge ou inventou zeros para pesos que faltavam. Cai diante de quem prova, etapa por etapa, o que entrou, o que saiu e por quê.$q$, $q$O Mestre exige o relatório da esteira, com as etapas encadeadas (resultados decimais com 2 casas):
+
+• Limpeza do field_log (sem duplicatas exatas, kg convertido para número, com vírgula decimal): uma linha com registros e nulos (kg ausente).
+• Depois da limpeza, e com a zona padronizada (espaços, maiúsculas e "B. Norte"), o kg_total por zone.
+• O portão de qualidade: percentual de kg nulo no caderno sem duplicatas e a coluna ok com "aprovado" se o percentual for no máximo 10, ou "reprovado" se for maior.
+• A reconciliação do merge de harvests com species (interno): antes, depois e valor_perdido (soma de value das colheitas que não acharam par).
+• A variação percentual do valor de cada zona entre harvests_2025 e harvests: (valor de harvests / valor de harvests_2025 - 1) x 100.$q$, $q$knight:python:pipe$q$, $q$forest$q$, $q$hard$q$, 100, 340, 130, $q$python$q$, null, null, null),
   ($q$python-final-boss$q$, $q$py-final$q$, $q$A Árvore-Mãe Corrompida$q$, $q$Guardiã Final da Python Forest$q$, $q$Tudo: limpeza, merge, groupby, datas e reshape em análise de negócio$q$, $q$A raiz de toda a floresta foi corrompida por dados sem dono. Só uma análise completa devolve a vida a ela.$q$, $q$A Árvore-Mãe guarda a memória de cada colheita, cada pedido e cada coletor. Para curá-la, você precisa responder ao Conselho sem nenhuma pista de qual função usar.$q$, $q$O Conselho da floresta quer o relatório final da temporada (jan-jun/2026).
 
 • Por coletor (collector_id), entre os que colheram: a participação no valor total colhido, em % (0 a 100).
@@ -817,15 +739,59 @@ Medidas e colunas do modelo (bloco de código):
 • Faixa: coluna calculada que marca pedidos de preço alto.
 
 Responda às perguntas do caso. Valores podem ter até 2 casas decimais.$q$, $q$automaton:powerbi:Σ$q$, null, $q$medium$q$, 100, 230, 90, $q$quiz$q$, $q${"table":{"caption":"fPedidos","columns":["Pedido","Cliente","Categoria","Qtd","Preco","Desconto"],"rows":[["P1","Lia","Eletrônicos",1,1500,0],["P2","Rui","Livros",3,40,0],["P3","Lia","Livros",2,40,0.1],["P4","Mia","Eletrônicos",2,900,0.05],["P5","Rui","Eletrônicos",1,1500,0],["P6","Téo","Casa",4,75,0],["P7","Mia","Casa",1,75,0],["P8","Lia","Casa",2,75,0.2]]},"code":{"language":"dax","source":"Receita =\nSUMX ( fPedidos, fPedidos[Qtd] * fPedidos[Preco] * ( 1 - fPedidos[Desconto] ) )\n\nClientes = DISTINCTCOUNT ( fPedidos[Cliente] )\n\nReceita por Cliente = DIVIDE ( [Receita], [Clientes] )\n\n-- coluna calculada em fPedidos\nFaixa = IF ( fPedidos[Preco] >= 500, \"Premium\", \"Padrão\" )"}}$q$::jsonb, null, null),
+  ($q$pbi-relationships-boss$q$, $q$pbi-relationships$q$, $q$The Switchman$q$, $q$Senhor dos Desvios$q$, $q$Relacionamentos, datas com dois papéis e chaves órfãs$q$, $q$Um cavaleiro de aço que comanda as alavancas dos viadutos. Com um puxão, ele manda o filtro de um bairro para outro, e os números do telão mudam sem que ninguém perceba.$q$, $q$The Switchman jura que todos os caminhos levam ao mesmo lugar. Quem confia nele vê vendas de fevereiro aparecerem em março e lojas fantasmas engordarem os totais. Ele só cede a quem sabe exatamente por qual viaduto cada filtro passou.$q$, $q$A distribuidora Faro Azul vende para lojas e despacha os pedidos dias depois. O diretor quer conferir o painel de vendas antes da reunião.
+
+Modelo:
+• dLoja 1 → * fVendas[ID_Loja], direção única.
+• dCalendario[Data] → fVendas[DataPedido], ATIVO.
+• dCalendario[Data] → fVendas[DataEnvio], INATIVO.
+• Vendas = SUM ( fVendas[Valor] )
+• Vendas Enviadas = CALCULATE ( [Vendas], USERELATIONSHIP ( fVendas[DataEnvio], dCalendario[Data] ) )
+
+Todas as datas são de 2025. Cada resposta certa causa 20 de dano.$q$, $q$knight:powerbi:REL$q$, null, $q$medium$q$, 100, 235, 92, $q$quiz$q$, $q${"table":{"caption":"fVendas","columns":["Pedido","DataPedido","DataEnvio","ID_Loja","Valor"],"rows":[[1,"05/01/2025","08/01/2025","L1",100],[2,"20/01/2025","02/02/2025","L2",60],[3,"28/01/2025","03/02/2025","L3",80],[4,"10/02/2025","12/02/2025","L1",50],[5,"25/02/2025","04/03/2025","L9",40],[6,"03/03/2025","05/03/2025","L3",70]]},"code":{"language":"text","source":"dLoja\nID_Loja | Loja       | Regiao\nL1      | Faro Cais  | Sul\nL2      | Faro Morro | Sul\nL3      | Faro Rio   | Norte"}}$q$::jsonb, null, null),
   ($q$pbi-the-warden$q$, $q$pbi-calculate$q$, $q$The Warden$q$, $q$Carcereiro dos Contextos$q$, $q$CALCULATE / contexto de filtro$q$, $q$Um cavaleiro de armadura espelhada que decide quais filtros entram e quais saem de cada célula. Quem não entende o contexto fica preso para sempre numa matriz.$q$, $q$The Warden guarda a prisão de CALCULATE. Ele substitui filtros sem avisar, apaga segmentadores com ALL e ri dos analistas que esperavam ver outro número no total.$q$, $q$A marca de moda Vértice tem a matriz abaixo: linhas = dCanal[Canal], colunas = dProduto[Categoria]. Para simplificar, a fato fVendas tem exatamente estas 6 linhas (uma por canal e categoria), ligadas a dCanal e dProduto por relacionamentos 1:* com filtro único.
 
 As medidas estão no bloco de código. Responda às perguntas; percentuais com 2 casas (ex.: 12.34).$q$, $q$knight:powerbi:CALC$q$, null, $q$medium$q$, 100, 240, 95, $q$quiz$q$, $q${"table":{"caption":"fVendas (6 linhas)","columns":["Canal","Categoria","Valor"],"rows":[["Loja Física","Roupas",400],["Loja Física","Calçados",300],["Loja Física","Acessórios",100],["E-commerce","Roupas",600],["E-commerce","Calçados",200],["E-commerce","Acessórios",400]]},"code":{"language":"dax","source":"Vendas = SUM ( fVendas[Valor] )\n\nVendas Roupas =\nCALCULATE ( [Vendas], dProduto[Categoria] = \"Roupas\" )\n\n% no Canal =\nDIVIDE ( [Vendas], CALCULATE ( [Vendas], ALL ( dProduto[Categoria] ) ) )\n\n% Total =\nDIVIDE ( [Vendas], CALCULATE ( [Vendas], REMOVEFILTERS () ) )\n\nVendas Grandes =\nCALCULATE ( [Vendas], FILTER ( fVendas, fVendas[Valor] >= 300 ) )"}}$q$::jsonb, null, null),
+  ($q$pbi-context-boss$q$, $q$pbi-context$q$, $q$The Echo$q$, $q$A Que Repete a Linha$q$, $q$Contexto de linha, transição de contexto e totais$q$, $q$Uma máscara espelhada que repete cada número que ouve. Às vezes o eco devolve o total da cidade inteira; às vezes, só a própria linha. Nunca o que você pediu.$q$, $q$The Echo vive no fundo do Salão dos Espelhos e se alimenta de medidas sem VAR e colunas sem CALCULATE. Quem não sabe em qual contexto uma fórmula é avaliada ouve só o eco. Quem sabe, cala a máscara.$q$, $q$A corretora Prisma paga bônus aos vendedores e quer conferir o painel do trimestre.
+
+Modelo:
+• dVendedor 1 → * fVendas[ID_Vendedor], direção única.
+• Vendas = SUM ( fVendas[Valor] )
+
+dVendedor
+ID_Vendedor | Nome | Regiao
+V1          | Iris | Norte
+V2          | Otto | Sul
+V3          | Nina | Sul
+
+Cada resposta certa causa 20 de dano.$q$, $q$mask:powerbi:CTX$q$, null, $q$medium$q$, 100, 250, 97, $q$quiz$q$, $q${"table":{"caption":"fVendas","columns":["Pedido","ID_Vendedor","Valor"],"rows":[[1,"V1",200],[2,"V2",50],[3,"V1",100],[4,"V2",150],[5,"V1",60]]},"code":{"language":"dax","source":"Destaques = COUNTROWS ( FILTER ( dVendedor, [Vendas] > 300 ) )\n\nMedia = AVERAGE ( fVendas[Valor] )\nAcima da Media =\nVAR M = [Media]\nRETURN COUNTROWS ( FILTER ( fVendas, fVendas[Valor] > M ) )\n\nBonus = IF ( [Vendas] > 250, [Vendas] * 0.1, 0 )\n\n-- coluna calculada em fVendas\nPctVendedor =\nVAR V = fVendas[ID_Vendedor]\nVAR TotalV = SUMX ( FILTER ( fVendas, fVendas[ID_Vendedor] = V ), fVendas[Valor] )\nRETURN DIVIDE ( fVendas[Valor], TotalV )"}}$q$::jsonb, null, null),
   ($q$pbi-the-chronomancer$q$, $q$pbi-time$q$, $q$The Chronomancer$q$, $q$Espectro do Ano Anterior$q$, $q$Inteligência de tempo$q$, $q$Um espectro que vive entre dois anos ao mesmo tempo. Ele compara tudo com o passado e embaralha os calendários de quem não marcou a tabela de datas.$q$, $q$The Chronomancer acumula meses como quem acumula almas. Quem confunde acumulado com mensal, ou ano civil com ano fiscal, vira mais um ponto no gráfico dele.$q$, $q$A cafeteria Ampulheta tem uma dCalendario contínua (2024 e 2025 completos), marcada como tabela de datas e ligada a fVendas[Data]. A tabela abaixo mostra [Vendas] por mês.
 
 As medidas de tempo estão no bloco de código. Responda às perguntas; percentuais em % com 2 casas (ex.: -3.25).$q$, $q$wraith:powerbi:YTD$q$, null, $q$medium$q$, 100, 260, 100, $q$quiz$q$, $q${"table":{"caption":"[Vendas] por mês (em milhares)","columns":["Mês","2024","2025"],"rows":[["Jan",200,230],["Fev",180,190],["Mar",220,260],["Abr",240,228],["Mai",210,252],["Jun",250,300]]},"code":{"language":"dax","source":"Vendas YTD = TOTALYTD ( [Vendas], dCalendario[Data] )\n\nVendas LY = CALCULATE ( [Vendas], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )\n\nVendas YTD LY =\nCALCULATE ( [Vendas YTD], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )\n\nYoY % = DIVIDE ( [Vendas] - [Vendas LY], [Vendas LY] )\n\nMedia Movel 3M =\nCALCULATE (\n    AVERAGEX ( VALUES ( dCalendario[AnoMes] ), [Vendas] ),\n    DATESINPERIOD ( dCalendario[Data], MAX ( dCalendario[Data] ), -3, MONTH )\n)"}}$q$::jsonb, null, null),
+  ($q$pbi-pq-advanced-boss$q$, $q$pbi-pq-advanced$q$, $q$The Loom$q$, $q$Tecelão de Fios Dobrados$q$, $q$Junções, chaves sujas e totais inflados no Power Query$q$, $q$Uma serpente de fios metálicos enrolada no tear do subsolo. Cada vez que ela passa por uma chave repetida, o tecido engrossa; cada vez que encontra uma letra minúscula, um fio fica para trás.$q$, $q$The Loom tece relatórios bonitos e errados. Os totais sobem um pouco a cada atualização, ninguém sabe por quê, e os pedidos de produtos sem cadastro desaparecem sem deixar rastro. Só um tecelão que conta as linhas de cada junção consegue desfazer o nó.$q$, $q$A papelaria Grafite mescla os pedidos com o cadastro de produtos para calcular a receita (Qtd × Preco). O total não bate com o caixa.
+
+Mescla padrão: Pedidos (primeira tabela) com Produtos (segunda) por Cod, sem nenhuma etapa de limpeza antes.
+
+Cada resposta certa causa 20 de dano.$q$, $q$serpent:powerbi:PQ$q$, null, $q$medium$q$, 100, 265, 102, $q$quiz$q$, $q${"table":{"caption":"Pedidos","columns":["Pedido","Cod","Qtd"],"rows":[[1,"A10",2],[2,"a10",1],[3,"B20",4],[4,"C30",1],[5,"B20",2]]},"code":{"language":"text","source":"Produtos\nCod | Produto  | Preco\nA10 | Lápis    | 2\nB20 | Caderno  | 10\nB20 | Caderno  | 10\nD40 | Régua    | 5"}}$q$::jsonb, null, null),
   ($q$pbi-the-mirage$q$, $q$pbi-visuals$q$, $q$The Mirage$q$, $q$Máscara dos Gráficos Mentirosos$q$, $q$Visuais e interações$q$, $q$Uma máscara flutuante que projeta gráficos lindos e enganosos nos telões da cidade. Pizza com 14 fatias, cores que somem para daltônicos, totais que escondem problemas.$q$, $q$The Mirage não mente com números: mente com escolhas. O visual errado, o nível de detalhe errado, a interação esquecida. Só quem escolhe com intenção enxerga através da máscara.$q$, $q$A varejista Lumen tem a tabela abaixo (Vendas e Meta por subcategoria em 2025) e um relatório com: gráfico de barras com hierarquia Categoria > Subcategoria (drill), formatação condicional em vermelho quando Atingimento < 100% (Atingimento = Vendas / Meta), um segmentador de Categoria e um cartão "Vendas da empresa".
 
 Responda às perguntas do caso.$q$, $q$mask:powerbi:VIS$q$, null, $q$medium$q$, 100, 270, 105, $q$quiz$q$, $q${"table":{"caption":"Vendas x Meta 2025","columns":["Categoria","Subcategoria","Vendas","Meta"],"rows":[["Eletro","TV",500,450],["Eletro","Áudio",200,260],["Casa","Móveis",350,300],["Casa","Decoração",150,200],["Moda","Calçados",300,280]]}}$q$::jsonb, null, null),
+  ($q$pbi-unexpected-boss$q$, $q$pbi-unexpected$q$, $q$A Duplicata$q$, $q$A Que Conta Duas Vezes$q$, $q$Investigação de números inesperados$q$, $q$Uma máscara espelhada que sorri em dobro. Onde ela passa, cada venda vira duas e cada ticket médio parece um recorde.$q$, $q$A Duplicata vive nas mesclagens feitas às pressas. Ela nunca inventa uma venda: só repete as verdadeiras, o suficiente para que ninguém desconfie. Ela cai diante de quem conta as linhas antes e depois de cada etapa.$q$, $q$A rede Farol Neon quer o faturamento de maio por segmento de cliente. Um analista mesclou fVendas com tSegmentoHist (histórico de segmentos do CRM) por ID_Cliente no Power Query, expandiu a coluna Segmento e carregou o resultado como fVendas.
+
+Medidas:
+• Vendas = SUM ( fVendas[Valor] )
+• Pedidos = DISTINCTCOUNT ( fVendas[Pedido] )
+• Ticket = DIVIDE ( [Vendas], [Pedidos] )
+
+O diretor diz que maio foi "o melhor mês da história". Responda às perguntas do caso. Cada resposta certa causa 20 de dano.$q$, $q$mask:powerbi:2X$q$, null, $q$hard$q$, 100, 280, 110, $q$quiz$q$, $q${"table":{"caption":"fVendas antes da mesclagem (maio/2025)","columns":["Pedido","ID_Cliente","Valor"],"rows":[[101,"C1",200],[102,"C2",150],[103,"C1",100],[104,"C3",250],[105,"C9",50]]},"code":{"language":"text","source":"tSegmentoHist\nID_Cliente | Segmento | Vigencia\nC1         | Prata    | até 2024\nC1         | Ouro     | desde 2025\nC2         | Prata    | desde 2023\nC3         | Ouro     | desde 2024"}}$q$::jsonb, null, null),
+  ($q$pbi-requirements-boss$q$, $q$pbi-requirements$q$, $q$A Névoa$q$, $q$A Que Pede Sem Dizer$q$, $q$Requisitos e KPIs$q$, $q$Uma bruxa feita de fumaça neon que fala apenas em frases vagas. Quem responde antes de perguntar se perde nela para sempre.$q$, $q$A Névoa chega ao Balcão dos Pedidos com uma frase pronta: "quero saber se deu certo". Analistas apressados constroem painéis inteiros a partir dela e descobrem, no dia da apresentação, que "dar certo" significava outra coisa. Ela só se dissipa diante de quem define o que medir, contra o quê e para quem.$q$, $q$A rede Vitral fez uma campanha de cupons em setembro e a diretora pediu: "quero saber se a campanha deu certo".
+
+Depois de uma conversa, ficou acertado:
+• Resultado da campanha = variação % das vendas de setembro sobre a média mensal de junho a agosto (a linha de base).
+• Taxa de uso de cupons = cupons usados ÷ cupons distribuídos.
+• O painel será lido pela diretoria, no celular, na reunião mensal.
+
+Responda às perguntas do caso. Cada resposta certa causa 20 de dano.$q$, $q$witch:powerbi:KPI$q$, null, $q$hard$q$, 100, 285, 112, $q$quiz$q$, $q${"table":{"caption":"Vendas mensais e cupons da rede Vitral","columns":["Mês","Vendas (R$ mil)","Cupons distribuídos","Cupons usados"],"rows":[["Junho",100,0,0],["Julho",110,0,0],["Agosto",90,0,0],["Setembro",118,2000,260]]}}$q$::jsonb, null, null),
   ($q$pbi-the-herald$q$, $q$pbi-storytelling$q$, $q$The Herald$q$, $q$Dragão do Conselho$q$, $q$Storytelling, performance e RLS$q$, $q$Um dragão que guarda a sala do conselho no topo da cidade. Ele só deixa passar dashboards que contam uma história clara, carregam rápido e mostram a cada um só o que lhe cabe.$q$, $q$The Herald já queimou relatórios com 40 colunas, títulos genéricos e gerentes vendo dados de outras regiões. Ele exige três coisas: mensagem, velocidade e sigilo.$q$, $q$A rede Farol vai publicar o painel de vendas no serviço do Power BI. Cada gerente regional deve ver apenas a sua região, via RLS dinâmica.
 
 • A tabela abaixo resume as vendas por loja (dLoja ligada a fVendas, 1:*, filtro único).

@@ -26,7 +26,7 @@ begin
   assert not exists (select 1 from public.exercises where archived_at is not null), 'no exercise archived';
   assert not exists (select 1 from public.missions where archived_at is not null), 'no mission archived';
   assert (select count(*) from public.missions where is_optional) = 22, '2 bonus missions in each of the 11 initial stages';
-  assert (select count(*) from public.campaign_stages where tier is not null) = 30, '30 stages with a tier';
+  assert (select count(*) from public.campaign_stages where tier is not null) = 54, '54 stages with a tier (22 SQL, 19 Python, 13 Power BI)';
   assert (select value from public.game_config where key = 'exam_retry_cooldown_seconds') = 0, 'no exam cooldown';
   assert (select value from public.game_config where key = 'exam_questions_per_attempt') = 5, '5 questions per attempt';
   raise notice '✓ upgrade kept every player''s progress and opened the exams';

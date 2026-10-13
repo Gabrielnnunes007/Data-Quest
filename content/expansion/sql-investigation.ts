@@ -1,5 +1,5 @@
 import type { NewStage } from './helpers.ts'
-import { an, ch, code, sq, tbl, K, L } from './sql-kit.ts'
+import { an, ch, code, sq, K, L } from './sql-kit.ts'
 
 /** Latest entry of each order_ref (the valid version of an order imported twice). */
 const ULT = 'ult AS (SELECT DISTINCT ON (order_ref) * FROM orders ORDER BY order_ref, entry_id DESC)'

@@ -1,8 +1,249 @@
--- DATA QUEST seed, parte 8 de 16. GERADO por scripts/build-content.mts.
+-- DATA QUEST seed, parte 14 de 30. GERADO por scripts/build-content.mts.
 -- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:
 -- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.
 begin;
 insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$sql-investigation-m3-e3$q$, $q$633c5bc4fd32a6658373d7c615fe2f7df9fcbc40dc07c5824c0fcb4d22cd4f03$q$),
+  ($q$sql-investigation-m3-e4$q$, $q$f502645239268ce7518f94366c44795146dd171575b988427d8e4abf5a4e5f43$q$),
+  ($q$sql-investigation-m3-e5$q$, $q$f6dc1e30e12fdb611f853a73d7f4091b30d922befd1ccab3f96dee9a7e5f3044$q$),
+  ($q$sql-investigation-m3-e6$q$, $q$c10ae59bb3b223eaedb1444934c5f5231bc1b2c8a69768e14452fbf38aa1d3dc$q$),
+  ($q$sql-investigation-m4-e1$q$, $q$8be4a1e9816a7670971772b58bcbaf5c1a78e1d543871538a3effaf624177edb$q$),
+  ($q$sql-investigation-m4-e2$q$, $q$5279eda21c26a84cd2843e5d739b072ca7a39d6702c63e7c92c3b5eafbc265bf$q$),
+  ($q$sql-investigation-m4-e3$q$, $q$6603955c6a1d51adebd39f8acf50d5d3a9bf0582c819b06c1b37955d845e9012$q$),
+  ($q$sql-investigation-m4-e4$q$, $q$eadb0b6014812069c9b8a30f7c58e47aaa97203646386d80570e9cd92fb5096a$q$),
+  ($q$sql-investigation-m4-e5$q$, $q$878519d1953ca995741b2a332df4fc9f8be320bc82c889a6ff5ff90ca1439125$q$),
+  ($q$sql-investigation-m4-e6$q$, $q$ff79d909fbae1b50859b381672d13d3b765c424db8459255aabddfd37c3a6334$q$),
+  ($q$sql-investigation-m5-e1$q$, $q$e8d763b9b2b10b1e34be72445d3d21f89cb77accb727b40907bc7aca4299595f$q$),
+  ($q$sql-investigation-m5-e2$q$, $q$0bb44cbee69a39050be3a5906ecb9c3cfba33408ef83d9e4605301de97aa5629$q$),
+  ($q$sql-investigation-m5-e3$q$, $q$c6127c7e87e27839d67d25125964e644cfcf0b1efb358ed3affdc3ff0d67dc95$q$),
+  ($q$sql-investigation-m5-e4$q$, $q$b55cf7341f62b3c5f636b902d8066038f8292cb216977cc15101a93eac00b499$q$),
+  ($q$sql-investigation-m5-e5$q$, $q$31b4ea0dcf45065b13c4c543b4bd9898bb87c0937dcad8c68f9c1a7c73ba4691$q$),
+  ($q$sql-investigation-m5-e6$q$, $q$23bf6ec05773de96c07e7e62c92c1015b320cb0d22ca5e49c970fb1a8c421df0$q$),
+  ($q$sql-investigation-m6-e1$q$, $q$247e5e45d0582f4ec1fbdae9cc2427aa173bc9ea7d9043fdc389cab8605d8881$q$),
+  ($q$sql-investigation-m6-e2$q$, $q$8c56a85df51d9da37e0c6e05cbf09f1b03ce91ee3f765dee5dfe5d8f1406f766$q$),
+  ($q$sql-investigation-m6-e3$q$, $q$e569c9c9feb63bd9a1c887ab9be55683255146c004f1c0d0d0be8cd3a113dfd3$q$),
+  ($q$sql-investigation-m6-e4$q$, $q$6b1ee455c55ad168dbf2fe431248fdf5edb615088d3255bf4d74a23e6145e76c$q$),
+  ($q$sql-investigation-m6-e5$q$, $q$955c806161d3c8f8b3441e0337d0a6dd0bb28565cb1bf4402c8bc159efc60efd$q$),
+  ($q$sql-investigation-m6-e6$q$, $q$f3ad1f87af4f44002d6aa9f5830c507640afa4382db276403d35dc210b7b1243$q$),
+  ($q$sql-investigation-m7-e1$q$, $q$2f86da4edaaa0dcee4d745306a0e8ef8a5c9f285d2f5701d6b904c2eb2b578dc$q$),
+  ($q$sql-investigation-m7-e2$q$, $q$1c6090a3dd6d7a28f3b30f1b09c3b198ad9fcc295655b6dd11d360575991d58e$q$),
+  ($q$sql-investigation-m7-e3$q$, $q$59041cb0b33e7f82376f8f5807bdc26a7a91e6c1b00eef1d67254c274bc90629$q$),
+  ($q$sql-investigation-m7-e4$q$, $q$8347eaa3ad4e98ae80b8819fc6f7980fd28eb7e0bfbc84294d6a51cdc723fbc1$q$),
+  ($q$sql-investigation-m7-e5$q$, $q$49a854e4219068763ea6089c2e26e1d38fc3d24e7a9c46034ce2cff1418f4a4e$q$),
+  ($q$sql-investigation-m7-e6$q$, $q$4f24cd583193a7c0eb0b9d76c94950fe97e47e3cb9950b3bac44c5557892a90a$q$),
+  ($q$sql-business-m1-e1$q$, $q$3a80e06084f5cf160718de0379d1e25add4db2a3cb8f8136b02f9159db9e66c7$q$),
+  ($q$sql-business-m1-e2$q$, $q$66a19c5c19f83fc4a391b8d617b5ea1f6af13e81bfcc0341e80d77c6a89e243b$q$),
+  ($q$sql-business-m1-e3$q$, $q$47e131eec7745281ad64f448337a36f2e5c44c083235e2eb002d8367bde2fa6a$q$),
+  ($q$sql-business-m1-e4$q$, $q$16fa02659e2c3baf488402972def8ac2dc43700448c1212f3d38ffd40c827089$q$),
+  ($q$sql-business-m1-e5$q$, $q$86bfdbe45b1b9027656973239c007f473d01b8e56c9e3e0647637da7b5dc5699$q$),
+  ($q$sql-business-m1-e6$q$, $q$3800d98640cc2e4e45793a27b841b99237017da09057738163b043e50ecd1cf8$q$),
+  ($q$sql-business-m2-e1$q$, $q$77990605d0e1d6cb41246b2b741f3ded5f71bfdd81d6036403fb95b430fe61b4$q$),
+  ($q$sql-business-m2-e2$q$, $q$6fbd717a016efa96fe830dba2aaf49aaab0eda65294140559abc1e00eede4863$q$),
+  ($q$sql-business-m2-e3$q$, $q$182414e4500627d561fc6ef05c9b997c122d82abf93fffcb1f5cba8d730b09cf$q$),
+  ($q$sql-business-m2-e4$q$, $q$bb0456a45c2d64b3f938b9a23e0f960c1424d9ca527766d00f3932b8ccf08820$q$),
+  ($q$sql-business-m2-e5$q$, $q$af5db3a4340e8b6a78bafdae0f611636980c1f7faad82fddf8059c9ccf97dfff$q$),
+  ($q$sql-business-m2-e6$q$, $q$7dfcf467faeda407af52bb5303f637a69f119f88764a9619b0c73df91fadb2d8$q$),
+  ($q$sql-business-m3-e1$q$, $q$2373175078d81ea9ba88d9069167fafa38e58417b173e6e5fa4f57001b1ffd33$q$),
+  ($q$sql-business-m3-e2$q$, $q$f8586e33a3d040daf19e6cb1d1183ebcd958ad2d07240518162d0b0ae233d417$q$),
+  ($q$sql-business-m3-e3$q$, $q$c762da0742a35be04d398d702f0815c9c683ef4ad22b51e4d9adf1aa8ef0a73f$q$),
+  ($q$sql-business-m3-e4$q$, $q$2ba72266aadbdcf9cfb9a98bbb45d220b92a70b7fb33912d2d31f3b31b02e3be$q$),
+  ($q$sql-business-m3-e5$q$, $q$d776b67dd543100d83e6f605f833dc1367070cbf92837548ed90cd0f72d676c2$q$),
+  ($q$sql-business-m3-e6$q$, $q$4624c9d69efe0274b0f1e1b1c62006c8cb04840c5268b209003f4d7aa6ac0b0d$q$),
+  ($q$sql-business-m4-e1$q$, $q$e66ca5e6d976c314df25c3fa46c43519f32fc231db9861b9c8d936eaf9c7f92e$q$),
+  ($q$sql-business-m4-e2$q$, $q$b3780149eba7cf45f4352a24cc00458911d15060e21560b6340861668a21e007$q$),
+  ($q$sql-business-m4-e3$q$, $q$db85b8fe46cb441b34bd7f9ab02a6e3cb69dc8b16759d3153ab8d7edfb2fe31a$q$),
+  ($q$sql-business-m4-e4$q$, $q$c4f8201723f231cf04fa85420465e54010ac1d9fa5266eb6e492b38f66931390$q$),
+  ($q$sql-business-m4-e5$q$, $q$aa941707d60fe2d92643359728af8a6f511b092ae40531fbc8078bd193da25a3$q$),
+  ($q$sql-business-m4-e6$q$, $q$ff2e4e34f65cb73a504ae51f3957b845c030bb9f6987f884c23c6e3fbffa68e6$q$),
+  ($q$sql-business-m5-e1$q$, $q$5107eaf325627bcba23efb74ccbc644b06e2fbb6831726fa05b4849a500d522e$q$),
+  ($q$sql-business-m5-e2$q$, $q$b532e4a56dbbfb7e78aec4683b26b98390e8f3da6378b2c7b04478ef30cce140$q$),
+  ($q$sql-business-m5-e3$q$, $q$6b96bfc4d3779ca456aee04ce9576dbf9c35959c4b25d1b929f39b3a5d9b2464$q$),
+  ($q$sql-business-m5-e4$q$, $q$5dcf4776038bb0ae603bc28fe9bbb0bc6ca42cabf0b422de8e6e5a071558d998$q$),
+  ($q$sql-business-m5-e5$q$, $q$0c1e90ad6255476d9f6884d65136ba36321470be19e6a758e2423aa7f779c7ac$q$),
+  ($q$sql-business-m5-e6$q$, $q$fdb25e00563cea495c87e5d478c21bf27c2786c1f1df3295c755a518a944c38f$q$),
+  ($q$sql-business-m6-e1$q$, $q$b0ad6c6abd6118e389d4ac20f13e4ba7f9264cd0d0f9409fc27f98d71f13b344$q$),
+  ($q$sql-business-m6-e2$q$, $q$4255facf694cc98923565bb6772f8f5c2bae312539ac7040330bb8c94c81a2a6$q$),
+  ($q$sql-business-m6-e3$q$, $q$4516c94243f4734616842fd32ff48ddb91c77cdc0217bd0523b689868dcee5ec$q$),
+  ($q$sql-business-m6-e4$q$, $q$b15ca72050a88b59fdc73b462bfaaa99e45fe22e91c615a84d0c41cf1f8608ae$q$),
+  ($q$sql-business-m6-e5$q$, $q$230b3cd8bc6caee48079f9fca555cd040c8229beb46e9bf8266f4d3fda73d448$q$),
+  ($q$sql-business-m6-e6$q$, $q$f8609848c782e839aaff43b97b8c0103b40625e7684097d90f9e26581f8f4148$q$),
+  ($q$sql-business-m6-e7$q$, $q$c3a082084fbd1d8a7aade0eae0853d4bc951ea4d0005ac8351222aba6623e0db$q$),
+  ($q$sql-business-m7-e1$q$, $q$61deac160ee05a6f119f6d4f51c5924bc652b59b1b6bd99ebf67a008f40ed0fa$q$),
+  ($q$sql-business-m7-e2$q$, $q$ac79564bb363af3d76cd28c07580bd6be07451356b3b9d83c76ea48455167838$q$),
+  ($q$sql-business-m7-e3$q$, $q$bbbd13cb6744ad422bef011b954bb12754529a9251d85bf1c77f7694ab78c0eb$q$),
+  ($q$sql-business-m7-e4$q$, $q$3b60d307e883c02b473712890cd90b6e9e98fb0653ede9aeea3100a36d0888de$q$),
+  ($q$sql-business-m7-e5$q$, $q$31aafbaf15fdbcc5097464eecbf6eac96cbe83a38eb52113ba58cdbc487651da$q$),
+  ($q$sql-business-m7-e6$q$, $q$0dd1bc2fbb86fb36fe3af6c28bb15db1093272a904106d600709e3ed230b9ba5$q$),
+  ($q$sql-final-m1-e1$q$, $q$7939ab88375e2c4e9e34d9e80127b5b809509ea60530a5cc92be6174bee55986$q$),
+  ($q$sql-final-m1-e2$q$, $q$c1e02625253b8c4c42b05115d8d875372eee88849c69a7b2e4a978524989801b$q$),
+  ($q$sql-final-m1-e3$q$, $q$f58f283d69890fc3288415404c1ff6cb416543e00950c3a98eff7f028978aa9d$q$),
+  ($q$sql-final-m1-e4$q$, $q$9725d4823199f97c1fb680f2de3612ac37f262773d44ad68e270c8914c631506$q$),
+  ($q$sql-final-m1-e5$q$, $q$2c5a21f66da384114602efe5b158d5c2d4d8a06aa8a8592190b9907206682412$q$),
+  ($q$sql-final-m1-e6$q$, $q$18209bb2e6173d08ce680151327988407b81b8a6c71102ac4276e1e0444d7890$q$),
+  ($q$sql-final-m2-e1$q$, $q$1e8f45c7a2a05d735faa6a73fe549270f5840a1605f3ae984664af5b62dab262$q$),
+  ($q$sql-final-m2-e2$q$, $q$2149421b80bf8d83e626a5369deb555de103dfeda3c104c2779ff5f3240ef592$q$),
+  ($q$sql-final-m2-e3$q$, $q$82927f4ba85795dc5a281d6b389397e283a4381583c566b4f52dea34e21777aa$q$),
+  ($q$sql-final-m2-e4$q$, $q$576d2b5e0b98ef22a7d89fdf4debd88c2f5b979995fb1a35ae16fdda27f447d4$q$),
+  ($q$sql-final-m2-e5$q$, $q$c5f58fae378f505be4aa63a03cd947f60d796aec006efc1f3868ccc633bec4ef$q$),
+  ($q$sql-final-m2-e6$q$, $q$b6aff29766e224ced54d7741e21a073a3d0465337ea6ed230effd39b95e34754$q$),
+  ($q$sql-final-m3-e1$q$, $q$75be49ecdcf28432b3de84b60363d92d40a72800e75aad32c6261fccdbb73151$q$),
+  ($q$sql-final-m3-e2$q$, $q$18115934df4e2a6e90437541a53f1f2084b655e0acfa789fbb87968b245312b2$q$),
+  ($q$sql-final-m3-e3$q$, $q$d917b2d71268c0370095300f917791637ab6a9778754bbd539e2b53c280804d7$q$),
+  ($q$sql-final-m3-e4$q$, $q$721f87c6e1da57d88cce32d437316405d48a2110c80ac4e5e248dc7d9a8c63b1$q$),
+  ($q$sql-final-m3-e5$q$, $q$fa36c0eafd9f08d1c96bc10d89bafae5be4cad69e7cebdf765ad78a13b49c144$q$),
+  ($q$sql-final-m3-e6$q$, $q$e8b1f8576d1d004fddeb31b15d31b24a01cfd53d3ae0073fc4777db2fe55d162$q$),
+  ($q$sql-final-m4-e1$q$, $q$e4cbdf235ce8d5d87ab119d7d23b84a1829201aa7819cd1ca6506684b48af90c$q$),
+  ($q$sql-final-m4-e2$q$, $q$40da2e2debd44ed858973b2d5a1f3f89ac9525f46f7861d912efd7f48046e80d$q$),
+  ($q$sql-final-m4-e3$q$, $q$b808e9d639432948174b9f9d794292f15bf858b5ce7a4c8bd9e67589b5e0f746$q$),
+  ($q$sql-final-m4-e4$q$, $q$c099024ca2b49c05358968ce50c472c2bc701f229bf33b558d7307d76e58cff3$q$),
+  ($q$sql-final-m4-e5$q$, $q$9f00fe497d1de1fdea276db0840217ea57943062517a181ed3b4332d60b38283$q$),
+  ($q$sql-final-m4-e6$q$, $q$8215fdea4fabb1a0110ea98f7367affec1d155359a2f6b6f027dc733d942a54e$q$),
+  ($q$sql-final-m5-e1$q$, $q$d3b68155b1706898ccc5514e0253a18c94b672077cdca2b96dbc70a6cba3f4bb$q$),
+  ($q$sql-final-m5-e2$q$, $q$1ace9b705a9f03010b032b55bb0c384fce218e12ab9b9197f5c32110678b9fda$q$),
+  ($q$sql-final-m5-e3$q$, $q$c1120bceff6b46e1f32538a87088e14938e187256724019159d6004521d37760$q$),
+  ($q$sql-final-m5-e4$q$, $q$95eeed08caff15205abb261174428334565dc87f28b62e5056c116726ab85333$q$),
+  ($q$sql-final-m5-e5$q$, $q$bd02d250acc4e679ef8fffd7ff4122ac484c111f3562637ccc4c70989596cb52$q$),
+  ($q$sql-final-m5-e6$q$, $q$e709551bb81fc0b746a051fde871633979016763645f7dedf58216a55a34d519$q$),
+  ($q$sql-final-m6-e1$q$, $q$478a7febdc51f20b99eac45cb3eb604c7bdcf8b0077c39c784a9dd2eedab731c$q$),
+  ($q$sql-final-m6-e2$q$, $q$3da1b129065f436d8dc2352614ee1a80c2a74005af11e453b2382009abeba06d$q$),
+  ($q$sql-final-m6-e3$q$, $q$086eae579ed2a99f84a4070644d322c4d503a9680d50ecee8e3b0a5631faa13f$q$),
+  ($q$sql-final-m6-e4$q$, $q$972be8e5506d6fd48c8ef548c284f99bc63e46aff59bed15d61cabd28a43dea9$q$),
+  ($q$sql-final-m6-e5$q$, $q$4eac979f791e0d5cddfd2a9f0f409047691eb9e01b80ed773813d8974028d88d$q$),
+  ($q$sql-final-m6-e6$q$, $q$5077e281489b2587635840f9bd0a87dcf19394dcf738f2e0ba079a65e9073982$q$),
+  ($q$sql-final-m7-e1$q$, $q$9027af818ba0f60a1133627fb7f5cb1be59e4a74cb8fc42ee02ddc8c3236da8b$q$),
+  ($q$sql-final-m7-e2$q$, $q$a20aadddd9c023ba63153509384e312537d7c86df1cc2539ace9d90aa3f88a37$q$),
+  ($q$sql-final-m7-e3$q$, $q$f27a3a85f378c9c88491a71bf0ae77f2f14353ba405ab3330eb3e4940079aeb6$q$),
+  ($q$sql-final-m7-e4$q$, $q$ca01686eb33c923f6ee12345c1efb29fef6b48d25eba5b30408cb42a21d325f9$q$),
+  ($q$sql-final-m7-e5$q$, $q$2ff0f6efa0bcae4f6ad0df5474762efb65da010d1ba7e6b2fcb33d3d8872a112$q$),
+  ($q$sql-final-m7-e6$q$, $q$2e853a310c571a0a77e71f6e660ca16a3dd682a68cc4e82bfcd0071eb2d23736$q$),
+  ($q$py-basics-m1-e1$q$, $q$2df4bf1d06328d7d49f41fcbe39b77077c795d46d6be99f10321040a5dcbe6a0$q$),
+  ($q$py-basics-m1-e2$q$, $q$118a46fa6b7c4ff95f377736092a94e0aad1d69ebd9db285de6af8c557d587c7$q$),
+  ($q$py-basics-m1-e3$q$, $q$fc3117d95771616bbecb411ae3e6d926f0e0ec0bf55f69549c12b4bf73e912bc$q$),
+  ($q$py-basics-m1-e4$q$, $q$e1d0c357447ea619713224954d05e38e4f8e37d18e3b63299fbce9a59c12e5dd$q$),
+  ($q$py-basics-m1-e5$q$, $q$6768eacff6d5c7f031ad15e68572a413b788b32ed2a1741722ea97d6bec47406$q$),
+  ($q$py-basics-m2-e1$q$, $q$389400218eab7ca4177a2389b1d970cd8e821899ddad54cb7ea74d65dc3d0c27$q$),
+  ($q$py-basics-m2-e2$q$, $q$fb751439b05efa4984d6e901e510e2c75fa7955c0d45820799c6a988412ffa7a$q$),
+  ($q$py-basics-m2-e3$q$, $q$d931efdda1de809f43a8e4b4cee8e690095317a0aa06de26fea4a6dceb1c073e$q$),
+  ($q$py-basics-m2-e4$q$, $q$48949da011497ad392250cc50a3aca86c8e4cab46a100b663cfc61f8a1a4155c$q$),
+  ($q$py-basics-m2-e5$q$, $q$19a91e0158317f0caff8f0f575337a9b5dc872984882243d2affa202447c6e51$q$),
+  ($q$py-basics-m3-e1$q$, $q$190998e5dbfbe05f729d142203e9a3827f8c0bf18b0bbe0c0b5c843bae606890$q$),
+  ($q$py-basics-m3-e2$q$, $q$3d030e0dea58ef3fc7533946ea45fd2ae3ad3b763154ddd3af9b2432d87bcf18$q$),
+  ($q$py-basics-m3-e3$q$, $q$71420db2b98343a426edfea17a8f74339053170e155622906d441e43e8927a66$q$),
+  ($q$py-basics-m3-e4$q$, $q$d0cbea9e293c90a3b8ee159929bfa26d6530977b02f7835a0d2022e63af9db2e$q$),
+  ($q$py-basics-m3-e5$q$, $q$7ca02000fc8987d5ebb17229e5b49c3076a7f87b87bead36542693cac7f2bac1$q$),
+  ($q$py-basics-m4-e1$q$, $q$3053f9c8324e04016199a6d907637a3e54021dc2a48dc72baa65929754e67dcf$q$),
+  ($q$py-basics-m4-e2$q$, $q$df221f3ca8bebb63b9dbe7ccfbddf54e73cbaed75e4d670068f9649b4f0f8c68$q$),
+  ($q$py-basics-m4-e3$q$, $q$73951d3970c32267324cbc48ee5a08af8f5667914f0d11ce90a6d483528e487c$q$),
+  ($q$py-basics-m4-e4$q$, $q$f1f3e9ce0ecb2958496b8c8fcb70d823b8fc13398430712562f698147c9a50a0$q$),
+  ($q$py-basics-m4-e5$q$, $q$1c9e8f431ab01ac12bf83af87ffb10ffd491482f99abbc5c6638ca3cc756f7f3$q$),
+  ($q$py-basics-m5-e1$q$, $q$5c67168ce83559d866e7d3ac83ae319d9e5bdb3c87287139cf5c010ff0b3109a$q$),
+  ($q$py-basics-m5-e2$q$, $q$db26b53a0f778d85aa100337383a327d761d6732e2930ba436f21d073b864f35$q$),
+  ($q$py-basics-m5-e3$q$, $q$316902cf1ed88eb1fe5b99e1b74fee45798957d5b570cfa1f89a3d1dd4bb2444$q$),
+  ($q$py-basics-m5-e4$q$, $q$4c3e95eb77029e4109b6be7da182d937540f3af18d97157021c7709b4c3fb741$q$),
+  ($q$py-basics-m5-e5$q$, $q$721f87c6e1da57d88cce32d437316405d48a2110c80ac4e5e248dc7d9a8c63b1$q$),
+  ($q$py-loops-m1-e1$q$, $q$94a81b176b39d310e219365ca21f31db1bbeff3d20129d2bba236fbefdac8415$q$),
+  ($q$py-loops-m1-e2$q$, $q$90b0b824aa201d380f046fface4b36df7ee6abcdcc12be70d1353415e9426418$q$),
+  ($q$py-loops-m1-e3$q$, $q$0c1e90ad6255476d9f6884d65136ba36321470be19e6a758e2423aa7f779c7ac$q$),
+  ($q$py-loops-m1-e4$q$, $q$ab3f39ea9042649232ece718e8e2e6cda91d1a8945ba977a3887170ab0429bf0$q$),
+  ($q$py-loops-m1-e5$q$, $q$ea57bed0342a05f038b4dc1dc01644c007b87847f9daf379a8539e4585a10eb8$q$),
+  ($q$py-loops-m2-e1$q$, $q$2e59988822c80365ebd3769793d4eba87be397e2cbc5897d33ad0b2056937f63$q$),
+  ($q$py-loops-m2-e2$q$, $q$7ff3cf9ac6ab5d1af353bbd4cfba9a32b62fa390d7d4fbde4b50ffcf53f029ae$q$),
+  ($q$py-loops-m2-e3$q$, $q$45df42a1407d03e37cc40c2f65f439794816493eac3cca00aedd63b0c3470cb2$q$),
+  ($q$py-loops-m2-e4$q$, $q$908c1e55371bbedf383dd08d9697d5e11d387e894669c6daf0ae76940f9e73b6$q$),
+  ($q$py-loops-m2-e5$q$, $q$4e3c8b425396fc575729689f90fb2230366c8aad67b67dd671135686531e7309$q$),
+  ($q$py-loops-m3-e1$q$, $q$6a464394b318fe428526120ee7a7903a29f3b419601950db4edea6ee5f8f341a$q$),
+  ($q$py-loops-m3-e2$q$, $q$2e4030be6f1314b5d66a35026f617005a86dc30d1085469ae208aeb86453b507$q$),
+  ($q$py-loops-m3-e3$q$, $q$ea31dfa39f280322b718d412330cb05cde2776dd0db6b2c0de88838d6851e16c$q$),
+  ($q$py-loops-m3-e4$q$, $q$debb7ee22e6aa9881efd8b69e6a188e43d45f6ef6971a2c70f42bbaa2d08903a$q$),
+  ($q$py-loops-m3-e5$q$, $q$f148befc9e67e13e61fdf372ac4497f86618e2f56c20c6543c1fe0171cbe7f79$q$),
+  ($q$py-functions-m1-e1$q$, $q$6b0fe838caa0ede449746509e287b64bde325f583c96ae5b3d105dea65640110$q$),
+  ($q$py-functions-m1-e2$q$, $q$456661ed3040b655c66fd1bf854b0745294ba7e0a27d1c9ddd71841e21e8a139$q$),
+  ($q$py-functions-m1-e3$q$, $q$c860a081829ff1f45f58b3355931b5228f77a0925080c25583faf6fa4210aaf0$q$),
+  ($q$py-functions-m1-e4$q$, $q$f8a6774977b54108cf6dac845ff7a2d7eb982ab31412ba6ec90151a5625194b0$q$),
+  ($q$py-functions-m1-e5$q$, $q$6d3e56fbe6d265c1ee82b68746d36e8a07814c9350f15e94b978511990f7340c$q$),
+  ($q$py-functions-m2-e1$q$, $q$cec07460e11f0da5ae74ba07d3b441f4ccee28cc74dcb813f7f3f357d6aeb724$q$),
+  ($q$py-functions-m2-e2$q$, $q$01eebea9d0043d6a3d9d02da3061159418619848aa94efec131662424d27645b$q$),
+  ($q$py-functions-m2-e3$q$, $q$c09c504c4c7732953a5b0dbac3c1d0da1a5b20ba647da2e15371bf2117e7a461$q$),
+  ($q$py-functions-m2-e4$q$, $q$67405d14626003f6c369f3920ac0e57385aa4b2937ab99b19ba791f0e299b4c9$q$),
+  ($q$py-functions-m2-e5$q$, $q$ea43c713430684c3995b3c7cb068a66971c65f70701aa4da4cd0b16169a2e61f$q$),
+  ($q$py-functions-m3-e1$q$, $q$cfb20b40be18272023ecd3405b63579ce5cbd332aa377f795ee2468987457508$q$),
+  ($q$py-functions-m3-e2$q$, $q$e7342568eec3124c4836270674d28c5ee8da2b08b5c19909747218c56acbeb96$q$),
+  ($q$py-functions-m3-e3$q$, $q$4823e8785fe390a07ae1931adb795f0e711acd678eb7c403e45af239941a0200$q$),
+  ($q$py-functions-m3-e4$q$, $q$7e51f0b651a7a2bc90251605389b6500468763ac184577d7eaf113a2d053e615$q$),
+  ($q$py-functions-m3-e5$q$, $q$bf7066c26b48fab58311a69c8f888c060c4268e65997f81e584750ffbb4cff40$q$),
+  ($q$py-dataframes-m1-e1$q$, $q$76c1881df7ff3046e2bf0f6fe94dc9378cddaa410cf907bcc7937decdd80910e$q$),
+  ($q$py-dataframes-m1-e2$q$, $q$1e8ee35d5ef103634bb29b7174f0b7a85a64b4bddc025533e234b3625fdc5d72$q$),
+  ($q$py-dataframes-m1-e3$q$, $q$0ad9540118d6d26d406c71cf658d2a9d6101bead9333bc1d7d2c725ee4899bea$q$),
+  ($q$py-dataframes-m1-e4$q$, $q$68d5cfe0f4071d2e6da2acdf994206189678522544f1817ad07c8177c4bb157f$q$),
+  ($q$py-dataframes-m1-e5$q$, $q$7925dc30ffbac4f3470d55015cfc34cf8745740fc6c597f771593338788078b9$q$),
+  ($q$py-dataframes-m2-e1$q$, $q$8f0d24e4d429db6c6978a451f51dfbea132741f2af51a2b95d2b3d3bed233217$q$),
+  ($q$py-dataframes-m2-e2$q$, $q$8b00f73e21e5629b9098ec0de72ee4228b9985eea911789272a4576a017a8aab$q$),
+  ($q$py-dataframes-m2-e3$q$, $q$334be4c2d993b142669484459f8cfcd2bcd304d61f0082211e61d76e329cda5f$q$),
+  ($q$py-dataframes-m2-e4$q$, $q$0b5a11059ef857c7c92f7219b40eb54525acdb3c1b1d9f84e7324344c09234e0$q$),
+  ($q$py-dataframes-m2-e5$q$, $q$41764a4a365925a6278d479a6e98f0706679be34b941e2e30695fe3e1f0432ae$q$),
+  ($q$py-dataframes-m3-e1$q$, $q$29716b81ee7d162f02fae0a3c6cb1714e02b1e5794e3bddc5b4dfbcdc9596ea4$q$),
+  ($q$py-dataframes-m3-e2$q$, $q$2508ac0f6f80363c912a5e025950ef4f1412745f689fae8347a246b674ce30f4$q$),
+  ($q$py-dataframes-m3-e3$q$, $q$09f73a386c588d0aede6e6a15b0b7e0aa57d0ed703f368901c43201c2548950e$q$),
+  ($q$py-dataframes-m3-e4$q$, $q$b9c938f6f6372dec7f5adb7f2219122fd16f62ff603a954c1f2c7f20e57ce295$q$),
+  ($q$py-dataframes-m3-e5$q$, $q$6fe3d1972f782c8008b72ae4e9bf8f9124efce39af32c4737f59f6066aeacdbb$q$),
+  ($q$py-dataframes-m4-e1$q$, $q$8ed0b39d12391efbba6d7a6d0a6f7acb85b43be0d19f2092cf5545266e89930a$q$),
+  ($q$py-dataframes-m4-e2$q$, $q$29fa29422138bd260972d097adb762082c42b98aea01396be955d9d083215eb7$q$),
+  ($q$py-dataframes-m4-e3$q$, $q$8e16ae56af07e03ff55e4eaef8f7638035d717cc111eb5ec2e6d0c92324d6f9a$q$),
+  ($q$py-dataframes-m4-e4$q$, $q$314c9c682b275cf312e971b1bcd938b193caa744bebd08165adbe522ea87f7a5$q$),
+  ($q$py-dataframes-m4-e5$q$, $q$633337de5525ea4bbbdb4055c4a806fb20745ba8b95e371375c2a813505763ae$q$),
+  ($q$py-dataframes-m5-e1$q$, $q$c79ac549d3785958f455278d2e8e209d04ebb3b3eeae2bddde58ef3c1326789c$q$),
+  ($q$py-dataframes-m5-e2$q$, $q$a07a7907157d494d13e12c8645f429a867d198f785a16678a6301d0922eb6198$q$),
+  ($q$py-dataframes-m5-e3$q$, $q$d495b4f65a73bcb6948a2986aa669aebf091d74e999ed067090483bd4e69676a$q$),
+  ($q$py-dataframes-m5-e4$q$, $q$38497a877bd8e45758d3cda4b90c076eab92eca9ea03957ba8535c756845723a$q$),
+  ($q$py-dataframes-m5-e5$q$, $q$b170dbbf4113c647a95af1aee3a738055370be9b4524324d17c79372136c229a$q$),
+  ($q$py-filters-m1-e1$q$, $q$30f1712143e11187171d8cb851a8e741551219604856d982c2d5a02f3ac29bbe$q$),
+  ($q$py-filters-m1-e2$q$, $q$c10f4a44a2b31f492b328aec3824de1bdd46d0fd8b0f22e58831f0dd6d2bb88d$q$),
+  ($q$py-filters-m1-e3$q$, $q$c82aa1aa897286a0524ff2642188a52f4e2fb542b33a4be72907f2235227f008$q$),
+  ($q$py-filters-m1-e4$q$, $q$ea745112f9a10ed17be30af29e22040ec06308b8b09b50081555c438fbfd75de$q$),
+  ($q$py-filters-m1-e5$q$, $q$2cb09ae6dbfcedbabfa3cc2d29a0d6f6799f7c3f2fc4691ed6258b7907eb6402$q$),
+  ($q$py-filters-m2-e1$q$, $q$a2fbe306fe228df59e28e9a0e9ec31153219844f59a65014bc83fb7b46e99acb$q$),
+  ($q$py-filters-m2-e2$q$, $q$ee8341f1abb77d69a0ba748c74834dc3b44eb5426b37ac2b0146fb9fbcbcce92$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$py-filters-m2-e3$q$, $q$4964e9434cf574c1d3e916beb0d704da32087a8de98934ad1c1fd5882e75848d$q$),
+  ($q$py-filters-m2-e4$q$, $q$1e8021352665381baf68d17d6647ee80200a03f96922a04b1540770aac597be7$q$),
+  ($q$py-filters-m2-e5$q$, $q$6975da452393be8da2b2c0d4bef6ce0dfa7a598292093ce12243a0f8b4e6e33b$q$),
+  ($q$py-filters-m3-e1$q$, $q$ea4cc7ef760af3375f3181bc8c4eccd2f938a0c48801d9653cc82703f5f79089$q$),
+  ($q$py-filters-m3-e2$q$, $q$541993e63df31eff5bb15eda56a6852de31cbcb62b4dd3d2dcea952c908f17bf$q$),
+  ($q$py-filters-m3-e3$q$, $q$94711f74f312c4c93828b38c0a8f4111ee78cdb29aa8e02f107b733059b8c10c$q$),
+  ($q$py-filters-m3-e4$q$, $q$a75b5cec3bd2ffb8e8374aa6dfc1b14630fbdd195b635e303ad81fbccf3460b4$q$),
+  ($q$py-filters-m3-e5$q$, $q$d16658613e6a6d4c079d051b25b98cc7a8361fc080a06ed0c2d319eb533b32ca$q$),
+  ($q$py-filters-m4-e1$q$, $q$9d34ea36c01d42e2f95477b773355b872ca10fec017462fac015196511b2300f$q$),
+  ($q$py-filters-m4-e2$q$, $q$3185c8a3e3da39f514a9eb3a96c6fda38c16da8f58bab4ea449f1013aa95bfe7$q$),
+  ($q$py-filters-m4-e3$q$, $q$eab96dd261795575b1a1afdb419ef7152bdd9ba083851fcc17a7d2000a39dc4f$q$),
+  ($q$py-filters-m4-e4$q$, $q$d1176f4ace9d7d296ec6914a5871c24645462caf9c367efa0b440b31817c4e6b$q$),
+  ($q$py-filters-m4-e5$q$, $q$ae2627705c5ea325770d423c54d214443b294eca5d64fd8096843db57ebe1c66$q$),
+  ($q$py-filters-m5-e1$q$, $q$01dbc9b8394ebdd489790eb785e3c1f3c4fa9dea709edf6fdf2b09ff25086127$q$),
+  ($q$py-filters-m5-e2$q$, $q$d0e1d2aafb641dad7df1df7598b33e66b00cf8fcea67e28ec2c06ac108715537$q$),
+  ($q$py-filters-m5-e3$q$, $q$9dc35812bd8ee49d80ce81c070b5f1909b538a509a0f209be4f477d4fdde4a84$q$),
+  ($q$py-filters-m5-e4$q$, $q$d26d56201f4b8709161db911dbc6026508698e045adc6523f1883579ad9f7711$q$),
+  ($q$py-filters-m5-e5$q$, $q$0c8e98caa70b81e1045f1f584ec9351ae94ce99958346a151c45b4846ee39495$q$),
+  ($q$py-sorting-m1-e1$q$, $q$cda5fc770adf30f9b8ac9114446f6c6d88102d46086abcb658eed1ce90936337$q$),
+  ($q$py-sorting-m1-e2$q$, $q$8fb26166bc2cb8c0255ff2e6a80916c6811a82b3b5d4ad00e3bb9d0e793b2fea$q$),
+  ($q$py-sorting-m1-e3$q$, $q$41efdeec99d9e2a25febf14d3d655b2138fe7be51c1e9f2490fcd6665544b8c4$q$),
+  ($q$py-sorting-m1-e4$q$, $q$29e96ecda16c8ebb6809ec242ec355693017d6689f7ff771ac1926106f62fdca$q$),
+  ($q$py-sorting-m1-e5$q$, $q$33b651758ad1eaca10e71722db88f25c89870ea1fae6b3e1a1925a1e4332d7af$q$),
+  ($q$py-sorting-m2-e1$q$, $q$8d7c421cece85931a10f970fa34fce92cc6a91f13071a2a17677b3e7f6f8558f$q$),
+  ($q$py-sorting-m2-e2$q$, $q$7eb908ec59e83216971f021012d75d78e5a98fa53ec9868dd18cdaf7e99e908e$q$),
+  ($q$py-sorting-m2-e3$q$, $q$5b939d8d4e7977db5a2ef72a13d734ef54ff6677e6cf62b2fb71b71b65e88953$q$),
+  ($q$py-sorting-m2-e4$q$, $q$d1dec2a620c58907dd608e648224600b3e03a2cbbdc24eb3a0e11a3f188088d6$q$),
+  ($q$py-sorting-m2-e5$q$, $q$14def22379e8e78fa88ae3983aa0685cbfe0e0b577be29bbf2d0615bb67e51b8$q$),
+  ($q$py-sorting-m3-e1$q$, $q$f9ea3dabc39a4687d55bf7589bde2e441d1de584d7ba3763e21b676c183c996e$q$),
+  ($q$py-sorting-m3-e2$q$, $q$0919d7298aa533be67816715a14ad27feedf35724a3b6a4dbe833b89e614658b$q$),
+  ($q$py-sorting-m3-e3$q$, $q$96ee5bf0657dc0f4bc01175f4bed956e7cea9fa9abf53385bd39d23f47294073$q$),
+  ($q$py-sorting-m3-e4$q$, $q$675ffdabdea3c11000ea5f3fc8b68c6a0f45a94f652f01848667fd8ab73fa122$q$),
+  ($q$py-sorting-m3-e5$q$, $q$b56a15ad317a0d08f00119303a6bcac9cb639c3634069bc11295911bae20aeb3$q$),
+  ($q$py-sorting-m4-e1$q$, $q$b1a3c8f5ccfae401e32b71ebb94d2e5bfcd0f412ff1e27324cd88909ad1dd94f$q$),
+  ($q$py-sorting-m4-e2$q$, $q$135a92d5f3615ffd0d6ea17661377c05f27dcf6c2e5e763ba721afcbcc33d7c5$q$),
+  ($q$py-sorting-m4-e3$q$, $q$5f9f16f446b2b059ca6a30db85cf88f211c1f695ad109ae1eff91f49a0f217ad$q$),
+  ($q$py-sorting-m4-e4$q$, $q$e1519b1399ae755ffb461f53ec7655c0da649dc3f22177a9e6295663e2ec1ee9$q$),
+  ($q$py-sorting-m4-e5$q$, $q$695ee915a6e02d2bc4c301bef0d219e4ddbab227cd4938fd90e2be40e38ea6f9$q$),
   ($q$py-sorting-m5-e1$q$, $q$d2eddb85ec10ee1fa496ba530e5844e0850bc3627573032ccc9d6a2320719c82$q$),
   ($q$py-sorting-m5-e2$q$, $q$10744129dcf4edf83c11d4a14637d6a3ed87b7de93a7ecff7abfde6b35d1c401$q$),
   ($q$py-sorting-m5-e3$q$, $q$7764db57745d8741f1977de19900979b24aed385eb4f7b67f58146936d68fe80$q$),
@@ -13,151 +254,469 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$py-groupby-m1-e3$q$, $q$fa38e72b0763cf0382999cc746c7116eae3b85b6c19f1709fb789449149928c6$q$),
   ($q$py-groupby-m1-e4$q$, $q$3a2545be8ea00ab99be1dfac841f6e1eae8f7fa59a87f94653704eca763fb3df$q$),
   ($q$py-groupby-m1-e5$q$, $q$1cf0afcb7d09ed5182c7d0fafbb0062d9be43dcd97a93f81c3506966591defb1$q$),
+  ($q$py-groupby-m1-e6$q$, $q$58959ff929508d4212d4a003ff8a353650eb5795c616ed78d4564e510f46958a$q$),
   ($q$py-groupby-m2-e1$q$, $q$334831a687f0012c07472473dd36e8923585e088f761fe5bf7c688739b3ea78b$q$),
   ($q$py-groupby-m2-e2$q$, $q$002a1bd9e5aea90f42b773e4904dce01b490226f123cff23a22f97eaa539b219$q$),
   ($q$py-groupby-m2-e3$q$, $q$affdb4e3682d6b7eb2f0134a6ee74eac235de40f5e9f04d36adb06e7686ad5c0$q$),
   ($q$py-groupby-m2-e4$q$, $q$b331a85fd1dfd23b405f0f38b8945a32bf2547ade456cd95dd427e83b394f255$q$),
   ($q$py-groupby-m2-e5$q$, $q$97199332696b94dd45a55a4370bae743e6a072b9780d7082ce2ff2361fb9eb54$q$),
+  ($q$py-groupby-m2-e6$q$, $q$ef2ecafc969840480d89b9a51121a373e99e65c34e138a7271c9090e0896ca52$q$),
   ($q$py-groupby-m3-e1$q$, $q$7331a1fc87274098cf81ab452c5f348abf1de1ba48193805725f830a222c5a99$q$),
   ($q$py-groupby-m3-e2$q$, $q$2dad074a46205529eace8a4dfb689edb80eb0ec1cf4717f15ba62bc37786427e$q$),
   ($q$py-groupby-m3-e3$q$, $q$e731c38e71219adbcb9438f615e16758b6c7f3445a657cdbb7fdcfcfa80567b4$q$),
   ($q$py-groupby-m3-e4$q$, $q$2c4ae92347fbe2dac184825ddf9056c005e546f5e1f5f1d4bc607d62ac597555$q$),
   ($q$py-groupby-m3-e5$q$, $q$10cc186bd241df8dc677fdfd206cc689ec0d8d26de93e264a5a853eabb0f5189$q$),
+  ($q$py-groupby-m3-e6$q$, $q$acde8ced4801e2bb6364ff34ac4a020e7dfe63bb8b8107ed3060d56ba2df539e$q$),
   ($q$py-groupby-m4-e1$q$, $q$90607e6944e8723fdf7677604d9941ed161b7e37b48c024161b3e3bc10a8626a$q$),
   ($q$py-groupby-m4-e2$q$, $q$108619dbe5e4f2299841841a3d2e0c12fe8b4b2ba4d1a7c1b9a2e198c624e79e$q$),
   ($q$py-groupby-m4-e3$q$, $q$e70c2c4615a50568ff2d16052a5b7a0c3cbcb691f40d65519e8df5bf6ae833dc$q$),
   ($q$py-groupby-m4-e4$q$, $q$933bcbece6a9dff165e9bef520eb1b487b45a823d8cfdb205de2706117277af0$q$),
   ($q$py-groupby-m4-e5$q$, $q$46ebb1ac20544f0f74dcef47bb6e5cbae35eb9e44395537fc76ad057657c7d7c$q$),
+  ($q$py-groupby-m4-e6$q$, $q$4d119bc2e3ee8d2c607329c81408e73a7974abb606c5474429efd992c465e64a$q$),
   ($q$py-groupby-m5-e1$q$, $q$bb2020c6edc561c9e19eb0c82822cc2bb6eb179c300cd263b7c10702071006f0$q$),
   ($q$py-groupby-m5-e2$q$, $q$e8b22a097c711276eccd77061cacbe69cdd3babd9b66e629965812117a0280e3$q$),
   ($q$py-groupby-m5-e3$q$, $q$9a3fd234f53172241446e99c76277b55408b3cbeb4fe004831e98802f0836bb5$q$),
   ($q$py-groupby-m5-e4$q$, $q$e0ab606e25a1831a1aa3de5993de5ea6140edcd7f4bb7e0232694b4dae06a689$q$),
   ($q$py-groupby-m5-e5$q$, $q$7e20bee4dff03dad8377d9e4cc783d779fbcca245f3a8a41c1a53f6b5442b6dc$q$),
+  ($q$py-groupby-m5-e6$q$, $q$84cc4c581c238a02cc46d7990eb810388f905b9db619a85e0bbf42e5652d7b86$q$),
   ($q$py-cleaning-m1-e1$q$, $q$21b6deec940e2b867c94ade068335c1d4f6e521345a085ed427b9029db79bfc5$q$),
   ($q$py-cleaning-m1-e2$q$, $q$eb792318ecc60c0eccf7c4004ae970a20168852e7b4142238452122137db304d$q$),
   ($q$py-cleaning-m1-e3$q$, $q$5bca621589c25e833c61a76941ea6fc0a929a2a828787b008f5c99e23cea247b$q$),
   ($q$py-cleaning-m1-e4$q$, $q$2ce17fd66f61ebc59da9e2fa67f2adb73b97307b12f50e76f4ee09413dfbf3ab$q$),
   ($q$py-cleaning-m1-e5$q$, $q$1f6314d3052b681c76da963478f1effb6a800695a09bf0cedc608dac77179bfb$q$),
+  ($q$py-cleaning-m1-e6$q$, $q$a1f7d40bc9572fccf9e19b991482c51690f65bfae0be813f757e6c942a2a9e33$q$),
   ($q$py-cleaning-m2-e1$q$, $q$fc5406f919096477267b9f67709590e8f68c75716ae5e9ee6c71b7d897a233a4$q$),
   ($q$py-cleaning-m2-e2$q$, $q$6b5a0aa50a07218680eea29e3b4f805f99db105a45842fca0e6fb5a97a2812bb$q$),
   ($q$py-cleaning-m2-e3$q$, $q$6905bca045238aba502864454c20682f787287e098b20ae2b1e5537a3e9fd78f$q$),
   ($q$py-cleaning-m2-e4$q$, $q$6e72247cff51e6631d845b5d978322723cabd5d0e76f488cfe0cd0d946d3a616$q$),
   ($q$py-cleaning-m2-e5$q$, $q$da150bc22bc181b90d25c4323059648762ed217d9a5edef1c12c79fd5bb7650a$q$),
+  ($q$py-cleaning-m2-e6$q$, $q$4ddf91c98cff9df929e9b33da9770f6ee4a442a00bc868f8187198dabcae610d$q$),
   ($q$py-cleaning-m3-e1$q$, $q$5dc9fbb90c71f47e2f12771c8fd9b97059722a40281c9c1aabd9a9d52cb48072$q$),
   ($q$py-cleaning-m3-e2$q$, $q$1451c9aa68f5549c8c6d12929e1c7dc2bf770f1d96a1991b336d848f3e40af6c$q$),
   ($q$py-cleaning-m3-e3$q$, $q$1bf553bf03811e6f470948aad0e12c0081b4e29f153796f3916302b6903f9508$q$),
   ($q$py-cleaning-m3-e4$q$, $q$a418955a33b06c297c663b329794e74341dc5a6d09defbfcda01f5187c1e66e9$q$),
   ($q$py-cleaning-m3-e5$q$, $q$b17565781ffc68e638c24798b6af1ac108565a8e199311f8314a84b28b3cbe6a$q$),
+  ($q$py-cleaning-m3-e6$q$, $q$dcca0b2ed65b4a9ff64a70bc35a32267a72d14593c1d34c4db57259eafbbf7d9$q$),
   ($q$py-cleaning-m4-e1$q$, $q$0550dea96a8e9d0ce65f259ae338217dc794cf3414893509a39add3756a7f39a$q$),
   ($q$py-cleaning-m4-e2$q$, $q$f84e77d76f721f0078f1ec74333eb4cbc39eedf773c412e1ba0ef881d62c52e6$q$),
   ($q$py-cleaning-m4-e3$q$, $q$4b6dfde2c4c3a05b997dfecf9f10b0ea91350429d53569acd59a306093e18460$q$),
   ($q$py-cleaning-m4-e4$q$, $q$1d798af791ee4e9e59bdb2872f059ef015efb895a145278a1d7b682aaaab33e7$q$),
   ($q$py-cleaning-m4-e5$q$, $q$d261163bd617c37750d67ec159f2813b5c158cc443317ea9130a2bf4b81c08f6$q$),
+  ($q$py-cleaning-m4-e6$q$, $q$092a125f5f85f591cbc286f7f6d28cc2feaff851842c74d8d7e782e3fc878c19$q$),
   ($q$py-cleaning-m5-e1$q$, $q$90d072731784391b3f41e38f1d6af2a52988135eff251028530c0948c659695f$q$),
   ($q$py-cleaning-m5-e2$q$, $q$668f1e1473cff360be0cbc52ddd9f818055a6ea60f2015f3c01ef0224505c487$q$),
   ($q$py-cleaning-m5-e3$q$, $q$63b5d4309dcfbccc9ba2d1acacfd3c5148278fdf5ddce5b8d2271fb2e942da9a$q$),
   ($q$py-cleaning-m5-e4$q$, $q$88491703e8e8cbd18f4d96e19e8db70c0057234fab8c25d5ac8b57619438db01$q$),
   ($q$py-cleaning-m5-e5$q$, $q$af65150a14b75d7967b2828bb5fa5a2b5ac997df49da477b707da5b16df473b1$q$),
+  ($q$py-cleaning-m5-e6$q$, $q$411ce54a75181936c9f1cdfb89c15517a9d564d18b15897960fd973c6a8a331b$q$),
   ($q$py-merge-m1-e1$q$, $q$0fcc80d1a82a152348773400f4c604241b15bbcfd4d0b999daa15535e3695598$q$),
   ($q$py-merge-m1-e2$q$, $q$098ca0041febad056f03222859af16d1428be69622dcf8ee6081132652be996c$q$),
   ($q$py-merge-m1-e3$q$, $q$636202a0834990bf5c623f176289c614dc0e2cefeea68f9ddedddda84f1780f9$q$),
   ($q$py-merge-m1-e4$q$, $q$ccb9b6621ae07058911980b4255535e4581ba91c81509e4fc9f1f6ba994fed4e$q$),
   ($q$py-merge-m1-e5$q$, $q$201b573eec892576a8596e7a73baf3d6737e67c51c893d045f52512c3a3f6d5e$q$),
+  ($q$py-merge-m1-e6$q$, $q$016069130e310d090ed644fe3224a528b39d727c9259a4348917529bf711366c$q$),
   ($q$py-merge-m2-e1$q$, $q$18884d16b9fa550bea452b7cdbcc3b8fd483000267a042c6977d77e33d61fea2$q$),
   ($q$py-merge-m2-e2$q$, $q$2915ee0c0a16f5ce917fb2ffa7f6dc28d98e1723081db7acb862f09c15d07071$q$),
   ($q$py-merge-m2-e3$q$, $q$8d4bb6230d92cb76aebcf8b2b2f2fc93435ad5d6486259abd96730c139160288$q$),
   ($q$py-merge-m2-e4$q$, $q$5c205e888908a53f14c926513ee9806a08e413aea9d9a0a837b19376a83b8679$q$),
   ($q$py-merge-m2-e5$q$, $q$b4e0dfce6324e51ee3577ffa108f38356ff3497731cd2d3e62a30fbe58285688$q$),
+  ($q$py-merge-m2-e6$q$, $q$32b4b18822069cea8cdfb1f35fbd50baf7fac3dbbb211e4af5c7b87815fb3e73$q$),
   ($q$py-merge-m3-e1$q$, $q$0fa4bf4eca3d173a6967cb2948048b2f6eb1894312151dcbc9bd6984c80ba3ac$q$),
   ($q$py-merge-m3-e2$q$, $q$6b852e865c4c24f364d2ef570f58fa75086628bde728080ebf4d6ba0aca61849$q$),
   ($q$py-merge-m3-e3$q$, $q$290e5ef0721da690020ee3ae994f054e6f0fd0f9e26aa7dbb96dc321d1d823d7$q$),
   ($q$py-merge-m3-e4$q$, $q$5ce94e500e5785740fac99a032e1424319b858b69d776e524353a692d7c7bd3c$q$),
   ($q$py-merge-m3-e5$q$, $q$3471152a80340df3205367f1b35cb017b41637e75cb1e5f9ded5848bee940e75$q$),
+  ($q$py-merge-m3-e6$q$, $q$30221f9cf679c85ccca231e9a7b0651b0fa7b225d559dedfcea3653413272299$q$),
   ($q$py-merge-m4-e1$q$, $q$a53b246d15a690338b8b5b6145cae7507cc4707a7aabafd1c4a995e0e828d200$q$),
   ($q$py-merge-m4-e2$q$, $q$ba0cf2dd98555485b34f6c78c2554390ec8e806b11b6e904a7dd9b01789b3a66$q$),
   ($q$py-merge-m4-e3$q$, $q$54b525efaacc6f50d85eca080373f067e104599c44f4c77aa2a7ff9501c4b047$q$),
   ($q$py-merge-m4-e4$q$, $q$de0ed80a8208463ffac7138b1423a15f82fe7e11ea51ffa7b1c8ef6f7853f438$q$),
   ($q$py-merge-m4-e5$q$, $q$fac281d4f2ee74006cc196e8775b259861f08d7d34dad8a2e1c7dab65cf4b7d3$q$),
+  ($q$py-merge-m4-e6$q$, $q$ce20f484acc62568090178bf945b740389fc15577bc1ffb105728a38ce30bac8$q$),
   ($q$py-merge-m5-e1$q$, $q$e414977bb02c95072bcc74ffa492ae51cd87c3aa82bb35c9b6a7b162c1f46467$q$),
   ($q$py-merge-m5-e2$q$, $q$f0ab273b686fb1c8004e8348f288d42b7d29b3bb4c941fc9a0ab2522038450e8$q$),
   ($q$py-merge-m5-e3$q$, $q$13b46c1626a89d360851163ede3e522943b7c5cc8d124832873009f68d896c94$q$),
   ($q$py-merge-m5-e4$q$, $q$13956c2f9ce6fc5d989ba0a25c1768f25f241ef05aff327fd0cad9fe3c55331a$q$),
   ($q$py-merge-m5-e5$q$, $q$108f04e7ee570b748576b2339d321d7c1c24c53d2a140af47ee39c7fd1fed983$q$),
+  ($q$py-merge-m5-e6$q$, $q$41e4dfae84369ec35e8d946edb1df44fa8179e541ef99bfcf5e6d6a4b952e672$q$),
   ($q$py-dates-m1-e1$q$, $q$1cf0afcb7d09ed5182c7d0fafbb0062d9be43dcd97a93f81c3506966591defb1$q$),
   ($q$py-dates-m1-e2$q$, $q$aa69cbbacc3c8af3dd76bdf39b62db1c90419647a9254d5f731dc6d0ca3e9cd5$q$),
   ($q$py-dates-m1-e3$q$, $q$4417849924ce3af1981982311065a4db39b7c5c0c614dbb8b814e6651d1215bc$q$),
   ($q$py-dates-m1-e4$q$, $q$579ed7793be10d34a9e03de7753c4971dffa23b0c648cf4d479a66932cee613f$q$),
   ($q$py-dates-m1-e5$q$, $q$6c95dc55f2bcbfdd29f51c78970dae7a6640525312811305c3fe99e34dba9511$q$),
+  ($q$py-dates-m1-e6$q$, $q$aa69cbbacc3c8af3dd76bdf39b62db1c90419647a9254d5f731dc6d0ca3e9cd5$q$),
   ($q$py-dates-m2-e1$q$, $q$f95876bf4973bb510b3ed9c06aad911df8ebb864f4cb44b4ca1d9d218522119e$q$),
   ($q$py-dates-m2-e2$q$, $q$a8cee5d18a2cfa8b3c09ba1f06b7af80696b0a27152f352eef28d73bfbecea65$q$),
   ($q$py-dates-m2-e3$q$, $q$486ffef5c2760d9e5493d2b019c6d6e8de4e667e0cde5671a1e2da0457a2da26$q$),
   ($q$py-dates-m2-e4$q$, $q$074bdda0dc6fb85c1ef8d072e9df62db3a76bd535a226800a7ed2e19b9a932d2$q$),
   ($q$py-dates-m2-e5$q$, $q$f43b3eca386e8db292005315dcd717bb1fb03d370534fd46414331e46f527450$q$),
+  ($q$py-dates-m2-e6$q$, $q$7d2b9b60b0e8b6ba404fd393ad4b505603e7094f9c62d083a1c2988d9ad03c30$q$),
   ($q$py-dates-m3-e1$q$, $q$09577653bbe32f25d423ec4b820bb51cd75cce3c21c32549e3c0f1cd995a292c$q$),
   ($q$py-dates-m3-e2$q$, $q$49a40179dad6c945f9da9ec0b49022153c909211e1852c41da06c5ee6bb32b29$q$),
   ($q$py-dates-m3-e3$q$, $q$f1ca7c3f29e12bc539fb393c43ee58d7f2511853ae2b29a10cbeadf6ce6fc253$q$),
   ($q$py-dates-m3-e4$q$, $q$cd5f3f92894857b717486d39977ceea182d03319e780ea9e0596b8e6c1e77abb$q$),
   ($q$py-dates-m3-e5$q$, $q$8302ca724cd2d48191499e43f686e898f9ab4ceb444b36ea1cdd4bc4f3751f6e$q$),
+  ($q$py-dates-m3-e6$q$, $q$4152e8b64d104f74ec25a5260997515df43a4244a34e39d2ae98fc1ed61d053a$q$),
   ($q$py-dates-m4-e1$q$, $q$87e4f0cda8df446cf98fe7d17c4b9a2f369b66167e2bf29afec1961d060af44a$q$),
   ($q$py-dates-m4-e2$q$, $q$8d6a906ea25748355ca2d788df0b94a0c39e266c714a97619b70018db7469ec0$q$),
   ($q$py-dates-m4-e3$q$, $q$761c989928993f3cad4be61bd777631690d6595b531433f72c16dfdd632eeeeb$q$),
   ($q$py-dates-m4-e4$q$, $q$0988f2cd437d2c9a9a4d4849699d92cee4ac8131f180740b0f64432d6cdb119b$q$),
   ($q$py-dates-m4-e5$q$, $q$fed09f24070f9b76397cf85a93cc124cff4ae1b9f2e6a13e2af4d8ee0d91f9f6$q$),
+  ($q$py-dates-m4-e6$q$, $q$6ea7e3aed5936f4e236ebbe8f8a4dd65f1af076560522b9f5cdc59e8686c9e50$q$),
   ($q$py-dates-m5-e1$q$, $q$bc3552a6aed281dc8e3cba3e583bdd0d48b5a184cce8df59c57d50be49d47a2d$q$),
   ($q$py-dates-m5-e2$q$, $q$e32b9a98fb8d539948aaf2488b511f51e105b75067e955f7a35416ef180b6cab$q$),
   ($q$py-dates-m5-e3$q$, $q$877f11478ff1c0e75a054ec3b287c533a5ea65822b7db6ef5bc28dc154fadb55$q$),
   ($q$py-dates-m5-e4$q$, $q$af67839d200525ab1222c797a9795b5c88be47186c1af893c1292d4503b7727c$q$),
   ($q$py-dates-m5-e5$q$, $q$33b08c57184b848a9704c127933ccd707cf253e1a97acb62efd53f417950f699$q$),
+  ($q$py-dates-m5-e6$q$, $q$e7f936a4827d32480da290e31e318ffa762602224a95300e7735ffe885fae588$q$),
+  ($q$py-io-m1-e1$q$, $q$398fcfc7e61b595178e083069fe20a73807b62e465442f250b490e90668f84cd$q$),
+  ($q$py-io-m1-e2$q$, $q$f9495616350be7ebec7be989b0b66f4e99aa384883b75a1d1e9a7cb684a4edee$q$),
+  ($q$py-io-m1-e3$q$, $q$4456116c9c7b0824bd258adee8a581a55ef2d6313d63e210b87921b5e12e55ca$q$),
+  ($q$py-io-m1-e4$q$, $q$88435ecbbda2eb6e7caa772e1264ea6d219cc398d5990fdb9b6662006e09c515$q$),
+  ($q$py-io-m1-e5$q$, $q$d098a86201fc25226d723772ef553ed65ad2b94603618c0eb9859b7817900e71$q$),
+  ($q$py-io-m1-e6$q$, $q$4f25648275747eed71b58ab6605fc868ad93edca941681af7219a63fae9e562c$q$),
+  ($q$py-io-m2-e1$q$, $q$013e1be91da50a7adc85d14879571543b42fb8f5c845418846218df116493ef6$q$),
+  ($q$py-io-m2-e2$q$, $q$341f6a19b7a59b98c015a1d9d8315033eac996db36497b81a4c5faa05892e8c0$q$),
+  ($q$py-io-m2-e3$q$, $q$6344a85797d0e098aaf95c142917e47b49bf96b7c9d3e1de7c1ddc188bed757a$q$),
+  ($q$py-io-m2-e4$q$, $q$7ebc53d2be922c24912c3240bb4b1b2d3b1e96d5dad11e74340873817136b850$q$),
+  ($q$py-io-m2-e5$q$, $q$a68d26aed301efd9cc00e584442d43537c6b52dda61cbc46caacb8afe45d7c77$q$),
+  ($q$py-io-m2-e6$q$, $q$bf4d126a1bf0f33e9ba37481e31faaa3f4cce796646aee55a64b82b7641346fa$q$),
+  ($q$py-io-m3-e1$q$, $q$e42f6c44ab3f293ad74518d5e92468dd6f56a9240112343bf18c42a3e49bc217$q$),
+  ($q$py-io-m3-e2$q$, $q$b98389f4d7f4722108182cd40496ddad32b273fac9cba15c494c63856451ec79$q$),
+  ($q$py-io-m3-e3$q$, $q$8a58a8fffd35d4dacfca3d6bc87b58943c180d785a27c0bb908c6b1d9b1655fa$q$),
+  ($q$py-io-m3-e4$q$, $q$7d7880be0b7afd0faf2e9a4c095dc238087ac9cfb2b4a1873a593cfb480d54a8$q$),
+  ($q$py-io-m3-e5$q$, $q$d8de06cbc474ce9212d692a2283fc58f7c6837ab69be61ecf8ca2ef34f505cb1$q$),
+  ($q$py-io-m3-e6$q$, $q$17497a43bdc0985d743995d797851121d37a923c3d857b348a01d59d4b5bc9cc$q$),
+  ($q$py-io-m4-e1$q$, $q$4a4d60458c5dd2488aa05dc6790449c4b23d75e3ad02b9888d4c1c1007a583c5$q$),
+  ($q$py-io-m4-e2$q$, $q$1c10b6dc570a93f32ae2a02eef8078b4f8764c59821bd486fc58844b1ce4436d$q$),
+  ($q$py-io-m4-e3$q$, $q$32743d36c13381806e52203b5e8f131579a1c2981b24b064b04ab846699ea574$q$),
+  ($q$py-io-m4-e4$q$, $q$061dcbbd279817597d7286d3f4e65f9c7cc9edc350fd994527a93bf3b32c570d$q$),
+  ($q$py-io-m4-e5$q$, $q$38a0edadc3587052c2e9d6e44dbae0fb8582b75ce379e5690b8f71d9b0e821c4$q$),
+  ($q$py-io-m4-e6$q$, $q$e2032f26dd093eeb3fb580c4a1e77135b1db7896a5b3c153c73bc6409dc2dc3e$q$),
+  ($q$py-io-m5-e1$q$, $q$0119768851be3368ac9c60cbaf4c9f6d9cc4e7a4e73d91fd1935337f9cbaf1af$q$),
+  ($q$py-io-m5-e2$q$, $q$5c6e1b680c1187c9ca02bbb5a138007a2ea3ef574cc58978cf3f735f39e7d5e8$q$),
+  ($q$py-io-m5-e3$q$, $q$88d1a74d4028987c53f6fd22ba26019919f59b0d85ac9956ff3bd3f462e633e6$q$),
+  ($q$py-io-m5-e4$q$, $q$103343bb9ab25b1db7e2d11129b01dd0b6644466d16764c4e55c3fbc2a0d95a6$q$),
+  ($q$py-io-m5-e5$q$, $q$1e4906713efdcb6e0aebc714b80bea5e6776e77a7f26d79b716df1af2e67ad47$q$),
+  ($q$py-io-m5-e6$q$, $q$b673ac34c04a268177ce51ecc2f2cd4c4f8e3f87d739130c51b88a1215c21df7$q$),
+  ($q$py-exceptions-m1-e1$q$, $q$c875ae60f6a0b7fcf357da12f05fb8533343d687b629f990c8f5970cac7d03e9$q$),
+  ($q$py-exceptions-m1-e2$q$, $q$0b7c0b9e92a5b730c7b5fa76aa1284e91de17dfa4de03a8dba4d5594f36a9282$q$),
+  ($q$py-exceptions-m1-e3$q$, $q$648c814c7c5e59c69d70662daaa2a068c1a00ce610e6b31b49a6443d7ad7fd72$q$),
+  ($q$py-exceptions-m1-e4$q$, $q$6edb23353fc29946a72d579fa73cfd5ffe47d655fb982b5df9d57dbcb2010a5a$q$),
+  ($q$py-exceptions-m1-e5$q$, $q$c5ce2575316c8404f09a3fd3ebe9dd1349862a4c246549ee33082c0250a2d7ba$q$),
+  ($q$py-exceptions-m1-e6$q$, $q$61bb5dc50994186320d4def32a4a3b114744726c8aa16b201ae66d62335b0a2f$q$),
+  ($q$py-exceptions-m2-e1$q$, $q$efc5676a9dd947c1f2d33f81faa01518cd5ab58f7cbea6b9fe60ed505bbc7c48$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$py-exceptions-m2-e2$q$, $q$b8d7e566486ae0d63046544cc83a48b86b70fc5fc4b1711c0c5b0ccfdb922a7e$q$),
+  ($q$py-exceptions-m2-e3$q$, $q$02aec243f6bac8443e17586c315417f1f29eba294a06a5d20c44e9d2fafef23b$q$),
+  ($q$py-exceptions-m2-e4$q$, $q$769a44dabd0896e1942fbce58938e8914c9d2693eb4f537972b6964a2aa2b2ec$q$),
+  ($q$py-exceptions-m2-e5$q$, $q$0a516b5444ab7ae8bccb2519af00d4ee97d6eb1e76bbdb884636ea5710b91d80$q$),
+  ($q$py-exceptions-m2-e6$q$, $q$96c143f355ec3a3133a17d2ee2adbd5dfd331eb67a695958474f6936fe3301c5$q$),
+  ($q$py-exceptions-m3-e1$q$, $q$19b2b01fc0008cbf4519fa07615c68376c0f4f1e348b34dbb8be2f212845dc10$q$),
+  ($q$py-exceptions-m3-e2$q$, $q$4b817f2558c062f1873aef2b42a5367481b24b185c34729ccdb7d65a35f9a85b$q$),
+  ($q$py-exceptions-m3-e3$q$, $q$3d4826389d72d46e1a139ebc91c63b495335d33a6459c5efff1658662d181948$q$),
+  ($q$py-exceptions-m3-e4$q$, $q$deffc04bde59e8c8af34b52871d33307efa26c02a774562cc827888319169313$q$),
+  ($q$py-exceptions-m3-e5$q$, $q$f399f9044fc538c9dd77a1dd44019246832852a586cf37cf8710635da29e75cb$q$),
+  ($q$py-exceptions-m3-e6$q$, $q$ffe212cd3f014cd87909d9294af4aa46d0b099800353f3a3910a989e8417ddfe$q$),
+  ($q$py-exceptions-m4-e1$q$, $q$c24599a9bbb07f554795007e4bbd0d854eaf646dccca74ac448a67fa1d719e3e$q$),
+  ($q$py-exceptions-m4-e2$q$, $q$d25e9b144aa95183567c0aac05c8ecc8a05bb9cd17441b7c7f23b5a9c8c7d2df$q$),
+  ($q$py-exceptions-m4-e3$q$, $q$53169f9e0463f8a1684b6ab95eadfdf0fdd14ebec44c0be432f836ca5155a991$q$),
+  ($q$py-exceptions-m4-e4$q$, $q$e3a41e1679941cbfd4148fa8f6e3cdd38d43bbd65dbda2fb4544abafa81a63a5$q$),
+  ($q$py-exceptions-m4-e5$q$, $q$d8de06cbc474ce9212d692a2283fc58f7c6837ab69be61ecf8ca2ef34f505cb1$q$),
+  ($q$py-exceptions-m4-e6$q$, $q$4cb25c8b27641faa3b1b31e9f18fea0668d764c127bfc1872390d16cdf64c297$q$),
+  ($q$py-exceptions-m5-e1$q$, $q$648c814c7c5e59c69d70662daaa2a068c1a00ce610e6b31b49a6443d7ad7fd72$q$),
+  ($q$py-exceptions-m5-e2$q$, $q$7b77ff0a93430f1ef9e0c9ead33ef4a843bbafc8ff12c946fafbcb9ca6719f6f$q$),
+  ($q$py-exceptions-m5-e3$q$, $q$59230b8d4c7f5eb2fb60ebfcbb4706000f40842f64021b1012927723caa5fd4b$q$),
+  ($q$py-exceptions-m5-e4$q$, $q$24e4ee7ca0af50465d7769d60f99a5b98ed0e2928d7328367bba08e9f133bba6$q$),
+  ($q$py-exceptions-m5-e5$q$, $q$d6046493a959a843da07e3f63b8abbde9f07f7ffdc18e7ba52622f58f7e1b67b$q$),
+  ($q$py-exceptions-m5-e6$q$, $q$ab82cbdf1794726be269b2884a8fe69250542bb0a32505d664aaa3c999d4159c$q$),
+  ($q$py-apply-m1-e1$q$, $q$82e410a4489a894ede25b0e417d32b2a2d87bff101d32fcdf20ce251504dcefb$q$),
+  ($q$py-apply-m1-e2$q$, $q$ec6593f46bb5c7f7112fa4d2bc40684952ca9dc1b9409441aec2a6bd638219f7$q$),
+  ($q$py-apply-m1-e3$q$, $q$a71adf93608d34222abc24cc6e26c5f6c1ef12dc3fed0112f32cb2b1d0a8c751$q$),
+  ($q$py-apply-m1-e4$q$, $q$2c4db7f0286b60bdda4999b5cfae1d06cbfc720888a2d8dbc125c4af27afb8a7$q$),
+  ($q$py-apply-m1-e5$q$, $q$092a41b4ba696e3ab282a375ae599f6df5380cf25614fe31bf76a81cc1b478e4$q$),
+  ($q$py-apply-m1-e6$q$, $q$38ada1ae3a1e5509583f8429994933f03b0fda5dc37d6ef81e2e20c573030db0$q$),
+  ($q$py-apply-m2-e1$q$, $q$78d1fc36ac1ad9bd57bb6869e8128dba3840270b4fb6b9383f931e6afb9de065$q$),
+  ($q$py-apply-m2-e2$q$, $q$74f0d0e82aa0c088bd76f3d8fa4558a999c6b41284111f0bc9866e0057595afe$q$),
+  ($q$py-apply-m2-e3$q$, $q$828011cf09625b8c7dcd962d56537e25d344d1aebaf3e3919b42cd933aca9b72$q$),
+  ($q$py-apply-m2-e4$q$, $q$32bf72fd6a8ad20196e25847903446533606d11ab6f309421ae2d1a10f56bc13$q$),
+  ($q$py-apply-m2-e5$q$, $q$246df0c1176e8b1823caf188a5297ace92b02ff4bf72153bd8a8eafeb362eb73$q$),
+  ($q$py-apply-m2-e6$q$, $q$dd9cb8e757e2ae9860478869345c216b5c9b5abde5a31c31ee1a41e1be2674e3$q$),
+  ($q$py-apply-m3-e1$q$, $q$0825949c7445b69cd9a8c0eac8a92f045fa20aebe573ddc65bbe8e771a6c9bc8$q$),
+  ($q$py-apply-m3-e2$q$, $q$3ce48eacf28111fc08a89b60a04f339667aeb7c84a3da65bd85771745fbb21c4$q$),
+  ($q$py-apply-m3-e3$q$, $q$3462a1d605bf21e561b6d6d3697b5c25547cf8351522e938f9bc6e38599251f5$q$),
+  ($q$py-apply-m3-e4$q$, $q$0428875f4b54eaff49494b04f4dfb5c88b80c8a38c2801b0cae7b48b1a695a94$q$),
+  ($q$py-apply-m3-e5$q$, $q$0e14a8559e9e65f88d3766c15b41b601225ef1b672bbd67d87b7601adee7dd30$q$),
+  ($q$py-apply-m3-e6$q$, $q$f18f77743ce0b0c6bc2070739ee105cc36b75d5d5d44791bfdbbe853bf9fbef0$q$),
+  ($q$py-apply-m4-e1$q$, $q$a2d93018f035bccd476f8ef6ed3850f3f04516fcd51a63d4e0d3cc8ba72d6a9e$q$),
+  ($q$py-apply-m4-e2$q$, $q$84ccd6f02b678f0d1f275a6867226b3cf783256bbf26eeb632888f28817f56e0$q$),
+  ($q$py-apply-m4-e3$q$, $q$33cadb77ab6ae2a5163be5f811a2d8eddb4a4ecc3843347916da78e688ae404b$q$),
+  ($q$py-apply-m4-e4$q$, $q$d52e01f08a22a65dcff1adf61bd51ae84e568627d2aa206bd342fec646ddca09$q$),
+  ($q$py-apply-m4-e5$q$, $q$6b67c5d11c948b8769880f0ceaf15eebd53c4180406493c509c9d38b9a3960be$q$),
+  ($q$py-apply-m4-e6$q$, $q$8f9d10045f5be52a3af9c28ccbdb6613f289487f532bc081570f755868186def$q$),
+  ($q$py-apply-m5-e1$q$, $q$6d42aee0a9f0c6c544455ec557d62906103e5136020e069a8ba059a89b16bd54$q$),
+  ($q$py-apply-m5-e2$q$, $q$4a3b103d9ca8c6aef3f83d90440903de1a02f0031072932819fb53475f27b166$q$),
+  ($q$py-apply-m5-e3$q$, $q$5952e5b5ebf6bf5b9e591e7185af1916ec92b5f8cd246b3212a2208732c49e4b$q$),
+  ($q$py-apply-m5-e4$q$, $q$85583ffa4e6153a337916f55b1c378c99fa746b9e63abb6555511856ffe86583$q$),
+  ($q$py-apply-m5-e5$q$, $q$77f30f5f027e068ba6ac2351a6b4ca33a1e873e01297dadf14febcb75fbe2a9a$q$),
+  ($q$py-apply-m5-e6$q$, $q$fbc1a96baefa595d0c06e2952bd9d6ca9d16ddd9f66c3f2cdf6b5d8aac419ded$q$),
   ($q$py-reshape-m1-e1$q$, $q$61348cd18347c076b30b493a71d9856e09f3c87b185ad1a3aa0cec21fa6c5352$q$),
   ($q$py-reshape-m1-e2$q$, $q$1552fbd2f0cac84de70e8465d9ff08d08890c366a44e9d0b7ad53bc91e247035$q$),
   ($q$py-reshape-m1-e3$q$, $q$cdb8ea25a55645f24f53ce0f25a7ef265d47ff642ee2ec2a0613f7ac9b31da3a$q$),
   ($q$py-reshape-m1-e4$q$, $q$b8bbe6c9bfed49c3c5ad385721116e5a825f37bb35768e0422f6ac12647d51c0$q$),
   ($q$py-reshape-m1-e5$q$, $q$7c2a838d5ac97fc9883bd4c9ab0ef682b988c834a7cce91742e3f537310e6207$q$),
+  ($q$py-reshape-m1-e6$q$, $q$5e131dc85aa96f7bacd8c9725dba553c911a122a91d58cbbc8e35a4a7b7a2faf$q$),
   ($q$py-reshape-m2-e1$q$, $q$bf969b473121612affd1da702681d691608fe3e6df4bb0dec1b7d48da478be78$q$),
   ($q$py-reshape-m2-e2$q$, $q$1180d43ef72ac0af494035917ba201c10833c3b2279b0f61ca1aec35049dd7aa$q$),
   ($q$py-reshape-m2-e3$q$, $q$294bef0c77cf7e3881b94702a24554652182f16dd840fa760ac7f096bf554add$q$),
   ($q$py-reshape-m2-e4$q$, $q$723f85dcc11b43c92a9bbda83bc386e79df2e84d20d8dd201415af6691c3edb7$q$),
   ($q$py-reshape-m2-e5$q$, $q$262d810bc3614ab625f548a4c0033b3312a7cf96a8c303c6c5ac6cfa300e0579$q$),
+  ($q$py-reshape-m2-e6$q$, $q$cad2e2fef4348b770e32d2ef6b5838fcc9186d75f7ec40d8dad6cb8d027381df$q$),
   ($q$py-reshape-m3-e1$q$, $q$77740a319948a0ed9e0dbc18acd2ab6a07fb5e0a500e28295bcbd95d3834db94$q$),
   ($q$py-reshape-m3-e2$q$, $q$147d84c6541f1418b5be3090d7054761fc6a6b11c9d23ba7a9b29ec0a6c70d7a$q$),
   ($q$py-reshape-m3-e3$q$, $q$e2166110e4940ae9a4be8f56cb66d793140a2bb551062bedfbce42d33abe5ffd$q$),
   ($q$py-reshape-m3-e4$q$, $q$1ae4f31eb8917f6cd8298aea9ba47a1b67dd3f246b999c670c31cf7a4f2c52fd$q$),
   ($q$py-reshape-m3-e5$q$, $q$b20a71aa076b1ffbad882691f62b1cbceebcb3c3c51960af4c06222aaf23dfc3$q$),
+  ($q$py-reshape-m3-e6$q$, $q$5370a3b1980024c0f553cdbb0825f7e2d2895e9898f4b76802f95b82feccc147$q$),
   ($q$py-reshape-m4-e1$q$, $q$041d83155942221819dae2cc3ac8adac950df3dacedfcdbef20d6e7da84f2dd6$q$),
   ($q$py-reshape-m4-e2$q$, $q$fa6478d71228841aee57b2c75c7e8f33a2828edbc23d690991242cc011a02055$q$),
   ($q$py-reshape-m4-e3$q$, $q$aeee7284bc53c4b1050a20b0f29472fee93a3e588deb027324a5e91c59d92354$q$),
   ($q$py-reshape-m4-e4$q$, $q$3449abe3d9afb43272680accafef9c1c0453360dc571f88c5def86742d485bf5$q$),
   ($q$py-reshape-m4-e5$q$, $q$35263f7146d592fea3719c1ef12411c906c485315e46869729a4ee86b4d26dc6$q$),
+  ($q$py-reshape-m4-e6$q$, $q$671467a4e90cff16f26f0a3e981ba4ff19e6b136fea2aca7b0ac4e0780484c8e$q$),
   ($q$py-reshape-m5-e1$q$, $q$fe6113efd4a6f2d93fd2b14ac8defc07a379cbd73bd8b254c099b14d0896218c$q$),
   ($q$py-reshape-m5-e2$q$, $q$e4c5f94370230770df8d84ecdec6ef03ec96f37360280f7df05bc0e0e9e5a162$q$),
   ($q$py-reshape-m5-e3$q$, $q$0216c86f76553f7caaca3b4e21460236b1fe6c0b2c68686767bcd73ce5eb9ab5$q$),
   ($q$py-reshape-m5-e4$q$, $q$3f42dc7bfad66dc49eb84b5d24cd7977a666edf23053e524755fd12513150434$q$),
   ($q$py-reshape-m5-e5$q$, $q$203c04b32d8bda7c0ed74cb8a94c5d577d8368b6d635d586be17c7490a5abe01$q$),
+  ($q$py-reshape-m5-e6$q$, $q$f14a4575dee5db529419f5f93bda337b7a0e09b07012e475e73a67fba631a47a$q$),
+  ($q$py-reshape-m6-e1$q$, $q$b9ad499c9e0130ca0469c73137d9c1e61b4fe2ed949846c10fba5b20332b5873$q$),
+  ($q$py-reshape-m6-e2$q$, $q$59fbeb1a09c089c5c513627e200710719733dc53cd33f82ad59aa8a2fa991009$q$),
+  ($q$py-reshape-m6-e3$q$, $q$5919bb7d5aa901a92a20f8907068545c24167d41723265c5669e62f725052d47$q$),
+  ($q$py-reshape-m6-e4$q$, $q$d62d10e640831f25b436471d883935eadac7ce6af8114328f34c5642544f7248$q$),
+  ($q$py-reshape-m6-e5$q$, $q$528e6d28b2da75255cbc8a583ef049203cc01d82dcd29b38b96a40a70fa5dc4c$q$),
+  ($q$py-reshape-m6-e6$q$, $q$1e465ef307257a3378ece4774a17d11049f841479e97fe41342835856682b93d$q$),
+  ($q$py-reshape-m7-e1$q$, $q$2b78c636e7574ab0bac99efbeca18a21166b4ae49878ce4c576a3242f3b4f889$q$),
+  ($q$py-reshape-m7-e2$q$, $q$a4191422dc610ff7502d81ebd0d0c9bf38fa086ab7e63b2f5ed5a1005c9f6747$q$),
+  ($q$py-reshape-m7-e3$q$, $q$1a17b7e962c9e8ab7a406d06d947dad70edcf8852d6ba25b3e70123c76f53211$q$),
+  ($q$py-reshape-m7-e4$q$, $q$bd54698437f9161e87c117ad8d6442d233efa4b20c124010080c775d3ea5819f$q$),
+  ($q$py-reshape-m7-e5$q$, $q$7324d6f3b15bf4c56c02aa07f735ba1a37c84ddf4c4c35471b10e72e9e4e2a5e$q$),
+  ($q$py-reshape-m7-e6$q$, $q$0f466644b29b4dbeb79a575203091bf19ad3de07b5397b321644e4fae5fd043e$q$),
+  ($q$py-eda-m1-e1$q$, $q$04ba17aa4f6a8411620f416d71210d8e0e6e1321df8e4660a018ac8418610c0f$q$),
+  ($q$py-eda-m1-e2$q$, $q$20161fb090a680a3ab06c0b47a3d3690908fa1eb6c6611c097a9e8fd9acf48c8$q$),
+  ($q$py-eda-m1-e3$q$, $q$af3411bd3e5f2e256c9801297dd7668731a7ca72092cd59cafc7f48cad786c25$q$),
+  ($q$py-eda-m1-e4$q$, $q$b06d319910a8c6432bb0eb2a4935e4226e15a2066b5805e305225a2cb1eda7eb$q$),
+  ($q$py-eda-m1-e5$q$, $q$a5889658428f4a2f5d6f12cedd1b988f527b22d9c66acedf46fe891a8804034c$q$),
+  ($q$py-eda-m1-e6$q$, $q$7f6a226bc056bb6f5997f736bfe4487527937d1133b167b01152bded1bdd9758$q$),
+  ($q$py-eda-m2-e1$q$, $q$b95aa0989a6a4ccc8c6ed32819718b3cfe83b3e01db1845ce5a8a46d8d19bbfd$q$),
+  ($q$py-eda-m2-e2$q$, $q$70cd389d581effdf715380163c44f04bee70887181172de477600c382d33e02c$q$),
+  ($q$py-eda-m2-e3$q$, $q$f6d64f2ab61c41e244a54e7d7a945b9dd98646761bc0c17903d59b8f2a370e51$q$),
+  ($q$py-eda-m2-e4$q$, $q$5c06613d8a89ab6f09ef07ca8cc7d11953776e739aecb224f5d04350a536a00d$q$),
+  ($q$py-eda-m2-e5$q$, $q$72f644d9e39548018f239ae76d8f4d6fc44ae3d76ee1b229cbf1b1cdbc980acc$q$),
+  ($q$py-eda-m2-e6$q$, $q$044ea92ff9748b82c2719d07040000038d0cdbd4b114af95e566422db348ced1$q$),
+  ($q$py-eda-m3-e1$q$, $q$dee84cc119793a6ff1c0d9263499868bf1af5f93e145b1154bafbcb2181908f7$q$),
+  ($q$py-eda-m3-e2$q$, $q$5e7de87d3c0b9495873b6d435e23cfc4b96637867259cafd10e89ab264085759$q$),
+  ($q$py-eda-m3-e3$q$, $q$1562a9abf2829a2f8ebe9adc7ea63a404ef9192819c3331d02362ab556516adf$q$),
+  ($q$py-eda-m3-e4$q$, $q$6461d6530c946cc021539c427ecf887b0769dafeb57c4a7e5dd6b7d9255c244a$q$),
+  ($q$py-eda-m3-e5$q$, $q$e7adab98b593debc8fd4c59bc342d18a426d3bb9ba9b61d998d20a6a491e5798$q$),
+  ($q$py-eda-m3-e6$q$, $q$cad5636c732d95aa8c2450f941790c6fcfab8bb53192928eaadc0e6ddd2d9ea9$q$),
+  ($q$py-eda-m4-e1$q$, $q$c37bad002027e7c3a17885499dbd19a26b2cf3111bb92cb7325c2a03033f55f0$q$),
+  ($q$py-eda-m4-e2$q$, $q$9b74a78a2397afa9d3d0151ab9d9cf1d29656aa1aaa0d0d60b938a1c01f7e9ee$q$),
+  ($q$py-eda-m4-e3$q$, $q$39f0fe0615b8694add787b000891d21562844a5f6f2d378ba72f23fbf33f81fc$q$),
+  ($q$py-eda-m4-e4$q$, $q$9f22b5970e8aa5a3dfbb0dc52dfc242448f9911c4c3c6e2a6edaaaeda6d69644$q$),
+  ($q$py-eda-m4-e5$q$, $q$31b85193f0744c5de90cf207f970bdf9c12275370ef0090f3f5c8d7481431cb3$q$),
+  ($q$py-eda-m4-e6$q$, $q$dfdf74c02c9cb848f8acc1fdf171700248a656b95849268a8d81d3ec20e4f547$q$),
+  ($q$py-eda-m5-e1$q$, $q$27bbab925b4f3a8596e669a226d0c6497683f219ace195e85e8ccbde89620924$q$),
+  ($q$py-eda-m5-e2$q$, $q$0dc941bf205fc1e5b50824755fcc8d3e5edb341e7f2a88c4b815485e40753791$q$),
+  ($q$py-eda-m5-e3$q$, $q$3cc875805ad6a2d12c73befccb4395aa78d2be8534259ea52db976780f271377$q$),
+  ($q$py-eda-m5-e4$q$, $q$59a7fe66fa4b3d3ce85d7830aae745cb576aff56c93a5006cc00b7ca3bf264f5$q$),
+  ($q$py-eda-m5-e5$q$, $q$247a848eb21cab34c3f1e3e23c84a28129d46446e472faadd8493be6a276f23b$q$),
+  ($q$py-eda-m5-e6$q$, $q$b59046ae6bad0e494b0f99dadd07b3eebaff07ab67ab0e3e879dc3ef21dcb366$q$),
+  ($q$py-eda-m6-e1$q$, $q$c121b34048d7940e496fa0b20d8166aeb1d0bfd21304779857c1bbe14b7f99f9$q$),
+  ($q$py-eda-m6-e2$q$, $q$813b6ca4cace5aac679a3b060719c2ef8527571431a5eb5a50b5a8179278f10d$q$),
+  ($q$py-eda-m6-e3$q$, $q$4a59eb0a0cf1048a8467424865b28d5fbb2a8e0990ab83560089060443797a2f$q$),
+  ($q$py-eda-m6-e4$q$, $q$56508ef4b7c11f35f6967d189fd67e8e05b5bfe0af7d737c6d513feb1294a843$q$),
+  ($q$py-eda-m6-e5$q$, $q$da815f06d57a77e7aef9812e3b8ecbf3d83fc3babf7e10ddfeadeab105a64088$q$),
+  ($q$py-eda-m6-e6$q$, $q$c90723065e1cfe49beb845f18a3ec52801eed1eef86f3fb40181cb6defe6ce81$q$),
+  ($q$py-eda-m7-e1$q$, $q$31d8b8b0f1e62f439616ff44bb4232c100b24e523293354ed2fbce0c4785dee2$q$),
+  ($q$py-eda-m7-e2$q$, $q$0a30b2fa4f53140c161177c640bc48f41720d30172cf5c64d28e45564b84ce9d$q$),
+  ($q$py-eda-m7-e3$q$, $q$78ac1ffc826c1916d37b09b3e35e4094a4724c4080ad400ecd7179f58a634804$q$),
+  ($q$py-eda-m7-e4$q$, $q$e11d2b8fc7bd9093f401a8af9372f0d01f0edcc5b9b61ab164d133495ddceb42$q$),
+  ($q$py-eda-m7-e5$q$, $q$089899e2cdbed821b1756b8f97356c4379c03f2bad7efd19d8fd1ffcca0b973c$q$),
+  ($q$py-eda-m7-e6$q$, $q$756684aa5ef199c91745ef5a554af34d65d41e41d9faf7fc932605339b475ff3$q$),
+  ($q$py-debug-m1-e1$q$, $q$4bebc8490116e7ff8b3571c8479b81b4f73e158f265d725f3e4e652fdf61f8e4$q$),
+  ($q$py-debug-m1-e2$q$, $q$b6245593dd0a691f0fc068c87a014175eab291556af570b541121d8de85575f4$q$),
+  ($q$py-debug-m1-e3$q$, $q$3c541e236f81f0edd1809300cdc9cb9699064288e794db2e86ef0ce32ef8b47b$q$),
+  ($q$py-debug-m1-e4$q$, $q$da3dde61624ad58a83ba4486028380b4ef17797ff6008fd293930486e12a3209$q$),
+  ($q$py-debug-m1-e5$q$, $q$ee09c6b1c532aa9f10f2a2fdbb84fec51bbdd51aaf1ee99af2a974ca14d9effe$q$),
+  ($q$py-debug-m1-e6$q$, $q$35c777f81374ed8915e39e2b38d8d48677e361469df4e371618f05364424d8cb$q$),
+  ($q$py-debug-m2-e1$q$, $q$4f20a40903f3cd09290685881ff4df792f3029e5a6861902a7d333d617f48799$q$),
+  ($q$py-debug-m2-e2$q$, $q$649740589509d5df7d9d90633fc061b529961f2325c9349754f627d031d4a4db$q$),
+  ($q$py-debug-m2-e3$q$, $q$d60b69948978f494c5e567b0cecd56c7aff618fef4fbf0d9f6e646ff6e150659$q$),
+  ($q$py-debug-m2-e4$q$, $q$8c05795aa1bd0d62faca77f437fd4f924e6eea49863014063dff170c6fd6655e$q$),
+  ($q$py-debug-m2-e5$q$, $q$b041dcb5c2bd3c296f3ca40530ad9623b030083ed0d9adbb7ed77af92f0402b2$q$),
+  ($q$py-debug-m2-e6$q$, $q$6b5a0aa50a07218680eea29e3b4f805f99db105a45842fca0e6fb5a97a2812bb$q$),
+  ($q$py-debug-m3-e1$q$, $q$62aeec5da38110adc189a56ee6f87910c5e3a3d16b17eee8eca4dc2a4fa479fb$q$),
+  ($q$py-debug-m3-e2$q$, $q$a18b121b53235822d5d175dc3c26112640652ae1a6d573847093e035f8314424$q$),
+  ($q$py-debug-m3-e3$q$, $q$daf9aa420b0120f60913440777383eb88b90524dbe29c19469577a7167d93ce9$q$),
+  ($q$py-debug-m3-e4$q$, $q$aac286482a68fddce9f9c5fb01f33abeb845ddf05700faedf209e468966bb3ff$q$),
+  ($q$py-debug-m3-e5$q$, $q$9085f5218e366bb97db283edd67e1104c728a64eb978cbdd5897bb1247419633$q$),
+  ($q$py-debug-m3-e6$q$, $q$0c2c0083656e6da76c1dab940d905c89927055bb2bfbd5b849fba9a636400fb4$q$),
+  ($q$py-debug-m4-e1$q$, $q$ade3a16d67a197111c74f75f3455d6d7fd1b1dfc024364ec24f9aef64e7c488e$q$),
+  ($q$py-debug-m4-e2$q$, $q$4727fa335f8c6d7a08ef880daf99f3ee9de7e60346e846f2e30bc296e3e427d3$q$),
+  ($q$py-debug-m4-e3$q$, $q$1970001eb9862b7ae8f591e622082ecc9825266a86de545853ad78524df4ca8f$q$),
+  ($q$py-debug-m4-e4$q$, $q$6afb002904000c9e91b4d1d4fe2fac3d76614259da6d2599081387649a19f998$q$),
+  ($q$py-debug-m4-e5$q$, $q$394eab9a1b482b9e74bf42476ae890b0d8cfd2fac132550212e1905958d83409$q$),
+  ($q$py-debug-m4-e6$q$, $q$8be2e09245ab6e7243d749e1ac0f9d4ae107ccdc899d86e129f9d7968c6a077e$q$),
+  ($q$py-debug-m5-e1$q$, $q$622a9e3de999e09364c792c5759b0f4c5655b42850a8da203570003a87004a27$q$),
+  ($q$py-debug-m5-e2$q$, $q$bd0b15549662406249884a54ab75edf51958aed9c9a1b738cea70f6f2bde07f4$q$),
+  ($q$py-debug-m5-e3$q$, $q$1e877911bbf94f554615c3ac760d04859c807909f7b058aaab0db62d7937f4da$q$),
+  ($q$py-debug-m5-e4$q$, $q$fcc0fc11b7a824ff65949dbcc728c193bd2979dd9f8afcfd1911791cbfea40b9$q$),
+  ($q$py-debug-m5-e5$q$, $q$69ce14a4741246764261d46411f316b2a495accd26101b0a1277e53261c9b28d$q$),
+  ($q$py-debug-m5-e6$q$, $q$bb57cd977335ba89b6c8818427bfd75057ec384e528b514b867fe7b2f9518c3e$q$),
+  ($q$py-debug-m6-e1$q$, $q$0522ec872159262606b00d5f46bc497907a06019800675012ecdec250e44d381$q$),
+  ($q$py-debug-m6-e2$q$, $q$0801e35742a4b3b525b9b3e9d8078c8754efe55231100850dc8c19fdbdbb9d4c$q$),
+  ($q$py-debug-m6-e3$q$, $q$6cd48118f8e2e3b3d5bf492f9e7fd151ffccb6b78fff9ae3a6be8876d838acf8$q$),
+  ($q$py-debug-m6-e4$q$, $q$e0297807bd069be4486592708d31b776a96ae54c250caf311aa8252fd7c236e8$q$),
+  ($q$py-debug-m6-e5$q$, $q$4849ba588ff539e4c11351f6f88996a76e6ed37fd5feaaad876976cfab967580$q$),
+  ($q$py-debug-m6-e6$q$, $q$8741eafefde97cc95ab9063c5a0ef9bae322d87f02691f51127fa57b85ac15e8$q$),
+  ($q$py-debug-m7-e1$q$, $q$ef25f1cea036556bbc4348332af988bed2929540b55933692d4f0fe2b2e44cea$q$),
+  ($q$py-debug-m7-e2$q$, $q$98d8e1f103459bca8f3a513db1d86cbac267e048e8c58d6d8b190d746541484d$q$),
+  ($q$py-debug-m7-e3$q$, $q$1cc51defda57c486f5d698c8260d85e81771827322d7fe8e93432b2295f7ebcb$q$),
+  ($q$py-debug-m7-e4$q$, $q$b7c6e1f75e7466e4adb4e1b30fa2746d62b68e28856b800d688ad935ca57ea15$q$),
+  ($q$py-debug-m7-e5$q$, $q$d714de66b4b78ca413d64fefc6979ff2a22fba57a8386bbc65a72d2a8836dd6b$q$),
+  ($q$py-debug-m7-e6$q$, $q$842ae5fdfec3b135e38d39f691febd93a2b2c417f8da3d5df5a58ff13d73f330$q$),
+  ($q$py-dirty-m1-e1$q$, $q$13b46c1626a89d360851163ede3e522943b7c5cc8d124832873009f68d896c94$q$),
+  ($q$py-dirty-m1-e2$q$, $q$a9b3a7b5a31303d5530f8c844267b426936ad3084690ea0a7aafb75197c7546c$q$),
+  ($q$py-dirty-m1-e3$q$, $q$5cbca5d1bd8b58ec9a8909b000dc0f0030f31fb794db0c5d75c885937be696af$q$),
+  ($q$py-dirty-m1-e4$q$, $q$611a89ab81aa9e020f9c4f2495d7f9f339c1e91ec7e6b330605f91d459d16bd2$q$),
+  ($q$py-dirty-m1-e5$q$, $q$66a6d502499ba0bd376a86fc6a2f4e6bb56bdeb2b9f01fc0f28381c35ce9a720$q$),
+  ($q$py-dirty-m1-e6$q$, $q$e79eaf9e0291787892b4b672424d4e17a2d72ab6044920367e47ccbd6c87ad28$q$),
+  ($q$py-dirty-m2-e1$q$, $q$940e3bb2faaed2e4aaa6e4fed18fc6be010bb8ee7b8a2935147d00bc136abe79$q$),
+  ($q$py-dirty-m2-e2$q$, $q$f0f4561ba509c8f7e08c64c5da74c30f81e55091c91e7d865c1b2b1167b7b41a$q$),
+  ($q$py-dirty-m2-e3$q$, $q$39608c42153849ca571c81ddd2b87d3511f89839d6c5eb53a44a96cf5f955fa6$q$),
+  ($q$py-dirty-m2-e4$q$, $q$b5ec2c6c73153f9de473cce6250f9a6b7f376fdc95e1eadd0bfb3408671b0831$q$),
+  ($q$py-dirty-m2-e5$q$, $q$84253561154486e8351b1c5e034e8321f5e7811d858f4b2815b75a96d76ec2c5$q$),
+  ($q$py-dirty-m2-e6$q$, $q$fe767a1fd4dc5a0332d2e12ab6ade9bc7f93d7fa2017e7caa0ad867658258579$q$),
+  ($q$py-dirty-m3-e1$q$, $q$f8a6d4bf7650720253bd20f631ca443576056daab9e3a34c7c4527d32d7ba287$q$),
+  ($q$py-dirty-m3-e2$q$, $q$cbf537442bb5862a780cc2c507b309bde4688a8d9642b2c5f32eaa8cdd590ef1$q$),
+  ($q$py-dirty-m3-e3$q$, $q$e6cd13672325e9e284b0e4386be38918b6f1aabed48c2e137ca99613a464a963$q$),
+  ($q$py-dirty-m3-e4$q$, $q$eaa452a0949006f149401e94523f796799e5039c3f236c1fc7b5fdac458c92d4$q$),
+  ($q$py-dirty-m3-e5$q$, $q$c94283e7af29cda5291058c0cd5ff09835f63d1c0dd5bfb936a0b42ae1c78928$q$),
+  ($q$py-dirty-m3-e6$q$, $q$d75c4d9f5681a95bfc3d7624cdeb3dc0ff8b0488591b740cf2d6226520c15164$q$),
+  ($q$py-dirty-m4-e1$q$, $q$2fbb8ebaa13221c67ef3cfc56a1827f57ab8ac6053fc1e35f757c4e1f319c8f0$q$),
+  ($q$py-dirty-m4-e2$q$, $q$a6bdcbe30c12899f3818a76708db2d96afb3c10963c7bf01c40686d11778eefd$q$),
+  ($q$py-dirty-m4-e3$q$, $q$2dee508e76aa4e0bbc2117f42e805ac6cd1e590a246ab0aa63f929a80dad4aa7$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$py-dirty-m4-e4$q$, $q$36f12eae7bc589314684d78ea4361a603d1793077ab247583eb877320ef49974$q$),
+  ($q$py-dirty-m4-e5$q$, $q$c6899bf012f1fc3a6382ef1e7cb8a2165e936e95c3a6e6b3cd25d4f296fd53aa$q$),
+  ($q$py-dirty-m4-e6$q$, $q$a673778bf052fa4ffc4a05c2b94c7de153f17d4c274f05fe49544cec6d33283f$q$),
+  ($q$py-dirty-m5-e1$q$, $q$9fadf9c94a0923a93386d08fef02ffc4e512f1b861451bcf4a2650f1e63cc7a6$q$),
+  ($q$py-dirty-m5-e2$q$, $q$bcb8ea15b75c8c355d9c3e60939dcb996756dc6aa8f0082a6cfd1edb448a7a06$q$),
+  ($q$py-dirty-m5-e3$q$, $q$b7ff0a98354a1fd13765da0c814290a7b0dd38f680e2987411ab6b2f73572a5b$q$),
+  ($q$py-dirty-m5-e4$q$, $q$b82835db0358b64e7b3b35c6b2777e2925ebf5e950768efcc29242c39712fa33$q$),
+  ($q$py-dirty-m5-e5$q$, $q$3f0ab66d75766e17ca1f04d2767d4576ee0212c257631948e634ddb2bf1beb5f$q$),
+  ($q$py-dirty-m5-e6$q$, $q$88911efccb07fe7f00a21d63bc66fc1009fe2684866b90b96d51b467504d478f$q$),
+  ($q$py-dirty-m6-e1$q$, $q$b479bc3c8ff6fc4a234ac37093d7c48c29215d280a08034a48e72063928f82bc$q$),
+  ($q$py-dirty-m6-e2$q$, $q$fb691b016f7567b9120915f34b54a625edfa31d0694455f0fa618993c307492f$q$),
+  ($q$py-dirty-m6-e3$q$, $q$18c5e8d28c2e630d2ec54b7225c9584384be5406985391206a6d07d087fbba1f$q$),
+  ($q$py-dirty-m6-e4$q$, $q$d12fe11c69042ebc0b2386c2c05430859f2c01d916b3c6bd845962941e7e9958$q$),
+  ($q$py-dirty-m6-e5$q$, $q$23edf5b25a3e12b8307e5b27b73fe028f62d89b3ad053635b2645eb7af7302d6$q$),
+  ($q$py-dirty-m6-e6$q$, $q$775159aa3435b84bd84140b9237463841c22737574015f8c393e896d3c840e29$q$),
+  ($q$py-dirty-m7-e1$q$, $q$46854f42e36ab68f82c7dbfd5974acb7519a048ff3c46bd25c23961e772470c6$q$),
+  ($q$py-dirty-m7-e2$q$, $q$0d84be7fb8d8317e8c31a390456be6a5f7c31ce9c38ee8c9a4016ee2846136b6$q$),
+  ($q$py-dirty-m7-e3$q$, $q$fa6975d4bd01921cdbf3cb0ae93f3eb4f4f8b81937983e45e7871fe0a14fe407$q$),
+  ($q$py-dirty-m7-e4$q$, $q$91be525c1fb41ed1146768220635013340519e79d0200d1d40db11063dca5d40$q$),
+  ($q$py-dirty-m7-e5$q$, $q$3077a96aa0c551dd1c181494d687475e0dd50326fb8242add909fda5ea946234$q$),
+  ($q$py-dirty-m7-e6$q$, $q$a07c055c96014657444b1e9eaad1b04ff87797c8516044d186acf025c2043176$q$),
+  ($q$py-pipeline-m1-e1$q$, $q$5bca621589c25e833c61a76941ea6fc0a929a2a828787b008f5c99e23cea247b$q$),
+  ($q$py-pipeline-m1-e2$q$, $q$61199c53fc37ca63974e2bbdf191da9a6e8d96bac46dd73829315336890e17bd$q$),
+  ($q$py-pipeline-m1-e3$q$, $q$8c7dca01af6d558b099f70223ab51ad79245737b4365ecb08222e04b2b304f97$q$),
+  ($q$py-pipeline-m1-e4$q$, $q$cbfa382c0ee59ec1f722e35a70a93b57c3dc027ec816f66e2c36930a3745b1e9$q$),
+  ($q$py-pipeline-m1-e5$q$, $q$1306876aec226c965a1ad65a2cdd19c64740e80f26622c442b7a4afc85e1b9df$q$),
+  ($q$py-pipeline-m1-e6$q$, $q$da49365bdbd6e2c5f7d67586a8f205573e405dbd3324719af2411c5c062add5a$q$),
+  ($q$py-pipeline-m2-e1$q$, $q$8cf5d96edfa98710b5dce69b8867fc3940b79b0edb9001d3d3b31fcc28515f2c$q$),
+  ($q$py-pipeline-m2-e2$q$, $q$e3105419ee4e417f720878ef9e1126817f0448aa7d9c50da2d2860808db99092$q$),
+  ($q$py-pipeline-m2-e3$q$, $q$67225cbbb80cffbe03f3060f5a860246822ada9a2115d56b0b93aed4a59fc8f8$q$),
+  ($q$py-pipeline-m2-e4$q$, $q$dcb2bdc0db711c65cd454caeef1bc85cc79b39346ebce96f40e27f0579cdf9d6$q$),
+  ($q$py-pipeline-m2-e5$q$, $q$c3a156ea52f2c159d1302f71c186fd7fc3e9bda5cc9e5b904fc34adc3cd08429$q$),
+  ($q$py-pipeline-m2-e6$q$, $q$a1fa0626988d651b601e7ace36f87beb3d62de917a6e4a07570508367db37e45$q$),
+  ($q$py-pipeline-m3-e1$q$, $q$cec07460e11f0da5ae74ba07d3b441f4ccee28cc74dcb813f7f3f357d6aeb724$q$),
+  ($q$py-pipeline-m3-e2$q$, $q$48cfe91982296fbb7897782f59f7c541e4f667ed839cfe02a0f41af5d5e97bae$q$),
+  ($q$py-pipeline-m3-e3$q$, $q$98121f78ddd2e4b113cfc63d9ae4470dc597848e2cb559a8d2f890013ba6e8a7$q$),
+  ($q$py-pipeline-m3-e4$q$, $q$b159878b94e8bd4890d4fa08b9e689c3cb5c15b376abf68f61f6c0e7959c8eb7$q$),
+  ($q$py-pipeline-m3-e5$q$, $q$38d5b7ac25d2f4a1fa1334df4526a6d9558caf1b710398e85eea97f61ac39088$q$),
+  ($q$py-pipeline-m3-e6$q$, $q$da178597ba7bd096e1c08b505e08f12f88566b72d192684b54dfabbe5e377f20$q$),
+  ($q$py-pipeline-m4-e1$q$, $q$ea3013ec515377a86229ee0ca1a0d4d405d674f2e7efb203027fab06baae8a8e$q$),
+  ($q$py-pipeline-m4-e2$q$, $q$a255ac80583abc9a3494a511c1d65735a8a02543d6e969d1880b994497298ab8$q$),
+  ($q$py-pipeline-m4-e3$q$, $q$c0b7ba5e9ef64dcc61fbb0a60723c1c1e11ab056add6b1243c443765ad948aeb$q$),
+  ($q$py-pipeline-m4-e4$q$, $q$34c22da818de05f87e00f5c73138d0c4d14d0677cde0a42a0bbdedf1ba462670$q$),
+  ($q$py-pipeline-m4-e5$q$, $q$99db55afc6cff2ad388065acb87bb8b02e33fe525468ad5515eb4ff32add978a$q$),
+  ($q$py-pipeline-m4-e6$q$, $q$5726d5d0595b83c37fcd77bc481975c8ac274a390ec85b8332c93ade76f4ea6b$q$),
+  ($q$py-pipeline-m5-e1$q$, $q$39edfb8c84b8712475c6210736eba044a53da0f7854dea7daf365e2380b44d20$q$),
+  ($q$py-pipeline-m5-e2$q$, $q$f5e99c0c91938699b9be6ebb1acb549eed0ba207fb37ebd89e94ec6637e859a7$q$),
+  ($q$py-pipeline-m5-e3$q$, $q$b0ac53a2c54c7246c3c3111415aeb22f25930f65d0ebcba7d88b71eba777f3e0$q$),
+  ($q$py-pipeline-m5-e4$q$, $q$78327222c0a5abe20660762ecf20ca6452f0283b432663d6e41b9c5e9d9289d6$q$),
+  ($q$py-pipeline-m5-e5$q$, $q$fdfaf1f513ebb5ae615ed512a9d00c4a8c5fb5d16903fcde2eea440dfc559508$q$),
+  ($q$py-pipeline-m5-e6$q$, $q$cf883ae3a2c8c1f57d0aa17c8b472d46485af0ccbfb674acc0e2b5c98db28cdb$q$),
+  ($q$py-pipeline-m6-e1$q$, $q$124519f6c861ad34c715a76c49a79f61850c20d76582d3cc3b06256dc24cd8e0$q$),
+  ($q$py-pipeline-m6-e2$q$, $q$4192ab1cdd45f53ad8e6e6cf2750594351e1bcfc0180e32c7549d539ca2cbc00$q$),
+  ($q$py-pipeline-m6-e3$q$, $q$e31bf8899cbce3674290d2f64945006423fa7bfbac9ba2ec82d1b90d9592c362$q$),
+  ($q$py-pipeline-m6-e4$q$, $q$1aff1af60c9ee7fd4a9911a9e23d420a4eb4e2404dc1503f75f969775d06a603$q$),
+  ($q$py-pipeline-m6-e5$q$, $q$9513fb6b912a27f2a00af644ed92060d9b91332a36b3b99a4d145835c092881d$q$),
+  ($q$py-pipeline-m6-e6$q$, $q$f0222f993fd2e09821a97072e70383e24ee457a9a2afd2491efac6638c1a3100$q$),
+  ($q$py-pipeline-m7-e1$q$, $q$0dbc30fc67b1433efbb52c74fa197e93a2edcd32853ac4fd1f476753a0d9988c$q$),
+  ($q$py-pipeline-m7-e2$q$, $q$c4ad29d96e151041a70aa6e1aa02d3f2e140e51f9486723ad5ed956da2ba775e$q$),
+  ($q$py-pipeline-m7-e3$q$, $q$9bc482faaf5dd67c9aad163acb2ce5c804bd92a166d942c8b5c534da07d5cfa8$q$),
+  ($q$py-pipeline-m7-e4$q$, $q$285af1e2dfcf77765e157b89e09c91e599b394cad318ac6b4a530b84c9ffe86f$q$),
+  ($q$py-pipeline-m7-e5$q$, $q$c09692bfeffa83b03f2861bbe88256c671055848e14750b6ca3ee829861b268c$q$),
+  ($q$py-pipeline-m7-e6$q$, $q$8cf5d96edfa98710b5dce69b8867fc3940b79b0edb9001d3d3b31fcc28515f2c$q$),
   ($q$py-final-m1-e1$q$, $q$47e035af89d5a67deb8377c8afa09977640f4cdf580c6b88a3066cfd97434aac$q$),
   ($q$py-final-m1-e2$q$, $q$ca1d53ab9ec9e33c7f5d7dabd2bc064b004a424891d787c60ca38eec88427be7$q$),
   ($q$py-final-m1-e3$q$, $q$d0e52ce77fda4008c92b633eb230b0585c74383f6644c4e0bf1a391668da7cbc$q$),
   ($q$py-final-m1-e4$q$, $q$a918c6bf32dc4ab2e7d5a17e9a36c0a9e7a3f72f7027be26efb0a1e64ca131d9$q$),
   ($q$py-final-m1-e5$q$, $q$194fff76113f49d7ce82856b0f0e5d016788d9829c36174c3255603bc853a666$q$),
+  ($q$py-final-m1-e6$q$, $q$f8586e33a3d040daf19e6cb1d1183ebcd958ad2d07240518162d0b0ae233d417$q$),
   ($q$py-final-m2-e1$q$, $q$4c3b7b446727787c36612b2c116fea5ab6a2817786ed91f374db8d91525a6e0f$q$),
   ($q$py-final-m2-e2$q$, $q$e8eab31f018938b8634502c46300363d7e38b9b0ff92702e1a99df71300071f8$q$),
   ($q$py-final-m2-e3$q$, $q$b3cca97025b635b10e2b4e52a2557d002d28e03f0df82ccc60b218af5f260db8$q$),
   ($q$py-final-m2-e4$q$, $q$cc61b8ef04f8cb1ca402459fa392bf905c282872e03c79721bdce9efa7f44bd8$q$),
   ($q$py-final-m2-e5$q$, $q$b9adc98b9bb770aa68a5fdd1409c3847df09db66481162f8585a7b84494728c3$q$),
+  ($q$py-final-m2-e6$q$, $q$3f0735a1fab39b1f379d3911bdbcf287eac0076f3cd9ab61346856e20bc66cae$q$),
   ($q$py-final-m3-e1$q$, $q$d917b2d71268c0370095300f917791637ab6a9778754bbd539e2b53c280804d7$q$),
   ($q$py-final-m3-e2$q$, $q$82fe11e6de009b630fdbcb76f66982b1455c007a6e9124bba02f5a5a854306d1$q$),
   ($q$py-final-m3-e3$q$, $q$09a3b91ac95422940d282581b7f0ad8baf92f6a1cce61bdfac2189be39ae4de4$q$),
   ($q$py-final-m3-e4$q$, $q$351a686845ef59a0bf978aacae89dbb52a0519c3e9269b02914d0c876698b4f7$q$),
   ($q$py-final-m3-e5$q$, $q$e8b1f8576d1d004fddeb31b15d31b24a01cfd53d3ae0073fc4777db2fe55d162$q$),
+  ($q$py-final-m3-e6$q$, $q$61b496b5308f32af146ed4d74632bb76415a24ad9b0d805d7fb9c090869b7545$q$),
   ($q$py-final-m4-e1$q$, $q$a98a452d68bb12ba4c27360be8b3a41e9df0c83ede5fd13b5e77e4e2f874209b$q$),
   ($q$py-final-m4-e2$q$, $q$1b82bcad06ea1d989631579f509b9ab78545048aaccc6fae8a37b9cbd96074f9$q$),
   ($q$py-final-m4-e3$q$, $q$fa7ea6e62de9b629fddf9d742c8b5c174b0f47789c38361430f3d120f2328291$q$),
   ($q$py-final-m4-e4$q$, $q$0fe8f6a4aaf8ce38de948c0a2b36b151b52823e106974276dfef6e803cf1d7c0$q$),
   ($q$py-final-m4-e5$q$, $q$3198d5e445ad41710c129315b8940986df68613e5d165dc0d94e038183c773e8$q$),
+  ($q$py-final-m4-e6$q$, $q$95d95b49cc6da99c7e851c470333c85b2001f5fc35939e0a152d371b30ccc0b7$q$),
   ($q$py-final-m5-e1$q$, $q$751100e632a3be564f9c9d877c88258f8c2cf63ed75c968b135bbd0a250c84e5$q$),
   ($q$py-final-m5-e2$q$, $q$3cdee78de83db0ee8ba41dd9e2ec739c4a392bf9427c3bdf4549eff890c25d32$q$),
   ($q$py-final-m5-e3$q$, $q$d62248cbc03601a50e931dfee545cfe2389fff11795463e72c26b741f60dfa80$q$),
   ($q$py-final-m5-e4$q$, $q$dd45b6a0945e023f1af634734a7742724a3cd67aa02034645b5e16187ec99df7$q$),
   ($q$py-final-m5-e5$q$, $q$5aa9d2602b44960adbe8ff75b5152cf126de6ca2108055fa979c4ddcb833ad27$q$),
+  ($q$py-final-m5-e6$q$, $q$68e36b9e66bae60776d2420efb5d1b840e97030866dae027d82971e8b618a3a4$q$),
+  ($q$py-final-m6-e1$q$, $q$fcb685f91682fc49c31d1c129e48f1d48090533b0a38f487c72eb92467663ba0$q$),
+  ($q$py-final-m6-e2$q$, $q$1e306b939c14c9c1fbca02eca7fff47e189426406615d03e99b9e5949a8aab1f$q$),
+  ($q$py-final-m6-e3$q$, $q$3f8dc645382dbd2a88e4e51cee86300f60245246a1374a51d7f1f87cf8b3fa98$q$),
+  ($q$py-final-m6-e4$q$, $q$9e6c2027ca00ccedc6b3fde738dd99338cb548ac0f7452fa9e3cc494b70e871b$q$),
+  ($q$py-final-m6-e5$q$, $q$b33a7ce523a2cf577437108e15003450388a21c912a734a0d5c0fc9ff7b313bd$q$),
+  ($q$py-final-m6-e6$q$, $q$2ddcf0548d4f95fbfe1cd738dff0dd7c5b57250b4e92316938eace99e1b5ed52$q$),
+  ($q$py-final-m7-e1$q$, $q$e77493c6e77b273b26431c09d50cf2577c8634578a46e72b62f5a6e24d065339$q$),
+  ($q$py-final-m7-e2$q$, $q$bc6b3da8bd225d18759f7d45ac646be6c05960946932eedf5b77f046cf0cf647$q$),
+  ($q$py-final-m7-e3$q$, $q$1a5d47e31c533001c11665be4c6ca6433da75ba0574d44808d51005e349789d3$q$),
+  ($q$py-final-m7-e4$q$, $q$a43d1f87c8c9953f9f65b4b537d55b8d2f31b56815a3a6706c5b61791dcae927$q$),
+  ($q$py-final-m7-e5$q$, $q$43f781ed4f41e8d9ceea4ec068931fb4e1d760d9e2feabdaeff80b4c0e8773ad$q$),
+  ($q$py-final-m7-e6$q$, $q$21e24f51aa096500b1bc55d950d3f4bdd0eca790be8cbb37eb3b21eb6ae22815$q$),
   ($q$pbi-model-m1-e1$q$, $q$2f9798b2385923821923ac798b848026958daaa0a7c7b2e5101faad9660cb59a$q$),
   ($q$pbi-model-m1-e2$q$, $q$fe4680b577ebb782681a1f740efaf303598939202e35d7d398ebe9b6d25a798c$q$),
   ($q$pbi-model-m1-e3$q$, $q$d257573176ef01d7d539cef84b8883cf8133a5b92f80a1e47fafdbbec4da4dd3$q$),
@@ -202,10 +761,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$pbi-power-query-m4-e2$q$, $q$2ae4ad46dbd342df41ee9e5a5f075eb387efd256433e68ef997982d0b56269b9$q$),
   ($q$pbi-power-query-m4-e3$q$, $q$b6dda19a13eb22ebccc120792a4b2398627bd6b53337a2257d7655ed280caa85$q$),
   ($q$pbi-power-query-m4-e4$q$, $q$7a40dfd23521764fb5180a27a3b3ee8ca490d6f0b12bc415947750149ba1007d$q$),
-  ($q$pbi-power-query-m4-e5$q$, $q$b375a99ddefacf2d73e3c540a72f4bf1554cd4d776c8944f32d79a363c92ee0a$q$)
-on conflict (exercise_id, fingerprint) do nothing;
-
-insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$pbi-power-query-m4-e5$q$, $q$b375a99ddefacf2d73e3c540a72f4bf1554cd4d776c8944f32d79a363c92ee0a$q$),
   ($q$pbi-power-query-m5-e1$q$, $q$182a2edebccdf46ee0f8ec45bbf99bb889071fe01fed1cd0ff1d1cd5bcf0bbff$q$),
   ($q$pbi-power-query-m5-e2$q$, $q$62fcf2e95b335a40296de16677b05062604d8ac534fea0bfb26649a77b86c5b0$q$),
   ($q$pbi-power-query-m5-e3$q$, $q$f9029330dcd11d3938a8075590219070f9c96afbece297fdd17c4673fcc4e187$q$),
@@ -236,131 +792,360 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$pbi-dax-basics-m5-e3$q$, $q$0a232591779e2e4cba61adb280cb39db4ce83b9f909f766cb871b67c9c69b5bb$q$),
   ($q$pbi-dax-basics-m5-e4$q$, $q$4ed635a7c01049f36ec94c9c88a0ddd2640dfbb0e6fb5d1805632c32140c8e76$q$),
   ($q$pbi-dax-basics-m5-e5$q$, $q$22dd183eb1f3d253cdf41fdce74c05cd918ef8294992b48af05b3be98a36f806$q$),
+  ($q$pbi-relationships-m1-e1$q$, $q$cd9c14be43b05b13575696ff99cc8bb5e8f4b7ebb1c1c50ec3812dd3d76cc134$q$),
+  ($q$pbi-relationships-m1-e2$q$, $q$daa18d590787e71e448a1202efcf917489edf9bf5f19f7b6a9a812529e8a7bf5$q$),
+  ($q$pbi-relationships-m1-e3$q$, $q$ed2a884d784d33e784edbcdc7f6f630905b69172db55c19f28c7ce1e0dd65f10$q$),
+  ($q$pbi-relationships-m1-e4$q$, $q$b0c06906d75fde23d72adba11332bb57b68514fc0dec3fe67055c9db68017c2a$q$),
+  ($q$pbi-relationships-m1-e5$q$, $q$f9652371a5111188a9bae9120272b40e52660b36e5f82b3c22040c2985c87262$q$),
+  ($q$pbi-relationships-m1-e6$q$, $q$9a6bfd49dea11623eda8476616edd822f8c93c4ba7a91c07561f94cc45089c52$q$),
+  ($q$pbi-relationships-m2-e1$q$, $q$d10fd14b89caeb14dab4e0701fc9a6d95264017f6602491eedefea9ee31faec2$q$),
+  ($q$pbi-relationships-m2-e2$q$, $q$93769be50ae46994016bf00f4bb7a2ddbf54af5ef5f7a76ef660b7d1fe0888f3$q$),
+  ($q$pbi-relationships-m2-e3$q$, $q$cdfd7e2fe831b4c0adb258d7ce32629ad6cadeeb118660b559b040fbcbf34a1c$q$),
+  ($q$pbi-relationships-m2-e4$q$, $q$0a82d708f9812e812105ef73f035408023ae40c81866f6cdc88994e2d14e61e3$q$),
+  ($q$pbi-relationships-m2-e5$q$, $q$6d4fc9372a8e0f22699399d8c7b9b4fa2a0177e7c68d7fd6aef3c7ef8c2286ba$q$),
+  ($q$pbi-relationships-m2-e6$q$, $q$64a5fc7afd6b73dbc50f1716efe519ef6e766d7f6197e58859d30ef8dcbe6908$q$),
+  ($q$pbi-relationships-m3-e1$q$, $q$db245396faf15728245bf0e03eb822ba18c47432c020d4308ef0f66c36e10b06$q$),
+  ($q$pbi-relationships-m3-e2$q$, $q$86805c25f033f8fc3307481f91e4aa35fc81e38d4e2b982b7569f7ed9f2949d7$q$),
+  ($q$pbi-relationships-m3-e3$q$, $q$7d6f0164462404b7379fd3d40cc53d89e143c69a2a5374c884257629b4720ab8$q$),
+  ($q$pbi-relationships-m3-e4$q$, $q$de8e6e6d1125ef2aae94b08d0b0e494b563e39849610859e1c97f92151ed086a$q$),
+  ($q$pbi-relationships-m3-e5$q$, $q$540a069413ec43d47fc0b56b293e0adbb4a64ab2e5bba403d634ffc939b30a56$q$),
+  ($q$pbi-relationships-m3-e6$q$, $q$1bccc5bfdda627a2f90692681c3906a83346d105a59f0fcf81f242389dc2b666$q$),
+  ($q$pbi-relationships-m4-e1$q$, $q$33dc24b07b01a17f204f3b994566a54b0671d61758e22beffe401240db408aa0$q$),
+  ($q$pbi-relationships-m4-e2$q$, $q$43851ae037570a2cb3744f80038712af164358afe3a55a07b46b9340cdc7b332$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$pbi-relationships-m4-e3$q$, $q$3e6bd7559b0b092810d0ba8ae86b44fe892e0e790e843b4a54c96f96d9e923dd$q$),
+  ($q$pbi-relationships-m4-e4$q$, $q$d299243d0eb4f6f644b82c81a9704d5a767c510517b835d2066f93d776cd232f$q$),
+  ($q$pbi-relationships-m4-e5$q$, $q$8e966b4318f5392289d02d62de7b0c4cfe8fbc2696f2bc54f1002ae014665aa3$q$),
+  ($q$pbi-relationships-m4-e6$q$, $q$74b886f6a7d569b332a0b47398b3be960a3706100a662c44deab2c48416fbb10$q$),
+  ($q$pbi-relationships-m5-e1$q$, $q$4406292a23604aec84653296ef9249463886b8cbe71b46134e02599a903de96a$q$),
+  ($q$pbi-relationships-m5-e2$q$, $q$48ae7cb1ab9cdf376fc524a615b622f3d29cc8920b56025d959703493230552b$q$),
+  ($q$pbi-relationships-m5-e3$q$, $q$736b5bc4d91d6edc74ca1687d3df8d89d31ebe5a06f49e3a5f1efdad3fb08a0f$q$),
+  ($q$pbi-relationships-m5-e4$q$, $q$ef1f309f3813a47b999c5e985f49a77600a3395c889050839e029d82d493d6c7$q$),
+  ($q$pbi-relationships-m5-e5$q$, $q$316f5a2dc752d3ba05c6b2ba879b82fc23527696039a252ff0525e3cb3915690$q$),
+  ($q$pbi-relationships-m5-e6$q$, $q$532cbcc838fdc1f56f948c3c3c83396a5332e5ff13fe41a3b135ff72e294211c$q$),
   ($q$pbi-calculate-m1-e1$q$, $q$233c5bae5d6469eb1a689972297450e2140792dff376627ff6cc8439305ebd7d$q$),
   ($q$pbi-calculate-m1-e2$q$, $q$35db7d9998a5f08202da2d3ec1b92bafed577a121f7c0baaefc000f91de88a41$q$),
   ($q$pbi-calculate-m1-e3$q$, $q$5b5845f3f45a7468e3bc99f27a5695db8592541fbc00064705a71bedc473fd76$q$),
   ($q$pbi-calculate-m1-e4$q$, $q$130144b405504ab10957ee090b23fc3e151483bde62edb0db2348e292f0f8dcc$q$),
   ($q$pbi-calculate-m1-e5$q$, $q$bc9da36dd50f2a8eb7ecf24100e55a378d8e3bde34467cf80d8d7c5640cd0424$q$),
+  ($q$pbi-calculate-m1-e6$q$, $q$b8a368df3a4de01971bc0ef6727f2562c475677403bd08f311bca7894e0f2c4a$q$),
   ($q$pbi-calculate-m2-e1$q$, $q$fd5d4868119e2eafb5a1e5ff2c3b9c49ef311e622956e7f97a577002450ed75e$q$),
   ($q$pbi-calculate-m2-e2$q$, $q$3b8b96fd10ddcc7f32fb1a7614656d8a8622b00e808f62b1267658c2a3e4c00d$q$),
   ($q$pbi-calculate-m2-e3$q$, $q$7637a8d2272a6a675cad24230e4581dce3fb3cffb2c7061ce9b60baaa2ca538b$q$),
   ($q$pbi-calculate-m2-e4$q$, $q$3a63a7d988c6461437330c8458771ad3fd97ce8170c395b0a6a2d9f54202aaa7$q$),
   ($q$pbi-calculate-m2-e5$q$, $q$97339e823703a0eb9fcb7d19057da36ac5bb4a8e52b85e8f2be7ba98794149bc$q$),
+  ($q$pbi-calculate-m2-e6$q$, $q$391adfed425281ea147e830daee74e7c2e6f43b4d3729518a1e74bf21568c0de$q$),
   ($q$pbi-calculate-m3-e1$q$, $q$431c161d2cb932733db64b9ff71cb5bfd6491f4edc30d6c845b9ef8b76d1d9df$q$),
   ($q$pbi-calculate-m3-e2$q$, $q$c88e8bbcfb16740d4cec667c76848e47a016ab7c0ba80e3a73632d3e98fa9856$q$),
   ($q$pbi-calculate-m3-e3$q$, $q$45ab4fc4c6e77e61610d9e5a1c351880521c2fefcac57dac25a86f02e7e419aa$q$),
   ($q$pbi-calculate-m3-e4$q$, $q$29e7419f63c9520702f6783becc2e51021910fc279510ed97f05673fc39d82f6$q$),
   ($q$pbi-calculate-m3-e5$q$, $q$e52f83044b58993b880a6563769751bf92e107ea7b00f0970cee5a1264ea8b9f$q$),
+  ($q$pbi-calculate-m3-e6$q$, $q$a252a622396e902ba6c08de03c24212f5af5d4e48c4f8e71e00e4ef79fe01129$q$),
   ($q$pbi-calculate-m4-e1$q$, $q$16ceeb4c1cb878787efb37679a71b895140227754f8ffe94449af13375303be4$q$),
   ($q$pbi-calculate-m4-e2$q$, $q$c911b48a949e8590635f9a2fb5c8eba9c4276c058e84fd198990f987b856fe19$q$),
   ($q$pbi-calculate-m4-e3$q$, $q$b13f94e2c2aa77d5adbed83d70659db62d8934ae7af30d77286b3af591a31133$q$),
   ($q$pbi-calculate-m4-e4$q$, $q$de1f111b4fed5ed8670b1cabd0fabde077ef3bf26f13de3583eec403ba847829$q$),
   ($q$pbi-calculate-m4-e5$q$, $q$864ab63e03cc26fff3dcebf989f0588e3c647653329e6517d8b9b1390b0e3bbd$q$),
+  ($q$pbi-calculate-m4-e6$q$, $q$564515eb83ee03fcf3d7a8bbd1c423fe3bcbd4d28f22be17caa3ce9030740ba2$q$),
   ($q$pbi-calculate-m5-e1$q$, $q$52a7c0a29693425d65de843d714383b4d59c40d63fa4d0199d79b7ec0ed69135$q$),
   ($q$pbi-calculate-m5-e2$q$, $q$fd202741d0a6a5e2471031eac80398251948c35bef8e4cd876d628e6e87675ef$q$),
   ($q$pbi-calculate-m5-e3$q$, $q$7ccad1b0270ce21a588f04c13b360ed2ddd200f5fcad83fa04b7888291bb9a8f$q$),
   ($q$pbi-calculate-m5-e4$q$, $q$440b53fbfda2e2e308b00027d5dbf9678af62c408b5eb63441e1ee1b4c7063a8$q$),
   ($q$pbi-calculate-m5-e5$q$, $q$fc0ab3d4eb1682dd31738f09adc956e6464a48b9fc2a81271eda45165e4cd861$q$),
+  ($q$pbi-calculate-m5-e6$q$, $q$ef6f2553d1d99a80bb0e993da6ddd4b3ed293c3e3e4b05286333b8d904d80d15$q$),
+  ($q$pbi-context-m1-e1$q$, $q$f26594cadda520bee593b95f144a3f691df70806c1539c66ced4cea3e297e077$q$),
+  ($q$pbi-context-m1-e2$q$, $q$f6169674e87740089697c04879fe45752ff9bddcf3e8106d507db0ff96d5671b$q$),
+  ($q$pbi-context-m1-e3$q$, $q$7a81824590333f58442c7b1ffcd2f3770dea61b935e274cb5aa851408b46524d$q$),
+  ($q$pbi-context-m1-e4$q$, $q$38deb043ae7432f7311a1adec13186b906bad92cfb2177f008808488736072aa$q$),
+  ($q$pbi-context-m1-e5$q$, $q$4f53acd1bed303390f82360ff93d21b9f9cadbfa50072553865d5f3c9daa291c$q$),
+  ($q$pbi-context-m1-e6$q$, $q$f85705a3eb50d9485693a29b3d18a28120cbe50d841463ed61eff9039608ddd6$q$),
+  ($q$pbi-context-m2-e1$q$, $q$b96a2530eb3f767b9b21f61c4070e6a7db0f14fdc89a90fd7aec5811b4aa8e2b$q$),
+  ($q$pbi-context-m2-e2$q$, $q$6449578869fbcc6161f2cd7b43f60366a3f12521cf8f1ba70b9f7c736aaf5ffc$q$),
+  ($q$pbi-context-m2-e3$q$, $q$327efa9b1d8601c41a900653dc976f42dabf41f9e8ad033167d0c63f15c12e37$q$),
+  ($q$pbi-context-m2-e4$q$, $q$a0461c1a56c2624f6060b0a78bbd26da339bd72e15830c5719a945a1517c5def$q$),
+  ($q$pbi-context-m2-e5$q$, $q$e0a39f4384668321a47fa815f2697f8679326017f789b8c03b385423f2ee864a$q$),
+  ($q$pbi-context-m2-e6$q$, $q$b2d52060a4bec623c39e50122ded3a92eef69152471d038d84fcc9608355d2b8$q$),
+  ($q$pbi-context-m3-e1$q$, $q$c2a97d35b0ebbde41bba29aced4c5b1644868904203a49ad13cd727e1a8e4121$q$),
+  ($q$pbi-context-m3-e2$q$, $q$f51b1c62419973e215f032103d0d0bb7555463c893c49d504dd69c3a02d2af21$q$),
+  ($q$pbi-context-m3-e3$q$, $q$3092bdc04523054a110d1ce9c28613d926579d6fb1a7abd403dfd97cab7ca055$q$),
+  ($q$pbi-context-m3-e4$q$, $q$0157868d000a0ee129654619fcbaf23ffd8bbc90ca8a6856ed6df080d8dd6a86$q$),
+  ($q$pbi-context-m3-e5$q$, $q$68d154b4e602468c64e4475b90acb141f72f4eb7c6df8fa1090dbf81f5fc3ade$q$),
+  ($q$pbi-context-m3-e6$q$, $q$1ca42fcfaaa8a3d13e92d1b2a15ec95d47cd5ed346f22199a2071bac1f9590d9$q$),
+  ($q$pbi-context-m4-e1$q$, $q$f8741d1074d78d2b4e9884c663ac1d155ecb71990259d33733e5e150fc34c608$q$),
+  ($q$pbi-context-m4-e2$q$, $q$74344221db94b18cc3f10f9e71ca6883b5b2779eea4ba115747b367658946b7f$q$),
+  ($q$pbi-context-m4-e3$q$, $q$64fa77fd8cabebbe47dcff8f6909a7477e9c73d961c0f9501241542a8b3c8040$q$),
+  ($q$pbi-context-m4-e4$q$, $q$be32b80e03a3eb8327479382271822cd980b2ca020f25bc681b9f5b478436d10$q$),
+  ($q$pbi-context-m4-e5$q$, $q$c1e7378854635955b08b00e350a4bcc7b6a9cde81a465bfe04564780efc40252$q$),
+  ($q$pbi-context-m4-e6$q$, $q$6e9a9853a8936b24c6b67e7686e5e3bdabd3dda20164bfc2ad2aa0370e99f367$q$),
+  ($q$pbi-context-m5-e1$q$, $q$3e6b260242d2a4a0e0a2dc41a009ed1b6b68d7aef0338e67d1c269c82b81abb9$q$),
+  ($q$pbi-context-m5-e2$q$, $q$c0b80074c858259f55e147fab13742582d2bf926efb4981971d871a6f008ea49$q$),
+  ($q$pbi-context-m5-e3$q$, $q$9aa2f3f97bbeb7389809f10e4d0b4c861b302a3b39a06d945e482e887ba60d93$q$),
+  ($q$pbi-context-m5-e4$q$, $q$47868084fa446b108c2b85cfbd6f42eb4baf72b9383e0d9057886dbd56e351e0$q$),
+  ($q$pbi-context-m5-e5$q$, $q$ad0c3e540f9a6c1c29b53316712ed4005c10423f419ccdee4d48161bf46e90dc$q$),
+  ($q$pbi-context-m5-e6$q$, $q$ef65dd9dbaad4dc9d4bce5308f7e35f8bc233db50dbcc006952bf361cd7dff4f$q$),
   ($q$pbi-time-m1-e1$q$, $q$db05edf1e26244a5123bef447272393e30cd62cee946ba75cd868c8031ecba62$q$),
   ($q$pbi-time-m1-e2$q$, $q$47a17fed749cd59cb4a0440440c7496411f00782bce9568a6e12a85c4e88495c$q$),
   ($q$pbi-time-m1-e3$q$, $q$828d3275048a76b4922d236df1b9fb280cac3a59e30ce9a4e85ce987b8dda731$q$),
   ($q$pbi-time-m1-e4$q$, $q$e4d356254141a08e1030c57a19b861372522514b0864d6439dcad96f6df675b7$q$),
   ($q$pbi-time-m1-e5$q$, $q$0aad70900d90b082cd011bbb1cdd241a014eeac49d88aeb9bf75afc259e4bbcf$q$),
+  ($q$pbi-time-m1-e6$q$, $q$73faf3a2db4ebf47b7f4ce5680887b3bf6d3250e8f6bceacc8d4b31331e9300c$q$),
   ($q$pbi-time-m2-e1$q$, $q$0139452d25e79e66f9cfb13891abe10fcf5c60264f1a0ce40daa9cc1dfa28dda$q$),
   ($q$pbi-time-m2-e2$q$, $q$09b357056fda7577c68cb35221b2c63a714b5b3331359fb14a8babfb7a2969a9$q$),
   ($q$pbi-time-m2-e3$q$, $q$6762897f141061c994bdfcc421046ea7bbf3a1951696405b1bf4ea8d49977680$q$),
   ($q$pbi-time-m2-e4$q$, $q$6bae22e3255594f906c5ef9bda601a6758a30735fdf44ec8be6c5c00fbc75d50$q$),
   ($q$pbi-time-m2-e5$q$, $q$f10b53cd13a1ef2f32a07b22529adb40ad0d850bf6f5e6fccebfe8bc2e46a25f$q$),
+  ($q$pbi-time-m2-e6$q$, $q$1a51f06525e6de831959bbd180ff65bae55c7e1f1fdb18935e34e8ce3fdfee85$q$),
   ($q$pbi-time-m3-e1$q$, $q$74e7eaaaf65af6803058bb98c40049acdc60d8d16d285d9054e0e94a5a8585fe$q$),
   ($q$pbi-time-m3-e2$q$, $q$54a26141c93a5c2c8be4a2c17ee3ff2ce58431e5a66602d130812761e2ade405$q$),
   ($q$pbi-time-m3-e3$q$, $q$e4aadaa6e0f0b2c3693816087a62e5f098d09faebdf27c5f27d9c6135833df2d$q$),
   ($q$pbi-time-m3-e4$q$, $q$283a126f913f8e1b50e34ec7948ea8b8ea8b4993e28709167de4b3ae9227024c$q$),
   ($q$pbi-time-m3-e5$q$, $q$9497be668ac0245f6f06d282a8c084207ef83dcfee3c7911ce66649005cfbb1f$q$),
+  ($q$pbi-time-m3-e6$q$, $q$c0ebfe8a2fa3ae375a36af83c3c9a197335e24b666269a76128d5294d18ee4c0$q$),
   ($q$pbi-time-m4-e1$q$, $q$862ded0db666a4e3a20059dec196b6741952124f98a7c04fc46a5e9d57fd5761$q$),
   ($q$pbi-time-m4-e2$q$, $q$9970d5e2d9f3d4e7436b44742a1b12d068aedc65120729b534a73460ba9f1f9f$q$),
   ($q$pbi-time-m4-e3$q$, $q$bb07eaa3fad3d0ed4e97282a8c82fd22fecad61235c7993653663a0e587baff4$q$),
   ($q$pbi-time-m4-e4$q$, $q$97a15623e4753b8e88d8c334b2e3ccb7308f9b83c838e0f1ca9f8cef8418afd8$q$),
   ($q$pbi-time-m4-e5$q$, $q$33a0bced2857ee755ab7a747f0d99e3f52f2f4c742d8babbfa76d7d69dbef1ab$q$),
+  ($q$pbi-time-m4-e6$q$, $q$34e3eb6db82ee640e0e0e8bdd6e11d146dc75127aa7291649562d142eb748862$q$),
   ($q$pbi-time-m5-e1$q$, $q$ca8e1c44b7e23667337712693121abafea3e4b991a479b0d3f5b2a8a81f9dd41$q$),
   ($q$pbi-time-m5-e2$q$, $q$3146dd586acb18206cb4062d8eba8df4f112408f8e348d200f2ff68b89b5256d$q$),
   ($q$pbi-time-m5-e3$q$, $q$7f684c2f459a384408f83376d18bec145901eb0400c8215001bbe172c954a45b$q$),
   ($q$pbi-time-m5-e4$q$, $q$628d5f7b087e68ae4c680edf90c0f822e120f2025f1a5ce64a70ed8b7c1afd5e$q$),
   ($q$pbi-time-m5-e5$q$, $q$42978d02e23547046c9cad3e76158925c9f5fee5de190ebb00d7f4a94ee57997$q$),
+  ($q$pbi-time-m5-e6$q$, $q$4033ecfc257e4216c2f09e96f9f23c807cd154f8078d23a94822bd487c35c996$q$),
+  ($q$pbi-pq-advanced-m1-e1$q$, $q$53148ecd7c01f10ef2c4fe5cc7ca6314b32353e7e5f4f5c807c491f284bf3595$q$),
+  ($q$pbi-pq-advanced-m1-e2$q$, $q$5d93849fb46c68a6bf7951eb0515208082a8a6239dd5501e952590c48d7bd1b2$q$),
+  ($q$pbi-pq-advanced-m1-e3$q$, $q$e12575a388dde49a02ee2d078ca6442c7a9fa0a285e1e52d29fbd000b0745c5e$q$),
+  ($q$pbi-pq-advanced-m1-e4$q$, $q$821a2f4455ef4cf4652665e3e8342b45da9aa41e451f56b9efcf34a772aa10f7$q$),
+  ($q$pbi-pq-advanced-m1-e5$q$, $q$d8648e9b7c1f8952b4326f797edaf807211ed30907d1db46328e4a561462f3e9$q$),
+  ($q$pbi-pq-advanced-m1-e6$q$, $q$176c3eb45707d0e2122ea33f7e1598eac0fcac2a6b15a9c631f7095c2f95fd23$q$),
+  ($q$pbi-pq-advanced-m2-e1$q$, $q$2d0bb24c82f325aabe72c8123904937c00054fb93632caa2138254fa50d28ae3$q$),
+  ($q$pbi-pq-advanced-m2-e2$q$, $q$7c826aa105d69e42c70136fe0bd365647958bbe5118a8598bc1071675786b861$q$),
+  ($q$pbi-pq-advanced-m2-e3$q$, $q$b4f97c06b66aac738b48939c1f28ae635d91c928564ccdee77cdaa0c5dcb1160$q$),
+  ($q$pbi-pq-advanced-m2-e4$q$, $q$6019411ed9f1158917b16b803e9c7a9abc7fb1f16118164ac2c2b92dcadc3a7a$q$),
+  ($q$pbi-pq-advanced-m2-e5$q$, $q$e9837d9e9392f1271ba81ccc259fd23b954be22f8a6ae60df58d688c56bac9d4$q$),
+  ($q$pbi-pq-advanced-m2-e6$q$, $q$38c94560213504de31d0d333fd952f0a20cdcad51a9e89b1782bb915d8677327$q$),
+  ($q$pbi-pq-advanced-m3-e1$q$, $q$2e7098d528f6ca2b4caa77c04f9c1971550e3695119658afbb315fe329294cc7$q$),
+  ($q$pbi-pq-advanced-m3-e2$q$, $q$828a2c5418291b297fd84912a7dabe2a9003af058eea416c6e55b96bc89f6d38$q$),
+  ($q$pbi-pq-advanced-m3-e3$q$, $q$25e854d40381aa8cb041ee577298cbd5bca5021a9f64be104891dbadb44cc34c$q$),
+  ($q$pbi-pq-advanced-m3-e4$q$, $q$c4c9b91274744ba1c98a3b0b8feebba5c7daa82d98133e376a084d0c00601050$q$),
+  ($q$pbi-pq-advanced-m3-e5$q$, $q$3ab7f8d5332db727022b5c92d2bf4232d2aa0ded9e02c414a2852a5431f2b04b$q$),
+  ($q$pbi-pq-advanced-m3-e6$q$, $q$0066c0c1eb5e59df8aa6abfbca1de8019803d67e0a5e46bd3c894d1d0c4af580$q$),
+  ($q$pbi-pq-advanced-m4-e1$q$, $q$43509d4a4c70fe51609bb1ffdd6f9f9d52d8060855dad81449a1ee94f32b595a$q$),
+  ($q$pbi-pq-advanced-m4-e2$q$, $q$f0cb38ce3d70f3435a36b6ae3ed624ce146af7af3c4902e249f0641e9e46b921$q$),
+  ($q$pbi-pq-advanced-m4-e3$q$, $q$a9466967d704b958a687e5c8d5fb6348a9409ec86bd3f60e71f98ca98eb01429$q$),
+  ($q$pbi-pq-advanced-m4-e4$q$, $q$d3fb577b55c7161bf2a2a18bb8ec07183fa7fd7756668bbf9b61335b0f194d03$q$),
+  ($q$pbi-pq-advanced-m4-e5$q$, $q$45ad5151c36085f87adb6930742e37e84a9fd29a3302ce5bf81d313d5ecfa582$q$),
+  ($q$pbi-pq-advanced-m4-e6$q$, $q$1186a3f9efcbe2370537226753529fb1c8dbeb7a6a751bc277e5f5909c8f6c45$q$),
+  ($q$pbi-pq-advanced-m5-e1$q$, $q$4552db818d3b8ee0fb757a861a73ae150e9423dd8fb0a4976c062caabb5fec83$q$),
+  ($q$pbi-pq-advanced-m5-e2$q$, $q$8edcf9d23a3487561397a7b3f47a6b9bbe82e0e08cb482e0d5a2006bbbe8a30b$q$),
+  ($q$pbi-pq-advanced-m5-e3$q$, $q$7c42cd34db3ce0831d38fd3988bfb1b808c4f3c59ff0bb34e841f79be40c2a8a$q$),
+  ($q$pbi-pq-advanced-m5-e4$q$, $q$ba4527c075055f056fc2c8971db8a858aef37db87edc652a0f4c544310134e05$q$),
+  ($q$pbi-pq-advanced-m5-e5$q$, $q$9a79a1f6d91061bd2626ff30ae1eef354f007c5aa4c6146aaace72c3ab79420c$q$),
+  ($q$pbi-pq-advanced-m5-e6$q$, $q$dcdacbfbdd7267233c66fbfbe6671f9f360364e64b81129e541ff627a0b3bb48$q$),
   ($q$pbi-visuals-m1-e1$q$, $q$8f402cd9ceaa4605c3b2e207eca9714bccd91a99af79a1cc11238218e9ab8663$q$),
   ($q$pbi-visuals-m1-e2$q$, $q$84c38c2a186c1ee63603092d92103c7c667357ecec780287b3041cd7c5a8e03a$q$),
   ($q$pbi-visuals-m1-e3$q$, $q$3d6cd59eef478328abe1610445fc9c2ba252d320d96afb95b1f3c56ab7a2f671$q$),
   ($q$pbi-visuals-m1-e4$q$, $q$226c2158040eb2560c5dcbfe3d6e64d40b41b0c9be3dedaa22d16a13dd46c97b$q$),
   ($q$pbi-visuals-m1-e5$q$, $q$47ba7d767e6c8ab3d715e7e192782ae1cc0c36b0d6566105257e62c473534bed$q$),
+  ($q$pbi-visuals-m1-e6$q$, $q$80c509ac73b0bc57498ba8ad9cce54b8b97de814dbeac77439d951ae691a64b6$q$),
   ($q$pbi-visuals-m2-e1$q$, $q$4bac9667c9941c33fcbf22cad882cec06bca3a7076f2c830ea8b89c5a8c51401$q$),
   ($q$pbi-visuals-m2-e2$q$, $q$2ab8c545d6058cc8ac3066ea0ca405ad371cb875d7c8f88d44d43785323965f1$q$),
   ($q$pbi-visuals-m2-e3$q$, $q$be7c142e60a8ab9f52398d5f4ab9980f60940cdfdff7f2fe152c7e054a72918a$q$),
   ($q$pbi-visuals-m2-e4$q$, $q$45cefb31b43e30cbed5c6e74fc19e08a90b02f5e27da584e06535b072f8447ca$q$),
   ($q$pbi-visuals-m2-e5$q$, $q$a00ccc4bba23fcca2096429b90c273619e730d33aecf0486fa624d047f698866$q$),
+  ($q$pbi-visuals-m2-e6$q$, $q$595b254ef4affb4a1c9c8957fb12d1a79a28a1e16dd2f60a829b52f6bbc5d600$q$),
   ($q$pbi-visuals-m3-e1$q$, $q$5aa2fe6c96dc67749312bf2629549b0b5e690cb8b85380422e2eefa6a2b2efa9$q$),
   ($q$pbi-visuals-m3-e2$q$, $q$cb954a875dbbe43c55099b9860342d5a7a177b2e76208d68cd63d8a34595c185$q$),
   ($q$pbi-visuals-m3-e3$q$, $q$61e81372795fbdb35df7120207c3afc72513496c6d5352c8f51dd3ece437ae81$q$),
   ($q$pbi-visuals-m3-e4$q$, $q$350417e4823be21d8203f8ca5ce59c613e4c4f5623e0b1272e383ffbee15c2f0$q$),
   ($q$pbi-visuals-m3-e5$q$, $q$718a6b25eb4aed3d3907ae50ed12be7bec3c79aca94794b1377e509666aaf108$q$),
+  ($q$pbi-visuals-m3-e6$q$, $q$02bb673c936732f2a99d8c989b0abb056886b7d59b0e42843617927ea56dd40f$q$),
   ($q$pbi-visuals-m4-e1$q$, $q$17cf2fee06605478614d13d002b4ce174ffcf07cac2b9eb045b971b739fe07e7$q$),
   ($q$pbi-visuals-m4-e2$q$, $q$067113d4575de4a83a218c8e1d01c2a5cfaa237ee0869da356ed5b86b7213909$q$),
   ($q$pbi-visuals-m4-e3$q$, $q$14e9a2db6205154c66f88e0ee5b27c3820fa5bd4d0501b6047cce4ba689d4351$q$),
   ($q$pbi-visuals-m4-e4$q$, $q$55a8f9c1476ad425e76ca770557365957b6fbdcaf3a6df0f8c3f7e90fe36cbdb$q$),
   ($q$pbi-visuals-m4-e5$q$, $q$1503e44b63f70cf5b7845c3ac50142b4c0157ec6cf03c07b71e00b451daf72de$q$),
+  ($q$pbi-visuals-m4-e6$q$, $q$4ff25cd3a8d9445b7a12a763b1e1abed5d703b37c07a4cf1cb757c2adbe27ed6$q$),
   ($q$pbi-visuals-m5-e1$q$, $q$7baf895bd9fdd5c8429c8dfce6797fa4adb8cc0fc072b5ab8b76aa11918ddb86$q$),
   ($q$pbi-visuals-m5-e2$q$, $q$8a256d94ece845519c94512f44b9f75c4ccde08bc6d797c3149e6526e8051e29$q$),
   ($q$pbi-visuals-m5-e3$q$, $q$4dc9605b7a5fb257cb87052fd7c7e072b3d69fabbca94906316546f5ac7739a9$q$),
   ($q$pbi-visuals-m5-e4$q$, $q$17dfb2f9396ecfb71992e28c3e01d76393d7e8956c96cee1216d741ecbff69d8$q$),
   ($q$pbi-visuals-m5-e5$q$, $q$182890a2ca1c9f75f52028418afdef36540b199c2c7e50662dc30c29d5141899$q$),
+  ($q$pbi-visuals-m5-e6$q$, $q$df8f7cfb29ee0f8a9ec0a0d8793fcd92052a7800dc13faa1e30f7155172aec1a$q$),
+  ($q$pbi-unexpected-m1-e1$q$, $q$98e2b0697998ec3d85b9c7440ed619560f984e406592b169bea57be202e9757e$q$),
+  ($q$pbi-unexpected-m1-e2$q$, $q$cbb0fe7508808727d0e1055260275b19ebd452689e44278b02a2eb1c4eed46b4$q$),
+  ($q$pbi-unexpected-m1-e3$q$, $q$3b96c67d5bc62b213e745a52b9197a429718392ada091928611f1148cfce872d$q$),
+  ($q$pbi-unexpected-m1-e4$q$, $q$6dfd55c5b9ca7abfdfeb6000368d2595882b60b3777d22ab7c3d61ce60a1f693$q$),
+  ($q$pbi-unexpected-m1-e5$q$, $q$8ff84ed3f61c2feccc60b9eede43d6396a8485793c53def2dea4e080c625ac66$q$),
+  ($q$pbi-unexpected-m1-e6$q$, $q$8240f7c11b3cc43a84aad3cd5d33ea94733a1dd0d53b59ff9766defe14c2d866$q$),
+  ($q$pbi-unexpected-m2-e1$q$, $q$26f650b165ed410c6c450f3f1a69ef18ea90fbd54fdc6a4a355db75510249036$q$),
+  ($q$pbi-unexpected-m2-e2$q$, $q$993767f173a0ab13b51f3863abe2ab871e7da9d4f1d6ea033776ecbf8c9dbc74$q$),
+  ($q$pbi-unexpected-m2-e3$q$, $q$dff8e5879c308509b9f00e4a721749c07f294c618d94f91e4f76c5c3e661a555$q$),
+  ($q$pbi-unexpected-m2-e4$q$, $q$4f1a1e4db8f651eac85759c77ca9668eea1c52f092d3fc721cc02a67f0982a76$q$),
+  ($q$pbi-unexpected-m2-e5$q$, $q$1a11121c73b628b65877a1d8b32661154ab234b54171bb07bd55f40a03611c81$q$),
+  ($q$pbi-unexpected-m2-e6$q$, $q$645bb8f419aa90ba51a04e87d2a8fbe6ec043b27445bd7102fd0886221ae1b6c$q$),
+  ($q$pbi-unexpected-m3-e1$q$, $q$72b6f80eadda9abbc14a507066e14947e21c6ee73baa5e79a5086d77e4c173a8$q$),
+  ($q$pbi-unexpected-m3-e2$q$, $q$3722ba95b45d3ee06cb177c9c4b9509278534ffdb88849a1b88ecc9833ddcc50$q$),
+  ($q$pbi-unexpected-m3-e3$q$, $q$a41dd8874f068822536934c39e7c031b1c02d89d2ecbae89264a883e57a4905c$q$),
+  ($q$pbi-unexpected-m3-e4$q$, $q$b8edfb0ddf4d5bba9697506ee319afc8e102155717dc02269925148574a7e2e9$q$),
+  ($q$pbi-unexpected-m3-e5$q$, $q$f5491f84a2a269c5da374d34f4d045541dbca6e99b19a3156414eb76770dfeda$q$),
+  ($q$pbi-unexpected-m3-e6$q$, $q$187d9bf39c380c73eba1ce90070bf00717f6e4193bacd61250bd985d19d9da42$q$),
+  ($q$pbi-unexpected-m4-e1$q$, $q$b1ba398a1615147db161266008569340ccb67db2f591a01263cd8958b5f12b8c$q$),
+  ($q$pbi-unexpected-m4-e2$q$, $q$e6f3057aac6759dec4fa52da33b4c605cca32dc5c06ce99c3634581a0c01a4ab$q$),
+  ($q$pbi-unexpected-m4-e3$q$, $q$d9b09e740d1f39af57a0c3b246de3a441045d8d2cbebc28fda6bedd78d29c433$q$),
+  ($q$pbi-unexpected-m4-e4$q$, $q$752891e1d7a8227b63c0ccd86c9bec95ed56cc5ba718478b9bbcf7d1ed1eabb1$q$),
+  ($q$pbi-unexpected-m4-e5$q$, $q$454d6b2ea9a41e485ae5698b28aac17b3d79c9e337e416f4741d238853f239ce$q$),
+  ($q$pbi-unexpected-m4-e6$q$, $q$4720042446876cb535714c94711c44eaeb550cfa72e37a96cf0b66ec83ae5423$q$),
+  ($q$pbi-unexpected-m5-e1$q$, $q$8e7822d2fafa5e960b21fb1ec4cf58cd872a9d99232d6f68542ba356967c2e2c$q$),
+  ($q$pbi-unexpected-m5-e2$q$, $q$030819eb0680d3d92d5ee73cddcbc9b7b0aba4efba853c2990c6f3b7dd3374cd$q$),
+  ($q$pbi-unexpected-m5-e3$q$, $q$03b6edd401315bae6f8521e85022d8d36af38d34fd0360f847da5784876a9b6a$q$),
+  ($q$pbi-unexpected-m5-e4$q$, $q$9bfa322e883ea176f3bb0d1412db1c27cc8b1c33b089adf8e93cb46f9b9492ce$q$),
+  ($q$pbi-unexpected-m5-e5$q$, $q$928d5dbaff9ec698b46a3bff67b791ca9de3e0493c0fd823267e8c0aa1471040$q$),
+  ($q$pbi-unexpected-m5-e6$q$, $q$b0e832ad19bc49608a5c4ff29fd32b574ebd9a1008f57003d8734b35383607ca$q$),
+  ($q$pbi-unexpected-m6-e1$q$, $q$d0a701e5e364b5e5ad2286d5d9ac86e4ac2063718c38864731e0322795628f32$q$),
+  ($q$pbi-unexpected-m6-e2$q$, $q$48f06864d2629ed8fbc5d98f7f75f51820be811f9c56566317a87e67b045dcb9$q$),
+  ($q$pbi-unexpected-m6-e3$q$, $q$cfd505f6e4166e88de40b685a5cce69c4d223d4983dc1570ed9735a842e5d7e7$q$),
+  ($q$pbi-unexpected-m6-e4$q$, $q$02394eafe500ba0bc9e329440f0674365867d7979db5a4fec388a03b8fd97edf$q$),
+  ($q$pbi-unexpected-m6-e5$q$, $q$1a20edca9f1aa6061a267991cb040e2547ce63a29ad6f4badb016445e446fef1$q$),
+  ($q$pbi-unexpected-m6-e6$q$, $q$fa5a6a9c175f19b30b9571ad45c2f3177f7bf013aefe5e352853ad66afe3a3b8$q$),
+  ($q$pbi-unexpected-m7-e1$q$, $q$639a9b813b0b93a0a8c603ff0003c4ba4e9c2e58a6f3fe9e4724d3630c92cc0d$q$),
+  ($q$pbi-unexpected-m7-e2$q$, $q$8eb64f5c4cbda59fefc798315c426b5cd919fe270192a688846d2743f59c1ee7$q$),
+  ($q$pbi-unexpected-m7-e3$q$, $q$14db283abb98e2a39e277c872eb4618eac60e96791c640cc048df631bd510fd1$q$),
+  ($q$pbi-unexpected-m7-e4$q$, $q$797fd3f69f24ef540647d1bd2be5f4304a83d23fc3d367e3bb00a6da4c3c70d8$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$pbi-unexpected-m7-e5$q$, $q$4433db5fab3932859a01c7340f239ec21fbd06afc9b367aa38dabd78a7db5d10$q$),
+  ($q$pbi-unexpected-m7-e6$q$, $q$c37a20190ba458545904186ea8a5dcda56d1da149f1edb07f37d95b9af24b7ee$q$),
+  ($q$pbi-requirements-m1-e1$q$, $q$3c324c3ad8a2cc433a235d4c0c403223b8519e3d6f384d3874e1d2154b076308$q$),
+  ($q$pbi-requirements-m1-e2$q$, $q$b6f4b33ae1567f67d6b82d1ba309383bf159b50e1ffea99aea80d77cd11a5fed$q$),
+  ($q$pbi-requirements-m1-e3$q$, $q$8f7d99687e3781c2996ea2533b69e5e0bd3e5ec1127882fdd0bb81995890b873$q$),
+  ($q$pbi-requirements-m1-e4$q$, $q$8e3ea33305edd2c8031ade5cafa2422171e44e7c37d04279c64eb7ba67fb4eff$q$),
+  ($q$pbi-requirements-m1-e5$q$, $q$e39f3ed7c80cb2683e22d8fe94beeba9fcf3630f37fec446a2617fe725617878$q$),
+  ($q$pbi-requirements-m1-e6$q$, $q$822bee602ecde0c34222014dd3d4df96c75b91cdedc04c3f6aa4ff25e79e3176$q$),
+  ($q$pbi-requirements-m2-e1$q$, $q$530fb0f5e6576b8906497eb69f804d2b500c2e03988ce961cceb67b2225a7216$q$),
+  ($q$pbi-requirements-m2-e2$q$, $q$abeb67608ab818edb4749f5f38c6fe0ab909656fb41aa738b994babe8e81c6e4$q$),
+  ($q$pbi-requirements-m2-e3$q$, $q$31aef649c473e3306891a3bb5612a9d022b6d58b2ab5ae1cf4a34a52ca72ef08$q$),
+  ($q$pbi-requirements-m2-e4$q$, $q$ff4ebfe226e6d89b8d643efe0f19b0a43107b37677d3eb7b2b8c84ddd80bdfca$q$),
+  ($q$pbi-requirements-m2-e5$q$, $q$2698c0d3af88a49bb491313c73d0e3b09e8493ba81461d9542cbffbd4ea13172$q$),
+  ($q$pbi-requirements-m2-e6$q$, $q$e1341ea3b15b9a1dd10b871032e8a8ec11895764e226f871277f13804fb8d6f0$q$),
+  ($q$pbi-requirements-m3-e1$q$, $q$fe2bf70c1191b381d3fcbdcbbe167d2b2b4c5402b37f0fcfefdc806817bf16de$q$),
+  ($q$pbi-requirements-m3-e2$q$, $q$6d6e18b414471f77540c635af1e60c48804ea94191e7565e62016184c946fc5a$q$),
+  ($q$pbi-requirements-m3-e3$q$, $q$e5511deae13f7b0c55047a1fda10395ce3812588a5b374eef91bb37f1e14163e$q$),
+  ($q$pbi-requirements-m3-e4$q$, $q$7adc4937de5e14f5cf55846a957d09975a3b466a43475272c05627eb3c7b33a5$q$),
+  ($q$pbi-requirements-m3-e5$q$, $q$84900435d3466824b2c4a7cc0f658604e1e55d61d63d954f40b4d3fe7fc578a4$q$),
+  ($q$pbi-requirements-m3-e6$q$, $q$2f709824f0c1c1c28f9157efe44a7b721b534e1d6f5b105134fcb92949619a4d$q$),
+  ($q$pbi-requirements-m4-e1$q$, $q$f61890723c43c8e4feb4284c1129f2d10bd7eab88fc2472a264e062d822d947b$q$),
+  ($q$pbi-requirements-m4-e2$q$, $q$63f5535c0284b79e4c17d5250b52f079fe95b64009e3b1a5b84c525d7165e15f$q$),
+  ($q$pbi-requirements-m4-e3$q$, $q$b93c6dadfd0f0159bf6cdb25ca726eed4b2a505f56a39081a7acf075d1c8fd6d$q$),
+  ($q$pbi-requirements-m4-e4$q$, $q$8fd605b2e174b383b8df204cfcbd1c53bad32b535876d45f476549e2d9e526d5$q$),
+  ($q$pbi-requirements-m4-e5$q$, $q$2ef17ec39d3f08b579477e36f8597278888c9f065b05b7da6ae568d408ee77f9$q$),
+  ($q$pbi-requirements-m4-e6$q$, $q$19786da988a8cf14da34d3cb35e819eb8475211730d133e6296cfe1f464d9ef8$q$),
+  ($q$pbi-requirements-m5-e1$q$, $q$7e1e7ac11ff3701b76b93bfa45b2bf08189e71efbd66b77115405618ecde94ed$q$),
+  ($q$pbi-requirements-m5-e2$q$, $q$fa662e571389f16c8e4af8968961bac478cf4e34b8ae8eae80963f76f0c31801$q$),
+  ($q$pbi-requirements-m5-e3$q$, $q$8bf99ff188a6c0f15c042c3d8911def894a701cd5eb40d7246595b8fb72b269f$q$),
+  ($q$pbi-requirements-m5-e4$q$, $q$12df5d99adfc582937efec4af2dce215e0afbb6d70d70c094d212be07113857c$q$),
+  ($q$pbi-requirements-m5-e5$q$, $q$23f4de9fc56fbd89eb4f9f853adc9820486a795b5c4b2a8a800676bfebf1d04f$q$),
+  ($q$pbi-requirements-m5-e6$q$, $q$c08516b15f5f61959b4552bded6fc43f13379a8cafa1e3ed6f07f89322d72e57$q$),
+  ($q$pbi-requirements-m6-e1$q$, $q$cb4546a42068ad1a66b226d1c85f06cfc98bd4136e4e9dd51ceb55a1709ea9ae$q$),
+  ($q$pbi-requirements-m6-e2$q$, $q$3ffd4dcd6e34cd1067520b7fcc1c1389a29cc20f9e26a95b03faadcfa6edacd0$q$),
+  ($q$pbi-requirements-m6-e3$q$, $q$508e2ef9072da04d660485e84efe54697a06fcff11e1e9e2ad16c5f6b4aba914$q$),
+  ($q$pbi-requirements-m6-e4$q$, $q$ed9dd4d2a3de73facd00acc2477d04c3bf3b2b72a14f45ec9a0cbce48cbbe913$q$),
+  ($q$pbi-requirements-m6-e5$q$, $q$75d4de552a97b72bc61ac0a2f2f99e1874f434adbd749d21db5a92ffab410d3c$q$),
+  ($q$pbi-requirements-m6-e6$q$, $q$49e97c351c3efeb2a043cc8013356c7e6c94eba4f0814dd32e1af4e190bc8a5b$q$),
+  ($q$pbi-requirements-m7-e1$q$, $q$bb91f5506358b5aae84fd241bdf0053bdfe84561bbafdc0606c5cda408b0453f$q$),
+  ($q$pbi-requirements-m7-e2$q$, $q$6093231ec985f32eccb2f23e36c476f5ee02372a026558cef93fb70448f02ac9$q$),
+  ($q$pbi-requirements-m7-e3$q$, $q$c489970b901741fb31533e38e6bb623ef812a0db65c87ac41fbaee7e5cecd797$q$),
+  ($q$pbi-requirements-m7-e4$q$, $q$93937943ebecda88e468a8c29e7584ed19b7d56958798a90a13c3642b3586ae0$q$),
+  ($q$pbi-requirements-m7-e5$q$, $q$6ab2e9ed21c1b1ee1f2c708d15793c3b5b506602cf36dde24835ca72e9106fe5$q$),
+  ($q$pbi-requirements-m7-e6$q$, $q$a33058702b696c5f575e8f7992ae4a9d6d29f8ede83d2bbeceb4529206126ab2$q$),
   ($q$pbi-storytelling-m1-e1$q$, $q$818ced5364bc4d13353df96ba8ec57e91038245e755eff96a6b737013df6b17d$q$),
   ($q$pbi-storytelling-m1-e2$q$, $q$017b5d7de5ec2dece1052aa26f5ca55fdf4bd1aad291f0f956e1355345a8bbdd$q$),
   ($q$pbi-storytelling-m1-e3$q$, $q$6f4ef551174d800d9700374c3cda7fe548095b1fb598753cf2a36a13cea4de33$q$),
   ($q$pbi-storytelling-m1-e4$q$, $q$374768cf3a207cfe970d5bd487fb2e71098cadd8bd636708f7e4ba45b16fb936$q$),
   ($q$pbi-storytelling-m1-e5$q$, $q$3de207aade8f89cc2cb6358380d8ab68874e08f99b3656e9abf14519cd1af4a6$q$),
+  ($q$pbi-storytelling-m1-e6$q$, $q$085c6c27b8ef0496fc226db4740c3dceebb40d1b6beb120ff20dfd76c7b3f2fe$q$),
   ($q$pbi-storytelling-m2-e1$q$, $q$04d3e021ef410e0f0307bccbc55817f3b040572aeebd949f1da0002cab352961$q$),
   ($q$pbi-storytelling-m2-e2$q$, $q$afb1bc3e2efceef4e497f2f378aa9bf82598d4bf67734e31ec9df5989700913c$q$),
   ($q$pbi-storytelling-m2-e3$q$, $q$51ae7357be15c01c3bc25f25dceefe317429220f2ddc0cf70819a468bf83e7b7$q$),
   ($q$pbi-storytelling-m2-e4$q$, $q$1a1328f8b250e2c454841c18a56086fe4230f54d2625bf30e3cdc748cda679fa$q$),
   ($q$pbi-storytelling-m2-e5$q$, $q$5b3454673ee3a0a8f99e5abcab52b2b84445346c7b34856d3c605f2d3a32bb26$q$),
+  ($q$pbi-storytelling-m2-e6$q$, $q$b6ea5159a1fd2de3567a69efe1e279f28e3cee38e61dc7588da4de9aec4e80ae$q$),
   ($q$pbi-storytelling-m3-e1$q$, $q$4e99c9366524d684fd80aa53fb2ee4703866e5abfc8333223ea3da67af0f93e9$q$),
   ($q$pbi-storytelling-m3-e2$q$, $q$0b640d9bf132135ff54c795c51ef4c610468e54710638143bb29bb46f10b1d37$q$),
   ($q$pbi-storytelling-m3-e3$q$, $q$14ae3ec5813b99420a6954d77524a228bd988954f9739d563d20483806ed509e$q$),
   ($q$pbi-storytelling-m3-e4$q$, $q$9a30810a8568219003cf91087b9b3e6feb93b54ae93820aa31e77303174c6ab8$q$),
   ($q$pbi-storytelling-m3-e5$q$, $q$1dca4b6934f3ff8ae54debc3e24c7bebfcb03d9f2578fad991ecc19f58fa60c7$q$),
+  ($q$pbi-storytelling-m3-e6$q$, $q$a25b5b85dd7b320a063ebd8fa4c6e685b81028a144f44a4b54a5704fc30e1227$q$),
   ($q$pbi-storytelling-m4-e1$q$, $q$cd3f31928a86628ee1c86662b040410198ac7c5f0d640348cf313e81b5606878$q$),
   ($q$pbi-storytelling-m4-e2$q$, $q$092e21034a22f4076e8f5df0daef880d96e3ae920c51be6a37f1e485a9706058$q$),
   ($q$pbi-storytelling-m4-e3$q$, $q$f14e97959265718588ffabf3ac52e356d207cf85e1ed07e815376168988cd851$q$),
   ($q$pbi-storytelling-m4-e4$q$, $q$525430d49be8bc58018328798a307682e242cef94932e4fa76374cebd811aba4$q$),
   ($q$pbi-storytelling-m4-e5$q$, $q$a254d6e462c215150606b2ca724be05d04cba7994f33b15a03a80628f55a6d16$q$),
+  ($q$pbi-storytelling-m4-e6$q$, $q$e93fc1376d59cd9c91ecf872c8db3f31dba728ce86688abac9032f1bf69a932a$q$),
   ($q$pbi-storytelling-m5-e1$q$, $q$50f5bc825ed547949017b6f1e3c80f575a1f641e4307c1cebc5dd4b3c8bca361$q$),
   ($q$pbi-storytelling-m5-e2$q$, $q$5780e5ce730d672df5f9203ba5368ff32374156aef238aab5ed30851942c9e63$q$),
   ($q$pbi-storytelling-m5-e3$q$, $q$464544f2bacfb800198c2e62aa451c24d306bd704febca928b9f3ad3459734ec$q$),
   ($q$pbi-storytelling-m5-e4$q$, $q$c1074c99298f654b2f9b36943273f36efc924e3c5fd2d3ecace78c8e7b466321$q$),
   ($q$pbi-storytelling-m5-e5$q$, $q$380aa335704743bb4bf128be5bbafff628aa15566859a200b08859df2eaf32f9$q$),
+  ($q$pbi-storytelling-m5-e6$q$, $q$0e8a33af983aee6c64c20e13590fdc56ad0da5cd09402751b6339eaa7ec771b8$q$),
+  ($q$pbi-storytelling-m6-e1$q$, $q$414b7d290cc081c4232d1cbc259a1ace9af40d8f8587db269b1fa8741e695933$q$),
+  ($q$pbi-storytelling-m6-e2$q$, $q$5fd4cf72c24f8b1ecd18d2f8ae6b6c322b921c8e8f17a337d13778d6014fd24a$q$),
+  ($q$pbi-storytelling-m6-e3$q$, $q$dc1fef66a0449094923f349c68209ab4da8ac25978e9591cd175bc4984821544$q$),
+  ($q$pbi-storytelling-m6-e4$q$, $q$0f159c9a4c06e94b390b65a0c7acde93e4255f2310f197975fcd1c8366cb403c$q$),
+  ($q$pbi-storytelling-m6-e5$q$, $q$972ed782e33ab3552f368868130d55db7dbedf7227b8c3b00249d709aec3467a$q$),
+  ($q$pbi-storytelling-m6-e6$q$, $q$8b69d20bcfcd2f5a1d6375a65acad6f1e5dbdc91273eb8cba0c0ab11fe4ac53d$q$),
+  ($q$pbi-storytelling-m7-e1$q$, $q$592c6737f8d4a551b4ae5577a543b244598162bfede0e5ef6433a00502e16aef$q$),
+  ($q$pbi-storytelling-m7-e2$q$, $q$d9784f2e3fa611b987310cf12b255275085357dd55c474db949d4c50c185d3e3$q$),
+  ($q$pbi-storytelling-m7-e3$q$, $q$0d85af1efbad60ea40179fe10540d64852fad310f463f5ba60e172ed9a684363$q$),
+  ($q$pbi-storytelling-m7-e4$q$, $q$d023eff0af49219fc55b7324a93b606d9c988b2846529282d4ce2b6f9d969888$q$),
+  ($q$pbi-storytelling-m7-e5$q$, $q$3da31192cd8a3ce0103eac1b8570bfecb4e551652516544940a18fcdfd0f3d3f$q$),
+  ($q$pbi-storytelling-m7-e6$q$, $q$994d3f6860b83b2db8b575562b2166359a0f525e2504ea4522d3f170ebbb1eb8$q$),
   ($q$pbi-final-m1-e1$q$, $q$1280e7ebc978722eb09985c53e1c71a6f81c351ffbe0937460c031c01a06a282$q$),
   ($q$pbi-final-m1-e2$q$, $q$83e44157d60ed40305bbf15bef0acb411683a7d351c27e8c69bdc9d011f65547$q$),
   ($q$pbi-final-m1-e3$q$, $q$cf281a91f2ef6656b24ba8264da1d00275eb72e203e7ac38cbf609ee457610ee$q$),
   ($q$pbi-final-m1-e4$q$, $q$ced6d02cd534f5e2b53d65a779c65301a93c8399eece327f64437c366af3024f$q$),
   ($q$pbi-final-m1-e5$q$, $q$6cfb1aa5d89b0c07d477076fdd662f715ec6d4d6ebfaaa77be8a9b4e30f65295$q$),
+  ($q$pbi-final-m1-e6$q$, $q$ea94f418ca1696400752dd41759e19e1cd4cd5e19e174b4b33004a9a71195f64$q$),
   ($q$pbi-final-m2-e1$q$, $q$f942ec8eed243d796556137df80e69d7e7d9f5a124e6f7ea0aa88ac6cc10c4ab$q$),
   ($q$pbi-final-m2-e2$q$, $q$8326a8907a24d57c444c81d42e3f6df856732d56298616df27bf7ed531469f12$q$),
   ($q$pbi-final-m2-e3$q$, $q$ff18e2ff292d02b1c248eb3b8739df97c9cb06bf3853b17e629f9815d7a95400$q$),
   ($q$pbi-final-m2-e4$q$, $q$679c65285e912c67085b35f973bbea35d80dc10d9abea6035e256fc4f0f4ec38$q$),
   ($q$pbi-final-m2-e5$q$, $q$79e6a891f217307e64c0f2a0ee0f3e93aaeb5f3923d996bc548ef03e95d24b5f$q$),
+  ($q$pbi-final-m2-e6$q$, $q$afeaa3df64059cee510685c70227c2f25aecaa69e56e17e69b2ad01c2da34893$q$),
   ($q$pbi-final-m3-e1$q$, $q$530e95ab87d9c65d3b0ed24741e46f551167026782f9428c7b3e4c8c429bf045$q$),
   ($q$pbi-final-m3-e2$q$, $q$9cb3332cb706e48ea7f5f1947c150474652130ffffa2db22da5ca6aa6b78a066$q$),
   ($q$pbi-final-m3-e3$q$, $q$11d98ccf13ea3f4d3218b4fe06ef3c3fc8c26caddbcd83b8482595ecd33e0704$q$),
   ($q$pbi-final-m3-e4$q$, $q$c03257cff6493dfd67f8e2bed82e3815c6478631a00885782dcf346b0f366c7f$q$),
   ($q$pbi-final-m3-e5$q$, $q$b102a386cf596aeea7b6d21ca48da40026df4bf85b7a591e5a63d0955a04cb15$q$),
+  ($q$pbi-final-m3-e6$q$, $q$9ba865fe43d4712d2a04307dda1e219a856f3236734dd575be1a0dafcde9dbee$q$),
   ($q$pbi-final-m4-e1$q$, $q$18e7ae73d77b51337ce60424dd12b8dde4058c0a3fa96fb5cda498b5d834f637$q$),
   ($q$pbi-final-m4-e2$q$, $q$4747d3dd06e642f976280b3ec114b47b8649e3cc53e86c8d187e50121897eb3a$q$),
   ($q$pbi-final-m4-e3$q$, $q$41f7b48b3c8b48ec3b2334e73820a2789d77075f8be69f0379d492b3a48856a5$q$),
   ($q$pbi-final-m4-e4$q$, $q$0aef816be1fe1242409b9bb2e5168b4db4d9977898fc489f1a8a6ebfeeb6651e$q$),
   ($q$pbi-final-m4-e5$q$, $q$524acbb30fe52d7e14865bf3f1b8ae723af9825ae8f16ab41fd7bb414d5c4575$q$),
+  ($q$pbi-final-m4-e6$q$, $q$92153dab03fc9dc8728eee79876a3aec38fe69e95ba91b4389cf82974b1c1b03$q$),
   ($q$pbi-final-m5-e1$q$, $q$d313a13c9fb0c322d7b4387a98765e0eefe75400454d390caf275e5859be9980$q$),
   ($q$pbi-final-m5-e2$q$, $q$f53cfdb750c2df2724a2393855d8ed38fee7d20cf5e1bea9690eb36c61752c33$q$),
   ($q$pbi-final-m5-e3$q$, $q$390d36a67d5f2f26abb8ffbc68fb71fc29dc326521e92e4b66e0525663a1d4d2$q$),
   ($q$pbi-final-m5-e4$q$, $q$995724b1e6769c6bc83898b190969926e591092563f4df7c07352f0b5ba1281e$q$),
   ($q$pbi-final-m5-e5$q$, $q$fff60e62ae2f1bc2dbe437d04b5901469aba914ffd35599769dd4b47e5242367$q$),
+  ($q$pbi-final-m5-e6$q$, $q$653abe57f105db85e93a824ba403b1d07eac51677952c1be1affb96e149ada4a$q$),
+  ($q$pbi-final-m6-e1$q$, $q$67a0a0384ecfd260b25689dc9a469d97122175534b60b44648f822d82184f1ef$q$),
+  ($q$pbi-final-m6-e2$q$, $q$0d0fc5b08fd2343ed01348b0b88f3cf99dfbcd8dc30055c27da755760a2a24ad$q$),
+  ($q$pbi-final-m6-e3$q$, $q$8a4b75b00ff23764c8d195d11195d766d4f14f4163bb5a5498c802547b311f1e$q$),
+  ($q$pbi-final-m6-e4$q$, $q$63b5c5ed255f2fb1a36b04c7c11d81983ae7222e95aa90baedea4af65a7ffa90$q$),
+  ($q$pbi-final-m6-e5$q$, $q$f8e78c6619dea293c324d3ef3467a7ecefa9087553c16a12a59ba7b48f9f908b$q$),
+  ($q$pbi-final-m6-e6$q$, $q$ada0bccfea4ca2c8a05257d8ae254b40e350fb7f8573bae41bc88c141ce5fbbf$q$),
+  ($q$pbi-final-m7-e1$q$, $q$ee13d3c9b04c9e097755523291b21c9ee68a4d5cbab4fe835746296be78bf993$q$),
+  ($q$pbi-final-m7-e2$q$, $q$27ed7bf98ded1e63743cba01aebc53264cbf753e0e36a53aa5bdc2ba11b2a29a$q$),
+  ($q$pbi-final-m7-e3$q$, $q$16de1d0290f3119cf1b8a5e22b9ae45dfe30c0307382fa2e40cc775f0079399a$q$),
+  ($q$pbi-final-m7-e4$q$, $q$d9bc7a671dcc4d43adf9ae3cb63c269fbf7f87c526b5ae433be6547040cd7665$q$),
+  ($q$pbi-final-m7-e5$q$, $q$0e72c11854c23c8b83c7f70d0230b25c7aa67be21b0078292840c0409910c584$q$),
+  ($q$pbi-final-m7-e6$q$, $q$ae2d08ea62c6af6cf2ba585e8082896e7ec976239d6584081e05519fb5a28eba$q$),
   ($q$proj-planning-m1-e1$q$, $q$4b84fb16107b20c2577ea162c32a77a46872ddb1624db5c7cdb14c474080fecc$q$),
   ($q$proj-planning-m1-e2$q$, $q$f63f0b82f20d69a11441d3cbb1b00de7eb608488cfba4049ea547958061a83a6$q$),
   ($q$proj-planning-m1-e3$q$, $q$8ef5d72ce0c67c648c89e59fe9332aefbe1026ac7c6f27f3c6a0a6887c776cf2$q$),
@@ -405,10 +1190,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$proj-data-m4-e3$q$, $q$f0e6873b22d9a4598a58306f4a2971234658b325ed187a5352ca66993af4b9a7$q$),
   ($q$proj-data-m4-e3$q$, $q$7e9992c5a7e0b688161cc651e999976e0456fec8ce3577b5ce46ec98d7b7d859$q$),
   ($q$proj-data-m4-e4$q$, $q$1a5d47e31c533001c11665be4c6ca6433da75ba0574d44808d51005e349789d3$q$),
-  ($q$proj-data-m4-e5$q$, $q$0777145c5d386eba459d6a17da153ca14259d4207800c55c3441afe32c862100$q$)
-on conflict (exercise_id, fingerprint) do nothing;
-
-insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$proj-data-m4-e5$q$, $q$0777145c5d386eba459d6a17da153ca14259d4207800c55c3441afe32c862100$q$),
   ($q$proj-data-m5-e1$q$, $q$109ef31c790adde8d64b7cb36874286a5955801fae18b469f8651d5dcbaa3ce9$q$),
   ($q$proj-data-m5-e2$q$, $q$7925dc30ffbac4f3470d55015cfc34cf8745740fc6c597f771593338788078b9$q$),
   ($q$proj-data-m5-e3$q$, $q$e49509fcb41dddb854ec69cb3ff3510b5817ded9935d9ce9c4b91e18d75cd8dd$q$),
@@ -435,7 +1217,10 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$proj-analysis-m4-e2$q$, $q$99f2b1855b52a7219bf08eda5e8bf82da474cba5151199410a642d1becb278a7$q$),
   ($q$proj-analysis-m4-e3$q$, $q$f07a150bc99095cdf66aa9fe2b9cfe0b74ef5fa2944efe533260da55fedb9733$q$),
   ($q$proj-analysis-m4-e4$q$, $q$b08d1c845925e80e394fdbb54da9fa8bf604ec1f77229d4364299eb3cc26d77e$q$),
-  ($q$proj-analysis-m4-e5$q$, $q$a00b7895bd5abe019932fb4f8e279de129fe73c88aa2ba347c54f2b4b1505ba7$q$),
+  ($q$proj-analysis-m4-e5$q$, $q$a00b7895bd5abe019932fb4f8e279de129fe73c88aa2ba347c54f2b4b1505ba7$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$proj-analysis-m5-e1$q$, $q$df3629e368ea03445e19c728d7fe404c869a5522eff3729bff7efbc5e3d43549$q$),
   ($q$proj-analysis-m5-e2$q$, $q$d125dab901a1ea5fff615790691024adb7a6a1533689add9a159d10e88da36d5$q$),
   ($q$proj-analysis-m5-e3$q$, $q$a505d28e343e5f200bbf428ace093063d8f44cf2b6548d0e55182b86ae15553f$q$),
@@ -608,10 +1393,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$en-emails-m2-e2$q$, $q$4b29cdb38d9a1743d3618068038a4f2aa4bc6702a2d80948e27379f8daefc66d$q$),
   ($q$en-emails-m2-e3$q$, $q$d95ff65705166f49c580e473fbd752827bcf0fb7c59275a2e810c54cd9eee88d$q$),
   ($q$en-emails-m2-e4$q$, $q$ee1378aa4dea1dc044cf3fc4e31d4b14169fb479e8386e9e87ee0327ee7b08a9$q$),
-  ($q$en-emails-m2-e4$q$, $q$0ff5a3977ae8f6a2d40c4ee909b171820dea9ddae13ba92b138763f54e876425$q$)
-on conflict (exercise_id, fingerprint) do nothing;
-
-insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$en-emails-m2-e4$q$, $q$0ff5a3977ae8f6a2d40c4ee909b171820dea9ddae13ba92b138763f54e876425$q$),
   ($q$en-emails-m2-e4$q$, $q$152d8bf74cb9277f23311cc5ac5cc2e075ab251b801aff070002b66e3c47e943$q$),
   ($q$en-emails-m2-e5$q$, $q$e5e5ac75ad42ad6fe053be655689c4f6955e65604fa5ad5907e75166fa2bfb36$q$),
   ($q$en-emails-m3-e1$q$, $q$001f7f476eeaf1637829dbd9028a34fd2984b0d4922c10d7633d5353efed1550$q$),
@@ -638,7 +1420,10 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$en-meetings-m1-e4$q$, $q$d82edf5a6d9b1a93d64ccad2d8d7656de0a5a865952f584f2a97f5ea3cd95ae8$q$),
   ($q$en-meetings-m1-e4$q$, $q$390368c3976f5b0d1f5f383852977e1b978f5813eef491aefcff01e44b842390$q$),
   ($q$en-meetings-m1-e4$q$, $q$26f58356559dea1b6977ff1bbd429ec60013184923e2f64c413d6238d2abf82a$q$),
-  ($q$en-meetings-m1-e4$q$, $q$c510a4b6994155c74664ce1a53785efd5febd29fef06cf1366c931ca7fc6fbcc$q$),
+  ($q$en-meetings-m1-e4$q$, $q$c510a4b6994155c74664ce1a53785efd5febd29fef06cf1366c931ca7fc6fbcc$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$en-meetings-m1-e4$q$, $q$587be2a4388b1207ecfba1201076b38fe898a2ef0a1d1d6c5411789e7cd13ae0$q$),
   ($q$en-meetings-m1-e5$q$, $q$7de100002b2c707681a4ec34701c8c0c038e490de1ccbcb392e2f66462e4cc54$q$),
   ($q$en-meetings-m2-e1$q$, $q$ec8d3f9bc76f0626ec3441a1a23366d1d9e217a3edb205aeec58dfb04baf3243$q$),
@@ -811,10 +1596,7 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$car-resume-m2-e5$q$, $q$e3ffb6179454831faf8edd2ab2746ff37c770cb4db3c5f254eacab022396cc83$q$),
   ($q$car-resume-m3-e1$q$, $q$ff048a69aef9df1fafc5b2e02da3692712c1c27358861ffbcc15d7bb098bedc6$q$),
   ($q$car-resume-m3-e3$q$, $q$277c4a510c1f3d473c9aec3d73f4db1b2bd1887502d2087a361ad8debad6d491$q$),
-  ($q$car-resume-m3-e4$q$, $q$aaa720da58ea70a917f8b843924d7b6e5053d1bc8d6cc22d34319469ef3c7654$q$)
-on conflict (exercise_id, fingerprint) do nothing;
-
-insert into private.exercise_keys (exercise_id, fingerprint) values
+  ($q$car-resume-m3-e4$q$, $q$aaa720da58ea70a917f8b843924d7b6e5053d1bc8d6cc22d34319469ef3c7654$q$),
   ($q$car-resume-m3-e5$q$, $q$51a90844ad53b595015c48ddeff59a2bc4dd39e29e88cda5f9139b41973ade35$q$),
   ($q$car-resume-m4-e1$q$, $q$71b50c7e102c9633eb3f487b93904ee753fed8197ef95d2fdffb31729c4ba034$q$),
   ($q$car-resume-m4-e2$q$, $q$0b49cddb3d625bf94271745010526298671bbbc29ff2295b0f827a26db38f1d4$q$),
@@ -841,7 +1623,10 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$car-linkedin-m3-e5$q$, $q$6b3ec1c71bff6f9388cadd5cf6a65d42c3716899244bf6f7fbee85530893f740$q$),
   ($q$car-linkedin-m4-e1$q$, $q$2c1059797a29344726b242b4a9a91601b0c6fb60fb29bd8eb16e3826455cf217$q$),
   ($q$car-linkedin-m4-e2$q$, $q$cd7383d1d5d456cf72c148c1cdf592252ea2dc791deee306bf3df7a92ea29a2a$q$),
-  ($q$car-linkedin-m4-e3$q$, $q$92f8b2d3e40591c9f42f159a5ccdfc582c86e8917ecc897898bcbfd2ac3135e2$q$),
+  ($q$car-linkedin-m4-e3$q$, $q$92f8b2d3e40591c9f42f159a5ccdfc582c86e8917ecc897898bcbfd2ac3135e2$q$)
+on conflict (exercise_id, fingerprint) do nothing;
+
+insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$car-linkedin-m4-e4$q$, $q$9cd743e38d8177f8416c8a22c60cd667e0d339c2bc65473c4e3f1ee28de98426$q$),
   ($q$car-linkedin-m5-e1$q$, $q$20e9c6bf2c1c016bad8b80ee44721815bd64b8b690f1402648b3e92acd978c73$q$),
   ($q$car-linkedin-m5-e2$q$, $q$e7bd2f738d7c05a22bcf47eb579d4ebb861a8dd6208b208d315aaf9b9f3107f5$q$),
@@ -971,945 +1756,4 @@ insert into private.exercise_keys (exercise_id, fingerprint) values
   ($q$case-forest-bonus-s3$q$, $q$109f55d89ca0c861b38ae3ba01808be319f70c47fd6b87b4b6a8647ab43aae0d$q$),
   ($q$case-forest-bonus-s4$q$, $q$fb6e7ecab2bc630a345582f5213d47a03359ebcef80ad855b9902be096cd1bd7$q$)
 on conflict (exercise_id, fingerprint) do nothing;
-
-delete from private.exercise_explanations;
-insert into private.exercise_explanations (exercise_id, body) values
-  ($q$sql-select-m1-e1$q$, $q$SELECT name, unit_price FROM products
-
-O SELECT escolhe as colunas e o FROM indica a tabela. Sem WHERE, todas as linhas de products aparecem, que é o que o tesoureiro pediu: a lista completa.$q$),
-  ($q$sql-select-m1-e2$q$, $q$SELECT name, hired_on FROM sellers
-
-Mesmo padrão do inventário, em outra tabela: projetar só as colunas pedidas, na ordem pedida.$q$),
-  ($q$sql-select-m1-e3$q$, $q$SELECT sale_id, sale_date, quantity, total FROM sales
-
-Quatro colunas, na ordem do enunciado, de todas as linhas da tabela sales.$q$),
-  ($q$sql-select-m1-e4$q$, $q$SELECT name AS produto, category AS categoria, unit_price AS preco FROM products
-
-O AS dá um apelido à coluna no resultado. Os apelidos ajudam quem lê o relatório, e a tabela original continua com os nomes em inglês.$q$),
-  ($q$sql-select-m1-e5$q$, $q$SELECT product_id, name || ' (' || category || ')' AS etiqueta FROM products
-
-Cada || cola o próximo pedaço. Os parênteses e o espaço entram como textos literais entre aspas simples. Sem o alias, a coluna sairia com um nome automático.$q$),
-  ($q$sql-select-m2-e1$q$, $q$SELECT name, city, region FROM stores
-
-Um SELECT simples com as três colunas, na ordem do enunciado, de todas as linhas de stores.$q$),
-  ($q$sql-select-m2-e2$q$, $q$SELECT DISTINCT category FROM products
-
-O DISTINCT elimina linhas duplicadas do resultado. Sem ele, cada categoria apareceria uma vez para cada produto que pertence a ela.$q$),
-  ($q$sql-select-m2-e3$q$, $q$SELECT DISTINCT region FROM stores
-
-Como há regiões com mais de uma loja, o DISTINCT é o que garante que cada região apareça só uma vez.$q$),
-  ($q$sql-select-m2-e4$q$, $q$SELECT DISTINCT store_id, seller_id FROM sales
-
-Com várias colunas, o DISTINCT compara a combinação completa: um par só some se loja e vendedor forem iguais aos de outra linha.$q$),
-  ($q$sql-select-m2-e5$q$, $q$SELECT DISTINCT city, tier FROM customers
-
-O DISTINCT considera o par (city, tier). Para ele, dois NULL contam como o mesmo valor, então cada combinação com cidade vazia aparece uma vez, como o enunciado pede.$q$),
-  ($q$sql-select-m3-e1$q$, $q$SELECT product_id, name, unit_price * 1.10 AS preco_com_imposto FROM products
-
-Uma expressão no SELECT cria uma coluna calculada linha a linha. Multiplicar por 1.10 soma os 10% ao preço original.$q$),
-  ($q$sql-select-m3-e2$q$, $q$SELECT sale_id, total, quantity * unit_price AS valor_calculado FROM sales
-
-A conta é feita em cada linha com os valores daquela venda, o que permite comparar lado a lado o total registrado e o recalculado.$q$),
-  ($q$sql-select-m3-e3$q$, $q$SELECT name, unit_price, ROUND(unit_price * 0.80, 2) AS preco_promocional FROM products
-
-Tirar 20% é o mesmo que ficar com 80% do preço. O ROUND com segundo argumento 2 limita o resultado a duas casas decimais.$q$),
-  ($q$sql-select-m3-e4$q$, $q$SELECT sale_id, seller_id, ROUND(total * 0.07, 2) AS comissao FROM sales
-
-7% é 0.07. A conta é feita por venda e o ROUND garante centavos, sem casas decimais sobrando.$q$),
-  ($q$sql-select-m3-e5$q$, $q$SELECT sale_id, total, ROUND(total * 0.10, 2) AS imposto, ROUND(total * 1.10, 2) AS total_com_imposto FROM sales
-
-O imposto é só a parcela de 10%; o total com imposto é o original mais essa parcela, ou seja, 110%. Cada coluna calculada precisa do seu próprio arredondamento e alias.$q$),
-  ($q$sql-select-m4-e1$q$, $q$SELECT name, unit_price, unit_price * 6 AS preco_caixa FROM products
-
-Multiplicar uma coluna por uma constante cria uma coluna calculada para cada produto. O alias deixa claro o que ela representa.$q$),
-  ($q$sql-select-m4-e2$q$, $q$SELECT name, unit_price, ROUND(unit_price * 0.60, 2) AS custo, ROUND(unit_price - unit_price * 0.60, 2) AS margem FROM products
-
-O alias custo não pode ser reutilizado no mesmo SELECT, por isso a margem repete a conta do custo. Se o custo é 60%, a margem corresponde aos 40% restantes.$q$),
-  ($q$sql-select-m4-e3$q$, $q$SELECT sale_id, quantity, total, ROUND(quantity * 2.50 + total * 0.05, 2) AS frete FROM sales
-
-As multiplicações são feitas antes da soma, então a expressão já soma as duas parcelas do frete sem precisar de parênteses extras.$q$),
-  ($q$sql-select-m4-e4$q$, $q$SELECT sale_id, ROUND(total + quantity * 2.50 + total * 0.05, 2) AS total_com_frete, ROUND((total + quantity * 2.50 + total * 0.05) / quantity, 2) AS custo_por_unidade FROM sales
-
-A divisão tem precedência sobre a soma. Sem os parênteses, só a última parcela seria dividida pela quantidade, e o custo por unidade sairia errado.$q$),
-  ($q$sql-select-m4-e5$q$, $q$SELECT sale_id, 'Venda ' || sale_id || ': ' || quantity || ' un. do produto ' || product_id AS etiqueta FROM sales
-
-O || converte os números em texto e cola os pedaços na ordem. Os espaços dentro dos textos fixos são parte do formato, então precisam estar dentro das aspas.$q$),
-  ($q$sql-select-m5-e1$q$, $q$SELECT sale_id, quantity, quantity / 4.0 AS caixas FROM sales
-
-Com 4.0 o divisor é decimal, então a divisão também é decimal: 3 / 4.0 = 0.75. Com 4, a divisão inteira jogaria fora a parte decimal e 3 / 4 daria 0.$q$),
-  ($q$sql-select-m5-e2$q$, $q$SELECT name, unit_price, ROUND((unit_price - 5) * 1.10, 2) AS preco_final FROM products
-
-Os parênteses fazem o desconto acontecer antes do imposto. Sem eles, o SQL calcularia 5 * 1.10 primeiro e subtrairia 5.50 do preço cheio.$q$),
-  ($q$sql-select-m5-e3$q$, $q$SELECT name, unit_price, ROUND(unit_price / 1.10, 2) AS preco_sem_imposto FROM products
-
-Se preço_final = base * 1.10, então base = preço_final / 1.10. Multiplicar por 0.90 tira 10% do preço final, que é mais do que o imposto somado sobre a base.$q$),
-  ($q$sql-select-m5-e4$q$, $q$SELECT customer_id, CONCAT_WS(' - ', name, city) AS etiqueta FROM customers
-
-CONCAT_WS ignora argumentos NULL e também não coloca o separador para eles, então quem não tem cidade recebe só o nome. Com name || ' - ' || city, essas etiquetas ficariam NULL.$q$),
-  ($q$sql-select-m5-e5$q$, $q$SELECT sale_id, total, ROUND(total - total * 0.10 - total * 0.07, 2) AS valor_liquido FROM sales
-
-As duas parcelas usam o total original, o que equivale a ficar com 83% do total. Aplicar um percentual sobre o resultado do outro (total * 0.90 * 0.93) daria um líquido maior que o correto.$q$),
-  ($q$sql-filters-m1-e1$q$, $q$SELECT name, unit_price FROM products WHERE category = 'Poções' AND unit_price < 50
-
-O WHERE mantém só as linhas em que as duas condições são verdadeiras. Textos são comparados entre aspas simples, com acentos e maiúsculas exatamente como estão na tabela.$q$),
-  ($q$sql-filters-m1-e2$q$, $q$SELECT name, category, unit_price FROM products WHERE category IN ('Armas', 'Armaduras') AND unit_price BETWEEN 90 AND 150
-
-IN substitui uma sequência de OR sobre a mesma coluna, e BETWEEN inclui os dois limites. O AND entre eles exige as duas condições.$q$),
-  ($q$sql-filters-m1-e3$q$, $q$SELECT name, category, unit_price FROM products WHERE category IN ('Pergaminhos', 'Poções') AND unit_price < 30
-
-O IN resolve as duas categorias de uma vez, sem a armadilha de precedência que um OR solto criaria com o AND.$q$),
-  ($q$sql-filters-m1-e4$q$, $q$SELECT name, category, unit_price FROM products WHERE category NOT IN ('Armas', 'Armaduras') AND unit_price > 100
-
-NOT IN descarta as categorias da lista. Como category não tem valores nulos aqui, ele funciona sem surpresas.$q$),
-  ($q$sql-filters-m1-e5$q$, $q$SELECT name, category, unit_price FROM products WHERE (category = 'Poções' AND unit_price < 30) OR (category = 'Artefatos' AND unit_price < 250)
-
-Cada par entre parênteses descreve um kit, e o OR aceita o produto que satisfaz qualquer um deles. Misturar os limites numa condição só misturaria as regras dos dois kits.$q$),
-  ($q$sql-filters-m2-e1$q$, $q$SELECT sale_id, total FROM sales WHERE store_id = 2 AND sale_date BETWEEN '2026-03-01' AND '2026-03-31'
-
-Como sale_date é do tipo date (sem horário), BETWEEN do dia 1 ao dia 31 cobre o mês inteiro, incluindo as duas pontas.$q$),
-  ($q$sql-filters-m2-e2$q$, $q$SELECT sale_id, sale_date, total FROM sales WHERE total > 500 AND seller_id IN (1, 5, 9)
-
-IN (1, 5, 9) equivale a três comparações ligadas por OR, mas já fica isolado, então o AND com o total vale para todos os vendedores.$q$),
-  ($q$sql-filters-m2-e3$q$, $q$SELECT sale_id, sale_date, quantity FROM sales WHERE store_id = 2 AND quantity >= 4
-
-">=" inclui o próprio 4. Com ">" as vendas de exatamente 4 unidades ficariam de fora.$q$),
-  ($q$sql-filters-m2-e4$q$, $q$SELECT sale_id, store_id, total FROM sales WHERE store_id IN (1, 2) AND sale_date BETWEEN '2026-02-01' AND '2026-02-14'
-
-BETWEEN inclui as pontas, então do dia 1 ao dia 14 cobre exatamente a quinzena pedida.$q$),
-  ($q$sql-filters-m2-e5$q$, $q$SELECT sale_id, store_id, total FROM sales WHERE sale_date BETWEEN '2026-03-01' AND '2026-03-31' AND store_id IN (2, 4) AND total NOT BETWEEN 100 AND 500
-
-NOT BETWEEN 100 AND 500 equivale a total < 100 OR total > 500, mas sem o risco de precedência que esse OR solto traria junto dos outros AND.$q$),
-  ($q$sql-filters-m3-e1$q$, $q$SELECT customer_id, name FROM customers WHERE city IS NULL
-
-Qualquer comparação com = NULL resulta em desconhecido, e o WHERE descarta a linha. IS NULL é a forma correta de encontrar valores ausentes.$q$),
-  ($q$sql-filters-m3-e2$q$, $q$SELECT customer_id, name FROM customers WHERE name LIKE '% V%'
-
-O padrão '% V%' exige um espaço seguido de V, ou seja, uma palavra que não é a primeira começando com V. Com 'V%' você testaria o começo do nome inteiro, que é o primeiro nome.$q$),
-  ($q$sql-filters-m3-e3$q$, $q$SELECT customer_id, name, city FROM customers WHERE tier = 'ouro' AND city IS NOT NULL
-
-IS NOT NULL mantém só quem tem cidade. Comparações como city <> NULL nunca são verdadeiras e descartariam todo mundo.$q$),
-  ($q$sql-filters-m3-e4$q$, $q$SELECT return_id, sale_id, refund FROM returns WHERE reason IS NULL
-
-Mesmo padrão dos clientes sem cidade, agora na tabela returns: IS NULL encontra as devoluções sem motivo registrado.$q$),
-  ($q$sql-filters-m3-e5$q$, $q$SELECT customer_id, name, city, tier FROM customers WHERE name LIKE '%a %' AND (city IS NULL OR tier = 'ouro')
-
-O 'a' seguido de espaço marca o fim do primeiro nome. Sem os parênteses, o AND se ligaria só a city IS NULL e qualquer cliente ouro entraria, terminasse o nome com 'a' ou não.$q$),
-  ($q$sql-filters-m4-e1$q$, $q$SELECT product_id, name FROM products WHERE category = 'Poções' AND (name LIKE 'Frasco%' OR name LIKE 'Tônico%')
-
-O % no fim deixa qualquer coisa depois da palavra inicial. Os parênteses garantem que a condição de categoria valha para os dois padrões.$q$),
-  ($q$sql-filters-m4-e2$q$, $q$SELECT sale_id, sale_date, store_id, customer_id, quantity FROM sales WHERE product_id IN (6, 7) AND sale_date BETWEEN '2026-02-10' AND '2026-04-10'
-
-As datas do enunciado estão no formato dia/mês; no SQL elas viram 'AAAA-MM-DD'. BETWEEN inclui os dois extremos, como pedido.$q$),
-  ($q$sql-filters-m4-e3$q$, $q$SELECT sale_id, store_id, quantity, ROUND(total * 0.20, 2) AS vale FROM sales WHERE product_id IN (6, 7) AND sale_date BETWEEN '2026-02-10' AND '2026-04-10' AND store_id NOT IN (2, 4)
-
-O WHERE filtra as linhas do lote fora das lojas 2 e 4, e o SELECT calcula o vale para cada uma delas.$q$),
-  ($q$sql-filters-m4-e4$q$, $q$SELECT DISTINCT customer_id FROM sales WHERE product_id IN (6, 7) AND sale_date BETWEEN '2026-02-10' AND '2026-04-10'
-
-O WHERE escolhe as vendas do lote e o DISTINCT reduz o resultado a um customer_id por cliente.$q$),
-  ($q$sql-filters-m4-e5$q$, $q$SELECT customer_id, name, city, tier FROM customers WHERE customer_id IN (1, 2, 9, 10, 15, 16) AND (tier = 'ouro' OR city IN ('Myrr', 'Thornwall'))
-
-Os parênteses mantêm a lista de clientes atingidos valendo para as duas alternativas da visita. Sem eles, qualquer cliente ouro do reino entraria.$q$),
-  ($q$sql-filters-m5-e1$q$, $q$SELECT customer_id, name, city FROM customers WHERE city <> 'Eldoria' OR city IS NULL
-
-Comparar NULL com qualquer valor dá desconhecido, nunca verdadeiro. Por isso os clientes sem cidade precisam de um IS NULL explícito para entrar.$q$),
-  ($q$sql-filters-m5-e2$q$, $q$SELECT name, category, unit_price FROM products WHERE category IN ('Poções', 'Pergaminhos') AND unit_price > 30
-
-Escrito como category = 'Poções' OR category = 'Pergaminhos' AND unit_price > 30, o SQL leria o preço como parte só da condição dos pergaminhos. O IN agrupa as categorias e o filtro de preço vale para todas.$q$),
-  ($q$sql-filters-m5-e3$q$, $q$SELECT sale_id, total FROM sales WHERE total > 490 AND total < 1050
-
-BETWEEN 490 AND 1050 é o mesmo que >= 490 AND <= 1050, e traria as vendas de exatamente 490 e 1050. Com > e < os extremos ficam de fora.$q$),
-  ($q$sql-filters-m5-e4$q$, $q$SELECT product_id, name FROM products WHERE name ILIKE '%cache%' OR name ILIKE '%janela%'
-
-ILIKE ignora a caixa das letras, então 'cache' encontra 'Cache'. Os % dos dois lados permitem que a palavra esteja em qualquer parte do nome.$q$),
-  ($q$sql-filters-m5-e5$q$, $q$SELECT name, category, unit_price FROM products WHERE category <> 'Poções' AND unit_price <= 100
-
-Equivale a NOT (category = 'Poções' OR unit_price > 100). Ao negar um OR, ele vira AND e cada condição é invertida; trocar só os operadores e manter o OR deixaria passar quase tudo.$q$),
-  ($q$sql-order-by-m1-e1$q$, $q$SELECT name, unit_price FROM products ORDER BY unit_price DESC LIMIT 5
-
-O ORDER BY roda antes do LIMIT: primeiro os produtos são ordenados do mais caro ao mais barato, depois só as 5 primeiras linhas ficam. Sem DESC, a ordem seria crescente e você pegaria os mais baratos.$q$),
-  ($q$sql-order-by-m1-e2$q$, $q$SELECT name, unit_price FROM products WHERE category = 'Poções' ORDER BY unit_price LIMIT 3
-
-O WHERE deixa só as poções, o ORDER BY sem DESC coloca as mais baratas no topo e o LIMIT 3 fica com elas.$q$),
-  ($q$sql-order-by-m1-e3$q$, $q$SELECT name, category, unit_price FROM products WHERE category IN ('Armas', 'Armaduras') ORDER BY unit_price
-
-O ORDER BY ordena todas as linhas que passaram pelo WHERE. Como é do mais barato para o mais caro, a ordem crescente padrão basta.$q$),
-  ($q$sql-order-by-m1-e4$q$, $q$SELECT category, name, unit_price FROM products ORDER BY category, unit_price DESC
-
-A segunda coluna do ORDER BY só desempata linhas com o mesmo valor na primeira. O DESC vale apenas para unit_price; category continua em ordem alfabética.$q$),
-  ($q$sql-order-by-m1-e5$q$, $q$SELECT name, unit_price FROM products ORDER BY unit_price DESC LIMIT 3 OFFSET 3
-
-OFFSET 3 descarta as posições 1 a 3, e LIMIT 3 pega as posições 4, 5 e 6. Um OFFSET 4 pularia também o 4º colocado.$q$),
-  ($q$sql-order-by-m2-e1$q$, $q$SELECT name, hired_on FROM sellers ORDER BY hired_on
-
-Datas são comparadas cronologicamente: a ordem crescente vai da mais antiga para a mais recente, que é exatamente a ordem de antiguidade.$q$),
-  ($q$sql-order-by-m2-e2$q$, $q$SELECT name, tier, joined_on FROM customers ORDER BY tier, joined_on DESC
-
-tier ordena os grupos em ordem alfabética, e joined_on DESC ordena cada grupo do cadastro mais recente para o mais antigo.$q$),
-  ($q$sql-order-by-m2-e3$q$, $q$SELECT name, opened_on FROM stores ORDER BY opened_on
-
-A loja mais antiga é a que abriu primeiro, ou seja, a de menor opened_on. A ordem crescente padrão resolve.$q$),
-  ($q$sql-order-by-m2-e4$q$, $q$SELECT store_id, name, hired_on FROM sellers ORDER BY store_id, hired_on DESC
-
-store_id cria os blocos por loja, e hired_on DESC põe o contratado mais recente no topo de cada bloco.$q$),
-  ($q$sql-order-by-m2-e5$q$, $q$SELECT name, city, joined_on FROM customers WHERE city IS NOT NULL ORDER BY city, joined_on
-
-O WHERE descarta os cadastros sem cidade e o ORDER BY organiza por cidade e, dentro dela, por data de cadastro. Sem o filtro, os NULL apareceriam no fim da lista.$q$),
-  ($q$sql-order-by-m3-e1$q$, $q$SELECT sale_id, total FROM sales WHERE sale_date >= '2026-04-01' AND sale_date < '2026-05-01' ORDER BY total DESC LIMIT 3
-
-O intervalo fechado no início e aberto no fim cobre o mês inteiro sem depender do último dia. O ORDER BY DESC com LIMIT 3 pega as maiores vendas.$q$),
-  ($q$sql-order-by-m3-e2$q$, $q$SELECT sale_id, sale_date, total FROM sales ORDER BY sale_date, sale_id LIMIT 5
-
-Quando duas vendas têm a mesma data, só o desempate por sale_id garante uma ordem fixa. Sem ele, o banco pode devolver as vendas do mesmo dia em qualquer ordem.$q$),
-  ($q$sql-order-by-m3-e3$q$, $q$SELECT sale_id, total FROM sales WHERE sale_date >= '2026-04-01' AND sale_date < '2026-05-01' ORDER BY total LIMIT 3
-
-A ordem crescente coloca as menores vendas no topo, e o LIMIT 3 fica com elas.$q$),
-  ($q$sql-order-by-m3-e4$q$, $q$SELECT sale_id, sale_date, total FROM sales ORDER BY sale_date DESC, sale_id DESC LIMIT 5
-
-DESC precisa ser escrito em cada coluna. ORDER BY sale_date DESC, sale_id deixaria o desempate crescente, contrário ao pedido.$q$),
-  ($q$sql-order-by-m3-e5$q$, $q$SELECT sale_id, quantity, total FROM sales WHERE seller_id = 3 ORDER BY quantity DESC, total DESC
-
-O total só é usado para ordenar vendas com a mesma quantidade. Cada critério precisa do seu próprio DESC.$q$),
-  ($q$sql-order-by-m4-e1$q$, $q$SELECT sale_id, sale_date, total FROM sales WHERE store_id = 5 ORDER BY total DESC LIMIT 5
-
-WHERE, ORDER BY e LIMIT trabalham em sequência: filtrar a loja, ordenar pelo total e cortar as 5 primeiras.$q$),
-  ($q$sql-order-by-m4-e2$q$, $q$SELECT name, ROUND(unit_price * 1.10, 2) AS preco_com_imposto FROM products WHERE category IN ('Armas', 'Armaduras') ORDER BY preco_com_imposto DESC
-
-Diferente do WHERE, o ORDER BY enxerga os aliases do SELECT. Ordenar por unit_price daria a mesma sequência, mas usar o alias deixa claro o critério.$q$),
-  ($q$sql-order-by-m4-e3$q$, $q$SELECT name, tier, joined_on FROM customers WHERE tier IN ('prata', 'ouro') AND city IS NOT NULL ORDER BY joined_on DESC LIMIT 3
-
-Os clientes mais novos são os de cadastro mais recente, por isso joined_on DESC. O WHERE garante que só os níveis certos, com cidade, entrem no ranking.$q$),
-  ($q$sql-order-by-m4-e4$q$, $q$SELECT sale_id, sale_date, total FROM sales WHERE sale_date >= '2026-05-01' AND sale_date < '2026-06-01' ORDER BY sale_date, sale_id LIMIT 5 OFFSET 5
-
-A página n começa depois de (n - 1) x 5 linhas, então a 2ª página usa OFFSET 5. O desempate por sale_id garante que nenhuma venda pule de página entre consultas.$q$),
-  ($q$sql-order-by-m4-e5$q$, $q$SELECT sale_id, sale_date, quantity, total FROM sales WHERE sale_date >= '2026-04-01' AND quantity >= 3 ORDER BY total DESC, sale_date DESC LIMIT 5
-
-Como há vendas com o mesmo total, só o segundo critério define a ordem entre elas. Venda mais recente é a de data maior, por isso sale_date DESC.$q$),
-  ($q$sql-order-by-m5-e1$q$, $q$SELECT name, city FROM customers ORDER BY city NULLS FIRST, name
-
-O PostgreSQL trata NULL como maior que qualquer valor, então na ordem crescente os vazios ficariam no fim. NULLS FIRST inverte só isso, e name desempata dentro de cada cidade e também entre os sem cidade.$q$),
-  ($q$sql-order-by-m5-e2$q$, $q$SELECT sale_id, quantity, total FROM sales WHERE sale_date >= '2026-04-01' AND sale_date < '2026-05-01' ORDER BY quantity DESC, total DESC LIMIT 3
-
-Sem o desempate, o banco escolheria arbitrariamente 3 das vendas de 5 unidades. Com total DESC, ficam as de maior valor entre elas.$q$),
-  ($q$sql-order-by-m5-e3$q$, $q$SELECT category, name, unit_price FROM products ORDER BY category DESC, unit_price DESC
-
-ORDER BY category, unit_price DESC deixaria category em ordem crescente. Cada coluna do ORDER BY tem sua própria direção, e o padrão é ASC.$q$),
-  ($q$sql-order-by-m5-e4$q$, $q$SELECT name, ROUND(unit_price * 1.10, 2) AS preco_com_imposto FROM products WHERE unit_price * 1.10 > 100 ORDER BY preco_com_imposto
-
-O WHERE precisa da expressão completa porque o alias ainda não existe nessa etapa. Filtrar por unit_price > 100 deixaria de fora produtos que só passam de 100 com o imposto.$q$),
-  ($q$sql-order-by-m5-e5$q$, $q$SELECT sale_id, total FROM sales WHERE store_id = 6 ORDER BY total DESC LIMIT 5 OFFSET 5
-
-OFFSET conta linhas puladas, não a posição inicial: OFFSET 5 pula as posições 1 a 5 e começa na 6. OFFSET 6 pularia a 6ª posição.$q$),
-  ($q$sql-group-by-m1-e1$q$, $q$SELECT store_id, COUNT(*) AS qtd_vendas FROM sales GROUP BY store_id
-
-O GROUP BY forma um grupo por loja e o COUNT(*) conta as linhas (vendas) de cada grupo. Toda coluna do SELECT que não é agregada precisa estar no GROUP BY.$q$),
-  ($q$sql-group-by-m1-e2$q$, $q$SELECT category, COUNT(*) AS qtd_produtos, AVG(unit_price) AS preco_medio FROM products GROUP BY category
-
-Um mesmo GROUP BY pode alimentar várias agregações: o COUNT conta os produtos e o AVG tira a média de preço dentro de cada categoria.$q$),
-  ($q$sql-group-by-m1-e3$q$, $q$SELECT store_id, SUM(quantity) AS itens_vendidos FROM sales GROUP BY store_id
-
-COUNT(*) contaria vendas; SUM(quantity) soma as unidades de todas as vendas da loja, que é o volume de mercadoria.$q$),
-  ($q$sql-group-by-m1-e4$q$, $q$SELECT store_id, SUM(total) AS faturamento, ROUND(AVG(total), 2) AS ticket_medio FROM sales GROUP BY store_id
-
-O ticket médio é a média do valor por venda. O ROUND envolve a agregação, porque arredonda o resultado final de cada grupo.$q$),
-  ($q$sql-group-by-m1-e5$q$, $q$SELECT store_id, COUNT(DISTINCT customer_id) AS clientes_distintos, COUNT(DISTINCT product_id) AS produtos_distintos FROM sales GROUP BY store_id
-
-COUNT(customer_id) contaria uma vez por venda, repetindo clientes. O DISTINCT dentro do COUNT elimina as repetições antes de contar.$q$),
-  ($q$sql-group-by-m2-e1$q$, $q$SELECT seller_id, COUNT(*) AS qtd, MAX(total) AS maior_venda FROM sales GROUP BY seller_id
-
-COUNT(*) conta as vendas do grupo e MAX(total) devolve o maior valor dele, tudo numa linha por vendedor.$q$),
-  ($q$sql-group-by-m2-e2$q$, $q$SELECT store_id, MIN(total) AS menor, MAX(total) AS maior FROM sales GROUP BY store_id
-
-MIN e MAX percorrem as vendas de cada grupo e devolvem o menor e o maior total da loja.$q$),
-  ($q$sql-group-by-m2-e3$q$, $q$SELECT seller_id, SUM(total) AS faturamento FROM sales GROUP BY seller_id
-
-SUM soma os totais dentro de cada grupo, resultando no faturamento de cada vendedor.$q$),
-  ($q$sql-group-by-m2-e4$q$, $q$SELECT seller_id, SUM(quantity) AS unidades, ROUND(AVG(total), 2) AS media_venda FROM sales GROUP BY seller_id
-
-Cada agregação usa a coluna certa: quantity para unidades, total para o valor médio por venda.$q$),
-  ($q$sql-group-by-m2-e5$q$, $q$SELECT seller_id, COUNT(*) AS qtd, SUM(total) AS faturamento FROM sales WHERE sale_date >= '2026-04-01' GROUP BY seller_id
-
-O WHERE roda antes do agrupamento: só as vendas a partir de abril formam os grupos, e o COUNT e o SUM refletem esse período.$q$),
-  ($q$sql-group-by-m3-e1$q$, $q$SELECT customer_id, COUNT(*) AS compras FROM sales GROUP BY customer_id HAVING COUNT(*) >= 8
-
-O WHERE filtra linhas antes do agrupamento e não enxerga contagens. O HAVING filtra os grupos já formados, por isso é ele que testa o número de compras.$q$),
-  ($q$sql-group-by-m3-e2$q$, $q$SELECT seller_id, SUM(total) AS faturamento FROM sales GROUP BY seller_id HAVING SUM(total) > 3500
-
-O HAVING repete a agregação (SUM(total)) porque o filtro é sobre o faturamento do grupo, não sobre uma venda isolada.$q$),
-  ($q$sql-group-by-m3-e3$q$, $q$SELECT customer_id, SUM(total) AS gasto_total FROM sales GROUP BY customer_id HAVING SUM(total) > 3000
-
-A condição é sobre o gasto acumulado do cliente, por isso fica no HAVING, depois do agrupamento.$q$),
-  ($q$sql-group-by-m3-e4$q$, $q$SELECT product_id, SUM(quantity) AS unidades FROM sales GROUP BY product_id HAVING SUM(quantity) >= 25
-
-O HAVING com >= inclui os produtos que chegaram exatamente a 25 unidades.$q$),
-  ($q$sql-group-by-m3-e5$q$, $q$SELECT customer_id, COUNT(*) AS compras, ROUND(AVG(total), 2) AS ticket_medio FROM sales GROUP BY customer_id HAVING COUNT(*) >= 5 AND AVG(total) > 350
-
-As duas condições são sobre o grupo, então ambas ficam no HAVING. O filtro usa a média sem arredondar; o ROUND serve só para a exibição.$q$),
-  ($q$sql-group-by-m4-e1$q$, $q$SELECT product_id, SUM(quantity) AS unidades, SUM(total) AS faturamento FROM sales GROUP BY product_id ORDER BY faturamento DESC LIMIT 5
-
-O ORDER BY roda depois do agrupamento, então ordena os produtos pelo faturamento já somado. O LIMIT fica com os 5 primeiros.$q$),
-  ($q$sql-group-by-m4-e2$q$, $q$SELECT store_id, COUNT(*) AS qtd, SUM(total) AS faturamento FROM sales WHERE sale_date >= '2026-04-01' GROUP BY store_id HAVING SUM(total) > 2500 ORDER BY faturamento DESC
-
-A ordem lógica é WHERE, GROUP BY, HAVING, ORDER BY. O faturamento testado no HAVING já considera só as vendas do período.$q$),
-  ($q$sql-group-by-m4-e3$q$, $q$SELECT category, COUNT(*) AS qtd_premium, ROUND(AVG(unit_price), 2) AS preco_medio FROM products WHERE unit_price > 50 GROUP BY category HAVING COUNT(*) >= 2
-
-O WHERE deixa só os produtos premium, então tanto a contagem quanto a média do grupo são só deles. O HAVING descarta as categorias com menos de 2.$q$),
-  ($q$sql-group-by-m4-e4$q$, $q$SELECT customer_id, COUNT(*) AS compras, COUNT(DISTINCT product_id) AS produtos_distintos, SUM(total) AS gasto_total FROM sales GROUP BY customer_id HAVING COUNT(DISTINCT product_id) >= 6 AND SUM(total) > 2000 ORDER BY gasto_total DESC LIMIT 5
-
-Produtos diferentes exige COUNT(DISTINCT), porque COUNT(*) contaria compras repetidas do mesmo produto. O HAVING filtra antes do ORDER BY e do LIMIT, então o top 5 é só entre os qualificados.$q$),
-  ($q$sql-group-by-m4-e5$q$, $q$SELECT seller_id, COUNT(*) AS vendas, ROUND(AVG(total), 2) AS ticket_medio, SUM(quantity) AS unidades FROM sales GROUP BY seller_id HAVING COUNT(*) >= 10 ORDER BY ticket_medio DESC
-
-O HAVING descarta quem tem menos de 10 vendas, e só então o ORDER BY monta o ranking. Sem o HAVING, vendedores com poucas vendas e ticket alto distorceriam o ranking.$q$),
-  ($q$sql-group-by-m5-e1$q$, $q$SELECT tier, COUNT(*) AS clientes, COUNT(city) AS com_cidade, COUNT(*) - COUNT(city) AS sem_cidade FROM customers GROUP BY tier
-
-COUNT(coluna) pula os NULL, então COUNT(city) conta só quem tem cidade. Subtraindo do total, sobram os sem cidade.$q$),
-  ($q$sql-group-by-m5-e2$q$, $q$SELECT product_id, COUNT(*) AS vendas, COUNT(DISTINCT customer_id) AS clientes FROM sales GROUP BY product_id HAVING COUNT(DISTINCT customer_id) < COUNT(*)
-
-Se cada venda fosse de um cliente diferente, as duas contagens seriam iguais. Quando há menos clientes do que vendas, pelo menos um cliente repetiu a compra.$q$),
-  ($q$sql-group-by-m5-e3$q$, $q$SELECT store_id, SUM(total) AS faturamento FROM sales WHERE total >= 300 GROUP BY store_id HAVING SUM(total) > 4200
-
-O WHERE tira as vendas pequenas antes do agrupamento, então a soma já considera só as de 300 ou mais. O HAVING testa essa soma.$q$),
-  ($q$sql-group-by-m5-e4$q$, $q$SELECT store_id, ROUND(SUM(total) / SUM(quantity), 2) AS preco_medio_unidade FROM sales GROUP BY store_id
-
-SUM(total) / SUM(quantity) é uma média ponderada pela quantidade. AVG(unit_price) dá o mesmo peso a cada venda, por menor que seja. Como total é numeric, a divisão já mantém as casas decimais.$q$),
-  ($q$sql-group-by-m5-e5$q$, $q$SELECT seller_id, ROUND(SUM(quantity) * 1.0 / COUNT(*), 2) AS itens_por_venda FROM sales GROUP BY seller_id
-
-O * 1.0 converte o numerador para decimal, então a divisão mantém as casas. Sem ele, SUM(quantity) / COUNT(*) seria divisão inteira e o ROUND chegaria tarde, com os decimais já perdidos.$q$),
-  ($q$sql-join-m1-e1$q$, $q$SELECT s.sale_id, p.name AS product_name
-FROM sales s
-JOIN products p ON p.product_id = s.product_id
-
-O JOIN casa cada venda com o produto de mesmo product_id, e assim o nome do produto fica disponível ao lado do sale_id. Os apelidos s e p deixam claro de qual tabela vem cada coluna.$q$),
-  ($q$sql-join-m1-e2$q$, $q$SELECT se.name AS seller_name, st.name AS store_name
-FROM sellers se
-JOIN stores st ON st.store_id = se.store_id
-
-O store_id do vendedor aponta para a loja. Como as duas tabelas têm a coluna name, os prefixos se. e st. dizem qual nome é qual, e os aliases deixam o resultado legível.$q$),
-  ($q$sql-join-m1-e3$q$, $q$SELECT s.sale_id, se.name AS seller_name, s.total
-FROM sales s
-JOIN sellers se ON se.seller_id = s.seller_id
-
-Cada venda encontra exatamente um vendedor pelo seller_id, então o resultado continua com uma linha por venda. Cuidado para não ligar pela loja: vários vendedores dividem a mesma loja.$q$),
-  ($q$sql-join-m1-e4$q$, $q$SELECT s.sale_id, c.name AS customer_name, p.name AS product_name
-FROM sales s
-JOIN customers c ON c.customer_id = s.customer_id
-JOIN products p ON p.product_id = s.product_id
-
-A venda é o centro: ela guarda as duas chaves, então cada JOIN traz um lado. Como cada chave encontra exatamente uma linha, o resultado continua com uma linha por venda.$q$),
-  ($q$sql-join-m1-e5$q$, $q$SELECT s.sale_id, s.sale_date, se.name AS seller_name, st.city AS store_city
-FROM sales s
-JOIN sellers se ON se.seller_id = s.seller_id
-JOIN stores st ON st.store_id = s.store_id
-WHERE s.sale_date >= '2026-04-01' AND s.sale_date < '2026-05-01'
-
-Os JOINs trazem os nomes e o WHERE corta o período. O intervalo meio aberto (>= dia 1, < dia 1 do mês seguinte) pega o mês inteiro sem depender de quantos dias ele tem.$q$),
-  ($q$sql-join-m2-e1$q$, $q$SELECT p.category, SUM(s.total) AS faturamento
-FROM sales s
-JOIN products p ON p.product_id = s.product_id
-GROUP BY p.category
-
-O JOIN leva a categoria até cada venda e o GROUP BY junta as vendas da mesma categoria numa linha só, onde o SUM soma o total.$q$),
-  ($q$sql-join-m2-e2$q$, $q$SELECT st.region, SUM(s.total) AS faturamento
-FROM sales s
-JOIN stores st ON st.store_id = s.store_id
-GROUP BY st.region
-
-Cada venda herda a região da sua loja pelo JOIN. Como uma região tem mais de uma loja, agrupar por região soma as vendas de todas elas.$q$),
-  ($q$sql-join-m2-e3$q$, $q$SELECT se.name AS seller_name, SUM(s.total) AS faturamento
-FROM sales s
-JOIN sellers se ON se.seller_id = s.seller_id
-GROUP BY se.name
-
-O JOIN troca o seller_id pelo nome e o GROUP BY junta todas as vendas de cada vendedor numa linha com a soma.$q$),
-  ($q$sql-join-m2-e4$q$, $q$SELECT p.name AS product_name, SUM(s.quantity) AS unidades
-FROM sales s
-JOIN products p ON p.product_id = s.product_id
-GROUP BY p.name
-
-Unidades vendidas são a soma de quantity, não a contagem de vendas: uma venda pode levar várias unidades.$q$),
-  ($q$sql-join-m2-e5$q$, $q$SELECT st.region, p.category, SUM(s.total) AS faturamento
-FROM sales s
-JOIN stores st ON st.store_id = s.store_id
-JOIN products p ON p.product_id = s.product_id
-GROUP BY st.region, p.category
-
-Agrupar por duas colunas cria uma linha para cada combinação que aparece nos dados, e só aparecem as combinações com vendas, como o enunciado pede.$q$),
-  ($q$sql-join-m3-e1$q$, $q$SELECT c.customer_id, c.name
-FROM customers c
-LEFT JOIN sales s ON s.customer_id = c.customer_id
-WHERE s.sale_id IS NULL
-
-Esse é o anti-join: o LEFT JOIN preserva os clientes sem venda com NULL no lado de sales, e o IS NULL fica só com eles. Com INNER JOIN esses clientes sumiriam antes do filtro.$q$),
-  ($q$sql-join-m3-e2$q$, $q$SELECT r.return_id, p.name AS product_name, c.name AS customer_name
-FROM returns r
-JOIN sales s ON s.sale_id = r.sale_id
-JOIN products p ON p.product_id = s.product_id
-JOIN customers c ON c.customer_id = s.customer_id
-
-A venda é a ponte: a devolução chega a ela pelo sale_id e dela saem o produto e o cliente. Sem passar por sales não existe ligação entre returns e as outras tabelas.$q$),
-  ($q$sql-join-m3-e3$q$, $q$SELECT c.customer_id, c.name, COUNT(s.sale_id) AS compras
-FROM customers c
-LEFT JOIN sales s ON s.customer_id = c.customer_id
-GROUP BY c.customer_id, c.name
-
-O LEFT JOIN mantém quem nunca comprou com uma linha de NULL. COUNT(s.sale_id) não conta esse NULL e dá 0; COUNT(*) contaria a linha e daria 1.$q$),
-  ($q$sql-join-m3-e4$q$, $q$SELECT s.sale_id, s.total, r.refund
-FROM sales s
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-WHERE s.seller_id = 1
-
-O LEFT JOIN preserva cada venda e preenche refund só quando há devolução. Filtrar seller_id no WHERE é seguro porque a coluna é da tabela da esquerda, que nunca vem NULL.$q$),
-  ($q$sql-join-m3-e5$q$, $q$SELECT p.name AS product_name, COUNT(r.return_id) AS devolucoes
-FROM products p
-LEFT JOIN sales s ON s.product_id = p.product_id
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY p.name
-
-Os dois LEFT JOINs mantêm cada produto mesmo sem vendas ou sem devoluções, e COUNT(r.return_id) ignora os NULL, devolvendo 0. Trocar o segundo por INNER JOIN eliminaria os produtos sem devolução.$q$),
-  ($q$sql-join-m4-e1$q$, $q$SELECT r.return_id, r.returned_on, st.name AS store_name, se.name AS seller_name
-FROM returns r
-JOIN sales s ON s.sale_id = r.sale_id
-JOIN stores st ON st.store_id = s.store_id
-JOIN sellers se ON se.seller_id = s.seller_id
-
-A venda é o elo que leva a devolução até a loja e o vendedor. Cada chave casa com uma linha só, então continua uma linha por devolução.$q$),
-  ($q$sql-join-m4-e2$q$, $q$SELECT st.region, COUNT(*) AS devolucoes, SUM(r.refund) AS reembolsado
-FROM returns r
-JOIN sales s ON s.sale_id = r.sale_id
-JOIN stores st ON st.store_id = s.store_id
-GROUP BY st.region
-
-Partindo de returns, cada linha é uma devolução, então COUNT(*) conta devoluções. O valor reembolsado é refund, não o total da venda.$q$),
-  ($q$sql-join-m4-e3$q$, $q$SELECT p.category, COUNT(s.sale_id) AS vendas, COUNT(r.return_id) AS devolucoes
-FROM sales s
-JOIN products p ON p.product_id = s.product_id
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY p.category
-
-O LEFT JOIN mantém as vendas sem devolução. Como COUNT(coluna) ignora NULL, contar r.return_id dá só as devoluções, enquanto s.sale_id conta todas as vendas.$q$),
-  ($q$sql-join-m4-e4$q$, $q$SELECT se.name AS seller_name, SUM(s.total) AS faturamento, SUM(r.refund) AS reembolsado
-FROM sellers se
-JOIN sales s ON s.seller_id = se.seller_id
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY se.name
-HAVING COUNT(r.return_id) >= 1
-ORDER BY reembolsado DESC
-
-O LEFT JOIN garante que o faturamento some todas as vendas. Se o filtro de devolução fosse um INNER JOIN, o faturamento somaria só as vendas devolvidas. O HAVING escolhe os vendedores depois da agregação.$q$),
-  ($q$sql-join-m4-e5$q$, $q$SELECT c.name AS customer_name, COUNT(DISTINCT st.region) AS regioes
-FROM customers c
-JOIN sales s ON s.customer_id = c.customer_id
-JOIN stores st ON st.store_id = s.store_id
-GROUP BY c.name
-HAVING COUNT(DISTINCT st.region) = 4
-
-COUNT(DISTINCT) conta cada região uma vez só, não importa quantas compras o cliente fez nela. O HAVING filtra depois de agrupar, que é quando a contagem existe.$q$),
-  ($q$sql-join-m5-e1$q$, $q$SELECT se.name AS seller_name, COUNT(s.sale_id) AS vendas_abril
-FROM sellers se
-LEFT JOIN sales s ON s.seller_id = se.seller_id
-  AND s.sale_date >= '2026-04-01' AND s.sale_date < '2026-05-01'
-GROUP BY se.name
-
-Com o filtro no ON, um vendedor sem vendas em abril continua com uma linha de NULL e COUNT(s.sale_id) dá 0. No WHERE, o teste sobre s.sale_date eliminaria essa linha, e o LEFT JOIN viraria INNER JOIN.$q$),
-  ($q$sql-join-m5-e2$q$, $q$SELECT st.name AS store_name, COUNT(DISTINCT se.seller_id) AS vendedores, SUM(s.total) AS faturamento
-FROM stores st
-JOIN sellers se ON se.store_id = st.store_id
-JOIN sales s ON s.seller_id = se.seller_id
-GROUP BY st.name
-
-Ligando cada venda ao seu vendedor, cada venda aparece uma única vez e o SUM fica correto. Depois do JOIN há uma linha por venda, por isso os vendedores precisam de COUNT(DISTINCT). Ligar as vendas pelo store_id da loja repetiria cada venda para cada vendedor.$q$),
-  ($q$sql-join-m5-e3$q$, $q$SELECT p.name AS product_name
-FROM products p
-LEFT JOIN sales s ON s.product_id = p.product_id
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY p.name
-HAVING COUNT(r.return_id) = 0
-
-O WHERE r.return_id IS NULL ainda deixaria passar o produto que tem uma devolução, por causa das outras vendas dele sem devolução. Agrupando por produto, o HAVING verifica que o produto não tem nenhuma devolução.$q$),
-  ($q$sql-join-m5-e4$q$, $q$SELECT c.name AS customer_name, st.name AS store_name
-FROM customers c
-LEFT JOIN stores st ON st.city = c.city
-
-A condição de junção pode usar qualquer coluna, não só ids. Com INNER JOIN os clientes sem cidade sumiriam, porque NULL = qualquer coisa nunca é verdadeiro; o LEFT JOIN os mantém com store_name NULL.$q$),
-  ($q$sql-join-m5-e5$q$, $q$SELECT st.region, COUNT(DISTINCT st.store_id) AS lojas, COUNT(*) AS vendas, SUM(s.total) AS faturamento
-FROM stores st
-JOIN sales s ON s.store_id = st.store_id
-GROUP BY st.region
-
-O JOIN muda a granularidade para uma linha por venda. COUNT(*) passa a contar vendas, e para contar lojas é preciso COUNT(DISTINCT st.store_id).$q$),
-  ($q$sql-case-m1-e1$q$, $q$SELECT name,
-  CASE WHEN unit_price <= 50 THEN 'barato'
-       WHEN unit_price <= 150 THEN 'medio'
-       ELSE 'caro' END AS faixa
-FROM products
-
-O CASE para na primeira condição verdadeira, então o segundo WHEN só vê preços acima de 50 e não precisa repetir esse limite. O <= garante que 50 e 150 fiquem nas faixas de baixo, como pede o enunciado.$q$),
-  ($q$sql-case-m1-e2$q$, $q$SELECT sale_id,
-  CASE WHEN total >= 500 THEN 'grande' ELSE 'pequena' END AS porte
-FROM sales
-
-O WHEN captura as vendas de 500 ou mais e o ELSE fica com todas as outras. O >= é importante: uma venda de exatamente 500 é grande.$q$),
-  ($q$sql-case-m1-e3$q$, $q$SELECT name,
-  CASE WHEN tier = 'ouro' THEN 'VIP' ELSE 'regular' END AS status
-FROM customers
-
-O CASE compara o texto exatamente como está gravado, em minúsculas. Tudo que não for 'ouro' cai no ELSE.$q$),
-  ($q$sql-case-m1-e4$q$, $q$SELECT sale_id, quantity,
-  CASE WHEN quantity = 1 THEN 'unitario'
-       WHEN quantity <= 3 THEN 'pequeno'
-       ELSE 'atacado' END AS tipo
-FROM sales
-
-Como a quantidade 1 já foi capturada no primeiro WHEN, o segundo só vê 2 e 3. O ELSE fica com 4 ou mais.$q$),
-  ($q$sql-case-m1-e5$q$, $q$SELECT name, category, unit_price,
-  ROUND(CASE WHEN category = 'Armas' THEN unit_price * 0.90
-             WHEN category = 'Poções' THEN unit_price * 0.95
-             ELSE unit_price END, 2) AS preco_final
-FROM products
-
-Cada THEN calcula o preço com o seu desconto e o ELSE devolve o preço cheio. Dar 10% de desconto é multiplicar por 0.90, não por 0.10.$q$),
-  ($q$sql-case-m2-e1$q$, $q$SELECT name, COALESCE(city, 'Não informada') AS cidade
-FROM customers
-
-COALESCE devolve city quando ela existe e o texto padrão quando ela é NULL. É um atalho para CASE WHEN city IS NULL THEN ... ELSE city END.$q$),
-  ($q$sql-case-m2-e2$q$, $q$SELECT return_id, COALESCE(reason, 'Sem motivo') AS motivo
-FROM returns
-
-COALESCE mantém o motivo quando ele existe e usa 'Sem motivo' quando reason é NULL.$q$),
-  ($q$sql-case-m2-e3$q$, $q$SELECT name, tier,
-  CASE WHEN city IS NULL THEN 'pendente' ELSE 'ok' END AS cadastro
-FROM customers
-
-IS NULL é a única forma de testar ausência de valor. Com city = NULL a condição seria sempre desconhecida e todos cairiam no ELSE.$q$),
-  ($q$sql-case-m2-e4$q$, $q$SELECT return_id,
-  CASE WHEN reason IS NULL THEN 'investigar'
-       WHEN reason IN ('Defeito', 'Produto errado', 'Atraso na entrega') THEN 'loja'
-       ELSE 'cliente' END AS responsabilidade
-FROM returns
-
-O NULL precisa de um WHEN próprio com IS NULL. Sem ele, o motivo vazio não passaria no IN e cairia no ELSE como 'cliente'.$q$),
-  ($q$sql-case-m2-e5$q$, $q$SELECT r.return_id, ROUND(100.0 * r.refund / NULLIF(s.total, 0), 2) AS pct_reembolso
-FROM returns r
-JOIN sales s ON s.sale_id = r.sale_id
-
-NULLIF transforma um total zero em NULL e evita o erro de divisão por zero. Multiplicar por 100 antes de dividir dá o percentual de 0 a 100.$q$),
-  ($q$sql-case-m3-e1$q$, $q$SELECT store_id,
-  SUM(CASE WHEN total >= 500 THEN 1 ELSE 0 END) AS vendas_grandes,
-  SUM(CASE WHEN total < 500 THEN 1 ELSE 0 END) AS vendas_pequenas
-FROM sales
-GROUP BY store_id
-
-Cada CASE marca 1 ou 0 por venda e o SUM soma as marcas dentro do grupo. Assim um único GROUP BY produz várias contagens condicionais na mesma linha.$q$),
-  ($q$sql-case-m3-e2$q$, $q$SELECT tier,
-  100.0 * SUM(CASE WHEN city IS NULL THEN 1 ELSE 0 END) / COUNT(*) AS pct_sem_cidade
-FROM customers
-GROUP BY tier
-
-O SUM do CASE conta os clientes sem cidade e COUNT(*) conta todos do nível. O 100.0 força a conta decimal: com inteiros, 100 * 1 / 7 viraria 14 em vez de 14.28.$q$),
-  ($q$sql-case-m3-e3$q$, $q$SELECT store_id, COUNT(*) AS total_vendas,
-  SUM(CASE WHEN quantity >= 4 THEN 1 ELSE 0 END) AS vendas_atacado
-FROM sales
-GROUP BY store_id
-
-O total e a parte condicional saem do mesmo grupo. Contar as vendas de atacado não é somar quantity: cada venda vale 1.$q$),
-  ($q$sql-case-m3-e4$q$, $q$SELECT seller_id,
-  SUM(CASE WHEN sale_date < '2026-04-01' THEN total ELSE 0 END) AS fat_t1,
-  SUM(CASE WHEN sale_date >= '2026-04-01' THEN total ELSE 0 END) AS fat_t2
-FROM sales
-GROUP BY seller_id
-
-O CASE dentro do SUM escolhe quais totais entram em cada coluna. O limite 2026-04-01 separa os trimestres: < fica no primeiro e >= no segundo, sem perder nem repetir nenhum dia.$q$),
-  ($q$sql-case-m3-e5$q$, $q$SELECT store_id,
-  ROUND(100.0 * SUM(CASE WHEN total >= 500 THEN 1 ELSE 0 END) / COUNT(*), 2) AS pct_grandes,
-  SUM(CASE WHEN total >= 500 THEN total ELSE 0 END) AS fat_grandes
-FROM sales
-GROUP BY store_id
-
-O mesmo CASE serve para contar (THEN 1) ou para somar valores (THEN total). O 100.0 evita a divisão inteira no percentual.$q$),
-  ($q$sql-case-m4-e1$q$, $q$SELECT name, category,
-  CASE WHEN category IN ('Pergaminhos', 'Poções') THEN 'leve'
-       WHEN category IN ('Armas', 'Armaduras') THEN 'pesada'
-       ELSE 'especial' END AS carga
-FROM products
-
-O IN dentro do WHEN evita encadear vários OR. Os nomes das categorias precisam bater exatamente, com acento.$q$),
-  ($q$sql-case-m4-e2$q$, $q$SELECT st.name AS store_name,
-  SUM(CASE WHEN p.category IN ('Armas', 'Armaduras') THEN s.quantity ELSE 0 END) AS unidades_guerra,
-  SUM(CASE WHEN p.category IN ('Armas', 'Armaduras') THEN 0 ELSE s.quantity END) AS unidades_outros
-FROM sales s
-JOIN stores st ON st.store_id = s.store_id
-JOIN products p ON p.product_id = s.product_id
-GROUP BY st.name
-
-Os JOINs trazem o nome da loja e a categoria para cada venda. O CASE dentro do SUM decide em qual coluna as unidades entram.$q$),
-  ($q$sql-case-m4-e3$q$, $q$SELECT se.name AS seller_name, SUM(s.total) AS faturamento,
-  SUM(s.total) - SUM(COALESCE(r.refund, 0)) AS faturamento_liquido
-FROM sales s
-JOIN sellers se ON se.seller_id = s.seller_id
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY se.name
-
-O COALESCE garante que um vendedor sem devolução não fique com NULL: sem ele, SUM(r.refund) daria NULL e faturamento - NULL também seria NULL. O LEFT JOIN mantém todas as vendas no faturamento.$q$),
-  ($q$sql-case-m4-e4$q$, $q$SELECT se.name AS seller_name,
-  ROUND(SUM(CASE WHEN s.total >= 500 THEN s.total * 0.08 ELSE s.total * 0.05 END), 2) AS comissao
-FROM sales s
-JOIN sellers se ON se.seller_id = s.seller_id
-GROUP BY se.name
-
-A faixa vale por venda, então o CASE precisa ficar dentro do SUM. Aplicar a taxa sobre o faturamento total do vendedor daria uma única taxa para todas as vendas dele.$q$),
-  ($q$sql-case-m4-e5$q$, $q$SELECT c.name, COALESCE(SUM(s.total), 0) AS gasto_total,
-  CASE WHEN COUNT(s.sale_id) = 0 THEN 'inativo'
-       WHEN SUM(s.total) >= 3000 THEN 'alto'
-       WHEN SUM(s.total) >= 1500 THEN 'medio'
-       ELSE 'baixo' END AS segmento
-FROM customers c
-LEFT JOIN sales s ON s.customer_id = c.customer_id
-GROUP BY c.customer_id, c.name
-
-O CASE pode usar agregações. O teste de 'inativo' vem primeiro porque, sem compras, SUM(s.total) é NULL e cairia no ELSE como 'baixo'.$q$),
-  ($q$sql-case-m5-e1$q$, $q$SELECT sale_id, total,
-  CASE WHEN total >= 1000 THEN 'premium'
-       WHEN total >= 500 THEN 'alto'
-       ELSE 'normal' END AS nivel
-FROM sales
-
-Se o teste de 500 viesse primeiro, as vendas de 1000 ou mais parariam nele e nunca chegariam a 'premium'. Ordene os WHENs do mais restrito para o mais amplo.$q$),
-  ($q$sql-case-m5-e2$q$, $q$SELECT name,
-  CASE WHEN city IS NULL THEN 'desconhecida'
-       WHEN city = 'Eldoria' THEN 'capital'
-       ELSE 'interior' END AS regiao
-FROM customers
-
-O ELSE recebe tudo que nenhum WHEN capturou, inclusive os NULL. Por isso o caso NULL precisa de um WHEN explícito com IS NULL.$q$),
-  ($q$sql-case-m5-e3$q$, $q$SELECT s.store_id, ROUND(AVG(COALESCE(r.refund, 0)), 2) AS reembolso_medio
-FROM sales s
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY s.store_id
-
-Sem o COALESCE, AVG(r.refund) calcularia a média só das vendas devolvidas, inflando o valor. Com ele, cada venda sem devolução entra como 0 no denominador.$q$),
-  ($q$sql-case-m5-e4$q$, $q$SELECT s.store_id, ROUND(100.0 * COUNT(r.return_id) / COUNT(*), 2) AS pct_devolvidas
-FROM sales s
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY s.store_id
-
-COUNT devolve inteiro, e inteiro dividido por inteiro descarta a parte decimal. Começar com 100.0 transforma a conta em decimal antes da divisão.$q$),
-  ($q$sql-case-m5-e5$q$, $q$SELECT se.name AS seller_name,
-  ROUND(1.0 * COUNT(s.sale_id) / NULLIF(COUNT(r.return_id), 0), 2) AS vendas_por_devolucao
-FROM sellers se
-JOIN sales s ON s.seller_id = se.seller_id
-LEFT JOIN returns r ON r.sale_id = s.sale_id
-GROUP BY se.name
-
-NULLIF troca o zero por NULL, então quem não tem devolução recebe NULL em vez de quebrar a consulta. O 1.0 evita que a divisão entre contagens seja inteira.$q$),
-  ($q$sql-dates-m1-e1$q$, $q$SELECT sale_id, EXTRACT(MONTH FROM sale_date) AS mes
-FROM sales
-
-EXTRACT(MONTH ...) devolve o número do mês, de 1 a 12, sem o ano e sem o dia.$q$),
-  ($q$sql-dates-m1-e2$q$, $q$SELECT EXTRACT(DOW FROM sale_date) AS dia_semana, COUNT(*) AS qtd
-FROM sales
-GROUP BY 1
-
-DOW segue a convenção pedida, com domingo = 0. O GROUP BY 1 agrupa pela primeira coluna do SELECT, evitando repetir a expressão.$q$),
-  ($q$sql-dates-m1-e3$q$, $q$SELECT EXTRACT(MONTH FROM sale_date) AS mes, SUM(total) AS faturamento
-FROM sales
-GROUP BY 1
-
-Agrupar pela parte extraída junta todas as vendas do mesmo mês. Funciona aqui porque todas as vendas são de 2026; com vários anos, meses iguais de anos diferentes se misturariam.$q$),
-  ($q$sql-dates-m1-e4$q$, $q$SELECT store_id, COUNT(*) AS vendas_fim_de_semana
-FROM sales
-WHERE EXTRACT(DOW FROM sale_date) IN (0, 6)
-GROUP BY store_id
-
-O WHERE deixa só sábados e domingos e o GROUP BY conta o que sobrou por loja. Em DOW o domingo é 0, não 7.$q$),
-  ($q$sql-dates-m1-e5$q$, $q$SELECT EXTRACT(MONTH FROM sale_date) AS mes,
-  SUM(CASE WHEN EXTRACT(DOW FROM sale_date) BETWEEN 1 AND 5 THEN 1 ELSE 0 END) AS uteis,
-  SUM(CASE WHEN EXTRACT(DOW FROM sale_date) IN (0, 6) THEN 1 ELSE 0 END) AS fim_de_semana
-FROM sales
-GROUP BY 1
-
-Cada CASE marca a venda com 1 se ela cai no tipo de dia e o SUM conta as marcas por mês. Segunda a sexta é DOW de 1 a 5; sábado e domingo são 6 e 0.$q$),
-  ($q$sql-dates-m2-e1$q$, $q$SELECT name, DATE '2026-06-30' - hired_on AS dias_de_casa
-FROM sellers
-
-Date menos date devolve um inteiro de dias. A data mais recente vem primeiro para o resultado ser positivo.$q$),
-  ($q$sql-dates-m2-e2$q$, $q$SELECT r.return_id, r.returned_on - s.sale_date AS dias
-FROM returns r
-JOIN sales s ON s.sale_id = r.sale_id
-
-O JOIN coloca as duas datas na mesma linha e a subtração devolve os dias entre elas. A devolução vem depois da venda, então ela fica na frente.$q$),
-  ($q$sql-dates-m2-e3$q$, $q$SELECT name, EXTRACT(YEAR FROM AGE(DATE '2026-06-30', opened_on)) AS anos
-FROM stores
-
-AGE calcula o intervalo considerando mês e dia, então só conta um ano quando o aniversário já passou. Subtrair os anos das datas contaria um ano a mais para as lojas abertas no segundo semestre.$q$),
-  ($q$sql-dates-m2-e4$q$, $q$SELECT r.return_id, r.returned_on - s.sale_date AS dias
-FROM returns r
-JOIN sales s ON s.sale_id = r.sale_id
-WHERE r.returned_on - s.sale_date > 10
-
-O WHERE não enxerga o alias do SELECT, então a expressão é repetida. "Mais de 10" pede > 10: a devolução feita em exatamente 10 dias fica fora.$q$),
-  ($q$sql-dates-m2-e5$q$, $q$SELECT c.customer_id, MIN(s.sale_date) - c.joined_on AS dias_ate_primeira_compra
-FROM customers c
-JOIN sales s ON s.customer_id = c.customer_id
-GROUP BY c.customer_id, c.joined_on
-
-MIN encontra a data da primeira compra de cada cliente. A coluna joined_on entra no GROUP BY para poder ser usada fora da agregação.$q$),
-  ($q$sql-dates-m3-e1$q$, $q$SELECT EXTRACT(QUARTER FROM sale_date) AS trimestre, SUM(total) AS faturamento
-FROM sales
-GROUP BY 1
-
-QUARTER devolve 1 para janeiro a março, 2 para abril a junho e assim por diante. Agrupando por ele, cada trimestre vira uma linha.$q$),
-  ($q$sql-dates-m3-e2$q$, $q$SELECT date_trunc('month', sale_date)::date AS mes, COUNT(DISTINCT customer_id) AS clientes
-FROM sales
-GROUP BY 1
-
-date_trunc devolve um timestamp no início do mês e o ::date o converte em data. COUNT(DISTINCT) conta cada cliente uma vez por mês, mesmo que ele tenha comprado várias vezes.$q$),
-  ($q$sql-dates-m3-e3$q$, $q$SELECT EXTRACT(QUARTER FROM sale_date) AS trimestre, COUNT(*) AS vendas, ROUND(AVG(total), 2) AS ticket_medio
-FROM sales
-GROUP BY 1
-
-O ticket médio é o faturamento dividido pelo número de vendas, que é exatamente o AVG(total) dentro de cada trimestre.$q$),
-  ($q$sql-dates-m3-e4$q$, $q$SELECT store_id, EXTRACT(QUARTER FROM sale_date) AS trimestre, SUM(total) AS faturamento
-FROM sales
-GROUP BY 1, 2
-
-GROUP BY 1, 2 agrupa pelas duas primeiras colunas do SELECT, criando uma linha para cada loja em cada trimestre.$q$),
-  ($q$sql-dates-m3-e5$q$, $q$SELECT date_trunc('month', sale_date)::date AS mes,
-  SUM(CASE WHEN EXTRACT(DAY FROM sale_date) <= 15 THEN total ELSE 0 END) AS primeira_quinzena,
-  SUM(CASE WHEN EXTRACT(DAY FROM sale_date) > 15 THEN total ELSE 0 END) AS segunda_quinzena
-FROM sales
-GROUP BY 1
-
-EXTRACT(DAY ...) dá o dia do mês e o CASE dentro do SUM separa o total por quinzena. O limite 15 vai com <= para a primeira e com > para a segunda, sem sobreposição.$q$),
-  ($q$sql-dates-m4-e1$q$, $q$SELECT date_trunc('week', sale_date)::date AS semana, COUNT(*) AS vendas, SUM(total) AS faturamento
-FROM sales
-GROUP BY 1
-
-date_trunc('week') arredonda cada data para a segunda-feira da semana, e todas as vendas da mesma semana caem no mesmo grupo.$q$),
-  ($q$sql-dates-m4-e2$q$, $q$SELECT st.name, MAX(s.sale_date) AS ultima_venda,
-  DATE '2026-06-30' - MAX(s.sale_date) AS dias_sem_vender
-FROM stores st
-JOIN sales s ON s.store_id = st.store_id
-GROUP BY st.store_id, st.name
-
-MAX encontra a venda mais recente da loja e a subtração mede os dias até 30/06. Agrupar também por store_id evita juntar duas lojas que tivessem o mesmo nome.$q$),
-  ($q$sql-dates-m4-e3$q$, $q$SELECT c.name, c.tier, MAX(s.sale_date) AS ultima_compra
-FROM customers c
-JOIN sales s ON s.customer_id = c.customer_id
-GROUP BY c.customer_id, c.name, c.tier
-HAVING DATE '2026-06-30' - MAX(s.sale_date) > 45
-
-O HAVING testa a data da última compra depois de agrupar. Um filtro no WHERE olharia cada compra isolada e deixaria passar quem comprou há muito tempo E também recentemente.$q$),
-  ($q$sql-dates-m4-e4$q$, $q$SELECT st.name,
-  SUM(CASE WHEN r.returned_on - s.sale_date <= 10 THEN 1 ELSE 0 END) AS no_prazo,
-  SUM(CASE WHEN r.returned_on - s.sale_date > 10 THEN 1 ELSE 0 END) AS fora_do_prazo
-FROM returns r
-JOIN sales s ON s.sale_id = r.sale_id
-JOIN stores st ON st.store_id = s.store_id
-GROUP BY st.store_id, st.name
-
-Partindo de returns, só aparecem lojas com devolução. A devolução no 10º dia ainda está no prazo, por isso <= 10.$q$),
-  ($q$sql-dates-m4-e5$q$, $q$SELECT date_trunc('month', sale_date)::date AS mes, SUM(total) AS faturamento,
-  SUM(CASE WHEN sale_date >= (date_trunc('month', sale_date) + interval '1 month')::date - 7
-           THEN total ELSE 0 END) AS ultimos_7_dias
-FROM sales
-GROUP BY 1
-
-O início do mês seguinte menos 7 dias é o primeiro dos últimos 7 dias do mês, seja ele de 28, 30 ou 31 dias. Um corte fixo como dia >= 25 só funciona para meses de 31 dias.$q$),
-  ($q$sql-dates-m5-e1$q$, $q$SELECT date_trunc('month', joined_on)::date AS mes, COUNT(*) AS cadastros
-FROM customers
-GROUP BY 1
-
-date_trunc preserva o ano, então cada mês de cada ano vira seu próprio grupo. EXTRACT(MONTH ...) misturaria meses iguais de anos diferentes.$q$),
-  ($q$sql-dates-m5-e2$q$, $q$SELECT SUM(refund) AS reembolsos
-FROM returns
-WHERE returned_on >= DATE '2026-06-01' AND returned_on < DATE '2026-07-01'
-
-O período é o da devolução, não o da venda: uma venda de junho devolvida em julho não sai do caixa em junho. O intervalo meio aberto pega o mês inteiro.$q$),
-  ($q$sql-dates-m5-e3$q$, $q$SELECT COUNT(*) AS vendas,
-  DATE '2026-03-20' - DATE '2026-03-10' + 1 AS dias,
-  1.0 * COUNT(*) / (DATE '2026-03-20' - DATE '2026-03-10' + 1) AS vendas_por_dia
-FROM sales
-WHERE sale_date BETWEEN DATE '2026-03-10' AND DATE '2026-03-20'
-
-A subtração mede o intervalo (10), mas o festival tem 11 dias contando as duas pontas, daí o + 1. O 1.0 evita que a média seja uma divisão inteira.$q$),
-  ($q$sql-dates-m5-e4$q$, $q$SELECT sale_id, sale_date
-FROM sales
-WHERE sale_date = (date_trunc('month', sale_date) + interval '1 month')::date - 1
-
-Ir ao início do mês seguinte e voltar 1 dia funciona para qualquer tamanho de mês. O ::date transforma o timestamp em data, e date - 1 recua um dia.$q$),
-  ($q$sql-dates-m5-e5$q$, $q$SELECT store_id, ROUND(SUM(total) / 6, 2) AS media_mensal
-FROM sales
-WHERE sale_date >= DATE '2026-01-01' AND sale_date < DATE '2026-07-01'
-GROUP BY store_id
-
-Um mês sem vendas não gera linha, então uma média dos totais mensais dividiria só pelos meses com venda e inflaria o resultado. Dividir por 6 conta os meses vazios como zero.$q$),
-  ($q$sql-subqueries-m1-e1$q$, $q$SELECT name, unit_price
-FROM products
-WHERE unit_price > (SELECT AVG(unit_price) FROM products)
-
-A subquery calcula a média uma vez e o WHERE compara cada produto com ela. Não dá para escrever WHERE unit_price > AVG(unit_price) direto, porque agregações não podem aparecer no WHERE.$q$),
-  ($q$sql-subqueries-m1-e2$q$, $q$SELECT sale_id, total
-FROM sales
-WHERE total = (SELECT MAX(total) FROM sales)
-
-Comparar com o MAX devolve todas as vendas que empatam no valor máximo. Um ORDER BY total DESC LIMIT 1 mostraria só uma delas.$q$),
-  ($q$sql-subqueries-m1-e3$q$, $q$SELECT COUNT(*) AS qtd
-FROM sales
-WHERE total > (SELECT AVG(total) FROM sales)
-
-A subquery calcula o ticket médio antes do filtro, e o COUNT(*) conta só as vendas que passaram. O ticket médio é a média de total, não de unit_price.$q$),
-  ($q$sql-subqueries-m1-e4$q$, $q$SELECT sale_id, quantity, total
-FROM sales
-WHERE product_id = (SELECT product_id FROM products
-                    WHERE unit_price = (SELECT MAX(unit_price) FROM products))
-
-A subquery interna acha o maior preço, a do meio traduz esse preço no product_id e a consulta externa filtra as vendas desse produto. Compare sempre id com id e preço com preço.$q$),
-  ($q$sql-subqueries-m1-e5$q$, $q$SELECT sale_id, total,
-  ROUND(total - (SELECT AVG(total) FROM sales
-                 WHERE sale_date >= '2026-04-01' AND sale_date < '2026-05-01'), 2) AS acima_da_media
-FROM sales
-WHERE sale_date >= '2026-04-01' AND sale_date < '2026-05-01'
-  AND total > (SELECT AVG(total) FROM sales
-               WHERE sale_date >= '2026-04-01' AND sale_date < '2026-05-01')
-
-A subquery não herda o WHERE da consulta externa: sem o filtro dentro dela, a média seria do semestre inteiro. O mesmo valor serve para filtrar e para calcular a diferença.$q$),
-  ($q$sql-subqueries-m2-e1$q$, $q$SELECT s.sale_id
-FROM sales s
-WHERE s.total > (SELECT AVG(s2.total) FROM sales s2 WHERE s2.store_id = s.store_id)
-
-O s2.store_id = s.store_id liga a subquery à linha externa, então a média é recalculada para a loja de cada venda. Sem essa correlação, a média seria a do reino inteiro.$q$),
-  ($q$sql-subqueries-m2-e2$q$, $q$SELECT p.name
-FROM products p
-WHERE NOT EXISTS (SELECT 1 FROM sales s
-                  JOIN customers c ON c.customer_id = s.customer_id
-                  WHERE s.product_id = p.product_id AND c.tier = 'ouro')
-
-Para cada produto, a subquery procura alguma venda dele a um cliente ouro, e o NOT EXISTS mantém o produto só se não achar nenhuma. Filtrar tier <> 'ouro' num JOIN responderia outra pergunta: quais produtos algum cliente não ouro comprou.$q$),
-  ($q$sql-subqueries-m2-e3$q$, $q$SELECT p.name, p.category, p.unit_price
-FROM products p
-WHERE p.unit_price > (SELECT AVG(p2.unit_price) FROM products p2 WHERE p2.category = p.category)
-
-A condição p2.category = p.category faz a média ser recalculada para a categoria de cada produto. Os apelidos p e p2 distinguem a linha externa da tabela da subquery.$q$),
-  ($q$sql-subqueries-m2-e4$q$, $q$SELECT se.seller_id, se.name
-FROM sellers se
-WHERE NOT EXISTS (SELECT 1 FROM sales s
-                  WHERE s.seller_id = se.seller_id
-                    AND s.sale_date >= '2026-06-01' AND s.sale_date < '2026-07-01')
-
-O NOT EXISTS testa o vendedor inteiro: ele só passa se a subquery não encontrar nenhuma venda dele em junho. Filtrar vendas fora de junho num JOIN olharia venda por venda e deixaria passar quem vendeu em junho e em outros meses.$q$),
-  ($q$sql-subqueries-m2-e5$q$, $q$SELECT s.sale_id, s.seller_id, s.total
-FROM sales s
-WHERE s.total = (SELECT MAX(s2.total) FROM sales s2 WHERE s2.seller_id = s.seller_id)
-
-A subquery é recalculada para o vendedor de cada venda e devolve o recorde dele. Se um vendedor tiver duas vendas empatadas no recorde, as duas aparecem.$q$),
-  ($q$sql-subqueries-m3-e1$q$, $q$SELECT customer_id, name
-FROM customers
-WHERE customer_id IN (SELECT s.customer_id FROM sales s
-                      JOIN products p ON p.product_id = s.product_id
-                      WHERE p.category = 'Artefatos')
-
-O IN só pergunta se o cliente está na lista, então cada cliente aparece no máximo uma vez. Um JOIN direto repetiria o cliente para cada Artefato comprado.$q$),
-  ($q$sql-subqueries-m3-e2$q$, $q$SELECT seller_id, name
-FROM sellers se
-WHERE EXISTS (SELECT 1 FROM sales s
-              JOIN products p ON p.product_id = s.product_id
-              WHERE s.seller_id = se.seller_id AND p.category = 'Artefatos')
-
-O EXISTS para no primeiro Artefato encontrado e não multiplica linhas, então cada vendedor aparece uma vez. O SELECT 1 é só convenção: o EXISTS olha se há linhas, não o que elas contêm.$q$),
-  ($q$sql-subqueries-m3-e3$q$, $q$SELECT product_id, name
-FROM products
-WHERE product_id IN (SELECT s.product_id FROM returns r JOIN sales s ON s.sale_id = r.sale_id)
-
-A subquery traduz cada devolução no produto vendido. O IN mantém cada produto uma vez, mesmo que ele tenha sido devolvido mais de uma vez.$q$),
-  ($q$sql-subqueries-m3-e4$q$, $q$SELECT c.customer_id, c.name
-FROM customers c
-WHERE EXISTS (SELECT 1 FROM sales s WHERE s.customer_id = c.customer_id)
-  AND NOT EXISTS (SELECT 1 FROM sales s
-                  JOIN products p ON p.product_id = s.product_id
-                  WHERE s.customer_id = c.customer_id AND p.category = 'Artefatos')
-
-O NOT EXISTS sozinho também aceitaria quem nunca comprou nada, porque essa pessoa não tem nenhuma compra de Artefato. O EXISTS garante que o cliente já é comprador.$q$),
-  ($q$sql-subqueries-m3-e5$q$, $q$SELECT c.customer_id, c.name
-FROM customers c
-WHERE EXISTS (SELECT 1 FROM sales s JOIN products p ON p.product_id = s.product_id
-              WHERE s.customer_id = c.customer_id AND p.category = 'Artefatos')
-  AND EXISTS (SELECT 1 FROM sales s JOIN products p ON p.product_id = s.product_id
-              WHERE s.customer_id = c.customer_id AND p.category = 'Armas')
-
-Cada EXISTS verifica uma categoria em qualquer compra do cliente. Um IN ('Artefatos', 'Armas') num só filtro aceitaria quem comprou apenas uma das duas.$q$),
-  ($q$sql-subqueries-m4-e1$q$, $q$SELECT c.customer_id, c.name
-FROM customers c
-WHERE c.customer_id IN (SELECT customer_id FROM sales WHERE sale_date < DATE '2026-04-01')
-  AND NOT EXISTS (SELECT 1 FROM sales s
-                  WHERE s.customer_id = c.customer_id
-                    AND s.sale_date >= DATE '2026-06-01' AND s.sale_date < DATE '2026-07-01')
-
-O IN confirma a compra no trimestre e o NOT EXISTS correlacionado confirma que aquele cliente não comprou em junho. Sem a correlação, o NOT EXISTS perguntaria se alguém comprou em junho.$q$),
-  ($q$sql-subqueries-m4-e2$q$, $q$SELECT c.name, ROUND(AVG(s.total), 2) AS ticket_medio
-FROM customers c
-JOIN sales s ON s.customer_id = c.customer_id
-GROUP BY c.customer_id, c.name
-HAVING AVG(s.total) > (SELECT AVG(total) FROM sales)
-
-O HAVING compara a média de cada cliente, calculada depois do agrupamento, com a média geral vinda da subquery. Filtrar no WHERE descartaria vendas antes da média e mudaria o ticket do cliente.$q$),
-  ($q$sql-subqueries-m4-e3$q$, $q$SELECT name
-FROM customers
-WHERE customer_id IN (SELECT customer_id FROM sales
-                      WHERE product_id = (SELECT product_id FROM sales
-                                          GROUP BY product_id
-                                          ORDER BY SUM(total) DESC LIMIT 1))
-
-A subquery mais interna acha o produto de maior faturamento, a do meio lista os compradores dele e o IN mostra cada cliente uma vez. "Mais faturou" é a soma de total, não de unidades.$q$),
-  ($q$sql-subqueries-m4-e4$q$, $q$SELECT name, gasto_t1, gasto_t2
-FROM (SELECT c.name,
-        COALESCE((SELECT SUM(s.total) FROM sales s
-                  WHERE s.customer_id = c.customer_id AND s.sale_date < DATE '2026-04-01'), 0) AS gasto_t1,
-        COALESCE((SELECT SUM(s.total) FROM sales s
-                  WHERE s.customer_id = c.customer_id
-                    AND s.sale_date >= DATE '2026-04-01' AND s.sale_date < DATE '2026-07-01'), 0) AS gasto_t2
-      FROM customers c) t
-WHERE gasto_t2 > gasto_t1
-
-A tabela derivada permite filtrar pelos aliases gasto_t1 e gasto_t2. O COALESCE é essencial: sem ele, quem não comprou no 1º trimestre teria gasto_t1 NULL e a comparação nunca seria verdadeira.$q$),
-  ($q$sql-subqueries-m4-e5$q$, $q$SELECT c.customer_id, c.name
-FROM customers c
-WHERE c.customer_id IN (SELECT s.customer_id FROM sales s
-                        JOIN products p ON p.product_id = s.product_id
-                        GROUP BY s.customer_id
-                        HAVING COUNT(DISTINCT p.category) = (SELECT COUNT(DISTINCT category) FROM products))
-
-O cliente comprou todas as categorias quando o número de categorias distintas dele é igual ao total do catálogo. O DISTINCT é essencial: sem ele, cinco compras da mesma categoria pareceriam cinco categorias.$q$),
-  ($q$sql-subqueries-m5-e1$q$, $q$SELECT st.name, st.city
-FROM stores st
-WHERE NOT EXISTS (SELECT 1 FROM customers c WHERE c.tier = 'bronze' AND c.city = st.city)
-
-Com NOT IN, um NULL na lista torna a comparação desconhecida para toda loja e nada é devolvido. O NOT EXISTS só procura uma linha que case, e os NULL simplesmente não casam.$q$),
-  ($q$sql-subqueries-m5-e2$q$, $q$SELECT sale_id, store_id, total
-FROM sales
-WHERE store_id IN (SELECT store_id FROM stores WHERE region = 'Sul')
-  AND total > (SELECT AVG(total) FROM sales
-               WHERE store_id IN (SELECT store_id FROM stores WHERE region = 'Sul'))
-
-O IN aceita a lista de lojas do Sul. A média também precisa ser só das vendas do Sul: a subquery escalar não herda o filtro da consulta externa.$q$),
-  ($q$sql-subqueries-m5-e3$q$, $q$SELECT se.name
-FROM sellers se
-WHERE EXISTS (SELECT 1 FROM sales s WHERE s.seller_id = se.seller_id AND s.total > 1000)
-
-O EXISTS responde sim ou não para cada vendedor, então ele aparece no máximo uma vez. Um JOIN com sales repetiria o nome para cada venda grande.$q$),
-  ($q$sql-subqueries-m5-e4$q$, $q$SELECT g.name, g.tier, g.gasto
-FROM (SELECT c.customer_id, c.name, c.tier, SUM(s.total) AS gasto
-      FROM customers c JOIN sales s ON s.customer_id = c.customer_id
-      GROUP BY c.customer_id, c.name, c.tier) g
-WHERE g.gasto > (SELECT AVG(g2.gasto)
-                 FROM (SELECT c2.customer_id, c2.tier, SUM(s2.total) AS gasto
-                       FROM customers c2 JOIN sales s2 ON s2.customer_id = c2.customer_id
-                       GROUP BY c2.customer_id, c2.tier) g2
-                 WHERE g2.tier = g.tier)
-
-A média precisa estar na mesma granularidade do valor comparado: gasto por cliente. A média de total das vendas é o valor médio de UMA venda, bem menor que o gasto de um cliente, e quase todos passariam.$q$),
-  ($q$sql-subqueries-m5-e5$q$, $q$SELECT sale_id, sale_date, total
-FROM sales
-WHERE sale_date = (SELECT MAX(sale_date) FROM sales)
-
-A subquery acha a data mais recente e o filtro traz todas as vendas dessa data. ORDER BY sale_date DESC LIMIT 1 cortaria as outras vendas do mesmo dia.$q$)
-on conflict (exercise_id) do update set body = excluded.body;
 commit;

@@ -1,5 +1,5 @@
 import type { ContentExtra } from '../extra/apply.ts'
-import { F, K, code, num, pick, py } from './py-kit.ts'
+import { K, code, num, pick, py } from './py-kit.ts'
 
 /**
  * Python Forest: um sexto exercício no fim de cada missão de py-groupby,
@@ -692,7 +692,7 @@ resultado = p.round(2).reset_index()`, 'As médias foram trocadas por máximos. 
               'Quando há repetição, é preciso dizer como combinar os valores repetidos.',
               'pivot_table recebe aggfunc (aqui "sum") e fill_value=0 para as combinações sem colheita.',
             ],
-            'Somando os pesos repetidos de cada par, a matriz fica completa. O coletor 6 não colheu em algumas zonas, e fill_value=0 deixa esses vazios explícitos como zero. Atenção: o coletor 10 não colheu em 2026 e não tem coluna.',
+            'Somando os pesos repetidos de cada par, a matriz fica completa. Onde um coletor não colheu em uma zona, fill_value=0 deixa o vazio explícito como zero, e os coletores aparecem como colunas numéricas (1 a 9).',
             {
               starter: "resultado = harvests.pivot(index='zone', columns='collector_id', values='kg').reset_index()",
               errs: [[py`resultado = harvests.pivot_table(index='zone', columns='collector_id', values='kg', aggfunc='mean', fill_value=0).round(2).reset_index()`, 'A matriz usou a média no lugar da soma. O enunciado pede o total de kg (aggfunc="sum").']],
@@ -1064,7 +1064,7 @@ resultado = m.loc[m['refund'] <= m['total'], ['sale_id', 'pct_reembolso']]`, 'Co
               'O total de referência da taxa de cancelamento é o conjunto de todos os pedidos.',
               'Divida 4 por 60 e multiplique por 100.',
             ],
-            'A conta é 4 / 60 x 100 = 6,67%. O 7,5% sairia de dividir por 53 (por exemplo, os pedidos sem os cancelados e os pendentes), um denominador que muda o significado da taxa. Conferir o denominador é a primeira auditoria de qualquer percentual.',
+            'A conta é 4 / 60 x 100 = 6,67%. O 7,5% do relatório equivale a dividir 4 por cerca de 53 pedidos, um denominador que não é o total e muda o significado da taxa. Conferir o denominador é a primeira auditoria de qualquer percentual.',
             [[7.5, 'O 7,5% do relatório não corresponde a 4 em 60. Refaça a divisão pelo total de pedidos.']],
           ),
         ],

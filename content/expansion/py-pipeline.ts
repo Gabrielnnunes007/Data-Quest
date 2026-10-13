@@ -1,5 +1,5 @@
 import type { NewStage } from './helpers.ts'
-import { F, bossHints, code, num, pick, py, q, snippet } from './py-kit.ts'
+import { F, bossHints, code, pick, py, q, snippet } from './py-kit.ts'
 
 /**
  * py-pipeline (avancado): pipelines de dados. Etapas pequenas e testáveis,
