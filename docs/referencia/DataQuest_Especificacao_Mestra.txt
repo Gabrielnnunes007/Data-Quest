@@ -1,0 +1,716 @@
+DATAQUEST — ESPECIFICAÇÃO MESTRA DE EVOLUÇÃO DO PROJETO
+Documento de requisitos para auditoria, planejamento, aprovação e implementação por uma IA de desenvolvimento
+Idioma: português do Brasil
+Escopo: aprendizagem de SQL, Python e Power BI; revisão; progressão RPG; personagem, economia e exploração; calendário e tempo de estudo; experiência mobile; integridade dos dados; testes e entrega.
+0. Instrução principal para a IA que receber este documento
+Atue como uma equipe experiente que reúne as competências de engenharia de software, arquitetura de aplicações, design instrucional, avaliação de aprendizagem, UX/UI mobile-first, design de jogos RPG e qualidade de software.
+Seu trabalho é melhorar o DataQuest existente — não substituir o projeto por uma aplicação nova e não tratar este documento como autorização para começar a alterar o código imediatamente.
+A primeira entrega obrigatória é uma auditoria do projeto e uma proposta de implementação detalhada. Não modifique arquivos, banco de dados, seeds, conteúdos, identificadores ou progresso antes de apresentar a proposta e receber aprovação explícita.
+Você deverá primeiro inspecionar o código, a documentação, a arquitetura, o banco, os mecanismos de carga de conteúdo, a interface e os testes existentes. Em seguida, apresentar o estado atual, os problemas confirmados, os riscos, as opções técnicas e um plano com números concretos. Aguarde a aprovação do usuário antes de implementar.
+Não presuma que todos os itens citados neste documento estejam presentes exatamente como descritos. Algumas informações refletem a documentação e conversas anteriores, e podem estar desatualizadas. Verifique a implementação real e registre a diferença entre o que foi documentado, o que existe no código e o que funciona na prática.
+Não declare que uma funcionalidade funciona, que os dados estão protegidos ou que um teste passou sem evidência obtida por inspeção ou execução real. Quando algo não puder ser verificado, identifique-o claramente como pendência ou limitação.
+Este documento é a especificação unificada do que se deseja melhorar. Caso dois requisitos entrem em conflito com a arquitetura atual, não escolha silenciosamente um deles: explique o conflito na proposta, apresente alternativas e aguarde aprovação.
+1. Visão geral e objetivos do DataQuest
+O DataQuest é uma plataforma pessoal gamificada para estudar e dominar conteúdos da área de Dados. A experiência deve combinar uma campanha de RPG — territórios, fases, missões, provas, chefes, experiência, moedas, conquistas, exploração, itens e equipamentos — com uma estrutura de aprendizagem consistente e útil para a carreira.
+Os módulos prioritários são:
+SQL;
+Python;
+Power BI.
+O DataQuest é uma ferramenta complementar ao estudo externo. Ele não precisa substituir cursos, aulas, documentação ou outros materiais usados pelo estudante. Sua função principal é transformar o conteúdo estudado fora da plataforma em aplicação prática, recuperação ativa, diagnóstico de dificuldades, repetição e consolidação do conhecimento.
+O resultado pretendido não é somente concluir fases ou acumular XP. O estudante deverá conseguir interpretar problemas, selecionar técnicas adequadas, produzir soluções corretas, compreender os próprios erros, recuperar conteúdos antigos e aplicar o que aprendeu em cenários novos, especialmente cenários relacionados à área de Dados e ao trabalho real.
+1.1. Princípios fundamentais
+Aprendizagem efetiva antes de quantidade vazia: aumentar o conteúdo sem reduzir a qualidade dos exercícios.
+Repetição com propósito: reapresentar conteúdos difíceis em novos contextos e em intervalos adequados.
+Complexidade progressiva: os exercícios devem exigir mais raciocínio e autonomia conforme o avanço.
+Gamificação a serviço do estudo: XP, moedas, equipamentos, exploração e recompensas devem motivar a aprendizagem, sem substituí-la.
+Uso mobile-first: a experiência deve funcionar especialmente bem no celular, pois esse será o principal dispositivo de uso.
+Preservação do progresso: nenhuma expansão pode apagar ou reiniciar as conclusões, tentativas ou históricos válidos já existentes.
+Aproveitamento do que já existe: estender e integrar recursos existentes em vez de criar sistemas paralelos sem necessidade.
+Transparência técnica: informar claramente o que foi analisado, implementado, testado e o que continua pendente.
+Interface consistente: manter a identidade RPG do projeto e melhorar a usabilidade sem converter a aplicação em uma lista comum de tarefas.
+Progressão justa: erros e pedidos de dicas são oportunidades de aprendizagem, não punições permanentes.
+2. Processo obrigatório: auditoria, proposta, aprovação e implementação
+2.1. Etapa A — auditoria sem alterações
+Antes de fazer qualquer mudança, examine o projeto existente e documente:
+estrutura de pastas e principais arquivos;
+frameworks, bibliotecas, scripts e comandos disponíveis;
+arquitetura do frontend e do backend;
+banco de dados utilizado e estrutura do esquema;
+serviços externos, autenticação, armazenamento e hospedagem, quando aplicável;
+estrutura e origem dos conteúdos de SQL, Python e Power BI;
+quantidade atual de territórios, módulos, níveis, fases, missões, exercícios, provas e chefes;
+classificação atual das fases por dificuldade;
+contagens de exercícios por missão, fase, nível, território e módulo;
+critérios de correção para cada tipo de exercício;
+como o conteúdo é carregado ou sincronizado com o banco;
+como são armazenados exercícios, tentativas, conclusões, provas, chefes, XP, moedas, inventário, conquistas e histórico;
+como funciona a revisão espaçada, o Grimório, o Mapa de Fraquezas e os registros de desempenho;
+como a ofensiva de estudos, os dias protegidos e o calendário são calculados;
+como são cronometrados e agregados os tempos de estudo;
+quais componentes de navegação existem no desktop e no mobile;
+quais telas apresentam problemas em telas pequenas;
+quais testes, scripts de compilação, testes de conteúdo, validações ou verificações já existem;
+quais partes estão implementadas, parcialmente implementadas, quebradas ou apenas documentadas.
+Não deduza a implementação somente pelos nomes das páginas, pelo README ou pelo documento de especificação. Verifique o comportamento real e, quando necessário, os dados e o banco.
+2.2. Referências da documentação anterior que precisam ser confirmadas
+Em documentação/conversa anterior foram mencionados os seguintes pontos. Trate-os como hipóteses de referência para auditoria, não como verdade garantida:
+o projeto foi descrito como contendo seis territórios e 49 fases;
+a estrutura principal foi descrita como cinco missões por fase e cinco exercícios por missão;
+foi registrada uma divergência aparente: 49 × 5 × 5 resulta em 1.225 exercícios, enquanto outra contagem indica 1.230; uma diferença de cinco exercícios teria sido apontada no SQL Kingdom;
+existe ou existiu um Grimório com repetição espaçada baseada no método Leitner;
+existe ou existiu um Mapa de Fraquezas com notas de domínio por fase;
+há referências a registro de atividade e sessões de estudo;
+o critério mínimo diário foi descrito como 15 minutos de estudo ou um exercício resolvido;
+foi citada proteção de ofensiva por dia de graça e por Streak Shield;
+foram citados Code Reviews de SQL, Casos do Stakeholder e simulados técnicos;
+as entregas de projetos foram descritas como autoavaliadas por checklist;
+há ou houve conteúdo/datasets relacionados a vendas, lojas, clientes, devoluções e dados que precisam de limpeza;
+uma pendência anterior mencionava dados sujos com duplicatas, datas inconsistentes e chaves órfãs;
+foi apontado que o seed pode remover exercícios que deixaram de existir no código de conteúdo e, potencialmente, remover tentativas relacionadas.
+Confirme cada item no código e nos dados. Atualize as contagens usando uma fonte de verdade única. Explique toda divergência antes de recomendar alterações.
+2.3. Etapa B — proposta antes da implementação
+Depois da auditoria, entregue um plano completo com:
+diagnóstico do estado atual;
+requisitos que já estão atendidos, parcialmente atendidos, ausentes ou quebrados;
+problemas técnicos e pedagógicos confirmados;
+arquitetura e arquivos que seriam afetados;
+riscos para banco, progresso, carga de conteúdo, interface e compatibilidade;
+proposta de expansão com números exatos por módulo, nível, fase, missão e exercício;
+mapa de pré-requisitos e progressão pedagógica;
+especificação de dicas, feedback, revisão, ofensiva, tempo de estudo, personagem, economia, dungeons e interface;
+plano de migração e preservação de dados;
+plano de testes e critérios de aceitação;
+etapas e dependências de implementação;
+itens que dependem de decisão ou confirmação do usuário.
+A tabela de expansão deve mostrar, para cada módulo e nível, a quantidade atual, a quantidade proposta e a diferença. Para cada fase planejada, indicar o objetivo de aprendizagem, conteúdo, nível real de complexidade, quantidade de missões, exercícios por missão, total de exercícios, formatos de desafio e justificativa pedagógica. Mostrar totais por nível, módulo e campanha inteira.
+Não invente quantidades arbitrárias. Use a abrangência e a dificuldade dos conteúdos para justificar a proposta. Se a contagem atual não puder ser determinada, explique por quê e não apresente um número como confirmado.
+Ao finalizar a proposta, pare e aguarde aprovação explícita. Não comece alterações enquanto não houver aprovação.
+2.4. Etapa C — implementação aprovada
+Depois de receber aprovação, implemente o plano aprovado no projeto existente. Não reduza silenciosamente a quantidade de fases, missões ou exercícios, nem simplifique desafios difíceis para terminar mais rapidamente. Não reconstrua toda a aplicação se alterações localizadas forem suficientes.
+Se surgir algum impedimento que torne o plano aprovado inviável ou exija uma decisão nova, interrompa a parte afetada, explique o motivo e apresente uma alternativa antes de realizar mudança materialmente diferente.
+3. Expansão da campanha e estrutura de fases
+3.1. Módulos abrangidos
+A ampliação deverá considerar SQL, Python e Power BI, preservando as particularidades de cada ferramenta e a estrutura existente de territórios, módulos, fases e desbloqueios.
+3.2. Distribuição da expansão
+A prioridade não é aumentar excessivamente o conteúdo iniciante. O nível inicial deve permanecer enxuto quando já ensina os fundamentos de forma suficiente. A maior parte da expansão deve ocorrer nos níveis intermediário e avançado.
+Inicial: manter a estrutura atual sempre que suficiente; corrigir lacunas reais de fundamentos, sem expandir por volume artificial.
+Intermediário: ampliar significativamente a quantidade de fases, dividir temas complexos em etapas, combinar conceitos anteriores e aumentar a autonomia exigida.
+Avançado: ampliar as fases para abordar integrações de conteúdos, situações menos óbvias, análise, investigação de erros, decisões técnicas e problemas próximos do trabalho real.
+Prefira uma campanha mais extensa, com progressão bem definida, a poucas fases excessivamente abrangentes. Cada fase deve possuir um objetivo de aprendizagem claro, pré-requisitos explícitos e uma relação coerente com as fases anteriores e seguintes.
+3.3. Missões obrigatórias por nível
+Estas quantidades são requisitos fixos:
+Nível | Missões por fase | Diretriz pedagógica
+Inicial | 3 | Construir fundamentos, apresentar conceitos e praticar uma habilidade principal de cada vez.
+Intermediário | 5 | Aprofundar, interpretar requisitos, combinar conteúdos e resolver problemas com várias etapas.
+Avançado | 7 | Integrar conceitos, investigar situações complexas, escolher abordagens e resolver desafios com autonomia.
+Não classifique uma fase como avançada somente porque ela tem sete missões. A classificação deve refletir a complexidade real dos problemas e a autonomia exigida.
+3.4. Quantidade de exercícios por missão e por fase
+Aumentar a quantidade de exercícios é um requisito separado de aumentar as fases e as missões. Não basta adicionar novas fases mantendo poucas oportunidades de prática.
+Não é obrigatório que todas as missões tenham exatamente o mesmo número de exercícios. O volume deve refletir a abrangência do conteúdo, o número de competências envolvidas e a necessidade de repetição.
+Fases iniciais: exercícios suficientes para fixar conceitos essenciais, sem volume redundante.
+Fases intermediárias: mais exercícios e maior variedade de aplicação, interpretação, correção e integração.
+Fases avançadas: volume de prática adequado a problemas complexos, combinações de conteúdos, exceções e aplicação autônoma.
+A proposta anterior à implementação deve declarar a quantidade exata de exercícios prevista para cada missão e fase, bem como os totais e a justificativa. Não preencher missões com enunciados iguais que mudam apenas nomes, números ou detalhes superficiais.
+4. Progressão verdadeira de complexidade
+A dificuldade deve aumentar tanto entre fases quanto dentro de cada nível. O aumento não pode consistir apenas em enunciados maiores, mais alternativas, mais perguntas ou maior volume de trabalho.
+4.1. Nível inicial — compreender e aplicar
+Os exercícios devem:
+avaliar uma habilidade principal por vez;
+apresentar problemas curtos, claros e bem delimitados;
+ensinar reconhecimento de padrões e sintaxe;
+permitir aplicar diretamente o conceito recém-estudado;
+incluir correção de erros simples;
+fornecer contexto suficiente para que o estudante entenda a tarefa;
+reduzir gradualmente a quantidade de instruções conforme o fundamento seja consolidado.
+4.2. Nível intermediário — combinar e interpretar
+Os exercícios devem:
+exigir a integração de duas ou mais habilidades;
+apresentar problemas com várias etapas de resolução;
+exigir interpretação de requisitos e resultados;
+incluir diagnóstico e correção de erros;
+pedir escolhas entre abordagens tecnicamente plausíveis;
+usar cenários de negócio e transformar perguntas de negócio em soluções técnicas;
+exigir recuperação de conhecimento anterior sem indicar explicitamente cada ferramenta a utilizar;
+aumentar a independência em relação a exemplos passo a passo.
+4.3. Nível avançado — analisar, integrar e resolver problemas complexos
+Os exercícios devem:
+combinar diferentes conteúdos e pré-requisitos;
+não indicar diretamente qual recurso deve ser usado;
+apresentar requisitos mais extensos, restrições e critérios de sucesso;
+envolver análise e interpretação dos dados;
+exigir investigação de erros pouco evidentes;
+incluir casos-limite, exceções, dados incompletos e inconsistências quando pertinentes;
+exigir escolhas técnicas e, quando o formato permitir, justificativa da abordagem;
+contextualizar problemas em situações empresariais;
+recuperar assuntos de fases anteriores;
+conduzir a soluções que não sejam mera cópia de um exemplo previamente apresentado.
+4.4. Progressão contínua e justa
+Cada nova fase deve acrescentar um avanço significativo: maior integração de habilidades, maior independência, maior complexidade de interpretação, mais condições a respeitar ou maior proximidade de problemas reais.
+Não confunda complexidade com obscuridade. Um exercício deve ser desafiador, porém claro, correto e resolvível com os conhecimentos ensinados ou explicitamente tratados como revisão. Não cobrar conhecimento não ensinado, salvo quando o objetivo seja claramente uma investigação guiada ou uma avaliação diagnóstica com feedback apropriado.
+5. Qualidade, formatos e construção de exercícios
+5.1. Formatos de desafio
+Escolher formatos conforme o tema e a dificuldade. Entre os formatos possíveis:
+escrever uma solução do zero;
+completar uma solução parcialmente construída;
+localizar e corrigir erros em código, consulta, medida ou procedimento;
+interpretar um resultado e explicar o que significa;
+selecionar uma abordagem entre alternativas tecnicamente plausíveis;
+comparar duas soluções e avaliar vantagens, limitações ou problemas;
+resolver um problema contextualizado em uma empresa;
+converter uma pergunta de negócio em solução técnica;
+integrar conteúdos de fases anteriores;
+analisar dados problemáticos ou casos-limite;
+concluir um desafio final com múltiplos requisitos.
+Não é necessário usar todos os formatos em todas as fases. A seleção deve ter relação direta com o objetivo de aprendizagem.
+5.2. Requisitos mínimos de qualidade de cada exercício
+Todo exercício novo ou reformulado deve:
+possuir um objetivo de aprendizagem identificável;
+ter um enunciado claro, completo e sem ambiguidades evitáveis;
+fornecer tabelas, dados, contexto e restrições necessários para a resolução;
+ter uma solução esperada ou critério de correção confiável;
+ser compatível com a versão e o ambiente de execução do projeto;
+corresponder ao nível real da fase;
+evitar alternativas obviamente erradas quando o objetivo for avaliar raciocínio;
+evitar depender de conteúdo ainda não apresentado, salvo quando a tarefa for explicitamente revisão ou diagnóstico;
+evitar duplicações e variações cosméticas;
+oferecer explicação ou feedback relacionado à resposta, conforme os recursos do exercício;
+ter identificadores estáveis e únicos;
+indicar os conceitos e habilidades relacionados sempre que a arquitetura permitir;
+permitir que futuras revisões identifiquem quais habilidades foram exercitadas;
+ser validado quanto à correção técnica e à consistência dos dados de entrada e saída.
+5.3. Casos de teste e correção
+Para exercícios executáveis, verifique soluções corretas e incorretas, limites relevantes, formato de saída, tratamento de erros e possíveis falsos positivos/negativos do avaliador. A correção precisa refletir o resultado e os requisitos, não somente comparar texto de maneira frágil, quando a arquitetura oferecer uma alternativa mais confiável.
+Quando duas soluções distintas forem válidas, a correção não deve rejeitar uma resposta correta somente por ser diferente da solução de referência, a menos que o objetivo específico do exercício seja avaliar uma forma determinada de implementação — e essa restrição esteja explícita no enunciado.
+6. Sistema de dicas por missão e exercício
+O DataQuest deve incluir um sistema de dicas que ajude o estudante quando estiver travado, sem entregar imediatamente toda a solução e sem deixá-lo sem orientação.
+6.1. Princípios
+As dicas devem ser específicas para o exercício, tecnicamente corretas e adequadas à dificuldade.
+O estudante deve poder tentar resolver por conta própria antes de pedir ajuda.
+Pedir uma dica não deve ser tratado como fracasso nem bloquear permanentemente progresso.
+A dica deve orientar o raciocínio, não apenas repetir o enunciado.
+As dicas não podem depender de fatos, tabelas, sintaxe ou conceitos que não correspondam ao exercício.
+Se houver múltiplos níveis de dica, cada um deve avançar um pouco mais na orientação.
+6.2. Modelo de dicas progressivas
+Sempre que fizer sentido, usar três níveis:
+Pista inicial: direcionar a atenção para a parte relevante do problema, sem nomear necessariamente a solução.
+Orientação intermediária: indicar a relação, o conceito, o tipo de ferramenta ou a etapa a considerar.
+Orientação específica: fornecer uma direção mais concreta, uma estrutura parcial, um exemplo mínimo ou uma explicação do caminho, sem necessariamente revelar a resposta completa.
+Exemplo ilustrativo de SQL com JOIN:
+Dica 1: identifique quais informações vêm de cada tabela.
+Dica 2: localize a coluna que relaciona as duas tabelas.
+Dica 3: considere qual tipo de JOIN preserva as linhas de que o requisito precisa e como definir a condição de relacionamento.
+Esse exemplo demonstra a filosofia, não deve ser copiado como dica universal. As dicas reais devem ser elaboradas por exercício.
+6.3. Indicadores e efeito de usar dicas
+O sistema pode registrar que uma dica foi consultada para ajudar a avaliar o grau de independência, mas não deve penalizar o estudante de maneira que torne a dica indesejável. Se o uso de dicas for usado no Mapa de Fraquezas, deve ser apenas um dos sinais de domínio e não o único fator.
+Na proposta técnica, explicar como as dicas serão armazenadas no conteúdo atual e como a interface apresentará cada nível, especialmente no celular.
+7. Feedback explicativo e aprendizagem com erros
+Uma resposta errada não deve retornar apenas “incorreto”. O sistema deve aproveitar a tentativa para ajudar o estudante a entender a falha.
+Quando possível, o feedback deve incluir:
+indicação clara de que a resposta atende ou não atende ao requisito;
+explicação do erro específico ou da provável causa;
+conceito relacionado à falha;
+caminho de raciocínio correto;
+resposta ou solução comentada quando pedagogicamente apropriado;
+convite para tentar novamente ou resolver um problema diferente sobre a mesma habilidade.
+Por exemplo, em SQL, diferenciar erros de sintaxe, condição de JOIN inadequada, agregação incorreta, tratamento de NULL, filtro aplicado no local errado e interpretação errada do requisito, quando for possível identificar com segurança.
+Não inventar a causa do erro quando não houver informação suficiente. Nesses casos, comunicar a limitação e fornecer uma orientação geral confiável. Uma correção deve ensinar algo, mas não precisa sempre mostrar a resposta completa antes de uma nova tentativa.
+8. Revisão espaçada, Grimório e Mapa de Fraquezas
+8.1. Aproveitar os sistemas existentes
+Auditar e aproveitar o Grimório e o Mapa de Fraquezas existentes. A documentação anterior menciona revisão espaçada pelo método Leitner e notas de domínio por fase; confirmar a implementação real.
+Não criar um segundo sistema de revisão independente se o existente puder ser estendido. Preservar o histórico de revisões, as configurações e o progresso válidos.
+O estudante não deve precisar cadastrar manualmente cada conceito que precisa revisar. O próprio DataQuest deve gerar ou selecionar as revisões com base no conteúdo já estudado e nos dados de desempenho.
+8.2. Quais sinais podem alimentar a revisão
+Quando existirem dados confiáveis, considerar:
+erros cometidos;
+conceitos associados aos erros;
+quantidade de tentativas;
+necessidade e níveis de dicas consultadas;
+acertos ou erros em tentativas posteriores;
+tempo transcorrido desde o estudo e a última revisão;
+resultados em revisões anteriores;
+desempenho em exercícios novos que avaliam a mesma habilidade;
+dificuldades recorrentes em conteúdos antigos;
+fases e missões concluídas.
+Nenhum indicador isolado deverá ser tratado como prova absoluta de domínio ou falta de domínio.
+8.3. Variedade da revisão
+A revisão deve variar a forma de aplicação, e não apenas repetir a mesma pergunta com nomes ou números diferentes. Pode incluir:
+pergunta conceitual curta;
+exercício curto;
+correção de uma solução errada;
+interpretação de um resultado;
+reconstrução parcial de uma solução;
+desafio contextualizado;
+combinação com outros conteúdos já estudados.
+A repetição deve dar oportunidade de corrigir falhas, mas não deve reduzir a complexidade de propósito para liberar o estudante mais facilmente. O objetivo é dominar o conteúdo e depois aplicá-lo em desafios progressivamente mais difíceis.
+8.4. Mapa de domínio mais realista
+Aprimorar o Mapa de Fraquezas para distinguir, conceitualmente:
+Concluído: cumpriu os critérios de conclusão da fase;
+Em consolidação: ainda existem erros, dependência de pistas ou desempenho inconsistente;
+Dominado: demonstrou capacidade de resolver exercícios novos e recuperar a habilidade após um intervalo.
+A forma exata de calcular essas categorias precisa ser definida na auditoria com base nos dados já existentes. Explicar como serão ponderados acertos, erros, pistas e desempenho tardio. Evitar métricas opacas ou números que sugiram certeza maior do que os dados suportam.
+Concluir uma fase e dominar um assunto são estados relacionados, mas não equivalentes. O estudante pode concluir a fase e continuar recebendo revisão daquele conteúdo.
+9. Desafios integradores e Chefes da Memória
+9.1. Desafios que combinam conteúdos
+Criar desafios que combinem conhecimentos de diferentes fases já estudadas. Por exemplo, uma análise SQL que exija JOIN, agregações, tratamento de datas e funções de janela, sem anunciar necessariamente a técnica principal que deve ser usada.
+Os desafios integradores devem complementar as missões de cada fase e a revisão espaçada. Eles não devem substituir o ensino dos fundamentos nem cobrar técnicas que ainda não foram ensinadas sem aviso e feedback.
+9.2. Chefes de revisão
+O usuário deseja encontrar chefes inesperados de conteúdos antigos, como parte da experiência RPG. Implementar ou planejar encontros chamados, por exemplo, Chefes da Memória, conectados ao histórico de estudos e às habilidades que precisam ser reforçadas.
+O sistema deve:
+selecionar assuntos antigos que sejam elegíveis para revisão;
+dar maior peso a conteúdos com dificuldades recorrentes, quando apropriado;
+utilizar desafios contextualizados e não somente repetir perguntas anteriores;
+permitir dicas e novas tentativas justas;
+oferecer recompensas adequadas, sem desequilibrar o sistema econômico;
+registrar o resultado e alimentar o Grimório e o Mapa de Fraquezas;
+evitar que apareçam conteúdos ainda não estudados, salvo se o evento for explicitamente uma descoberta diagnóstica;
+evitar interrupções excessivas e não fazer o estudante sentir que toda sessão vira uma punição;
+comunicar de forma clara o objetivo do encontro e por que aquele conteúdo está sendo retomado.
+9.3. Bloqueio de progresso por revisão
+O usuário sugeriu situações em que não seja possível prosseguir antes de derrotar um chefe de conteúdo antigo. Essa mecânica deve ser usada com moderação e justiça. Na proposta, definir quando um Chefe da Memória poderá ser obrigatório, quais condições o acionam, como tentativas e dicas funcionam e qual é a alternativa de recuperação.
+Não bloquear o progresso de forma aleatória e inexplicável. Priorizar exigências vinculadas a pré-requisitos fundamentais ou a eventos de campanha anunciados. Eventos espontâneos podem ser opcionais ou oferecer uma recompensa extra. Qualquer forma de bloqueio obrigatório deve ter regras transparentes, repetição permitida e mecanismos para aprender o que faltou.
+10. Regras fixas de missões, provas, chefes e desbloqueios
+Preservar as regras atuais do jogo descritas abaixo, salvo se a auditoria identificar uma incompatibilidade técnica importante. Qualquer alteração dessas regras deve ser apresentada e aprovada antes de implementar.
+10.1. Portão 1 — Missões
+Todas as missões de uma fase devem ser concluídas para liberar a prova.
+Uma missão é concluída quando todos os exercícios vinculados a ela forem respondidos corretamente pelo menos uma vez.
+Não há nota mínima para concluir a missão.
+Não existe limite de tentativas.
+Uma resposta incorreta não deve impedir permanentemente o progresso.
+O estudante pode continuar tentando e utilizar recursos de apoio disponíveis.
+A quantidade de missões varia de acordo com o nível: 3 no inicial, 5 no intermediário e 7 no avançado.
+10.2. Portão 2 — Prova
+Cada prova possui cinco perguntas.
+É necessário acertar pelo menos quatro das cinco perguntas.
+Uma nova tentativa pode ser feita imediatamente, sem penalidade.
+Preservar a lógica de aprovação e repetição.
+Se a geração ou seleção das perguntas for dinâmica, garantir que o número e os critérios continuem coerentes com essas regras.
+10.3. Portão 3 — Chefe
+Cada chefe possui 100 pontos de vida.
+Os objetivos concluídos causam dano ao chefe.
+O dano é acumulado entre ataques.
+O chefe é derrotado quando os objetivos necessários são concluídos e sua vida chega ao fim.
+A soma dos danos planejados dos objetivos deve ser exatamente 100, para evitar chefes impossíveis ou inconsistências no total de vida.
+Após dois ataques consecutivos malsucedidos, o sistema pode oferecer uma missão opcional de recuperação.
+A missão de recuperação consiste em refazer dois exercícios da fase indicada.
+A recuperação não deve apagar o progresso anterior nem alterar as regras gerais de tentativa sem aprovação.
+Após derrotar o chefe, liberar a próxima fase da sequência conforme a lógica atual e respeitando territórios que progridem em paralelo.
+10.4. Validação dessas regras
+Verificar nos dados e no código se as regras descritas são efetivamente as regras em vigor. Criar testes que confirmem contagem de perguntas, nota mínima, tentativas ilimitadas, dano total do chefe, acúmulo entre ataques, gatilho da recuperação, seleção dos dois exercícios e desbloqueio correto da fase seguinte.
+11. Módulo SQL — progressão e conteúdos possíveis
+Organizar a progressão a partir do escopo existente e das lacunas reais, considerando, conforme aplicável:
+SELECT e projeção de colunas;
+filtros e operadores;
+ORDER BY;
+funções de agregação;
+GROUP BY e HAVING;
+diferentes tipos de JOIN e condições de relacionamento;
+funções de texto;
+funções de data e hora;
+valores nulos e tratamento de NULL;
+expressões condicionais;
+subconsultas;
+CTEs;
+funções de janela;
+consultas em várias etapas;
+interpretação e validação de resultados;
+investigação de consultas incorretas;
+transformações de perguntas de negócio em consultas;
+análises que integrem vários recursos.
+Não tratar a memorização da sintaxe como equivalente ao domínio de SQL. A dificuldade deve progredir de consultas diretas para análises que exigem entender o problema antes de selecionar a abordagem.
+O conteúdo deve respeitar o dialeto e o ambiente de execução utilizados pelo DataQuest. Não usar sintaxe de um banco diferente sem deixar isso explícito. A proposta deve informar o ambiente/dialeto real após a auditoria.
+12. Módulo Python — progressão e conteúdos possíveis
+A progressão deve desenvolver Python útil para a área de Dados, respeitando os conteúdos atuais e os pré-requisitos. Considerar, conforme aplicável:
+fundamentos da linguagem;
+tipos e variáveis;
+condicionais;
+laços de repetição;
+estruturas de dados;
+funções;
+organização e reutilização de código;
+manipulação de arquivos;
+tratamento de exceções;
+depuração e análise de erros;
+resolução de problemas com várias etapas;
+manipulação de dados;
+Pandas e limpeza de dados;
+análise exploratória;
+integração entre etapas de um processo analítico.
+Os desafios avançados devem privilegiar construção de soluções, interpretação do problema, qualidade do código e análise dos dados, e não uma lista de memorização de funções. Quando Pandas ou outras bibliotecas forem exigidas, garantir que seus fundamentos tenham sido ensinados ou que a atividade tenha natureza explícita de exploração guiada.
+13. Módulo Power BI — progressão e conteúdos possíveis
+Organizar os exercícios para evoluir de preparação de dados até uma análise confiável que ajude na tomada de decisão, conforme o escopo existente. Considerar:
+importação de dados;
+Power Query;
+limpeza e transformação;
+modelagem de dados;
+relacionamentos;
+DAX;
+contexto de filtro;
+contexto de avaliação;
+medidas e cálculos;
+construção de visuais;
+relatórios e dashboards;
+investigação de resultados inesperados;
+interpretação de indicadores;
+levantamento e análise de requisitos de negócio;
+decisões de modelagem e apresentação;
+integração entre preparação, modelagem, cálculos e comunicação dos resultados.
+Nos níveis avançados, avaliar não apenas se o estudante consegue criar um visual ou escrever uma medida, mas se a análise está tecnicamente correta, se os indicadores respondem à pergunta proposta e se os resultados são comunicados adequadamente.
+Não expandir artificialmente fora do escopo da campanha. Toda expansão deve ter uma justificativa pedagógica e ser mostrada na proposta.
+14. Sistema de projetos práticos e portfólio
+A experiência deverá aproximar a campanha dos trabalhos encontrados na área de Dados. Aproveitar, quando existirem, Code Reviews de SQL, Casos do Stakeholder, simulados técnicos e projetos.
+14.1. Missões de projeto
+Criar ou ampliar entregas práticas ao final de grupos de fases ou territórios. Os projetos devem exigir entregáveis verificáveis, em vez de depender exclusivamente de uma autoavaliação por checklist.
+Exemplos de resultados esperados:
+SQL: conjunto organizado de consultas de análise de negócio, documentação das perguntas respondidas, validação dos resultados e arquivos apropriados para portfólio;
+Python: projeto com leitura de dados, limpeza, tratamento de inconsistências, análise exploratória e conclusões documentadas;
+Power BI: dashboard com preparação, modelagem, medidas, visualizações e explicação das conclusões que respondem à necessidade de negócio.
+Esses são exemplos e não uma lista obrigatória fechada. Adaptar os projetos aos conteúdos e à arquitetura atuais.
+14.2. Avaliação de projetos
+Onde for possível, definir rubricas claras, tais como:
+requisitos atendidos;
+correção técnica;
+consistência e qualidade dos dados;
+legibilidade e organização;
+interpretação correta;
+decisões justificadas;
+apresentação das conclusões;
+reprodutibilidade da solução.
+Não depender só de “marquei que fiz”. Se não houver avaliador automático confiável, manter uma rubrica manual/autorrevisão honesta, explicando o que pode e não pode ser verificado pelo sistema.
+15. Central de Aventuras e recomendação da próxima atividade
+Criar ou planejar uma área inicial útil, chamada provisoriamente Central de Aventuras, que ajude o estudante a decidir o que fazer ao entrar no DataQuest.
+Ela deverá aproveitar os estados existentes e poderá apresentar:
+missão ou fase em andamento;
+última atividade interrompida;
+revisões pendentes ou prioritárias;
+conceitos identificados como frágeis;
+próxima etapa da campanha;
+sessão recomendada de acordo com o tempo disponível;
+desafio integrador elegível;
+progresso e conquistas recentes.
+A recomendação deve ser compreensível e explicável, não uma seleção arbitrária. Exemplo de lógica: retomar uma missão interrompida, fazer uma revisão que está no momento adequado, atacar um pré-requisito frágil ou continuar uma fase.
+Não criar uma nova lista de tarefas que duplique o Grimório, o Mapa de Fraquezas e a progressão. A Central deve reunir e apontar para os sistemas existentes.
+16. Sessões de estudo por tempo disponível
+Adicionar uma forma simples de escolher o tipo de sessão desejado, principalmente para ajudar em dias corridos:
+Expedição rápida: sugestão de cerca de 10 minutos, com revisão breve e poucos exercícios;
+Expedição padrão: sugestão de cerca de 25 minutos, com uma missão ou prática direcionada;
+Expedição profunda: sugestão de cerca de 45 minutos, com problemas complexos ou desafios integradores.
+Essas durações são propostas iniciais e devem ser configuráveis se fizer sentido. Não limitar o estudante a cumprir exatamente esses tempos.
+O sistema deve sugerir atividades que caibam aproximadamente no intervalo informado, priorizar revisões importantes quando necessário e permitir continuar o progresso depois. Uma sessão curta deve ter valor real; não deve obrigar o estudante a iniciar uma grande missão para que o tempo de estudo conte.
+17. Ofensiva, calendário e histórico de estudo
+17.1. Corrigir a lógica de ofensiva existente
+O usuário relatou um problema: realizou um teste de estudo há sete dias, mas a ofensiva continuou mostrando apenas um dia. A causa deve ser investigada na lógica de registros, cálculo de sequência, calendário, fuso horário e critérios de atividade.
+Não basta criar uma nova interface de calendário. A correção deve resolver a fonte do erro e garantir que a sequência seja consistente com os eventos históricos reais.
+17.2. Calendário mensal
+Oferecer um calendário visual semelhante, em função e propósito, ao calendário de atividade do Duolingo, sem copiar sua interface exclusiva. Deve mostrar:
+quais dias tiveram atividade válida;
+dias sem atividade;
+mês atual e navegação para meses anteriores;
+sequência atual;
+recorde pessoal de ofensiva;
+dias de proteção utilizados/disponíveis, conforme as regras atuais;
+histórico consultável de atividade.
+A interface deve funcionar em celular e computador. A visualização mensal deve ser legível em telas estreitas e não depender somente de uma cor para indicar atividade.
+17.3. Regra de atividade mínima e proteção
+A documentação anterior menciona como critério mínimo diário 15 minutos de estudo ou um exercício resolvido, além de um dia de graça e um Streak Shield. Confirmar no código real quais regras estão implementadas, como funcionam e como são armazenadas.
+Preservar regras válidas. Se o comportamento atual não corresponder ao esperado, explicar a diferença e propor correção. Não redefinir silenciosamente os critérios de atividade, a quantidade de dias protegidos ou o uso de escudos.
+O sistema deve definir claramente o que significa um dia válido, como lida com o dia de graça e como contabiliza o escudo. Não pode contabilizar como dia estudado uma data sem atividade ou consumir proteção de maneira incorreta.
+17.4. Datas e fuso horário
+Auditar como datas e horários são armazenados e convertidos. Evitar erros na virada do dia decorrentes de conversão entre UTC e hora local. O calendário deve usar uma regra única e documentada para determinar o dia de estudo, alinhada à configuração de fuso horário do estudante e ao comportamento atual do projeto.
+Garantir tratamento de sessões que atravessam a meia-noite, registros atrasados e alterações de horário. Se uma atividade for importada ou registrada depois, o cálculo histórico deve ser consistente e evitar duplicações.
+17.5. Histórico e transparência
+Permitir consultar as atividades que deram origem à ofensiva. Quando houver uma proteção usada, mostrar isso de forma clara. Se a sequência for recalculada ou corrigida, o valor exibido e o histórico devem permanecer consistentes.
+18. Cronômetro e gráfico de tempo estudado
+18.1. Fontes de tempo
+O usuário informou que o gráfico de tempo estudado não funciona bem. O total desejado deve somar duas categorias:
+Tempo dentro do DataQuest: tempo realmente passado resolvendo exercícios ou participando das atividades de estudo, segundo o mecanismo atual que for confirmado pela auditoria.
+Tempo de estudo externo: tempo estudado fora da plataforma e registrado pelo próprio usuário, relacionado a SQL, Python, Power BI ou outra categoria disponível.
+O gráfico deve somar as categorias para apresentar tempo total de estudo, mas permitir distinguir cada origem. O tempo externo deve ser fácil de registrar, editar ou corrigir conforme as permissões e os dados já existentes.
+18.2. O que precisa ser corrigido
+Verificar se o cronômetro inicia, pausa, retoma e encerra corretamente.
+Evitar que navegação, atualizações de página ou reabertura do aplicativo criem tempo duplicado.
+Evitar contar duas vezes o mesmo intervalo.
+Não presumir que tempo com a aba aberta equivale sempre a tempo efetivo de estudo.
+Definir como o sistema trata inatividade, sessão interrompida, recarregamento e encerramento inesperado, respeitando a arquitetura.
+Registrar o tempo associado ao módulo e, quando possível, à atividade correspondente.
+Garantir que uma mesma sessão não seja contabilizada simultaneamente como estudo externo e interno.
+Tornar claro o que foi medido automaticamente e o que foi informado manualmente.
+18.3. Gráficos e filtros
+Permitir consultar o tempo por dia, semana, mês e módulo, conforme viabilidade e recursos atuais. Mostrar pelo menos:
+tempo no DataQuest;
+tempo externo registrado;
+total combinado;
+histórico ao longo do período escolhido.
+Se for possível, disponibilizar detalhes por atividade. Corrigir o cálculo antes de adicionar efeitos visuais novos. Os totais do gráfico devem ser reconciliáveis com os registros que os formaram.
+19. Personagem, equipamento, espólios e inventário
+19.1. Objetivo
+O usuário deseja uma camada de personagem mais presente, que permita equipar armaduras, armas, acessórios e espólios encontrados ao derrotar chefes ou explorar masmorras. Essa camada deve fazer parte da identidade RPG e dar sentido às recompensas obtidas estudando.
+19.2. Personagem
+Inspecionar a estrutura atual. Se houver um perfil ou personagem, expandi-lo em vez de duplicá-lo. A área do personagem pode exibir:
+aparência ou avatar;
+nível e XP;
+equipamentos equipados;
+itens e relíquias;
+títulos e conquistas;
+itens cosméticos desbloqueados;
+eventualmente, atributos ou poderes claramente ligados às regras do jogo.
+Não exigir que o sistema tenha atributos complexos se isso não acrescentar valor. A proposta deve recomendar uma implementação proporcional à arquitetura e à experiência de uso.
+19.3. Equipamentos
+Criar ou expandir categorias de itens, conforme a arquitetura permitir:
+armaduras;
+armas;
+botas;
+acessórios;
+anéis;
+amuletos;
+relíquias;
+itens cosméticos;
+consumíveis, quando fizer sentido.
+Definir espaços de equipamento, regras de equipar/desequipar, propriedade do item e representação no inventário. Os itens podem variar em raridade e aparência, mas a nomenclatura, o balanceamento e as regras precisam ser consistentes.
+19.4. Espólios e recompensas
+Chefes, masmorras, eventos e conquistas podem conceder espólios. Deve haver possibilidade de itens comuns, raros ou especiais, com recompensas específicas para desafios importantes. A descoberta deve ser interessante e não depender somente de receber moedas repetidamente.
+Os itens obtidos devem ser persistidos de maneira confiável, ter identificadores únicos e não duplicar indevidamente quando eventos ou seeds forem executados novamente. Caso os itens possam cair aleatoriamente, garantir que a lógica de distribuição seja testável e balanceada.
+19.5. Mais itens no inventário
+Expandir as opções do inventário além das existentes. Adicionar filtros ou categorias quando necessário para manter a usabilidade: equipamentos, acessórios, relíquias, consumíveis e cosméticos, por exemplo. Em telas pequenas, evitar inventários que exijam rolagem horizontal excessiva ou que tornem difícil equipar um item.
+Não criar centenas de itens puramente cosméticos sem uma estratégia de balanceamento. A variedade deve dar significado a descobertas, evolução e conquistas.
+20. Loja, moedas e economia do jogo
+20.1. Loja
+A loja poderá vender equipamentos para o personagem, cosméticos, relíquias e outros itens previstos pelo projeto. O estudante deve poder gastar a moeda de jogo conquistada estudando.
+A loja precisa informar de forma clara o nome, categoria, raridade quando aplicável, custo, propriedade atual e efeito/descrição do item. Deve impedir compra duplicada indevida quando um item for único e garantir que o saldo seja atualizado corretamente.
+20.2. Balanceamento
+Como o número de exercícios e missões aumentará, revisar a economia de XP e moedas. Calcular a emissão esperada de recompensas nas diferentes faixas de progressão. Não deixar a loja irrelevante por preços impossíveis, nem tornar todo item trivial de comprar após poucas sessões.
+Distinguir, quando necessário, moeda, XP, propriedade de item e nível do personagem. As regras de compra, venda ou consumo de itens devem estar claras. Não permitir saldo negativo ou recompensa duplicada por um mesmo evento de conclusão, salvo se isso estiver explicitamente previsto e testado.
+A economia deve premiar estudo consistente e conclusão de desafios, não incentivar a repetição artificial de uma ação sem aprendizagem. Não usar recompensas do RPG para substituir os critérios pedagógicos de aprovação.
+21. XP, níveis e desbloqueios
+O XP deve servir como sinal de evolução dentro do jogo e ser útil para desbloquear elementos novos. Avaliar quais recursos já são bloqueados por nível e quais poderiam passar a ser liberados com o avanço do personagem.
+Possíveis recompensas:
+títulos e aparências;
+novas opções cosméticas;
+equipamentos e categorias de itens;
+áreas ou dungeons;
+desafios especiais;
+eventos e encontros de exploração;
+conteúdo narrativo do mundo do jogo.
+A proposta deve documentar a tabela de experiência, as fontes de XP, os níveis, as recompensas por nível e os pré-requisitos. Evitar recompensas com efeitos inesperados sobre a campanha.
+O XP não deve permitir pular fases acadêmicas, provas ou chefes obrigatórios. Um estudante com muito XP ainda precisa demonstrar domínio dos conteúdos exigidos para desbloquear a próxima etapa do curso.
+22. Dungeons, exploração, encontros e descoberta
+22.1. Direção da experiência
+O usuário gosta de jogos de exploração de masmorras, encontrar objetos escondidos, combater monstros, receber espólios, encontrar chefes fortes e descobrir poderes secretos. A experiência deve incorporar essa fantasia à progressão educacional.
+A ambientação desejada é fantasia sombria com estética de anime, exploração, criaturas e sensação de evolução. As referências de tom e atmosfera mencionadas pelo usuário incluem Delicious in Dungeon, Is It Wrong to Try to Pick Up Girls in a Dungeon? e Solo Leveling. Utilizar referências apenas como inspiração de gênero, ritmo e atmosfera. Não copiar personagens, ilustrações, nomes exclusivos, cenários ou elementos protegidos dessas obras.
+22.2. Componentes possíveis de exploração
+Planejar uma estrutura coerente que poderá incluir:
+salas e caminhos de masmorra;
+baús e tesouros escondidos;
+armadilhas;
+eventos inesperados;
+goblins, aranhas e outras criaturas de fantasia;
+inimigos comuns;
+chefes de grande dificuldade;
+relíquias e espólios;
+poderes ou habilidades desbloqueáveis;
+áreas secretas;
+desafios técnicos inseridos na exploração;
+recompensas por investigar e concluir encontros.
+A proposta deve distinguir o que é um recurso visual/narrativo e o que tem regras de jogo reais. Não implementar uma exploração enorme e sem interação apenas como cenários decorativos se a proposta pretendida for gameplay funcional.
+22.3. Ligação com aprendizagem
+A exploração deve complementar o estudo. Podem existir portas que abrem após resolver um desafio, armadilhas que exigem interpretar um problema, monstros que avaliam um conteúdo conhecido e chefes que combinam conhecimentos. Não transformar toda navegação em exercícios obrigatórios nem interromper continuamente a aprendizagem com minijogos sem propósito.
+As recompensas devem ser proporcionais à dificuldade e não desequilibrar moedas, XP ou progressão. As dungeons não podem gerar perda de progresso acadêmico por derrota.
+23. Identidade visual e ambientação de dungeon
+23.1. Tema global
+O usuário deseja que o site inteiro tenha uma identidade de dungeon e fantasia, incluindo dragões, goblins, aranhas, armadilhas, tesouros, ruínas, poderes e chefes. A estética deve evocar anime e RPG de fantasia sombria, mantendo legibilidade, clareza dos exercícios e acessibilidade.
+Criar uma identidade original em vez de reproduzir diretamente a arte ou interface de obras existentes.
+23.2. Imagens de fundo por território ou tópico
+Incluir imagens relacionadas ao reino, território, fase ou tópico atual, quando isso se integrar bem à interface. Possíveis ambientes: reinos subterrâneos, bibliotecas arcanas, cavernas com cristais, ruínas, florestas perigosas, fortalezas ou áreas de monstros.
+As imagens devem:
+ter boa qualidade e proporção adequada;
+preservar contraste do texto;
+não interferir na leitura de enunciados e código;
+não aumentar desnecessariamente o peso da página, especialmente no celular;
+ter fallback se falharem ao carregar;
+não impedir navegação ou interação;
+manter consistência entre territórios;
+usar assets com licença e origem compatíveis com o projeto.
+Se fundos forem decorativos, garantir que elementos importantes continuem reconhecíveis sem depender exclusivamente da imagem.
+23.3. Títulos centralizados
+Os títulos principais dentro de cada aba devem ficar centralizados, não alinhados à esquerda, conforme pedido pelo usuário. Exemplo: “Conquistas: Salão dos Feitos”.
+Auditar todas as áreas e aplicar um padrão coerente de centralização aos títulos de seção e títulos principais das abas. Não centralizar indiscriminadamente blocos de conteúdo, código, formulários ou texto longo; o requisito diz respeito aos títulos. Preservar hierarquia visual e leitura acessível.
+24. Design mobile-first e navegação
+O usuário informou que utilizará o DataQuest mais no celular do que no computador. A interface mobile deve ser tratada como prioridade de arquitetura e validação, não como ajuste posterior.
+24.1. Navegação e abas
+No celular, o usuário perde ou não consegue visualizar títulos como Prática, Simulado, Grimório e outras áreas. Auditar a navegação atual e corrigir os rótulos, o espaço disponível e o acesso aos recursos.
+Todos os destinos essenciais devem permanecer claros e acessíveis. Se houver barra inferior, menu compacto ou navegação por abas, garantir que o padrão escolhido preserve o acesso às funcionalidades. Não resolver o problema apenas removendo rótulos sem fornecer uma alternativa compreensível, salvo se houver indicação acessível e consistente.
+24.2. Requisitos de usabilidade mobile
+desenhar primeiro para telas estreitas e testar em dispositivos e resoluções reais/simuladas;
+evitar textos, títulos ou botões cortados;
+evitar rolagem horizontal acidental;
+manter alvos de toque confortáveis;
+assegurar que os menus e modais caibam na tela;
+tornar botões de dica, executar, verificar, continuar e voltar fáceis de encontrar;
+manter legíveis as tabelas, gráficos e enunciados;
+garantir que o editor de SQL/Python possa ser usado com teclado virtual e rolagem apropriada;
+assegurar que áreas com conteúdo extenso não escondam os controles importantes;
+preservar a posição ou o rascunho quando possível ao navegar entre atividades;
+testar calendário, inventário, loja, personagem, dungeons e gráficos no mobile;
+evitar imagens pesadas ou efeitos que prejudiquem desempenho e bateria;
+respeitar preferência de movimento reduzido e acessibilidade quando compatível com a arquitetura.
+24.3. Desktop
+A experiência desktop também deve continuar funcional, com layout aproveitando a tela maior. Mobile-first não significa prejudicar o computador. Verificar breakpoints, redimensionamento, uso do editor, tabelas e gráficos nas duas classes de tela.
+25. Salvamento automático, retomada e continuidade de sessão
+O sistema deve permitir que o estudante retome atividades interrompidas, com atenção especial ao uso do celular.
+Auditar como rascunhos, respostas em andamento e sessões são armazenados. Onde tecnicamente aplicável:
+salvar automaticamente rascunhos de resposta;
+restaurar a última questão/atividade aberta;
+apresentar um estado claro de salvamento;
+proteger respostas contra navegação acidental, atualização de página ou perda momentânea de conexão;
+evitar submissão duplicada ao reconectar;
+permitir retomada após fechar e abrir a aplicação;
+preservar o estado da sessão sem conceder conclusão indevida a uma resposta que nunca foi validada.
+Não salvar automaticamente informações de modo que uma resposta incompleta seja indevidamente marcada como correta ou como exercício concluído. Separar estado de rascunho, tentativa enviada e conclusão válida.
+26. XP, conquistas e outros sistemas já existentes
+Auditar a economia e os sistemas atuais de conquistas, recompensas, níveis, loja e progressão. Preservar funcionalidades que já funcionam e analisar como devem ser ajustadas ao aumento de conteúdo.
+A nova campanha aumentará o número de oportunidades de concluir exercícios e receber recompensas. Portanto, revisar:
+recompensa por exercício e missão;
+recompensa por prova e chefe;
+recompensas por revisão;
+conquistas relacionadas a quantidade, consistência, variedade e domínio;
+custo dos itens da loja;
+limites contra recompensas duplicadas;
+relação entre nível de personagem e conteúdo desbloqueado;
+compatibilidade com históricos e estatísticas antigos.
+Evitar premiar exclusivamente quantidade bruta. Quando adequado, reconhecer conclusão, persistência, melhoria, revisão de conteúdo antigo e projetos aplicados, sem tornar a economia impossível de entender.
+27. Preservação de progresso, dados e conteúdo
+Este requisito é obrigatório e crítico.
+27.1. Preservar registros existentes
+Não apagar nem reiniciar o progresso do estudante.
+Preservar tentativas, conclusões, respostas, resultados de provas, chefes derrotados, XP, moedas, itens, conquistas, ofensiva, calendário, sessões de estudo e histórico de revisão, quando existirem.
+Preservar fases, missões e exercícios que continuem válidos.
+Não alterar IDs dos conteúdos existentes sem necessidade técnica justificada e documentada.
+Não reutilizar IDs antigos para conteúdos novos.
+Garantir identificadores únicos para novos módulos, fases, missões, exercícios, chefes, itens e eventos.
+Manter as relações entre módulos, fases, missões, provas, chefes e progresso.
+Evitar operações destrutivas no banco.
+Não resolver incompatibilidades apagando tabelas, reiniciando o banco ou recriando o progresso.
+27.2. Seeds, sincronização e idempotência
+Auditar os scripts reais de geração e carga de conteúdo. A documentação anterior alertou que um seed pode remover exercícios que deixaram de existir no código e suas tentativas relacionadas. Esse comportamento precisa ser investigado com prioridade.
+Quando aplicável:
+tornar a carga de conteúdo idempotente;
+executar novamente sem criar duplicatas;
+nunca remover automaticamente progresso histórico válido só porque um exercício foi renomeado, movido ou removido do catálogo atual;
+distinguir conteúdo ativo, arquivado, substituído e removido;
+criar migrações seguras quando o esquema precisar mudar;
+registrar mapeamentos de IDs se uma alteração técnica exigir uma referência nova;
+manter compatibilidade com o histórico do estudante;
+separar o versionamento do conteúdo da identidade das tentativas históricas.
+Se uma questão antiga precisar sair da campanha, considerar arquivá-la ou marcá-la como inativa em vez de apagar registros que sustentam o histórico. Se houver necessidade de apagar dados, explicar consequências e exigir aprovação explícita.
+27.3. Supabase ou outro banco
+Se o projeto usar Supabase ou outro banco, inspecionar o esquema real, políticas de acesso, autenticação, consultas, funções, migrações, seeds e relações de dados antes de alterar qualquer estrutura. Não presumir que o projeto usa uma tecnologia específica só porque ela foi mencionada anteriormente.
+Manter as permissões e a segurança existentes. Não expor chaves, segredos ou credenciais. Não executar migrações destrutivas sem estratégia de recuperação e aprovação.
+28. Testes, validação e critérios de aceitação
+Após implementação, validar tanto a estrutura da campanha como o comportamento real da aplicação.
+28.1. Conteúdo e progressão
+quantidades reais de fases por módulo e nível correspondem ao plano aprovado;
+cada fase tem exatamente 3, 5 ou 7 missões conforme o nível;
+quantidades de exercícios por missão e fase correspondem ao plano aprovado;
+totais por nível, módulo e campanha são coerentes;
+objetivos, pré-requisitos e conteúdos das fases estão definidos;
+existe progressão de complexidade entre fases;
+não existem duplicações ou variações superficiais em massa;
+os desafios usam apenas conhecimento ensinado ou declaram claramente a intenção de revisão/diagnóstico;
+os enunciados, as respostas e os critérios de correção são consistentes.
+28.2. Missões, provas, chefes e revisão
+a prova só abre depois de todas as missões concluídas;
+as provas têm cinco perguntas e exigem quatro acertos;
+novas tentativas continuam permitidas imediatamente, sem penalidade;
+os chefes têm 100 pontos de vida;
+a soma de dano dos objetivos é exatamente 100;
+o dano acumula corretamente entre ataques;
+a recuperação opcional pode ser oferecida após dois ataques consecutivos malsucedidos;
+a recuperação seleciona dois exercícios da fase indicada;
+os desbloqueios respeitam a sequência e os territórios paralelos;
+a revisão automática usa os resultados das atividades e não perde o histórico;
+as dicas funcionam em cada exercício em que foram planejadas.
+28.3. Ofensiva e calendário
+o critério diário válido é aplicado corretamente;
+os registros históricos resultam na sequência correta;
+a ofensiva atual e o recorde são consistentes com o histórico;
+dia de graça e Streak Shield respeitam as regras verificadas;
+datas, fuso horário e virada de dia são testados;
+calendário e histórico exibem os mesmos dados que sustentam os cálculos;
+não há duplicação de atividade ou proteção consumida indevidamente.
+28.4. Tempo estudado
+cronômetro interno funciona e lida com pausa, retomada e interrupções;
+tempo externo pode ser registrado;
+o total é a soma das fontes definidas;
+não há dupla contagem;
+os filtros por período apresentam totais corretos;
+os números do gráfico são reconciliáveis com os registros de origem;
+a associação com módulo ou atividade é correta quando disponível.
+28.5. Personagem e economia
+itens obtidos são persistidos;
+inventário mostra os itens corretos;
+equipar e desequipar atualiza o personagem;
+loja desconta o saldo uma única vez por compra confirmada;
+itens únicos não duplicam indevidamente;
+recompensas de chefes e dungeons são concedidas conforme as regras;
+recompensas e saldo não se duplicam ao recarregar a página ou repetir processos;
+XP não permite pular critérios acadêmicos obrigatórios;
+a economia permanece coerente com o volume maior de atividades.
+28.6. Interface e experiência mobile
+Prática, Simulado, Grimório e outras áreas essenciais são localizáveis no celular;
+títulos de seção estão centralizados conforme especificado;
+os títulos, rótulos e botões não estão cortados;
+editor, execução, verificação, dicas e navegação funcionam no mobile;
+calendário, gráficos, inventário, loja e personagem são utilizáveis em telas pequenas;
+fundos e imagens não prejudicam contraste ou leitura;
+o desktop continua funcional;
+não há regressões visuais importantes.
+28.7. Integridade, segurança e compilação
+nenhum progresso anterior foi perdido nos testes de migração/atualização;
+IDs não são reutilizados;
+a carga de conteúdo pode ser executada repetidamente sem duplicações ou exclusões indevidas;
+as relações de dados permanecem consistentes;
+os testes existentes são executados;
+os comandos reais de compilação/build são identificados e executados;
+os novos testes criados são executados;
+erros e limitações são informados com precisão.
+Se o projeto contiver comandos como npm run content:build ou algum procedimento de carga para Supabase, verificar os scripts reais antes de executar. Não supor que esses comandos existem. Utilizar o procedimento idempotente adequado ao projeto.
+Não declarar testes aprovados sem executá-los. Não esconder falhas. Registrar comandos executados e resultados obtidos.
+29. Plano de implementação por etapas
+Na proposta, organizar as mudanças por dependência técnica e risco. A ordem abaixo é uma orientação inicial e pode ser alterada mediante justificativa:
+auditoria de código, estado real, contagens e testes;
+resolução de divergências de contagem e desenho de progressão;
+plano de migração e proteção de progresso;
+correções da confiabilidade de registros, ofensiva, calendário e tempo;
+melhorias fundamentais de exercícios, dicas, feedback e revisão;
+expansão de fases, missões e exercícios aprovada;
+Central de Aventuras, domínio real e desafios integradores;
+projetos práticos e avaliações de portfólio;
+personagem, inventário, loja, XP, equipamentos e balanceamento;
+dungeons, exploração e Chefes da Memória;
+melhorias mobile, títulos, fundos e coerência visual;
+testes de regressão, validação final e relatório.
+Não implementar tudo como um grande conjunto acoplado se for possível dividir em entregas seguras. Ao mesmo tempo, não fragmentar a arquitetura criando sistemas duplicados: integrar cada melhoria ao sistema existente adequado.
+30. Entrega final e relatório de conclusão
+Depois da implementação aprovada, entregar relatório objetivo, mas completo, com:
+quantidade anterior e final de fases por módulo e nível;
+quantidade anterior e final de missões e exercícios;
+tabela comparativa entre antes e depois;
+conteúdos novos, reformulados, arquivados ou mantidos;
+explicação de como a complexidade evolui;
+funcionamento do sistema de dicas;
+funcionamento de feedback e correção de erros;
+integração entre Grimório, Mapa de Fraquezas e revisão automática;
+funcionamento dos Chefes da Memória e regras de bloqueio, se implementados;
+funcionamento do calendário, da ofensiva e das proteções;
+como o tempo interno e o externo são registrados e somados;
+recursos de personagem, itens, loja, XP e dungeons implementados;
+mudanças no mobile e na identidade visual;
+medidas tomadas para preservar o progresso e tornar os seeds seguros;
+arquivos, migrações, scripts e componentes alterados;
+testes e comandos efetivamente executados e seus resultados;
+limitações, decisões adiadas e problemas restantes.
+A conclusão deve diferenciar o que foi implementado do que foi proposto mas não implementado. Não descrever como pronto um item que esteja parcialmente implementado.
+31. Princípio final e critério de sucesso
+O DataQuest deve ajudar o estudante a aprender, praticar, errar, entender o erro, receber ajuda, repetir, reter e dominar os conteúdos de SQL, Python e Power BI. Ele deve aproximar o estudante da resolução de problemas reais de Dados e, quando possível, produzir entregas que possam evoluir para um portfólio profissional.
+A campanha deve ser extensa o suficiente para praticar de verdade, especialmente nos níveis intermediário e avançado. A dificuldade precisa aumentar de forma real; a revisão deve ser automática e útil; a ofensiva e o tempo de estudo devem ser confiáveis; a experiência RPG deve ser envolvente; a interface deve ser confortável no celular; e o progresso histórico deve ser protegido.
+A expansão só será satisfatória se preservar a integridade técnica e melhorar a aprendizagem e a motivação ao mesmo tempo. Quantidade de conteúdo, XP, duração de sessão ou decoração visual, isoladamente, não comprovam aprendizagem.
+Regra de encerramento para a IA: primeiro auditar e apresentar uma proposta detalhada com números, impactos, riscos e testes; depois aguardar aprovação; somente então implementar, validar e relatar com honestidade o que foi concluído.
