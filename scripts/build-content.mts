@@ -366,7 +366,9 @@ function checkStageSize(stage: StageDef, tier: keyof typeof TIER_SIZES | null, i
   for (let i = 0; i < prompts.length; i++) {
     for (let j = i + 1; j < prompts.length; j++) {
       if (jaccard(prompts[i].text, prompts[j].text) > 0.9) {
-        fail(`exercises ${prompts[i].id} and ${prompts[j].id}: near-identical prompts`)
+        // Stages that existed before Etapa 5 keep a few look-alike pairs (same question over another month or measure): warn, do not block.
+        if (!isNew || process.env.DQ_DUPES === 'warn') console.log(`  ! near-identical: ${prompts[i].id} ~ ${prompts[j].id}`)
+        else fail(`exercises ${prompts[i].id} and ${prompts[j].id}: near-identical prompts`)
       }
     }
   }

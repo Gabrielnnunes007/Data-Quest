@@ -39,6 +39,12 @@ function rotate<T extends { options: string[]; correct: number }>(id: string, it
  * Unknown mission or stage ids fail loudly instead of being dropped.
  */
 export function applyExtras(campaign: CampaignDef, ...extras: ContentExtra[]): CampaignDef {
+  // One at a time: a later extra may extend a mission that an earlier one created.
+  return extras.reduce(applyOne, campaign)
+}
+
+function applyOne(campaign: CampaignDef, extra: ContentExtra): CampaignDef {
+  const extras = [extra]
   const missionIds = new Set(campaign.stages.flatMap((s) => s.missions.map((m) => m.id)))
   const stageIds = new Set(campaign.stages.map((s) => s.id))
   for (const extra of extras) {

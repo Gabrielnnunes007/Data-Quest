@@ -1226,7 +1226,21 @@ begin
   assert r ? 'reviews_due' and r ? 'memory' and r ? 'gates' and r ? 'consolidating' and (r->'expeditions'->>'quick')::int = 10, 'adventure center';
   assert exists (select 1 from jsonb_array_elements(r->'gates') g where g->>'stage_id' = 'sql-join' and not (g->>'required')::boolean), 'gate listed as passed';
 
-  raise notice '✓ mastery, review by skill, memory bosses and gates';
+  -- A stage added before ones the player already holds opens as reinforcement; one ahead of them does not.
+  insert into public.campaign_stages (id, campaign_id, position, name, subtitle, description, narrative, art_key, xp_reward, coin_reward, exam_pass_score, is_published, tier)
+  select 'test-before', campaign_id, 0, name, subtitle, description, narrative, art_key, xp_reward, coin_reward, exam_pass_score, true, tier
+  from public.campaign_stages where id = 'sql-select';
+  insert into public.campaign_stages (id, campaign_id, position, name, subtitle, description, narrative, art_key, xp_reward, coin_reward, exam_pass_score, is_published, tier)
+  select 'test-ahead', campaign_id, 9000, name, subtitle, description, narrative, art_key, xp_reward, coin_reward, exam_pass_score, true, tier
+  from public.campaign_stages where id = 'sql-select';
+  perform private.open_inserted_stages();
+  assert exists (select 1 from public.user_stage_progress where user_id = v_uid and stage_id = 'test-before' and status = 'available'), 'earlier new stage opens';
+  assert not exists (select 1 from public.user_stage_progress where user_id = v_uid and stage_id = 'test-ahead'), 'stage ahead stays locked';
+  assert not exists (select 1 from public.user_stage_progress p where p.stage_id = 'test-before' and p.user_id = '00000000-0000-0000-0000-00000000000b'
+                     and not exists (select 1 from public.user_stage_progress q where q.user_id = p.user_id and q.stage_id <> 'test-before')), 'only players with progress';
+  delete from public.user_stage_progress where stage_id in ('test-before', 'test-ahead');
+  delete from public.campaign_stages where id in ('test-before', 'test-ahead');
+  raise notice '✓ mastery, review by skill, memory bosses and gates, inserted stages';
 end $$;
 
 -- ---------------------------------------------------------------------------
