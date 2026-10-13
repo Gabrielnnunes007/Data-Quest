@@ -8,6 +8,9 @@ import { ContextBlock, RichText } from '@/features/content/ContextBlock'
 import { ChoiceList, answerHint, answerPlaceholder } from '@/features/content/AnswerInputs'
 import { answerFingerprint, choiceFingerprint, resultSetFingerprint } from '@/lib/sql/fingerprint'
 import { ErrorNote, Spinner } from '@/components/ui/Misc'
+import { HintButton, HintList, StuckSolution } from '@/features/exercise/Hints'
+import { useHints } from '@/features/exercise/useHints'
+import { engine } from '@/services/engine'
 import type { ExerciseCore } from '@/types/database'
 import { cx } from '@/utils/format'
 
@@ -40,6 +43,8 @@ export interface SolverProps {
   note?: ReactNode
   /** Simulado: no hints about why an answer is wrong, and answers stay editable. */
   blind?: boolean
+  /** Progressive hints (default: on, except when blind). Off in exam-like screens. */
+  hints?: boolean
 }
 
 export function ExerciseSolver(props: SolverProps) {
@@ -68,21 +73,37 @@ function useDraft<T>(draftKey: string, initial: T): [T, (value: T) => void] {
   return [value, update]
 }
 
-/** Submission state shared by every solver. */
-function useSubmission(submitFn: SolverProps['submit']) {
+/**
+ * Submission state shared by every solver. After a wrong answer it asks the
+ * server whether that exact answer is a known common error; if so, its
+ * specific message comes first (spec §7). Unknown answers keep the general,
+ * honest guidance instead of a guessed cause.
+ */
+function useSubmission(submitFn: SolverProps['submit'], exerciseId: string, blind?: boolean) {
   const [submitting, setSubmitting] = useState(false)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [wrongAttempts, setWrongAttempts] = useState(0)
 
   async function submit(fingerprint: Promise<string> | string, evidence: string, wrongReasons: () => string[]) {
     setSubmitError(null)
     setFeedback(null)
     setSubmitting(true)
     try {
-      const res = await submitFn(await fingerprint, evidence)
-      setFeedback(res.correct === null ? { kind: 'saved' }
-        : res.correct ? { kind: 'correct', review: Boolean(res.review), explanation: res.explanation, missionDone: Boolean(res.missionDone) }
-          : { kind: 'wrong', reasons: wrongReasons() })
+      const fp = await fingerprint
+      const res = await submitFn(fp, evidence)
+      if (res.correct === false) {
+        setWrongAttempts((n) => n + 1)
+        let reasons = wrongReasons()
+        if (!blind && fp) {
+          const known = await engine.getCommonError(exerciseId, fp).catch(() => null)
+          if (known) reasons = [`Erro comum: ${known}`, ...reasons]
+        }
+        setFeedback({ kind: 'wrong', reasons })
+      } else {
+        setFeedback(res.correct === null ? { kind: 'saved' }
+          : { kind: 'correct', review: Boolean(res.review), explanation: res.explanation, missionDone: Boolean(res.missionDone) })
+      }
       return res.correct
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : String(err))
@@ -91,7 +112,7 @@ function useSubmission(submitFn: SolverProps['submit']) {
       setSubmitting(false)
     }
   }
-  return { submitting, feedback, submitError, submit, clear: () => setFeedback(null) }
+  return { submitting, feedback, submitError, submit, wrongAttempts, clear: () => setFeedback(null) }
 }
 
 export function ExercisePrompt({ exercise }: { exercise: ExerciseCore }) {
@@ -114,17 +135,18 @@ export function ExercisePrompt({ exercise }: { exercise: ExerciseCore }) {
 // ---------------------------------------------------------------------------
 // SQL / Python
 // ---------------------------------------------------------------------------
-function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind }: SolverProps) {
+function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind, hints: hintsOn = !blind }: SolverProps) {
   const language = exercise.kind === 'python' ? 'python' : 'sql'
   const wb = useCodeWorkbench(language, exercise.dataset_id, draftKey, exercise.starter_code ?? '')
-  const sub = useSubmission(submit)
+  const sub = useSubmission(submit, exercise.id, blind)
+  const hints = useHints(exercise, hintsOn)
 
   async function send() {
     sub.clear()
     const result = await wb.run()
     if (!result) return
     await sub.submit(resultSetFingerprint(result.rows, exercise.ordered), wb.query,
-      () => (blind ? [] : diagnose(exercise, result.fields, result.rows.length)))
+      () => (blind ? [] : diagnose(exercise, result.fields, result.rows, language)))
   }
 
   const loading = !wb.schema && !wb.engineError
@@ -134,18 +156,19 @@ function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind }:
         <ExercisePrompt exercise={exercise} />
         <section className="panel space-y-3 p-4">
           <CodeEditor language={language} value={wb.query} docVersion={wb.docVersion} onChange={wb.setQuery} onRun={() => void wb.run()} schema={wb.schema} />
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] text-fog">
+          <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex flex-wrap items-center justify-between gap-2 border-y border-white/5 bg-deep/95 px-4 py-2 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+            <p className="hidden text-[11px] text-fog sm:block">
               Ctrl/⌘ + Enter executa · {language === 'python'
                 ? 'Python + pandas rodando no seu navegador. Guarde a resposta em resultado (ou termine com uma expressão).'
                 : 'roda em um PostgreSQL local, no seu navegador'}
             </p>
-            <div className="flex gap-2">
+            <div className="flex w-full gap-2 sm:w-auto [&>button]:min-w-0 [&>button]:flex-1 sm:[&>button]:flex-none">
               <button className="btn btn-ghost" onClick={() => void wb.run()} disabled={wb.running || !wb.schema}>
                 {wb.running ? <Spinner /> : <Play size={15} />} Executar
               </button>
+              <HintButton state={hints} className="px-3" />
               <button className="btn btn-life" onClick={() => void send()} disabled={sub.submitting || wb.running || !wb.schema || !wb.query.trim()}>
-                {sub.submitting ? <Spinner /> : <Send size={15} />} Enviar resposta
+                {sub.submitting ? <Spinner /> : <Send size={15} />} Enviar<span className="hidden sm:inline"> resposta</span>
               </button>
             </div>
           </div>
@@ -153,6 +176,8 @@ function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind }:
             <p className="flex items-center gap-2 text-xs text-mist"><Spinner /> Preparando o Python e o pandas. Na primeira vez leva alguns segundos.</p>
           )}
           {wb.engineError && <ErrorNote message={`Não foi possível iniciar o ambiente local: ${wb.engineError}`} />}
+          <HintList state={hints} />
+          <StuckSolution exerciseId={exercise.id} state={hints} wrongAttempts={sub.wrongAttempts} code />
           {wb.error && <pre className="whitespace-pre-wrap rounded-xl bg-blood/10 p-3 font-mono text-xs text-[#ff9aa4] ring-1 ring-blood/30">{wb.error}</pre>}
           {sub.submitError && <ErrorNote message={sub.submitError} />}
         </section>
@@ -185,22 +210,54 @@ function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind }:
 }
 
 /** Generic, non-spoiling hints about what is structurally off. */
-function diagnose(exercise: ExerciseCore, fields: string[], rowCount: number): string[] {
+/**
+ * Explains a wrong result from what can be known for sure: its shape against
+ * the expected one (columns, row count, NULLs). It never guesses a cause it
+ * cannot see; when the shape matches, it says the values are what differ.
+ */
+function diagnose(exercise: ExerciseCore, fields: string[], rows: unknown[][], language: 'sql' | 'python'): string[] {
   const reasons: string[] = []
-  if (fields.length !== exercise.expected_columns.length) {
-    reasons.push(`Seu resultado tem ${fields.length} coluna(s); a missão pede ${exercise.expected_columns.length}.`)
+  const sql = language === 'sql'
+  const expectedRows = exercise.expected_row_count
+  const columnsOk = fields.length === exercise.expected_columns.length
+  if (!columnsOk) {
+    reasons.push(`Seu resultado tem ${fields.length} coluna(s); a missão pede ${exercise.expected_columns.length}: ${exercise.expected_columns.join(', ')}.`)
   }
-  if (rowCount === 0) reasons.push('O resultado não tem nenhuma linha. Revise os filtros.')
+  if (rows.length === 0) {
+    reasons.push(sql ? 'O resultado não tem nenhuma linha: algum filtro (WHERE, ON ou HAVING) está eliminando tudo.' : 'O resultado está vazio: alguma máscara ou merge está eliminando todas as linhas.')
+  } else if (expectedRows != null && rows.length > expectedRows) {
+    reasons.push(`Seu resultado tem ${rows.length} linhas e a resposta tem ${expectedRows}. ` + (sql
+      ? 'Linhas a mais costumam vir de um JOIN que duplica registros, de um filtro que faltou ou de um DISTINCT/GROUP BY esquecido.'
+      : 'Linhas a mais costumam vir de um merge que duplica registros, de um filtro que faltou ou de duplicatas não removidas.'))
+  } else if (expectedRows != null && rows.length < expectedRows) {
+    reasons.push(`Seu resultado tem ${rows.length} linhas e a resposta tem ${expectedRows}. ` + (sql
+      ? 'Linhas a menos costumam vir de um INNER JOIN onde era preciso LEFT JOIN, de um filtro restrito demais ou aplicado no lugar errado (WHERE x HAVING).'
+      : 'Linhas a menos costumam vir de um merge inner onde era preciso left, de uma máscara restrita demais ou de nulos descartados sem querer.'))
+  }
+  if (columnsOk && exercise.expected_null_columns) {
+    const nullable = new Set(exercise.expected_null_columns)
+    const unexpected = exercise.expected_columns.filter((c, i) => !nullable.has(c) && rows.some((r) => r[i] === null || r[i] === undefined))
+    if (unexpected.length) {
+      reasons.push(`A coluna ${unexpected.join(', ')} tem valores nulos, e a resposta não tem nenhum. ` + (sql
+        ? 'Veja se falta COALESCE, se o JOIN deveria ser outro ou se esses registros deveriam ser filtrados.'
+        : 'Veja se falta fillna, se o merge deveria ser outro ou se essas linhas deveriam ser filtradas.'))
+    }
+  }
+  if (columnsOk && expectedRows != null && rows.length === expectedRows) {
+    reasons.push('O formato bate (colunas e quantidade de linhas), então a diferença está nos valores: confira cálculos, arredondamento, a condição de cada coluna e se cada linha corresponde ao que foi pedido.')
+  }
   if (exercise.ordered) reasons.push('Nesta missão a ordem das linhas faz parte da resposta.')
-  reasons.push('Confira os filtros, os agrupamentos e se cada linha aparece só uma vez.')
+  if (expectedRows == null) reasons.push('Confira os filtros, os agrupamentos e se cada linha aparece só uma vez.')
+  if (exercise.hint_count) reasons.push('Se travar, abra uma dica: ela não custa XP.')
   return reasons
 }
 
 // ---------------------------------------------------------------------------
 // Choice
 // ---------------------------------------------------------------------------
-function ChoiceSolver({ exercise, submit, renderFeedback, draftKey, note, blind }: SolverProps) {
-  const sub = useSubmission(submit)
+function ChoiceSolver({ exercise, submit, renderFeedback, draftKey, note, blind, hints: hintsOn = !blind }: SolverProps) {
+  const sub = useSubmission(submit, exercise.id, blind)
+  const hints = useHints(exercise, hintsOn)
   const [choice, setChoice] = useDraft<number | null>(draftKey, null)
   const correct = sub.feedback?.kind === 'correct'
 
@@ -210,7 +267,8 @@ function ChoiceSolver({ exercise, submit, renderFeedback, draftKey, note, blind 
       <section className="panel space-y-4 p-5">
         <ChoiceList options={exercise.options ?? []} value={choice} disabled={sub.submitting || correct}
           locked={correct ? choice : null} onChange={(i) => { setChoice(i); if (sub.feedback?.kind !== 'correct') sub.clear() }} />
-        <div className="flex justify-end">
+        <div className="flex flex-wrap justify-end gap-2">
+          {!correct && <HintButton state={hints} />}
           <button className="btn btn-life" disabled={choice === null || sub.submitting || correct}
             onClick={() => void sub.submit(choiceFingerprint(exercise.id, choice! + 1), String(choice! + 1),
               () => (blind ? [] : ['Releia o enunciado com calma e elimine as opções que claramente não respondem à pergunta.']))}>
@@ -218,6 +276,7 @@ function ChoiceSolver({ exercise, submit, renderFeedback, draftKey, note, blind 
           </button>
         </div>
         {sub.submitError && <ErrorNote message={sub.submitError} />}
+        <HintList state={hints} />
       </section>
       {renderFeedback(sub.feedback)}
       {!correct && note}
@@ -228,8 +287,9 @@ function ChoiceSolver({ exercise, submit, renderFeedback, draftKey, note, blind 
 // ---------------------------------------------------------------------------
 // Typed answer
 // ---------------------------------------------------------------------------
-function AnswerSolver({ exercise, submit, renderFeedback, draftKey, note, blind }: SolverProps) {
-  const sub = useSubmission(submit)
+function AnswerSolver({ exercise, submit, renderFeedback, draftKey, note, blind, hints: hintsOn = !blind }: SolverProps) {
+  const sub = useSubmission(submit, exercise.id, blind)
+  const hints = useHints(exercise, hintsOn)
   const [value, setValue] = useDraft(draftKey, '')
   const format = exercise.answer_format === 'number' ? 'number' : 'text'
   const correct = sub.feedback?.kind === 'correct'
@@ -252,8 +312,12 @@ function AnswerSolver({ exercise, submit, renderFeedback, draftKey, note, blind 
             {sub.submitting ? <Spinner /> : <Send size={15} />} Enviar
           </button>
         </form>
-        <p className="text-[11px] text-fog">{answerHint(format)}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[11px] text-fog">{answerHint(format)}</p>
+          {!correct && <HintButton state={hints} className="btn-sm" />}
+        </div>
         {sub.submitError && <ErrorNote message={sub.submitError} />}
+        <HintList state={hints} />
       </section>
       {renderFeedback(sub.feedback)}
       {!correct && note}
@@ -265,7 +329,7 @@ function AnswerSolver({ exercise, submit, renderFeedback, draftKey, note, blind 
 // Deliverable (real-world task with evidence)
 // ---------------------------------------------------------------------------
 function DeliverableSolver({ exercise, submit, renderFeedback, draftKey, note }: SolverProps) {
-  const sub = useSubmission(submit)
+  const sub = useSubmission(submit, exercise.id)
   const checklist = exercise.checklist ?? []
   const [checked, setChecked] = useState<boolean[]>(() => checklist.map(() => false))
   const [evidence, setEvidence] = useDraft(draftKey, '')

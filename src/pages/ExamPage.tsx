@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Check, ChevronLeft, GraduationCap, RotateCcw, Swords, X } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { engine } from '@/services/engine'
 import { ErrorNote, Spinner } from '@/components/ui/Misc'
 import { stageBoss, stageStatus } from '@/lib/game'
-import type { ExamResult } from '@/types/events'
+import type { ExamDraw, ExamResult } from '@/types/events'
 import { cx } from '@/utils/format'
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E']
@@ -14,24 +14,53 @@ export default function ExamPage() {
   const { stageId } = useParams()
   const { content, player, act } = useGame()
   const stage = content.stages.find((s) => s.id === stageId)
-  const questions = content.examQuestions.filter((q) => q.stage_id === stageId)
+  const bank = useMemo(() => content.examQuestions.filter((q) => q.stage_id === stageId), [content.examQuestions, stageId])
+  const status = stage ? stageStatus(player, stage) : 'locked'
+  const examOpen = status !== 'locked' && status !== 'available'
+  const [draw, setDraw] = useState<ExamDraw | null>(null)
   const [answers, setAnswers] = useState<Record<string, number>>({})
   const [result, setResult] = useState<ExamResult | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  /** Each attempt draws its questions on the server, so a reload cannot re-roll them. */
+  const startAttempt = useCallback(async () => {
+    if (!stageId) return
+    setDraw(null)
+    setError(null)
+    try {
+      setDraw(await engine.startExam(stageId))
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      // Database without migration 0008: the old exam, every question of the bank.
+      if (message.includes('start_exam') && stage) {
+        setDraw({ question_ids: bank.map((q) => q.id), total: bank.length, pass_score: stage.exam_pass_score })
+      } else {
+        setError(message)
+      }
+    }
+  }, [stageId, stage, bank])
+
+  useEffect(() => {
+    if (examOpen) void startAttempt()
+  }, [examOpen, startAttempt])
+
   if (!stage) return <Navigate to="/campanha" replace />
-  const status = stageStatus(player, stage)
-  if (status === 'locked' || status === 'available') return <Navigate to={`/fase/${stage.id}`} replace />
+  if (!examOpen) return <Navigate to={`/fase/${stage.id}`} replace />
   const boss = stageBoss(content, stage.id)
+  const questions = (draw?.question_ids ?? [])
+    .map((id) => bank.find((q) => q.id === id))
+    .filter((q) => q !== undefined)
   const answered = questions.filter((q) => answers[q.id] !== undefined).length
 
   async function submit() {
     setBusy(true)
     setError(null)
     try {
-      const ordered = questions.map((q) => (answers[q.id] ?? -1) + 1)
-      setResult(await act(() => engine.submitExam(stage!.id, ordered)))
+      // Indexed by question position; questions outside the draw stay null.
+      const byPosition: (number | null)[] = Array.from({ length: Math.max(0, ...questions.map((q) => q.position)) }, () => null)
+      for (const q of questions) byPosition[q.position - 1] = answers[q.id] === undefined ? null : answers[q.id] + 1
+      setResult(await act(() => engine.submitExam(stage!.id, byPosition)))
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -43,6 +72,7 @@ export default function ExamPage() {
   function retry() {
     setAnswers({})
     setResult(null)
+    void startAttempt()
   }
 
   return (
@@ -55,14 +85,20 @@ export default function ExamPage() {
           <div>
             <p className="eyebrow text-gold">Modo Prova</p>
             <h1 className="title-display text-2xl font-bold">{stage.name}</h1>
-            <p className="text-sm text-mist">{questions.length} desafios · necessário {stage.exam_pass_score}/{questions.length} para desbloquear {boss ? 'o boss' : 'a próxima fase'}</p>
+            <p className="text-sm text-mist">
+              {draw ? `${draw.total} desafios sorteados de ${bank.length}` : 'Sorteando os desafios...'}
+              {' · '}necessário {draw?.pass_score ?? stage.exam_pass_score}/{draw?.total ?? '-'} para desbloquear {boss ? 'o boss' : 'a próxima fase'}
+            </p>
           </div>
         </div>
       </header>
 
-      {result && <ExamOutcome result={result} bossId={boss?.id} stageId={stage.id} onRetry={retry} />}
+      {result && <ExamOutcome result={result} bossId={boss?.id} stageId={stage.id} campaignId={stage.campaign_id} onRetry={retry} />}
 
-      {!result && (
+      {!result && !draw && !error && <div className="grid place-items-center py-10"><Spinner /></div>}
+      {!result && !draw && error && <ErrorNote message={error} />}
+
+      {!result && draw && (
         <>
           <ol className="space-y-4">
             {questions.map((q, qi) => (
@@ -100,7 +136,9 @@ export default function ExamPage() {
   )
 }
 
-function ExamOutcome({ result, bossId, stageId, onRetry }: { result: ExamResult; bossId?: string; stageId: string; onRetry: () => void }) {
+function ExamOutcome({ result, bossId, stageId, campaignId, onRetry }: {
+  result: ExamResult; bossId?: string; stageId: string; campaignId: string; onRetry: () => void
+}) {
   const { content } = useGame()
   const pct = Math.round((result.score / result.total) * 100)
 
@@ -131,7 +169,7 @@ function ExamOutcome({ result, bossId, stageId, onRetry }: { result: ExamResult;
           <div className="flex flex-wrap gap-1.5">
             {result.review_skills.map((s) => <span key={s} className="chip text-ember">{s}</span>)}
           </div>
-          <p className="text-xs text-fog">O gabarito de cada desafio aparece quando você for aprovado. A nova tentativa abre em alguns minutos.</p>
+          <p className="text-xs text-fog">O gabarito de cada desafio aparece quando você for aprovado. Pode tentar de novo agora: a nova tentativa sorteia outros desafios.</p>
         </section>
       )}
 
@@ -155,7 +193,7 @@ function ExamOutcome({ result, bossId, stageId, onRetry }: { result: ExamResult;
 
       <div className="flex flex-wrap justify-center gap-2">
         {result.passed && bossId && <Link to={`/boss/${bossId}`} className="btn btn-blood"><Swords size={16} /> Enfrentar o boss</Link>}
-        {result.passed && !bossId && <Link to="/campanha/sql-kingdom" className="btn btn-primary">Ver o mapa</Link>}
+        {result.passed && !bossId && <Link to={`/campanha/${campaignId}`} className="btn btn-primary">Ver o mapa</Link>}
         {!result.passed && <Link to={`/fase/${stageId}`} className="btn btn-ghost">Revisar missões</Link>}
         <button className="btn btn-ghost" onClick={onRetry}><RotateCcw size={15} /> Tentar novamente</button>
       </div>

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Archive, Coins, Pencil, Plus, Store } from 'lucide-react'
+import { Archive, Coins, Lock, Pencil, Plus, Store } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { useAsync } from '@/hooks/useAsync'
 import { shop, type RewardInput } from '@/services/shop'
@@ -7,9 +7,12 @@ import { engine } from '@/services/engine'
 import { Icon, ICON_KEYS } from '@/components/ui/Icon'
 import { Modal } from '@/components/ui/Modal'
 import { EmptyState, ErrorNote, Spinner } from '@/components/ui/Misc'
-import type { Reward } from '@/types/database'
+import type { EquipmentSlot, Reward } from '@/types/database'
+import { RARITY_CLASS, RARITY_ORDER, SLOTS, SLOT_LABEL } from '@/lib/equipment'
+import { RarityBadge } from '@/components/ui/Misc'
 import { cx, fmt, fmtDateTime } from '@/utils/format'
 import { inventoryCount } from '@/lib/game'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 type Tab = 'rewards' | 'items' | 'history'
 
@@ -17,13 +20,8 @@ export default function ShopPage() {
   const [tab, setTab] = useState<Tab>('rewards')
   return (
     <div className="space-y-5">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">Reward Shop</p>
-          <h1 className="title-display text-2xl font-bold sm:text-3xl">Loja de recompensas</h1>
-          <p className="text-sm text-mist">Troque suas Data Coins por recompensas reais que você mesmo define.</p>
-        </div>
-      </header>
+      <PageTitle section="Loja" title="Recompensas e itens"
+        description="Troque suas Data Coins por recompensas reais que você mesmo define." />
       <div className="inline-flex gap-1 rounded-xl bg-void/60 p-1 ring-1 ring-white/5">
         {([['rewards', 'Recompensas'], ['items', 'Itens'], ['history', 'Histórico']] as const).map(([k, label]) => (
           <button key={k} onClick={() => setTab(k)}
@@ -212,6 +210,7 @@ function ItemsTab() {
   const { content, player, act } = useGame()
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [slot, setSlot] = useState<EquipmentSlot | 'all'>('all')
 
   async function buy(id: string) {
     setBusy(id)
@@ -225,11 +224,19 @@ function ItemsTab() {
     }
   }
 
+  const forSale = content.items.filter((i) => i.price_coins !== null && (i.obtain ?? 'shop') === 'shop')
+  const consumables = forSale.filter((i) => !i.slot)
+  const gear = forSale
+    .filter((i) => i.slot && (slot === 'all' || i.slot === slot))
+    .sort((a, b) => RARITY_ORDER.indexOf(a.rarity ?? 'common') - RARITY_ORDER.indexOf(b.rarity ?? 'common'))
+  const hasGear = forSale.some((i) => i.slot)
+  const level = player.profile.level
+
   return (
     <>
       {error && <ErrorNote message={error} />}
       <div className="grid gap-4 sm:grid-cols-3">
-        {content.items.filter((i) => i.price_coins !== null).map((item) => (
+        {consumables.map((item) => (
           <div key={item.id} className="panel flex flex-col p-5 text-center">
             <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-arcane/10 text-arcane-light ring-1 ring-arcane/30 shadow-[0_0_30px_-10px_#5b6cff]">
               <Icon name={item.icon} size={30} />
@@ -243,6 +250,40 @@ function ItemsTab() {
           </div>
         ))}
       </div>
+
+      {hasGear && (
+        <>
+          <p className="eyebrow mt-2">Equipamentos</p>
+          <div className="flex flex-wrap gap-2">
+            {([{ key: 'all', label: 'Todos' }, ...SLOTS] as { key: EquipmentSlot | 'all'; label: string }[]).map((s) => (
+              <button key={s.key} onClick={() => setSlot(s.key)} className={cx('rounded-full px-3 py-1 text-xs ring-1', slot === s.key ? 'bg-arcane/20 ring-arcane/60' : 'text-mist ring-white/10')}>{s.label}</button>
+            ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {gear.map((item) => {
+              const owned = inventoryCount(player, item.id) > 0
+              const locked = level < (item.min_level ?? 1)
+              const poor = player.profile.coins < (item.price_coins ?? 0)
+              return (
+                <div key={item.id} className={cx('panel flex min-w-0 flex-col p-4 ring-1', item.rarity && RARITY_CLASS[item.rarity].ring, locked && 'opacity-60')}>
+                  <div className="flex items-start gap-3">
+                    <span className={cx('grid size-12 shrink-0 place-items-center rounded-xl', item.rarity && `${RARITY_CLASS[item.rarity].bg} ${RARITY_CLASS[item.rarity].text}`)}><Icon name={item.icon} size={24} /></span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-semibold">{item.name}</p>
+                      <div className="mt-1 flex items-center gap-2">{item.rarity && <RarityBadge rarity={item.rarity} />}<span className="text-xs text-fog">{SLOT_LABEL[item.slot as EquipmentSlot]}</span></div>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-sm text-mist">{item.description}</p>
+                  <button className="btn btn-gold mt-3" disabled={owned || locked || poor || busy !== null} onClick={() => void buy(item.id)}>
+                    {busy === item.id ? <Spinner /> : owned ? null : locked ? <Lock size={15} /> : <Coins size={15} />}
+                    {owned ? 'Já possui' : locked ? `Abre no nível ${item.min_level}` : fmt(item.price_coins ?? 0)}
+                  </button>
+                </div>
+              )
+            })}
+          </div>
+        </>
+      )}
     </>
   )
 }

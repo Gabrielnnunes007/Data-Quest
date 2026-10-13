@@ -9,6 +9,7 @@ import { EmptyState, ErrorNote, FullScreenLoader } from '@/components/ui/Misc'
 import type { Drill } from '@/types/database'
 import type { DrillProgress } from '@/types/events'
 import { cx } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 const MODES = [
   {
@@ -36,13 +37,8 @@ export default function PraticaPage() {
 
   return (
     <div className="space-y-5">
-      <header className="animate-rise">
-        <p className="eyebrow">Prática</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Treino de analista de verdade</h1>
-        <p className="mt-1 max-w-2xl text-sm text-mist">
-          Situações do dia a dia de um time de dados, em etapas. Cada treino abre quando você conclui a fase que ensina o assunto.
-        </p>
-      </header>
+      <PageTitle section="Prática" title="Treino de analista de verdade"
+        description="Situações do dia a dia de um time de dados, em etapas. Cada treino abre quando você conclui a fase que ensina o assunto." />
 
       <DailyBanner />
 
@@ -125,7 +121,7 @@ function DailyBanner() {
           <p className="eyebrow text-gold">Desafio Diário</p>
           <p className="font-semibold">{d.solved ? 'Resolvido hoje. Volte amanhã para manter a sequência.' : 'Um exercício por dia, o mesmo para todo mundo.'}</p>
           <p className="text-xs text-mist">
-            Sequência: {d.streak} {d.streak === 1 ? 'dia' : 'dias'} · {d.solvers_today} {d.solvers_today === 1 ? 'aventureiro resolveu' : 'aventureiros resolveram'} hoje
+            Sequência do desafio: {d.streak} {d.streak === 1 ? 'dia' : 'dias'} · {d.solvers_today} {d.solvers_today === 1 ? 'aventureiro resolveu' : 'aventureiros resolveram'} hoje
           </p>
         </div>
       </div>

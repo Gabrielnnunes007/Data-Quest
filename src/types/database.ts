@@ -30,8 +30,11 @@ export interface Stage {
   art_key: string
   xp_reward: number
   coin_reward: number
+  /** Correct answers needed out of one Modo Prova draw. */
   exam_pass_score: number
   is_published: boolean
+  /** SQL, Python and Power BI stages only (migration 0008). */
+  tier?: 'inicial' | 'intermediario' | 'avancado' | null
 }
 
 export interface Mission {
@@ -43,6 +46,9 @@ export interface Mission {
   difficulty: Difficulty
   xp_reward: number
   coin_reward: number
+  /** Bonus mission: pays XP and coins but does not gate the Modo Prova (migration 0008). */
+  is_optional?: boolean
+  archived_at?: string | null
 }
 
 export type ExerciseKind = 'sql' | 'python' | 'choice' | 'answer' | 'deliverable'
@@ -57,6 +63,7 @@ export interface ContentContext {
 /** Fields every verifiable exercise has, whether a mission or a drill owns it. */
 export interface ExerciseCore {
   id: string
+  archived_at?: string | null
   position: number
   prompt: string
   kind: ExerciseKind
@@ -71,6 +78,12 @@ export interface ExerciseCore {
   answer_format: 'number' | 'text' | 'url' | null
   starter_code: string | null
   checklist: string[] | null
+  /** Migration 0010 (absent before it runs). */
+  skill_tags?: string[]
+  hint_count?: number
+  /** SQL/Python: shape of the expected result, used to explain a wrong one. */
+  expected_row_count?: number | null
+  expected_null_columns?: string[] | null
 }
 
 export interface Exercise extends ExerciseCore {
@@ -103,6 +116,7 @@ export interface ExamQuestion {
   prompt: string
   options: string[]
   skill_tag: string
+  archived_at?: string | null
 }
 
 export interface Boss {
@@ -122,6 +136,7 @@ export interface Boss {
   max_hp: number
   /** Set on a Nightmare rematch: the base boss that must be defeated first. */
   requires_boss_id: string | null
+  archived_at?: string | null
   xp_reward: number
   coin_reward: number
 }
@@ -141,6 +156,7 @@ export interface BossObjective {
   question: string | null
   options: string[] | null
   answer_format: 'number' | 'text' | null
+  archived_at?: string | null
 }
 
 export interface BossHint {
@@ -171,7 +187,17 @@ export interface InventoryItem {
   icon: string
   price_coins: number | null
   effect: { kind: string; hours?: number }
+  /** Migration 0013: equipment is cosmetic and unique; consumables have no slot. */
+  slot?: EquipmentSlot | null
+  rarity?: Rarity | null
+  unique_item?: boolean
+  obtain?: 'shop' | 'loot'
+  min_level?: number
 }
+
+export type EquipmentSlot = 'arma' | 'armadura' | 'botas' | 'anel' | 'amuleto' | 'reliquia'
+
+export interface UserEquipment { slot: EquipmentSlot; item_id: string }
 
 export interface DatasetTable { columns: string[]; types: ('number' | 'date' | 'text')[]; rows: unknown[][] }
 
@@ -208,13 +234,36 @@ export interface Streak {
   last_active_date: string | null
   last_grace_date: string | null
   shields_used: number
+  /** From get_streak (migration 0009): the chain broke but a grace day or shield can still save it today. */
+  at_risk?: boolean
+  grace_available?: boolean
+  shields?: number
+  today_valid?: boolean
 }
 
 export interface DailyGoal {
   goal_date: string
+  /** Minutes logged by hand (external study). */
   minutes_done: number
   exercises_done: number
   minimum_met: boolean
+  /** Migration 0009: wrong attempts, Modo Prova hand-ins and minutes measured in the app. */
+  attempts_done?: number
+  exams_done?: number
+  internal_minutes?: number
+}
+
+export interface StreakProtection {
+  protected_date: string
+  kind: 'grace' | 'shield'
+}
+
+/** Minutes per day and area: measured in the app (internal) and logged by hand (external). */
+export interface StudyTimeRow {
+  day: string
+  subject_id: string | null
+  internal: number
+  external: number
 }
 
 export interface StageProgress {
@@ -316,4 +365,16 @@ export interface StudySession {
   session_date: string
   xp_awarded: number
   created_at: string
+  deleted_at?: string | null
 }
+
+/** One opened hint level (migration 0010). */
+export interface ExerciseHint {
+  level: number
+  body: string
+}
+
+/** The commented solution, or why it is still locked. */
+export type ExplanationState =
+  | { available: true; body: string | null }
+  | { available: false; wrong_attempts: number; last_hint_opened: boolean }

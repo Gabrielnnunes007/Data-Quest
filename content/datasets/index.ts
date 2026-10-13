@@ -1,6 +1,7 @@
 import { kingdomSql } from './kingdom.ts'
 import { gatekeeperSql } from './gatekeeper.ts'
 import { forestSql } from './forest.ts'
+import { ledgerSql } from './ledger.ts'
 
 /**
  * Practice datasets. Each one is a SQL script; the build also exports it as
@@ -21,5 +22,10 @@ export const datasets: Record<string, { name: string; description: string; sql: 
     name: 'Floresta Viva',
     description: 'Dados brutos da floresta: registros com falhas para limpar, transformar e analisar com pandas.',
     sql: forestSql(),
+  },
+  ledger: {
+    name: 'Livro-razão da Guilda',
+    description: 'Clientes, itens, pedidos e pagamentos de dois sistemas antigos fundidos às pressas: duplicatas, chaves órfãs, textos e datas inconsistentes.',
+    sql: ledgerSql(),
   },
 }

@@ -4,12 +4,13 @@ import { useGame } from '@/features/game/GameProvider'
 import { useAsync } from '@/hooks/useAsync'
 import { supabase, unwrap } from '@/lib/supabase'
 import { history } from '@/services/history'
-import { localDate } from '@/services/player'
 import { BarChart } from '@/components/charts/BarChart'
+import { StudyTimePanel } from '@/features/study/StudyTimePanel'
 import { SubjectProgressList } from '@/components/game/SubjectProgressList'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { ErrorNote, SectionTitle, Spinner } from '@/components/ui/Misc'
 import { fmt, fmtMinutes } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 interface Stats {
   sessions: { subject_id: string; minutes: number; exercises: number; session_date: string }[]
@@ -20,7 +21,7 @@ interface Stats {
 async function loadStats(): Promise<Stats> {
   const since = new Date(Date.now() - 7 * 12 * 86400000).toISOString()
   const [sessions, xp, exams] = await Promise.all([
-    history.listSessions(),
+    history.listSessions().then((rows) => rows.filter((r) => !r.deleted_at)),
     history.listXp(since),
     supabase.from('exam_attempts').select('review_skills, created_at').order('created_at', { ascending: false }).limit(30),
   ])
@@ -46,20 +47,17 @@ export default function ProgressPage() {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="eyebrow">Progresso</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Sua evolução</h1>
-      </header>
+      <PageTitle section="Progresso" title="Sua evolução" />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Tile icon={<Clock size={18} />} tone="text-electric" label="Horas estudadas" value={fmtMinutes(minutes)} />
+        <Tile icon={<Clock size={18} />} tone="text-electric" label="Horas registradas" value={fmtMinutes(minutes)} />
         <Tile icon={<Layers size={18} />} tone="text-arcane-light" label="Sessões" value={fmt(stats.sessions.length)} />
         <Tile icon={<Target size={18} />} tone="text-life" label="Exercícios" value={fmt(player.solvedExercises.size + loggedExercises)}
           hint={`${player.solvedExercises.size} verificados`} />
         <Tile icon={<Sparkles size={18} />} tone="text-arcane-light" label="XP total" value={fmt(player.profile.xp_total)} />
         <Tile icon={<Coins size={18} />} tone="text-gold" label="Data Coins" value={fmt(player.profile.coins)} />
         <Tile icon={<Skull size={18} />} tone="text-blood" label="Bosses derrotados" value={`${bossesDefeated}/${baseBossIds.size}`} />
-        <Tile icon={<Flame size={18} />} tone="text-ember" label="Streak" value={`${player.streak.current_streak} ${player.streak.current_streak === 1 ? 'dia' : 'dias'}`} hint={`melhor: ${player.streak.best_streak}`} />
+        <Tile icon={<Flame size={18} />} tone="text-ember" label="Ofensiva" value={`${player.streak.current_streak} ${player.streak.current_streak === 1 ? 'dia' : 'dias'}`} hint={`melhor: ${player.streak.best_streak}`} />
         <Tile icon={<Trophy size={18} />} tone="text-gold" label="Conquistas" value={`${player.achievements.length}/${content.achievements.length}`} />
       </div>
 
@@ -68,11 +66,7 @@ export default function ProgressPage() {
           <SectionTitle eyebrow="Evolução semanal" title="XP por semana" />
           <BarChart data={weeklyXp(stats.xp)} formatValue={(n) => fmt(n)} />
         </section>
-        <section className="panel p-5">
-          <SectionTitle eyebrow="Evolução mensal" title="Horas de estudo por mês" />
-          <BarChart data={monthlyMinutes(stats.sessions, player.profile.timezone)} color="#38bdf8"
-            formatValue={fmtMinutes} />
-        </section>
+        <StudyTimePanel />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -119,18 +113,6 @@ function weeklyXp(rows: { amount: number; created_at: string }[]) {
     }).reduce((s, r) => s + r.amount, 0)
     const label = start.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
     return { label, value, tooltip: `Semana de ${label}: ${fmt(value)} XP` }
-  })
-}
-
-function monthlyMinutes(rows: { minutes: number; session_date: string }[], timezone: string) {
-  const today = localDate(timezone)
-  const [y, m] = today.split('-').map(Number)
-  return Array.from({ length: 6 }, (_, i) => {
-    const date = new Date(y, m - 1 - (5 - i), 1)
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
-    const value = rows.filter((r) => r.session_date.startsWith(key)).reduce((s, r) => s + r.minutes, 0)
-    const label = date.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')
-    return { label, value, tooltip: `${label}: ${fmtMinutes(value)}` }
   })
 }
 

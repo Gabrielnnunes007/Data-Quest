@@ -5,6 +5,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { history, type HistoryFilters } from '@/services/history'
 import { EmptyState, ErrorNote, Spinner } from '@/components/ui/Misc'
 import { cx, fmtDate, fmtMinutes } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 const KINDS: Record<string, string> = {
   study: 'Estudo',
@@ -34,10 +35,7 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="eyebrow">Histórico</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Crônicas da jornada</h1>
-      </header>
+      <PageTitle section="Histórico" title="Crônicas da jornada" />
 
       <div className="panel grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
         <div>

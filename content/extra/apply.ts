@@ -22,10 +22,14 @@ function withId(id: string, ex: WithoutId<ExerciseDef>): ExerciseDef {
 function rotate<T extends { options: string[]; correct: number }>(id: string, item: T): T {
   const n = item.options.length
   const shift = [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % n
+  const moved = (o: number) => (o - shift + n) % n
+  const errors = (item as { commonErrors?: { option?: number }[] }).commonErrors
   return {
     ...item,
     options: item.options.map((_, k) => item.options[(k + shift) % n]),
-    correct: (item.correct - shift + n) % n,
+    correct: moved(item.correct),
+    // Common errors name an option in the authored order: follow it to its new slot.
+    ...(errors ? { commonErrors: errors.map((ce) => (ce.option === undefined ? ce : { ...ce, option: moved(ce.option) })) } : {}),
   }
 }
 
@@ -35,6 +39,12 @@ function rotate<T extends { options: string[]; correct: number }>(id: string, it
  * Unknown mission or stage ids fail loudly instead of being dropped.
  */
 export function applyExtras(campaign: CampaignDef, ...extras: ContentExtra[]): CampaignDef {
+  // One at a time: a later extra may extend a mission that an earlier one created.
+  return extras.reduce(applyOne, campaign)
+}
+
+function applyOne(campaign: CampaignDef, extra: ContentExtra): CampaignDef {
+  const extras = [extra]
   const missionIds = new Set(campaign.stages.flatMap((s) => s.missions.map((m) => m.id)))
   const stageIds = new Set(campaign.stages.map((s) => s.id))
   for (const extra of extras) {

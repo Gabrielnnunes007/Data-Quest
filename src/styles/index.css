@@ -129,6 +129,8 @@
   /* Glassy panel with a gradient hairline border. */
   .panel {
     position: relative;
+    /* Grid and flex children default to min-width: auto, so one long nowrap line (a truncated briefing, a chart) would widen the whole page on a phone. */
+    min-width: 0;
     border-radius: 1rem;
     border: 1px solid transparent;
     background:

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, Check, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
-import { RichText } from '@/features/content/ContextBlock'
+import { ExplanationText } from '@/features/exercise/Hints'
 import { ExerciseSolver, type Feedback } from '@/features/exercise/ExerciseSolver'
 import { KIND_LABEL, clearDraft } from '@/features/exercise/exerciseKinds'
 import { useAsync } from '@/hooks/useAsync'
@@ -10,6 +10,8 @@ import { engine } from '@/services/engine'
 import { EmptyState, ErrorNote, FullScreenLoader } from '@/components/ui/Misc'
 import type { ReviewCard, ReviewQueue, ReviewResult } from '@/types/events'
 import { cx, fmtDate } from '@/utils/format'
+import { skillLabel } from '@/lib/skills'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 /** Leitner boxes: how long a card rests after a correct answer. */
 const BOXES = [
@@ -36,14 +38,8 @@ export default function GrimorioPage() {
 
   return (
     <div className="space-y-5">
-      <header className="animate-rise">
-        <p className="eyebrow">Grimório de Revisão</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">O que você aprendeu não pode se perder</h1>
-        <p className="mt-1 max-w-2xl text-sm text-mist">
-          Cada exercício resolvido vira um card. Acertou na revisão? Ele descansa mais tempo antes de voltar.
-          Errou? Volta para a caixa 1 e reaparece amanhã. É a repetição espaçada: revisar no momento em que você está quase esquecendo.
-        </p>
-      </header>
+      <PageTitle section="Grimório" title="O que você aprendeu não pode se perder"
+        description="Cada exercício resolvido vira um card. Acertou na revisão? Ele descansa mais tempo antes de voltar. Errou? Volta para a caixa 1 e reaparece amanhã. É a repetição espaçada: revisar no momento em que você está quase esquecendo." />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
         <TodayCard queue={q} onStart={() => setSession(q.cards)} />
@@ -76,6 +72,11 @@ function TodayCard({ queue, onStart }: { queue: ReviewQueue; onStart: () => void
         <p className="title-display text-4xl font-extrabold tabular-nums">{queue.due}</p>
         <p className="text-sm text-mist">{queue.due === 1 ? 'card para revisar' : 'cards para revisar'}</p>
       </div>
+      {(queue.overdue ?? 0) > 0 && (
+        <p className="rounded-lg bg-ember/10 px-3 py-2 text-xs text-ember ring-1 ring-ember/30">
+          {queue.overdue} {queue.overdue === 1 ? 'card está atrasado' : 'cards estão atrasados'} há mais de 2 dias. Comece por eles: são os que você está mais perto de esquecer.
+        </p>
+      )}
       <p className="text-xs text-fog">
         Cada acerto vale +{content.config.xp_review ?? 5} XP, até {cap} cards por dia (hoje: {Math.min(queue.rewarded_today, cap)}/{cap}).
         Acertos também contam para o mínimo diário.
@@ -134,7 +135,9 @@ function ReviewSession({ cards, onExit }: { cards: ReviewCard[]; onExit: () => v
   }
 
   const card = cards[index]
-  const exercise = content.exercises.find((e) => e.id === card.exercise_id)
+  // The variant of the day: another exercise of the same skill, so the card trains the idea and not the memorised answer.
+  const variant = card.variant_id ? content.exercises.find((e) => e.id === card.variant_id) : undefined
+  const exercise = variant ?? content.exercises.find((e) => e.id === card.exercise_id)
   const mission = exercise && content.missions.find((m) => m.id === exercise.mission_id)
   const stage = mission && content.stages.find((s) => s.id === mission.stage_id)
   const next = () => setIndex(index + 1)
@@ -151,6 +154,11 @@ function ReviewSession({ cards, onExit }: { cards: ReviewCard[]; onExit: () => v
             <p className="eyebrow">Grimório · card {index + 1} de {cards.length}</p>
             <h1 className="title-display text-xl font-bold">{mission.title}</h1>
             <p className="text-sm text-mist">{stage.name} · {KIND_LABEL[exercise.kind]} · caixa {card.box}</p>
+            {variant && (
+              <p className="mt-1 text-xs text-arcane-light">
+                Variação do card: mesma habilidade{card.skill_tags?.length ? ` (${skillLabel(card.skill_tags[0])})` : ''}, outro exercício.
+              </p>
+            )}
           </div>
           <button className="btn btn-ghost btn-sm" onClick={onExit}>Encerrar sessão</button>
         </div>
@@ -164,18 +172,18 @@ function ReviewSession({ cards, onExit }: { cards: ReviewCard[]; onExit: () => v
       </header>
 
       <ExerciseSolver
-        key={exercise.id}
+        key={card.exercise_id}
         exercise={exercise}
         draftKey={draftKey}
         submit={async (fingerprint, evidence) => {
-          if (results[exercise.id]) throw new Error('Este card já foi revisado nesta sessão.')
-          const res = await act(() => engine.submitReview(exercise.id, fingerprint, evidence))
-          setResults((prev) => ({ ...prev, [exercise.id]: res }))
+          if (results[card.exercise_id]) throw new Error('Este card já foi revisado nesta sessão.')
+          const res = await act(() => engine.submitReviewAs(card.exercise_id, exercise.id, fingerprint, evidence))
+          setResults((prev) => ({ ...prev, [card.exercise_id]: res }))
           if (res.correct) clearDraft(draftKey)
           return { correct: res.correct, review: true, explanation: res.explanation }
         }}
         renderFeedback={(feedback) => (
-          <ReviewFeedback feedback={feedback} result={results[exercise.id]} missionId={mission.id}
+          <ReviewFeedback feedback={feedback} result={results[card.exercise_id]} missionId={mission.id}
             isLast={index + 1 >= cards.length} onNext={next} />
         )}
       />
@@ -217,7 +225,7 @@ function ReviewFeedback({ feedback, result, missionId, isLast, onNext }: {
       {feedback.explanation && (
         <div className="rounded-xl bg-life/5 p-3 text-sm text-mist ring-1 ring-life/20">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-life">Por quê</p>
-          <RichText text={feedback.explanation} />
+          <ExplanationText text={feedback.explanation} />
         </div>
       )}
     </section>

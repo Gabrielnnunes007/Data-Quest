@@ -7,6 +7,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar'
 import { SectionTitle } from '@/components/ui/Misc'
 import { bossStatus, difficultyLabel, missionStatus, nextMission, stageStatus } from '@/lib/game'
 import { cx } from '@/utils/format'
+import { PageTitle } from '@/components/ui/PageTitle'
 
 /** Quest log: everything the player can do right now, in one place. */
 export default function QuestsPage() {
@@ -30,10 +31,7 @@ export default function QuestsPage() {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="eyebrow">Missões</p>
-        <h1 className="title-display text-2xl font-bold sm:text-3xl">Diário de missões</h1>
-      </header>
+      <PageTitle section="Missões" title="Diário de missões" />
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="panel p-5">

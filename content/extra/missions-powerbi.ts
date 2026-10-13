@@ -170,12 +170,12 @@ export const extra: ContentExtra = {
             prompt: 'dCalendario já filtra fVendas e fMetas, e dLoja filtra as duas fatos também. Você cria um relacionamento direto dCalendario → dLoja e o Power BI o deixa inativo (linha tracejada). Por quê?',
             options: [
               'Porque dimensões nunca podem se relacionar entre si',
-              'Porque já existe um caminho ativo entre as tabelas, e um segundo caminho ativo deixaria o filtro ambíguo',
+              'Porque o filtro de dCalendario passaria a ter duas rotas até as fatos (direto e por dLoja), e o modelo não aceita caminhos ambíguos',
               'Porque a coluna de data tem tipo errado',
               'Porque o modelo tem mais de duas tabelas fato',
             ],
             correct: 1,
-            explanation: 'O Power BI não permite dois caminhos ativos que levem o filtro de uma tabela a outra por rotas diferentes. O relacionamento extra fica inativo e só é usado com USERELATIONSHIP numa medida. Na maioria dos casos, o certo é nem criar esse atalho.',
+            explanation: 'Com o novo relacionamento, o filtro de dCalendario chegaria a fVendas e fMetas por duas rotas: direto e passando por dLoja. O Power BI não permite caminhos ativos ambíguos até uma tabela. O relacionamento extra fica inativo e só é usado com USERELATIONSHIP numa medida. Na maioria dos casos, o certo é nem criar esse atalho.',
           },
           {
             kind: 'choice', difficulty: 'hard',

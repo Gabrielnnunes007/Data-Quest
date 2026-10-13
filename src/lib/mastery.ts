@@ -1,4 +1,4 @@
-import type { StageStats } from '@/types/events'
+import type { MasteryState, StageStats } from '@/types/events'
 
 /**
  * Mapa de Fraquezas: turns the raw per-stage counts from get_weakness_map()
@@ -57,3 +57,13 @@ export function stageMastery(s: StageStats): StageMastery {
 export const MASTERY_LABEL: Record<StageMastery['level'], string> = {
   strong: 'Dominado', medium: 'Em progresso', weak: 'Ponto fraco', none: 'Sem dados',
 }
+
+/** Spec §8 states, decided by the server (get_mastery). */
+export const STATE_LABEL: Record<MasteryState, string> = {
+  em_andamento: 'Em andamento',
+  dados_insuficientes: 'Dados insuficientes',
+  em_consolidacao: 'Em consolidação',
+  concluido: 'Concluída',
+  dominado: 'Dominada',
+}
+

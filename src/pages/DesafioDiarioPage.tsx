@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, ChevronLeft, Flame, Users, X } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
-import { RichText } from '@/features/content/ContextBlock'
+import { ExplanationText } from '@/features/exercise/Hints'
 import { ExerciseSolver, type Feedback } from '@/features/exercise/ExerciseSolver'
 import { KIND_LABEL, clearDraft } from '@/features/exercise/exerciseKinds'
 import { useAsync } from '@/hooks/useAsync'
@@ -114,7 +114,7 @@ function StreakCard({ state, xpToday, step, days }: {
         <Flame size={30} className={state.streak > 0 ? 'text-ember' : 'text-fog'} />
         <div>
           <p className="title-display text-3xl font-extrabold tabular-nums">{state.streak}</p>
-          <p className="text-xs text-mist">{state.streak === 1 ? 'dia seguido' : 'dias seguidos'} · {state.total_solved} no total</p>
+          <p className="text-xs text-mist">{state.streak === 1 ? 'dia seguido no desafio' : 'dias seguidos no desafio'} · {state.total_solved} no total</p>
         </div>
       </div>
       <div className="flex gap-1" role="list" aria-label={`Últimos ${STRIP_DAYS} dias`}>
@@ -156,7 +156,7 @@ function DailyFeedback({ feedback, streak, xp, missionId }: { feedback: Feedback
       {feedback.explanation && (
         <div className="rounded-xl bg-life/5 p-3 text-sm text-mist ring-1 ring-life/20">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-life">Por quê</p>
-          <RichText text={feedback.explanation} />
+          <ExplanationText text={feedback.explanation} />
         </div>
       )}
     </section>

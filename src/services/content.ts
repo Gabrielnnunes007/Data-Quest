@@ -43,6 +43,8 @@ export async function fetchContent(): Promise<GameContent> {
       supabase.from('inventory_items').select('*'),
     ])
 
+  // Content removed from /content is archived, not deleted (migration 0008): it
+  // stays in the database for the players' history but leaves the game.
   return {
     config: Object.fromEntries(unwrap<GameConfigRow[]>(config).map((r) => [r.key, Number(r.value)])),
     titles: unwrap(titles),
@@ -50,15 +52,19 @@ export async function fetchContent(): Promise<GameContent> {
     topics: unwrap(topics),
     campaigns: unwrap(campaigns),
     stages: unwrap(stages),
-    missions: unwrap(missions),
-    exercises,
+    missions: active(unwrap<Mission[]>(missions)),
+    exercises: active(exercises),
     ...practice,
-    examQuestions,
-    bosses: unwrap(bosses),
-    objectives: unwrap(objectives),
+    examQuestions: active(examQuestions),
+    bosses: active(unwrap<Boss[]>(bosses)),
+    objectives: active(unwrap<BossObjective[]>(objectives)),
     achievements: unwrap(achievements),
     items: unwrap(items),
   }
+}
+
+function active<T extends { archived_at?: string | null }>(rows: T[]): T[] {
+  return rows.filter((r) => !r.archived_at)
 }
 
 /**
@@ -71,7 +77,7 @@ async function fetchPractice(): Promise<{ drills: Drill[]; drillSteps: DrillStep
       fetchAll<Drill>((from, to) => supabase.from('drills').select('*').order('position').order('id').range(from, to)),
       fetchAll<DrillStep>((from, to) => supabase.from('exercises').select('*').not('drill_id', 'is', null).order('position').order('id').range(from, to)),
     ])
-    return { drills, drillSteps }
+    return { drills, drillSteps: active(drillSteps) }
   } catch {
     return { drills: [], drillSteps: [] }
   }

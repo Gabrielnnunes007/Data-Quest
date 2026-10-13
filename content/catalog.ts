@@ -4,6 +4,8 @@
  * `npm run content:build` to regenerate supabase/seed.sql.
  */
 
+import { equipment, RARITY_MIN_LEVEL, RARITY_PRICE, type Slot } from './equipment.ts'
+
 export const gameConfig: Record<string, { value: number; description: string }> = {
   xp_per_30_min: { value: 20, description: 'XP por 30 minutos de estudo registrado' },
   xp_logged_exercise: { value: 5, description: 'XP por exercício registrado manualmente (fora da plataforma)' },
@@ -44,8 +46,18 @@ export const gameConfig: Record<string, { value: number; description: string }> 
   max_daily_study_minutes: { value: 600, description: 'Minutos de estudo registrado por dia que rendem XP' },
   max_project_rewards_per_day: { value: 1, description: 'Projetos recompensados a cada 24 horas' },
   boss_attempt_cooldown_seconds: { value: 3, description: 'Intervalo mínimo entre dois ataques ao mesmo boss' },
-  exam_retry_cooldown_seconds: { value: 120, description: 'Espera depois de reprovar no Modo Prova' },
+  exam_retry_cooldown_seconds: { value: 0, description: 'Espera depois de reprovar no Modo Prova (0 = pode tentar de novo na hora)' },
+  exam_questions_per_attempt: { value: 5, description: 'Questões sorteadas em cada tentativa do Modo Prova' },
+  exam_pass_percent: { value: 80, description: 'Percentual de acertos para passar no Modo Prova' },
   timezone_change_days: { value: 7, description: 'Dias entre duas trocas de fuso horário' },
+  daily_minimum_attempt_minutes: { value: 5, description: 'Minutos medidos que, com uma tentativa errada, também cumprem o mínimo diário' },
+  study_backdate_days: { value: 7, description: 'Dias para trás em que um estudo externo pode ser registrado' },
+  study_edit_hours: { value: 24, description: 'Horas em que um estudo registrado pode ser editado' },
+  item_price_common: { value: RARITY_PRICE.common, description: 'Preço de um equipamento comum (e valor dele em espólio repetido)' },
+  item_price_rare: { value: RARITY_PRICE.rare, description: 'Preço de um equipamento raro' },
+  item_price_epic: { value: RARITY_PRICE.epic, description: 'Preço de um equipamento épico' },
+  item_price_legendary: { value: RARITY_PRICE.legendary, description: 'Preço de um equipamento lendário' },
+  loot_duplicate_pct: { value: 25, description: 'Percentual do valor do item pago em moedas quando o espólio já é do jogador' },
 }
 
 export const subjects = [
@@ -167,10 +179,24 @@ export const achievements: {
   },
 ]
 
-export const inventoryItems = [
+const consumables = [
   { id: 'streak-shield', name: 'Streak Shield', description: 'Protege sua sequência em um dia sem estudo. É usado automaticamente.', icon: 'shield', price: 80, effect: { kind: 'streak_shield' } },
   { id: 'hint-token', name: 'Hint Token', description: 'Libera uma dica de boss sem gastar moedas.', icon: 'bulb', price: 40, effect: { kind: 'hint_token' } },
   { id: 'xp-boost', name: 'XP Boost', description: '+50% de XP por 24 horas a partir da ativação.', icon: 'bolt', price: 120, effect: { kind: 'xp_boost', hours: 24 } },
+]
+
+/** Consumables keep their effects; equipment (content/equipment.ts) is cosmetic and unique. */
+export const inventoryItems: {
+  id: string; name: string; description: string; icon: string; price: number | null; effect: { kind: string; hours?: number }
+  slot: Slot | null; rarity: Rarity | null; unique: boolean; obtain: 'shop' | 'loot'; minLevel: number
+}[] = [
+  ...consumables.map((c) => ({ ...c, slot: null, rarity: null, unique: false, obtain: 'shop' as const, minLevel: 1 })),
+  ...equipment.map((e) => ({
+    id: e.id, name: e.name, description: e.description, icon: e.icon,
+    price: e.obtain === 'shop' ? RARITY_PRICE[e.rarity] : null,
+    effect: { kind: 'equipment' }, slot: e.slot, rarity: e.rarity, unique: true, obtain: e.obtain,
+    minLevel: e.obtain === 'shop' ? RARITY_MIN_LEVEL[e.rarity] : 1,
+  })),
 ]
 
 /** Starter inventory for new players. */

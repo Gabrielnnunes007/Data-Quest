@@ -6,15 +6,15 @@
 
 ---
 
-## 1. Estado atual (09/10/2026)
+## 1. Estado atual (12/10/2026)
 
 | Item | Valor |
 |---|---|
-| Último commit | `f47ef50` feat: 2 missões novas por fase (caso aplicado e armadilhas) |
-| Última migration | `20261009000700_hardening.sql` |
-| Seed | `supabase/seed-parts/parte-01-de-11.sql` a `parte-11-de-11.sql` |
-| Conferência no banco | `1278 \| 56 \| 42` (exercícios, bosses, conquistas) |
-| Testes | 21 blocos do motor passando, lint com 0 erros, build ok |
+| Último commit | `758bc96` feat: Etapa 1, conteúdo arquivado e Modo Prova sorteado |
+| Última migration | `20261009000800_content_lifecycle.sql` |
+| Seed | `supabase/seed-parts/parte-01-de-12.sql` a `parte-12-de-12.sql` |
+| Conferência no banco | `1278 \| 56 \| 42 \| 22 \| 5` (exercícios, bosses, conquistas, missões bônus, questões por prova) |
+| Testes | 22 blocos do motor + teste de atualização com progresso passando, lint com 0 erros, build ok |
 | Produção | Gabriel atualizou o Supabase até a migration 0006 em 09/10. **Falta rodar a 0007 + seed** |
 
 ---
@@ -35,10 +35,89 @@
 | 09/10 | `6929650` | feat | Code Review de SQL, Caso do Stakeholder e Desafio Diário | migration 0006 + seed (8 partes) |
 | 09/10 | `d7ae2f5` | fix | Revisão geral: brechas de farm, corridas, seed e frontend | migration 0007 + seed (8 partes) |
 | 12/10 | `f47ef50` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
+| 12/10 | `758bc96` | feat | Etapa 1 da Especificação Mestra: conteúdo arquivado, histórico protegido, missões bônus, prova de 5 sorteadas | migration 0008 + seed (12 partes) |
+| 12/10 | `87dfd4f` | feat | Etapa 2: ofensiva recalculada, calendário, tempo medido, estudo externo retroativo e editável | migration 0009 |
+| 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
+| 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
+| 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 13/10 · Etapa 6: domínio, memória e Central de Aventuras
+**Pedido:** seções 8 e 9 da Especificação Mestra. A numeração pula a 0011, que fica para as fases novas da Etapa 5.
+- **Domínio da fase** (`get_mastery`): Em andamento, Dados insuficientes (menos de 5 respostas), Concluída, Em consolidação (últimos 10 abaixo de 80%, dica 3 em mais de 20% dos exercícios ou erro em revisão) e Dominada (3 acertos espaçados, sem erro de revisão em 14 dias e 80% ou mais). A tela Fraquezas mostra o estado de cada fase e a taxa de acerto por habilidade.
+- **Grimório por habilidade:** cada card pode vir como outro exercício da mesma habilidade (`submit_review_as`); card em que o jogador errou muito sobe de caixa mais devagar. Cards atrasados há mais de 2 dias aparecem destacados.
+- **Chefe da Memória:** opcional, 1 por dia, só aparece se há fase em consolidação ou card atrasado há mais de 3 dias. 3 exercícios que o jogador já resolveu; cada acerto tira uma parte dos 100 HP; erro não custa nada; dicas liberadas. Vale 60 XP e 20 moedas, uma vez.
+- **Portão da Memória:** antes da primeira fase intermediária e da primeira avançada de cada trilha, 4 exercícios do nível anterior; vencê-lo (100 XP, 40 moedas) abre as missões. O portão só vale para fases liberadas **depois** da migration: quem já estava no meio não é bloqueado, e o card aparece como opcional.
+- **Central de Aventuras e Expedições** no Início: a próxima ação recomendada com o motivo (cards atrasados, cards do dia, portão, chefe, fase em consolidação, missão, desafio diário) e 3 durações (10, 25 e 45 min) que montam a lista cabendo no tempo.
+- **Tolerância:** sem a migration 0012 o site continua funcionando; a Central mostra só a próxima missão e o desafio diário.
+
+### 13/10 · Etapa 4: dicas, habilidades e erros comuns
+**Pedido:** seção 7 da Especificação Mestra (ajuda que ensina sem entregar a resposta).
+- **Dicas:** cada exercício de SQL, Python e Power BI tem 3 dicas (pista, orientação, caminho), abertas em ordem pelo servidor (`get_exercise_hint`) e registradas em `hint_uses`.
+- **Solução comentada:** nos exercícios de SQL e Python, abre depois de resolver ou depois de 3 tentativas erradas com a última dica aberta (`get_exercise_explanation`).
+- **Erros comuns:** respostas erradas conhecidas recebem uma mensagem específica (`get_common_error`); respostas desconhecidas mantêm a orientação geral. O diagnóstico também compara o número de linhas e os nulos com o resultado esperado.
+- **Habilidades:** cada exercício declara de 1 a 3 habilidades de `content/skills.ts` (base do Grimório por habilidade e do mapa de domínio da Etapa 6).
+- **Build:** valida as dicas (3, distintas, sem repetir o enunciado), as habilidades, a solução comentada e se cada erro comum é mesmo errado.
+- **Celular:** a barra fixa ganhou o botão Dica; "Enviar resposta" vira "Enviar" abaixo de 640 px para caber em 360 px.
+- **Publicação por etapa:** a partir daqui cada etapa sobe e é testada antes da próxima. O trabalho já começado das Etapas 5 e 6 ficou guardado fora da branch.
+
+### 13/10 · Etapa 5: expansão de SQL, Python e Power BI
+**Pedido:** seções 3, 4 e 11 a 13 da Especificação Mestra (mais fases, 3/5/7 missões por nível, mais exercícios, progressão real de complexidade).
+- **Fases novas (24, entre as existentes):** SQL 10 (texto e conversão, vários JOINs, agregação condicional, EXISTS, conjuntos, validação, janelas com frame, coortes, dados sujos, investigação), Python 9 (laços, funções, arquivos, exceções, apply, EDA, depuração, dados sujos, pipeline), Power BI 5 (relacionamentos, contexto, Power Query avançado, o inesperado, requisitos).
+- **Fases existentes ampliadas:** todas as intermediárias e avançadas chegam a 5/7 missões obrigatórias com pelo menos 6 exercícios por missão (`content/expansion/ext-*.ts`). Ids existentes nunca mudam; o conteúdo novo entra depois do antigo.
+- **Totais:** 54 fases com nível (22 SQL, 19 Python, 13 Power BI), 393 missões, 2249 exercícios, 80 chefes. Seed em 30 partes.
+- **Migration 0011:** `private.open_inserted_stages()`. Fase nova no meio da trilha abre como reforço para quem já passou do ponto; quem ainda não chegou encontra a fase na ordem normal. Nada é fechado, movido para trás ou apagado.
+- **Build:** agora exige os tamanhos (3/5/7 missões, 5/6 exercícios) em todas as fases com nível. Pares de enunciados parecidos que já existiam em fases antigas (5 em Power BI) viram aviso; nas fases novas continuam bloqueando.
+- **Correção:** `applyExtras` aplica cada extensão em sequência (uma extensão pode ampliar uma missão criada por outra anterior).
+- **Testes:** o teste de banco deixou de fixar números que dependem do conteúdo (nº de fases no mapa de fraquezas, 54 fases com nível no teste de atualização).
+- **Pendências de conteúdo:** padronizar o arredondamento de py-reshape-m3-e2 e py-final-m3-e2; o chefe de py-pipeline mostra variações muito grandes (657%), válidas mas estranhas; 5 pares de enunciados parecidos antigos em Power BI.
+
+### 13/10 · Etapa 8: Masmorras e cenários
+**Pedido:** seções 22 e 23 da Especificação Mestra (dungeons com regras reais e identidade visual).
+- **Masmorras (migration 0014):** 2 masmorras de 6 salas (Catacumbas do Esquema, nível 5; Labirinto dos Três Reinos, nível 20). Monstro perdoa erro; armadilha e chefe gastam uma das 3 tochas; baú abre sozinho. Os desafios saem de fases que o jogador já abriu e a correção é feita no servidor (mesmo mecanismo da Memória).
+- **Sem perda:** acabar as tochas só encerra a travessia (sem perder XP, moedas ou fases) e dá para recomeçar na hora.
+- **Recompensa:** a primeira vitória de cada masmorra paga XP e moedas (150/75 e 300/150); depois, uma vitória por dia rola espólio (30% e 50%), sem moedas nem XP. Não infla a economia.
+- **Decisão:** as definições das 2 masmorras ficam na própria migration (upsert idempotente), não em `/content`: são quatro linhas de texto, não matéria de curso.
+- **Cenários:** o `TerritoryArt` já existente (SVG, sem arquivo de imagem) passa a ser fundo da página de cada fase, e a masmorra ganhou um corredor em SVG (`DungeonArt`, ~2 KB). Sem imagem externa: nada falha ao carregar, não pesa no celular e o texto mantém contraste (degradê por cima).
+- **Teste:** bloco novo no teste de banco (nível mínimo, sala fechada, tocha, baú, pagamento único, espólio por dia, recuo sem perda). `ui-check` agora abre `/masmorras`.
+
+### 13/10 · Etapa 7: Personagem, equipamentos e espólios
+**Pedido:** seção 19 da Especificação Mestra; decisão D8 (equipamento é só visual) e D5 (as trilhas Projeto, Inglês e Carreira não mudam).
+- **Itens:** 48 peças únicas (6 espaços × 8): 24 vendidas (comum 150, rara 400, épica 900, lendária 2000 moedas; abrem nos níveis 1, 10, 15 e 26) e 24 só de espólio. Os 3 consumíveis continuam como eram.
+- **Espólios:** chefes (35%), Pesadelos (100%), Chefe da Memória e Portão da Memória (20% e 30%) e conquistas épicas/lendárias (50% e 100%). O sorteio é `md5(jogador:origem:evento)`: recarregar ou repetir o evento nunca sorteia de novo. Peça repetida paga 25% do preço da raridade em moedas. Os espólios entram por triggers, sem mexer nas regras de chefe e memória.
+- **Economia (medida no teste):** 1ª fase paga 310 moedas; o jogo todo paga ~19.300 (+ subidas de nível) contra 20.700 da loja inteira; lendárias são 5–25% do total.
+- **Telas:** Personagem com 6 espaços e moldura do avatar pela melhor raridade; Inventário com abas Consumíveis, Equipamentos e Coleção (peças de espólio aparecem como "Ainda não encontrado"); Loja com filtro por espaço, bloqueio por nível e "Já possui"; aviso de espólio ao voltar de um chefe.
+- **Adiado:** rubricas de projeto (a tabela `projects` não tem tela e a trilha Projeto não mudou, D5).
+- **Compatível com banco antigo:** sem a migration 0013 a tela mostra só os consumíveis e o aviso de espólio fica calado.
+
+### 12/10 · Etapa 3: celular e títulos
+**Pedido:** seções 6 e 7 da Especificação Mestra (360 px sem rolagem lateral, tudo alcançável, títulos "Seção: título" centralizados).
+- **Navegação:** menu lateral agrupado em Jornada, Estudar, Evolução e Personagem. No celular, 5 abas com ícone e rótulo (Início, Campanha, Estudar, Personagem, Mais); Estudar e Mais abrem uma folha com os destinos, então qualquer tela fica a 2 toques.
+- **Exercícios no celular:** Executar e Enviar ficam numa barra fixa acima das abas; o botão flutuante de registrar estudo some nessas telas (ele cobria o Enviar) e o registro passa a ficar também na folha Estudar.
+- **Causa da rolagem lateral** em Fase e Progresso: itens de grid com `min-width: auto` cresciam com textos de uma linha só. `.panel` agora tem `min-width: 0`.
+- **Continuar de onde parou:** a última missão, prova, boss ou prática aberta neste aparelho aparece no Início enquanto não estiver concluída.
+- **Teste novo:** `scripts/ui-check/run.sh` sobe banco + PostgREST + app local e abre 19 telas em 360×800 e 1366×768: 0 rolagens horizontais e 0 erros de console.
+
+### 12/10 · `87dfd4f` · Etapa 2: ofensiva, calendário e tempo de estudo
+**Pedido:** seções 17 e 18 da Especificação Mestra; decisões D6 (prova e tentativas erradas com 5+ min contam) e D7 (registro até 7 dias atrás, edição por 24 h).
+- **Causa da ofensiva "presa":** só acertos e registros de hoje contavam, o número guardado nunca era recalculado e havia duas sequências na tela. Agora a ofensiva é recalculada dos dias válidos, as proteções ficam registradas por dia e o registro atrasado entra no dia certo.
+- **Tempo:** pulsos por minuto (sem duplicar em duas abas), gráfico app + externo por dia/semana/mês e por área, totais conferidos contra os registros no teste.
+- **Calendário** `/ofensiva` com dias válidos, protegidos (graça ou escudo), começados sem o mínimo e vazios, com ícone além da cor.
+- **Testes:** ofensiva com lacunas, graça, escudo, devolução do escudo, risco, reinício; virada do dia em São Paulo × UTC; minuto duplicado; prova e tentativa errada validando o dia; limites do registro retroativo; edição e exclusão; totais do gráfico. Teste de atualização confere ofensiva e dias estudados intactos.
+
+### 12/10 · `758bc96` · Etapa 1: proteção do progresso e regras da prova
+**Pedido:** Especificação Mestra (DataQuest_Especificacao_Mestra.docx), auditoria e proposta aprovadas ("tudo aprovado!! pode seguir!!"). Decisões D1 (prova 5 de 10, passa com 4), D2 (sem espera), D3 (missões 4 e 5 das fases iniciais viram bônus) e a regra de nunca apagar progresso.
+- **Nada de conteúdo é apagado:** o seed arquiva (`archived_at`) o que saiu de `/content`, e o motor, os simulados, o Grimório, o Desafio Diário e o app ignoram o que está arquivado. Antes, remover um exercício apagava as tentativas dos jogadores em cascata.
+- **Histórico protegido no banco:** todas as FKs de tabelas de jogador para conteúdo viraram `on delete restrict`. Um `delete` de conteúdo já jogado agora falha.
+- **Ids permanentes:** `content/id-registry.json` registra ids ativos e aposentados; reusar um id aposentado quebra o build.
+- **Missões bônus:** nas 11 fases iniciais, as missões 4 e 5 continuam com os mesmos ids e o mesmo progresso, mas não bloqueiam mais a prova. Quem já tinha as 3 primeiras feitas tem a prova aberta pela própria migration (e de novo pelo seed, `private.reconcile_stage_progress()`).
+- **Modo Prova:** 5 perguntas sorteadas do banco de 10, aprovação com 4, nova tentativa na hora com outro sorteio. O sorteio fica guardado até a entrega (recarregar não troca as perguntas). App antigo continua funcionando (corrige o banco inteiro, 8 de 10).
+- **Frontend:** selo "Bônus" e contagem só das missões obrigatórias na fase, prova sorteada, link do mapa e voltar da fase apontam para o território certo (antes iam sempre para o SQL Kingdom).
+- **Testes:** 22 blocos do motor (novos: missões bônus, prova sorteada, arquivamento, FK restrita, reconcile) e o novo `scripts/test-upgrade.sh`, que sobe o banco na versão de produção com jogadores no meio da campanha, aplica a migration 2× e as 12 partes do seed 2× e confere que XP, moedas, missões e tentativas não mudaram.
+- **Supabase:** migration 0008 e depois as 12 partes do seed, todas em ordem. A conferência passa a dar `1278 | 56 | 42 | 22 | 5`.
 
 ### 12/10 · `f47ef50` · Mais missões por fase
 **Pedido:** "acho que seria interessante ter mais missões em cada fase".
