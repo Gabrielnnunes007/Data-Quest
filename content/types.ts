@@ -9,11 +9,40 @@ export interface ContextDef {
   code?: { language: 'sql' | 'python' | 'dax' | 'text'; source: string }
 }
 
+/**
+ * A typical wrong answer and the message that names the mistake (spec §7).
+ * SQL/Python: a wrong `solution` (run by the build, fingerprinted). Choice: a
+ * wrong `option` (0-based). Answer: a wrong `answer`.
+ */
+export interface CommonErrorDef {
+  solution?: string
+  option?: number
+  answer?: string | number
+  message: string
+}
+
+/** Learning aids of one exercise (spec §5.2, §6 and §7). */
+export interface ExerciseAid {
+  /** 1 to 3 skill ids from content/skills.ts. */
+  skills?: string[]
+  /** Three progressive hints: where to look, which concept, a concrete direction. */
+  hints?: [string, string, string]
+  /** SQL/Python: the commented solution shown after solving (or after 3 misses with the last hint). */
+  explanation?: string
+  commonErrors?: CommonErrorDef[]
+}
+
+/** Aids written apart from the exercise, keyed by exercise id (content/aids/<stage>.ts). */
+export type AidMap = Record<string, ExerciseAid>
+
 interface ExerciseBase {
   id: string
   prompt: string
   difficulty?: Difficulty
   context?: ContextDef
+  skills?: string[]
+  hints?: [string, string, string]
+  commonErrors?: CommonErrorDef[]
 }
 
 /** Runs in the browser Postgres (PGlite); verified by result fingerprint. */
@@ -26,6 +55,7 @@ export interface SqlExerciseDef extends ExerciseBase {
   ordered?: boolean
   /** Reference solution. Never shipped to the client, only its fingerprint. */
   solution: string
+  explanation?: string
 }
 
 /** Runs in the browser Python (Pyodide + pandas); verified by result fingerprint. */
@@ -37,6 +67,7 @@ export interface PythonExerciseDef extends ExerciseBase {
   solution: string
   /** Code the editor starts with. */
   starter?: string
+  explanation?: string
 }
 
 /** Single choice. `correct` is 0-based. */

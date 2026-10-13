@@ -9,7 +9,7 @@
  * Python needs Pyodide's pandas package: by default it is downloaded from the
  * Pyodide CDN; set PYODIDE_INDEX_URL to a local Pyodide folder to work offline.
  */
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { PGlite } from '@electric-sql/pglite'
 import { loadPyodide, type PyodideInterface } from 'pyodide'
@@ -24,7 +24,9 @@ import {
   achievements, defaultRewards, gameConfig, inventoryItems, starterInventory,
   subjects, territories, titles, topics,
 } from '../content/catalog.ts'
-import type { BossDef, ExerciseDef } from '../content/types.ts'
+import type { AidMap, BossDef, ExerciseDef, StageDef } from '../content/types.ts'
+import { insertions } from '../content/expansion/index.ts'
+import { SKILLS, SKILL_PREFIX } from '../content/skills.ts'
 import { STAGE_TIERS, TIERED_CAMPAIGNS, isOptionalMission } from '../content/tiers.ts'
 
 /** Share of the drawn exam questions a player must get right (game_config exam_pass_percent). */
@@ -218,17 +220,24 @@ const runCode = (kind: 'sql' | 'python', dataset: string, code: string) =>
 // ---------------------------------------------------------------------------
 // Keys
 // ---------------------------------------------------------------------------
-async function exerciseKeys(e: ExerciseDef): Promise<string[]> {
+interface ExerciseKeys {
+  keys: string[]
+  /** SQL/Python: shape of the expected result, public, used to explain a wrong one. */
+  rowCount?: number
+  nullColumns?: string[]
+}
+
+async function exerciseKeys(e: ExerciseDef): Promise<ExerciseKeys> {
   switch (e.kind) {
     case 'choice':
       if (e.correct < 0 || e.correct >= e.options.length) fail(`exercise ${e.id}: invalid correct option`)
-      return [await choiceFingerprint(e.id, e.correct + 1)]
+      return { keys: [await choiceFingerprint(e.id, e.correct + 1)] }
     case 'answer':
       if (!e.answers.length) fail(`exercise ${e.id}: no accepted answers`)
-      return Promise.all(e.answers.map((a) => answerFingerprint(e.id, a, e.format ?? 'text')))
+      return { keys: await Promise.all(e.answers.map((a) => answerFingerprint(e.id, a, e.format ?? 'text'))) }
     case 'deliverable':
       if (!e.checklist.length) fail(`exercise ${e.id}: empty checklist`)
-      return []
+      return { keys: [] }
     default: {
       const kind = e.kind === 'python' ? 'python' : 'sql'
       let res: Result
@@ -246,8 +255,147 @@ async function exerciseKeys(e: ExerciseDef): Promise<string[]> {
       if (e.expectedColumns.some((c, i) => c.toLowerCase() !== names[i])) {
         fail(`exercise ${e.id}: expected columns ${e.expectedColumns.join(', ')}, solution returns ${res.fields.join(', ')}`)
       }
-      return [await resultSetFingerprint(res.rows, e.ordered ?? false)]
+      return {
+        keys: [await resultSetFingerprint(res.rows, e.ordered ?? false)],
+        rowCount: res.rows.length,
+        nullColumns: e.expectedColumns.filter((_, i) => res.rows.some((r) => r[i] === null || r[i] === undefined)),
+      }
     }
+  }
+}
+
+/** Fingerprints of the typical wrong answers; each must differ from every correct key. */
+async function commonErrorKeys(e: ExerciseDef, correct: string[]): Promise<{ fingerprint: string; message: string }[]> {
+  const out: { fingerprint: string; message: string }[] = []
+  for (const [i, ce] of (e.commonErrors ?? []).entries()) {
+    const where = `exercise ${e.id}: commonErrors[${i}]`
+    if (!ce.message?.trim() || ce.message.trim().length < 20) fail(`${where}: message too short`)
+    let fp: string
+    if (e.kind === 'choice') {
+      if (ce.option === undefined || ce.option < 0 || ce.option >= e.options.length || ce.option === e.correct) fail(`${where}: needs a wrong option`)
+      fp = await choiceFingerprint(e.id, ce.option + 1)
+    } else if (e.kind === 'answer') {
+      if (ce.answer === undefined) fail(`${where}: needs a wrong answer`)
+      fp = await answerFingerprint(e.id, ce.answer, e.format ?? 'text')
+    } else if (e.kind === 'deliverable') {
+      fail(`${where}: deliverables have no common errors`)
+    } else {
+      if (!ce.solution) fail(`${where}: needs a wrong solution`)
+      let res: Result
+      try {
+        res = await runCode(e.kind === 'python' ? 'python' : 'sql', e.dataset, ce.solution)
+      } catch (err) {
+        fail(`${where}: the wrong solution must run (${(err as Error).message.split('\n').slice(-1)[0]})`)
+      }
+      fp = await resultSetFingerprint(res.rows, e.ordered ?? false)
+    }
+    if (correct.includes(fp)) fail(`${where}: this "wrong" answer is accepted as correct`)
+    if (out.some((o) => o.fingerprint === fp)) fail(`${where}: same result as another common error`)
+    out.push({ fingerprint: fp, message: ce.message.trim() })
+  }
+  return out
+}
+
+// ---------------------------------------------------------------------------
+// Learning aids (spec §5.2, §6, §7)
+// ---------------------------------------------------------------------------
+const AIDS_DIR = fileURLToPath(new URL('../content/aids/', import.meta.url))
+
+/** Merges content/aids/*.ts into the exercises they name. An aid never overrides a field set inline. */
+async function applyAids(): Promise<number> {
+  if (!existsSync(AIDS_DIR)) return 0
+  const byId = new Map<string, ExerciseDef>()
+  for (const c of campaigns) for (const st of c.stages) for (const m of st.missions) for (const e of m.exercises) byId.set(e.id, e)
+  let applied = 0
+  for (const file of readdirSync(AIDS_DIR).filter((f) => f.endsWith('.ts')).sort()) {
+    const map = (await import(`${AIDS_DIR}${file}`)).default as AidMap
+    for (const [id, aid] of Object.entries(map)) {
+      const e = byId.get(id) as (ExerciseDef & Record<string, unknown>) | undefined
+      if (!e) fail(`aids/${file}: unknown exercise ${id}`)
+      for (const [k, v] of Object.entries(aid)) {
+        if (v === undefined) continue
+        if (e[k] !== undefined && !(k === 'explanation' && (e.kind === 'choice' || e.kind === 'answer'))) fail(`aids/${file}: ${id}.${k} is already set in the exercise`)
+        e[k] = v
+      }
+      applied++
+    }
+  }
+  return applied
+}
+
+const words = (t: string) => new Set(t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2))
+function similarity(a: string, b: string): number {
+  const x = words(a), y = words(b)
+  if (!x.size || !y.size) return 0
+  let common = 0
+  for (const w of x) if (y.has(w)) common++
+  return common / Math.min(x.size, y.size)
+}
+
+function jaccard(a: string, b: string): number {
+  const x = words(a), y = words(b)
+  let common = 0
+  for (const w of x) if (y.has(w)) common++
+  const union = x.size + y.size - common
+  return union ? common / union : 1
+}
+
+const TIER_SIZES = { inicial: { missions: 3, exercises: 5 }, intermediario: { missions: 5, exercises: 6 }, avancado: { missions: 7, exercises: 6 } } as const
+
+/**
+ * Spec §3.3/§3.4: 3, 5 or 7 required missions per tier, at least 5 or 6
+ * exercises per mission, and no two near-identical prompts in a stage.
+ * Checked for every tiered stage (DQ_SIZES=new limits it to the expansion's
+ * new stages while the existing ones are being extended).
+ */
+function checkStageSize(stage: StageDef, tier: keyof typeof TIER_SIZES | null, isNew: boolean): void {
+  if (!tier || !stage.published) return
+  if (process.env.DQ_SIZES === 'new' && !isNew) return
+  const want = TIER_SIZES[tier]
+  const required = stage.missions.filter((_, i) => !isOptionalMission(stage.id, i))
+  if (required.length !== want.missions) fail(`stage ${stage.id} (${tier}): needs ${want.missions} required missions, has ${required.length}`)
+  for (const m of required) {
+    if (m.exercises.length < want.exercises) fail(`mission ${m.id} (${tier}): needs at least ${want.exercises} exercises, has ${m.exercises.length}`)
+  }
+  if (isNew) {
+    if (stage.exam.length < MIN_EXAM_QUESTIONS) fail(`stage ${stage.id}: new stages need ${MIN_EXAM_QUESTIONS} exam questions`)
+    if (!stage.boss) fail(`stage ${stage.id}: new stages need a boss`)
+  }
+  // Prompt plus its data: the same question over different tables is a different exercise.
+  const prompts = stage.missions.flatMap((m) => m.exercises.map((e) => ({ id: e.id, text: `${e.prompt} ${JSON.stringify(e.context ?? '')} ${'solution' in e ? e.solution : ''}` })))
+  for (let i = 0; i < prompts.length; i++) {
+    for (let j = i + 1; j < prompts.length; j++) {
+      if (jaccard(prompts[i].text, prompts[j].text) > 0.9) {
+        fail(`exercises ${prompts[i].id} and ${prompts[j].id}: near-identical prompts`)
+      }
+    }
+  }
+}
+
+/** SQL, Python and Power BI exercises must carry skills, 3 hints and (code) an explanation. */
+// While writing aids: DQ_AIDS_STAGES=a,b checks only those stages; DQ_AIDS_OPTIONAL=1 checks none.
+const AIDS_STAGES = process.env.DQ_AIDS_STAGES?.split(',').map((x) => x.trim()).filter(Boolean)
+
+function validateAids(campaignId: string, stageId: string | null, e: ExerciseDef): void {
+  const prefix = SKILL_PREFIX[campaignId]
+  if (!prefix || process.env.DQ_AIDS_OPTIONAL === '1') return
+  if (AIDS_STAGES && (!stageId || !AIDS_STAGES.includes(stageId))) return
+  const where = `exercise ${e.id}`
+  const skills = e.skills ?? []
+  if (skills.length < 1 || skills.length > 3) fail(`${where}: needs 1 to 3 skills`)
+  for (const sk of skills) {
+    if (!(sk in SKILLS)) fail(`${where}: unknown skill ${sk}`)
+    if (!sk.startsWith(prefix)) fail(`${where}: skill ${sk} belongs to another module`)
+  }
+  const hints = e.hints ?? []
+  if (hints.length !== 3) fail(`${where}: needs exactly 3 hints`)
+  hints.forEach((h, i) => {
+    if (!h?.trim() || h.trim().length < 25) fail(`${where}: hint ${i + 1} is too short`)
+    if (similarity(h, e.prompt) > 0.85 && words(h).size > 4) fail(`${where}: hint ${i + 1} repeats the prompt`)
+  })
+  if (new Set(hints.map((h) => h.trim().toLowerCase())).size !== 3) fail(`${where}: hints must differ`)
+  if ((e.kind === undefined || e.kind === 'sql' || e.kind === 'python') && (!e.explanation || e.explanation.trim().length < 40)) {
+    fail(`${where}: SQL/Python exercises need an explanation`)
   }
 }
 
@@ -324,6 +472,8 @@ async function bossKeys(boss: BossDef) {
 // Main
 // ---------------------------------------------------------------------------
 async function main() {
+  const aids = await applyAids()
+  if (aids) console.log(`aids: ${aids} exercícios com dicas/explicação de content/aids`)
   const out: string[] = [
     '-- =============================================================================',
     '-- DATA QUEST - content seed (GENERATED by scripts/build-content.mts - do not edit)',
@@ -365,6 +515,23 @@ async function main() {
   const exercises: Record<string, unknown>[] = []
   const exerciseKeysRows: Record<string, unknown>[] = []
   const explanations: Record<string, unknown>[] = []
+  const exerciseHints: Record<string, unknown>[] = []
+  const commonErrors: Record<string, unknown>[] = []
+  /** Row, keys, explanation, hints and common errors of one exercise. */
+  const addExercise = async (e: ExerciseDef, parent: Parameters<typeof exerciseRow>[1], campaignId: string | null, stageId: string | null) => {
+    if (campaignId) validateAids(campaignId, stageId, e)
+    const k = await exerciseKeys(e)
+    exercises.push({
+      ...exerciseRow(e, parent),
+      skill_tags: e.skills ?? [], hint_count: e.hints?.length ?? 0,
+      expected_row_count: k.rowCount ?? null, expected_null_columns: k.nullColumns ?? null,
+    })
+    for (const fp of k.keys) exerciseKeysRows.push({ exercise_id: e.id, fingerprint: fp })
+    const explanation = 'explanation' in e ? e.explanation : undefined
+    if (explanation) explanations.push({ exercise_id: e.id, body: explanation })
+    e.hints?.forEach((body, i) => exerciseHints.push({ exercise_id: e.id, level: i + 1, body }))
+    for (const ce of await commonErrorKeys(e, k.keys)) commonErrors.push({ exercise_id: e.id, ...ce })
+  }
   const questions: Record<string, unknown>[] = []
   const answers: Record<string, unknown>[] = []
   const bosses: Record<string, unknown>[] = []
@@ -395,6 +562,7 @@ async function main() {
         is_published: stage.published, tier,
       })
       if (stage.published && (!stage.missions.length || !stage.exam.length)) fail(`stage ${stage.id} has no missions/exam`)
+      checkStageSize(stage, tier, Object.values(insertions).some((list) => list.some((x) => x.stage.id === stage.id)))
       if (stage.published && stage.exam.length < MIN_EXAM_QUESTIONS) fail(`stage ${stage.id}: exam needs at least ${MIN_EXAM_QUESTIONS} questions`)
       for (const m of stage.published ? stage.missions : []) {
         if (m.exercises.length < MIN_MISSION_EXERCISES) fail(`mission ${m.id}: needs at least ${MIN_MISSION_EXERCISES} exercises`)
@@ -410,9 +578,7 @@ async function main() {
         for (const [ei, e] of m.exercises.entries()) {
           unique(e.id)
           counts.exercises++
-          exercises.push(exerciseRow(e, { mission_id: m.id, drill_id: null, position: ei + 1, difficulty: e.difficulty ?? m.difficulty ?? 'easy' }))
-          for (const fp of await exerciseKeys(e)) exerciseKeysRows.push({ exercise_id: e.id, fingerprint: fp })
-          if (e.kind === 'choice' || e.kind === 'answer') explanations.push({ exercise_id: e.id, body: e.explanation })
+          await addExercise(e, { mission_id: m.id, drill_id: null, position: ei + 1, difficulty: e.difficulty ?? m.difficulty ?? 'easy' }, campaign.id, stage.id)
         }
       }
       console.log(`  ✓ ${stage.id}: ${stage.missions.length} missões, ${stage.missions.reduce((s, m) => s + m.exercises.length, 0)} exercícios`)
@@ -484,9 +650,7 @@ async function main() {
     for (const [si, step] of d.steps.entries()) {
       const e = { ...step, id: `${d.id}-s${si + 1}` } as ExerciseDef
       unique(e.id)
-      exercises.push(exerciseRow(e, { mission_id: null, drill_id: d.id, position: si + 1, difficulty: e.difficulty ?? d.difficulty }))
-      for (const fp of await exerciseKeys(e)) exerciseKeysRows.push({ exercise_id: e.id, fingerprint: fp })
-      if (e.kind === 'choice' || e.kind === 'answer') explanations.push({ exercise_id: e.id, body: e.explanation })
+      await addExercise(e, { mission_id: null, drill_id: d.id, position: si + 1, difficulty: e.difficulty ?? d.difficulty }, null, null)
     }
     counts.drills++
   }
@@ -543,6 +707,10 @@ async function main() {
   out.push(upsert('private.exercise_keys', uniqueRows(exerciseKeysRows, ['exercise_id', 'fingerprint']), 'exercise_id, fingerprint'))
   out.push('delete from private.exercise_explanations;')
   out.push(upsert('private.exercise_explanations', explanations, 'exercise_id'))
+  out.push('delete from private.exercise_hints;')
+  out.push(upsert('private.exercise_hints', exerciseHints, 'exercise_id, level'))
+  out.push('delete from private.exercise_common_errors;')
+  out.push(upsert('private.exercise_common_errors', commonErrors, 'exercise_id, fingerprint'))
   out.push(archive('public.exam_questions', questions.map((q) => q.id as string)))
   out.push(park('public.exam_questions'))
   out.push(upsert('public.exam_questions', questions))
@@ -573,6 +741,8 @@ async function main() {
   // Content changes (bonus or archived missions) can complete a stage's required
   // missions for players already in it: move them forward, never back.
   out.push('select private.reconcile_stage_progress();')
+  // New stages in the middle of a track open for players who are already past them (migration 0011).
+  out.push("do $$ begin if to_regprocedure('private.open_inserted_stages()') is not null then perform private.open_inserted_stages(); end if; end $$;")
 
   const body = out.slice(out.indexOf('begin;') + 1).filter(Boolean)
   out.push('commit;')

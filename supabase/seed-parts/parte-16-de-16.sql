@@ -1,4 +1,4 @@
--- DATA QUEST seed, parte 12 de 12. GERADO por scripts/build-content.mts.
+-- DATA QUEST seed, parte 16 de 16. GERADO por scripts/build-content.mts.
 -- Rode TODAS as partes, em ordem (01, 02, ...). Para repetir, repita a sequência inteira a partir da 01:
 -- uma parte sozinha pode depender da anterior. Repetir a sequência não duplica nada.
 begin;
@@ -352,4 +352,6 @@ insert into public.default_rewards (name, description, cost, category, icon) val
   ($q$Sair para comer$q$, $q$Jantar fora em um lugar que você gosta.$q$, 300, $q$comida$q$, $q$pizza$q$);
 
 select private.reconcile_stage_progress();
+
+do $$ begin if to_regprocedure('private.open_inserted_stages()') is not null then perform private.open_inserted_stages(); end if; end $$;
 commit;

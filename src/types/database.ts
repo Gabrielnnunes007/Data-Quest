@@ -78,6 +78,12 @@ export interface ExerciseCore {
   answer_format: 'number' | 'text' | 'url' | null
   starter_code: string | null
   checklist: string[] | null
+  /** Migration 0010 (absent before it runs). */
+  skill_tags?: string[]
+  hint_count?: number
+  /** SQL/Python: shape of the expected result, used to explain a wrong one. */
+  expected_row_count?: number | null
+  expected_null_columns?: string[] | null
 }
 
 export interface Exercise extends ExerciseCore {
@@ -351,3 +357,14 @@ export interface StudySession {
   created_at: string
   deleted_at?: string | null
 }
+
+/** One opened hint level (migration 0010). */
+export interface ExerciseHint {
+  level: number
+  body: string
+}
+
+/** The commented solution, or why it is still locked. */
+export type ExplanationState =
+  | { available: true; body: string | null }
+  | { available: false; wrong_attempts: number; last_hint_opened: boolean }

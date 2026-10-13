@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, Check, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
-import { RichText } from '@/features/content/ContextBlock'
+import { ExplanationText } from '@/features/exercise/Hints'
 import { ExerciseSolver, type Feedback } from '@/features/exercise/ExerciseSolver'
 import { KIND_LABEL, clearDraft } from '@/features/exercise/exerciseKinds'
 import { useAsync } from '@/hooks/useAsync'
@@ -212,7 +212,7 @@ function ReviewFeedback({ feedback, result, missionId, isLast, onNext }: {
       {feedback.explanation && (
         <div className="rounded-xl bg-life/5 p-3 text-sm text-mist ring-1 ring-life/20">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-life">Por quê</p>
-          <RichText text={feedback.explanation} />
+          <ExplanationText text={feedback.explanation} />
         </div>
       )}
     </section>

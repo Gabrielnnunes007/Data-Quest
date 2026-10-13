@@ -1,5 +1,5 @@
 import { supabase, unwrap } from '@/lib/supabase'
-import type { BossAttempt, BossHint, StudyTimeRow } from '@/types/database'
+import type { BossAttempt, BossHint, ExerciseHint, ExplanationState, StudyTimeRow } from '@/types/database'
 import type {
   BossAttemptResult, DailyChallenge, DailyChallengeResult, DrillProgress, DrillStepResult, EngineResult, ExamDraw, ExamResult, ExerciseResult,
   MockFinishResult, MockTest, ReviewQueue, ReviewResult, StreakSummary, WeaknessMap,
@@ -46,6 +46,26 @@ export const engine = {
 
   async getStudyTime(from: string, to: string): Promise<StudyTimeRow[]> {
     return unwrap(await supabase.rpc('get_study_time', { p_from: from, p_to: to }))
+  },
+
+  /** Opens one hint level (in order: 1, then 2, then 3). Free; reopening returns the same text. */
+  async getExerciseHint(exerciseId: string, level: number): Promise<ExerciseHint> {
+    return unwrap(await supabase.rpc('get_exercise_hint', { p_exercise: exerciseId, p_level: level }))
+  },
+
+  /** The hints this player already opened for an exercise. */
+  async getOpenedHints(exerciseId: string): Promise<ExerciseHint[]> {
+    return unwrap(await supabase.rpc('get_opened_hints', { p_exercise: exerciseId }))
+  },
+
+  /** The message for a known wrong answer, or null. */
+  async getCommonError(exerciseId: string, fingerprint: string): Promise<string | null> {
+    return unwrap(await supabase.rpc('get_common_error', { p_exercise: exerciseId, p_fingerprint: fingerprint }))
+  },
+
+  /** The commented solution: after solving, or after 3 misses with the last hint opened. */
+  async getExerciseExplanation(exerciseId: string): Promise<ExplanationState> {
+    return unwrap(await supabase.rpc('get_exercise_explanation', { p_exercise: exerciseId }))
   },
 
   async submitExercise(exerciseId: string, fingerprint: string, query: string): Promise<ExerciseResult> {

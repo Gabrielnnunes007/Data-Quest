@@ -864,7 +864,7 @@ const finalStage: StageDef = {
       exercises: [
         {
           id: 'py-final-m2-e1', kind: 'python', dataset: F, difficulty: 'hard', ordered: true,
-          prompt: 'Calcule o valor colhido (soma de value) por mês de harvest_date (texto "AAAA-MM") e o crescimento percentual em relação ao mês anterior (crescimento_pct, de 0 a 100; no primeiro mês fica nulo). Devolva mes, valor e crescimento_pct em ordem cronológica.',
+          prompt: 'Calcule o valor colhido (soma de value) por mês de harvest_date (texto "AAAA-MM") e o crescimento percentual em relação ao mês anterior (crescimento_pct, em pontos percentuais: 25 significa +25% e pode ser negativo; no primeiro mês fica nulo). Devolva mes, valor e crescimento_pct em ordem cronológica.',
           expectedColumns: ['mes', 'valor', 'crescimento_pct'],
           starter: "harvests['mes'] = harvests['harvest_date'].dt.strftime('%Y-%m')\nm = harvests.groupby('mes', as_index=False)['value'].sum()\nresultado = ...",
           solution: "harvests['mes'] = harvests['harvest_date'].dt.strftime('%Y-%m')\nm = harvests.groupby('mes', as_index=False)['value'].sum().sort_values('mes')\nm['crescimento_pct'] = m['value'].pct_change() * 100\nresultado = m\nresultado.columns = ['mes', 'valor', 'crescimento_pct']",
