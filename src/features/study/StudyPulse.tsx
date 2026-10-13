@@ -19,6 +19,8 @@ const STUDY_ROUTES: { pattern: string; activity: string; subject: (content: Game
   { pattern: '/grimorio', activity: 'review', subject: () => null },
   { pattern: '/simulado/:id', activity: 'mock', subject: () => null },
   { pattern: '/desafio-diario', activity: 'daily', subject: () => null },
+  { pattern: '/memoria', activity: 'review', subject: () => null },
+  { pattern: '/memoria/portao/:id', activity: 'review', subject: (c, id) => subjectOfStage(c, id) },
 ]
 
 function subjectOfStage(content: GameContent, stageId?: string | null): string | null {

@@ -2,7 +2,7 @@ import { supabase, unwrap } from '@/lib/supabase'
 import type { BossAttempt, BossHint, ExerciseHint, ExplanationState, StudyTimeRow } from '@/types/database'
 import type {
   BossAttemptResult, DailyChallenge, DailyChallengeResult, DrillProgress, DrillStepResult, EngineResult, ExamDraw, ExamResult, ExerciseResult,
-  MockFinishResult, MockTest, ReviewQueue, ReviewResult, StreakSummary, WeaknessMap,
+  AdventureCenter, Mastery, MemoryAnswerResult, MemoryBattle, MockFinishResult, MockTest, ReviewQueue, ReviewResult, StreakSummary, WeaknessMap,
 } from '@/types/events'
 
 /**
@@ -117,6 +117,37 @@ export const engine = {
 
   async submitReview(exerciseId: string, fingerprint: string, query: string): Promise<ReviewResult> {
     return unwrap(await supabase.rpc('submit_review', { p_exercise: exerciseId, p_fingerprint: fingerprint, p_query: query }))
+  },
+
+  /**
+   * Answers a due card with the exercise shown: the card's own one, or its
+   * variant of the day (same skill). Only a variant needs migration 0012.
+   */
+  async submitReviewAs(cardId: string, exerciseId: string, fingerprint: string, query: string): Promise<ReviewResult> {
+    if (cardId === exerciseId) return engine.submitReview(exerciseId, fingerprint, query)
+    return unwrap(await supabase.rpc('submit_review_as', { p_card: cardId, p_exercise: exerciseId, p_fingerprint: fingerprint, p_query: query }))
+  },
+
+  async getMastery(): Promise<Mastery> {
+    return unwrap(await supabase.rpc('get_mastery'))
+  },
+
+  async getAdventureCenter(): Promise<AdventureCenter> {
+    return unwrap(await supabase.rpc('get_adventure_center'))
+  },
+
+  /** Opens (or returns) today's Chefe da Memória. */
+  async startMemoryBattle(): Promise<MemoryBattle> {
+    return unwrap(await supabase.rpc('start_memory_battle'))
+  },
+
+  /** Opens (or returns) the Portão da Memória of a stage. */
+  async startMemoryGate(stageId: string): Promise<MemoryBattle> {
+    return unwrap(await supabase.rpc('start_memory_gate', { p_stage: stageId }))
+  },
+
+  async submitMemoryAnswer(battleId: string, exerciseId: string, fingerprint: string, query: string): Promise<MemoryAnswerResult> {
+    return unwrap(await supabase.rpc('submit_memory_answer', { p_battle: battleId, p_exercise: exerciseId, p_fingerprint: fingerprint, p_query: query }))
   },
 
   /** Returns the open test when there is one, otherwise starts a new one. */

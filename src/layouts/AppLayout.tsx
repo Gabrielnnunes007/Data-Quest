@@ -168,7 +168,7 @@ function BottomNav() {
   // Navigating closes the sheet.
   useEffect(() => { setSheet(null) }, [pathname])
   // On exercise screens the floating button would cover the sticky Executar/Enviar bar.
-  const solving = /^\/(missao|prova|boss|pratica\/|simulado\/|desafio-diario)/.test(pathname)
+  const solving = /^\/(missao|prova|boss|pratica\/|simulado\/|desafio-diario|memoria)/.test(pathname)
 
   const inGroup = (ids: (typeof NAV_GROUPS)[number]['id'][]) =>
     ids.some((id) => groupOf(id).items.some((i) => i.to !== '/' && pathname.startsWith(i.to)))

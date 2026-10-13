@@ -34,6 +34,7 @@ const PraticaPage = lazy(() => import('@/pages/PraticaPage'))
 const DrillPage = lazy(() => import('@/pages/DrillPage'))
 const DesafioDiarioPage = lazy(() => import('@/pages/DesafioDiarioPage'))
 const OfensivaPage = lazy(() => import('@/pages/OfensivaPage'))
+const MemoriaPage = lazy(() => import('@/pages/MemoriaPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 export function App() {
@@ -80,6 +81,8 @@ function Gate() {
               <Route path="pratica/:drillId" element={<DrillPage />} />
               <Route path="desafio-diario" element={<DesafioDiarioPage />} />
               <Route path="ofensiva" element={<OfensivaPage />} />
+              <Route path="memoria" element={<MemoriaPage />} />
+              <Route path="memoria/portao/:stageId" element={<MemoriaPage />} />
               <Route path="progresso" element={<ProgressPage />} />
               <Route path="historico" element={<HistoryPage />} />
               <Route path="loja" element={<ShopPage />} />

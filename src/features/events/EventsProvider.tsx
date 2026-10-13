@@ -77,6 +77,11 @@ export function EventsProvider({ children }: { children: ReactNode }) {
         case 'reward_redeemed':
           notify({ tone: 'gold', icon: 'gift', title: 'Recompensa resgatada', text: `${e.name}. Aproveite, você mereceu!`, duration: 6000 })
           break
+        case 'memory_defeated':
+          notify(e.kind === 'gate'
+            ? { tone: 'gold', icon: 'gate', title: 'Portão da Memória vencido', text: 'As missões da fase estão abertas.', duration: 6000 }
+            : { tone: 'gold', icon: 'skull', title: 'Chefe da Memória derrotado', text: 'O que você aprendeu continua firme.', duration: 6000 })
+          break
         case 'level_up':
           queued.push({ kind: 'level_up', event: e })
           break

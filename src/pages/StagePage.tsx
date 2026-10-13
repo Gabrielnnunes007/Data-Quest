@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Check, ChevronLeft, ChevronRight, GraduationCap, Lock, RotateCcw, Swords } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, DoorOpen, GraduationCap, Lock, RotateCcw, Swords } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { StageEmblem } from '@/components/art/Emblems'
 import { BossArt } from '@/components/art/BossArt'
@@ -7,11 +7,17 @@ import { ProgressBar } from '@/components/ui/ProgressBar'
 import { CoinBadge, SectionTitle, XpBadge } from '@/components/ui/Misc'
 import { bossStatus, difficultyLabel, examDrawSize, missionStatus, requiredMissions, stageBoss, stageMissions, stageNightmare, stageProgressPct, stageStatus } from '@/lib/game'
 import { cx } from '@/utils/format'
+import { useAsync } from '@/hooks/useAsync'
+import { engine } from '@/services/engine'
+import type { MemoryGate } from '@/types/events'
 
 export default function StagePage() {
   const { stageId } = useParams()
   const { content, player } = useGame()
   const stage = content.stages.find((s) => s.id === stageId)
+  // Migration 0012: the Portão da Memória of the first intermediate/advanced stage. Older databases have none.
+  const center = useAsync(() => engine.getAdventureCenter().catch(() => null), [stageId, player.completedMissions.size])
+  const gate = center.data?.gates.find((g) => g.stage_id === stageId)
   if (!stage) return <Navigate to="/campanha" replace />
 
   const status = stageStatus(player, stage)
@@ -71,13 +77,15 @@ export default function StagePage() {
         </div>
       )}
 
+      {gate && <GateCard gate={gate} />}
+
       <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
         <section className="panel p-5">
           <SectionTitle eyebrow={`Missões obrigatórias · ${done}/${required.length}`} title="Caminho da fase" />
           {hasBonus && <p className="-mt-2 mb-3 text-xs text-mist">As missões bônus rendem XP e moedas extras, mas não bloqueiam a prova.</p>}
           <ol className="space-y-2.5">
             {missions.map((m) => {
-              const ms = missionStatus(content, player, m)
+              const ms = gate?.required ? 'locked' : missionStatus(content, player, m)
               const inner = (
                 <div className={cx(
                   'flex items-center gap-3 rounded-xl p-3 ring-1 transition',
@@ -132,6 +140,34 @@ export default function StagePage() {
         </div>
       </div>
     </div>
+  )
+}
+
+function GateCard({ gate }: { gate: MemoryGate }) {
+  const defeated = !!gate.battle?.defeated_at
+  if (defeated && !gate.required) {
+    return (
+      <div className="panel flex items-center gap-3 p-4 ring-1 ring-life/30">
+        <DoorOpen className="shrink-0 text-life" size={20} />
+        <p className="text-sm text-mist">Portão da Memória vencido. A base do nível anterior está firme.</p>
+      </div>
+    )
+  }
+  return (
+    <section className={cx('panel flex flex-col gap-3 p-5 sm:flex-row sm:items-center', gate.required ? 'panel-gold ring-1 ring-gold/50' : '')}>
+      <DoorOpen className="shrink-0 text-gold" size={28} />
+      <div className="min-w-0 flex-1">
+        <p className="eyebrow text-gold">Portão da Memória{gate.required ? '' : ' · opcional'}</p>
+        <p className="font-semibold">{gate.required ? 'Vença o portão para abrir as missões desta fase' : 'Revise a base do nível anterior quando quiser'}</p>
+        <p className="text-sm text-mist">
+          4 exercícios do nível anterior deste território.
+          {gate.battle ? ` HP restante: ${gate.battle.hp}/100.` : ' Tentativas ilimitadas, dicas liberadas.'}
+        </p>
+      </div>
+      <Link to={`/memoria/portao/${gate.stage_id}`} className={cx('btn', gate.required ? 'btn-gold' : 'btn-ghost')}>
+        <DoorOpen size={15} /> {gate.battle ? 'Continuar' : 'Enfrentar'}
+      </Link>
+    </section>
   )
 }
 

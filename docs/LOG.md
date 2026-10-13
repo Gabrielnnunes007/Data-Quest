@@ -38,11 +38,21 @@
 | 12/10 | `758bc96` | feat | Etapa 1 da Especificação Mestra: conteúdo arquivado, histórico protegido, missões bônus, prova de 5 sorteadas | migration 0008 + seed (12 partes) |
 | 12/10 | `87dfd4f` | feat | Etapa 2: ofensiva recalculada, calendário, tempo medido, estudo externo retroativo e editável | migration 0009 |
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
-| 13/10 | — | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
+| 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
+| 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 13/10 · Etapa 6: domínio, memória e Central de Aventuras
+**Pedido:** seções 8 e 9 da Especificação Mestra. A numeração pula a 0011, que fica para as fases novas da Etapa 5.
+- **Domínio da fase** (`get_mastery`): Em andamento, Dados insuficientes (menos de 5 respostas), Concluída, Em consolidação (últimos 10 abaixo de 80%, dica 3 em mais de 20% dos exercícios ou erro em revisão) e Dominada (3 acertos espaçados, sem erro de revisão em 14 dias e 80% ou mais). A tela Fraquezas mostra o estado de cada fase e a taxa de acerto por habilidade.
+- **Grimório por habilidade:** cada card pode vir como outro exercício da mesma habilidade (`submit_review_as`); card em que o jogador errou muito sobe de caixa mais devagar. Cards atrasados há mais de 2 dias aparecem destacados.
+- **Chefe da Memória:** opcional, 1 por dia, só aparece se há fase em consolidação ou card atrasado há mais de 3 dias. 3 exercícios que o jogador já resolveu; cada acerto tira uma parte dos 100 HP; erro não custa nada; dicas liberadas. Vale 60 XP e 20 moedas, uma vez.
+- **Portão da Memória:** antes da primeira fase intermediária e da primeira avançada de cada trilha, 4 exercícios do nível anterior; vencê-lo (100 XP, 40 moedas) abre as missões. O portão só vale para fases liberadas **depois** da migration: quem já estava no meio não é bloqueado, e o card aparece como opcional.
+- **Central de Aventuras e Expedições** no Início: a próxima ação recomendada com o motivo (cards atrasados, cards do dia, portão, chefe, fase em consolidação, missão, desafio diário) e 3 durações (10, 25 e 45 min) que montam a lista cabendo no tempo.
+- **Tolerância:** sem a migration 0012 o site continua funcionando; a Central mostra só a próxima missão e o desafio diário.
 
 ### 13/10 · Etapa 4: dicas, habilidades e erros comuns
 **Pedido:** seção 7 da Especificação Mestra (ajuda que ensina sem entregar a resposta).

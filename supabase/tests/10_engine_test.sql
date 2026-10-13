@@ -15,9 +15,19 @@ create or replace function test.act_as(p_user uuid) returns void language sql as
   select set_config('request.jwt.claim.sub', p_user::text, false);
 $$;
 
+-- A Memory Gate (migration 0012) in front of the mission's stage counts as won.
+create or replace function test.open_gate(p_stage text) returns void language plpgsql as $$
+begin
+  if to_regprocedure('private.gate_required(uuid, text)') is not null and private.gate_required(auth.uid(), p_stage) then
+    insert into public.memory_battles (user_id, kind, battle_day, gate_stage_id, exercise_ids, hp, defeated_at)
+    values (auth.uid(), 'gate', current_date, p_stage, '{}', 0, now()) on conflict do nothing;
+  end if;
+end $$;
+
 create or replace function test.solve_mission(p_mission text) returns jsonb language plpgsql as $$
 declare e record; r jsonb; ev jsonb := '[]';
 begin
+  perform test.open_gate((select stage_id from public.missions where id = p_mission));
   -- One accepted key per exercise; deliverables take written evidence instead.
   for e in select x.id, x.kind, x.answer_format,
                   (select k.fingerprint from private.exercise_keys k where k.exercise_id = x.id limit 1) as fingerprint
@@ -1109,6 +1119,114 @@ begin
   assert has_table_privilege('authenticated', 'public.hint_uses', 'select')
      and not has_table_privilege('authenticated', 'public.hint_uses', 'insert'), 'hint uses are read-only';
   raise notice '✓ hints, commented solution and common errors';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Mastery, Grimório by skill, Memory bosses and gates (Etapa 6)
+-- ---------------------------------------------------------------------------
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-00000000000f', 'f@example.com', '{}');
+select test.act_as('00000000-0000-0000-0000-00000000000f');
+do $$
+declare
+  v_uid uuid := auth.uid(); r jsonb; v_today date; v_card text; v_variant text; v_battle jsonb; v_id uuid; v_ex text; v_xp int;
+begin
+  v_today := private.today(v_uid);
+  -- Mastery: a stage in progress, then completed, then spaced successes, then a review miss.
+  assert private.stage_mastery(v_uid, 'sql-select')->>'state' = 'em_andamento', 'in progress';
+  perform test.clear_stage('sql-select');
+  assert private.stage_mastery(v_uid, 'sql-select')->>'state' = 'concluido', 'completed: concluído';
+  update public.mission_attempts set created_at = now() - interval '8 days'
+  where user_id = v_uid and exercise_id in ('sql-select-m1-e1', 'sql-select-m1-e2', 'sql-select-m1-e3');
+  insert into public.mission_attempts (user_id, exercise_id, mission_id, query, correct, is_review)
+  select v_uid, id, mission_id, 'again', true, true from public.exercises where id in ('sql-select-m1-e1', 'sql-select-m1-e2', 'sql-select-m1-e3');
+  assert private.stage_mastery(v_uid, 'sql-select')->>'state' = 'dominado', 'spaced successes: dominado';
+  insert into public.mission_attempts (user_id, exercise_id, mission_id, query, correct, is_review)
+  select v_uid, id, mission_id, 'miss', false, true from public.exercises where id = 'sql-select-m2-e1';
+  assert private.stage_mastery(v_uid, 'sql-select')->>'state' = 'em_consolidacao', 'recent review miss: em consolidação';
+  r := public.get_mastery();
+  assert jsonb_array_length(r->'skills') > 0 and exists (select 1 from jsonb_array_elements(r->'stages') st where st->>'state' = 'em_consolidacao'), 'get_mastery';
+
+  -- Grimório by skill: a due card can be answered with its variant of the day, nothing else.
+  update public.user_reviews set due_on = v_today where user_id = v_uid;
+  r := public.get_review_queue(100);
+  select c->>'exercise_id', c->>'variant_id' into v_card, v_variant
+  from jsonb_array_elements(r->'cards') c where c->>'variant_id' is not null limit 1;
+  assert v_variant is not null and v_variant <> v_card, 'a card offers another exercise of the same skill';
+  assert (select skill_tags[1] from public.exercises where id = v_card) = (select skill_tags[1] from public.exercises where id = v_variant), 'same main skill';
+  begin
+    perform public.submit_review_as(v_card, 'sql-join-m1-e1', 'x', 'q');
+    raise exception 'unrelated exercise should be refused';
+  exception when raise_exception then if sqlerrm not like 'Este exercício não é a variação%' then raise; end if;
+  end;
+  r := public.submit_review_as(v_card, v_variant, (select fingerprint from private.exercise_keys where exercise_id = v_variant limit 1), 'variant');
+  assert (r->>'correct')::boolean and (r->>'box')::int = 2, 'variant answer moves the card up';
+
+  -- Memory boss of the day: needs 3 completed stages, one per day, pays once.
+  begin
+    perform public.start_memory_battle();
+    raise exception 'one completed stage is not enough';
+  exception when raise_exception then if sqlerrm not like 'Conclua mais fases%' then raise; end if;
+  end;
+  perform test.clear_stage('sql-filters');
+  perform test.clear_stage('sql-order-by');
+  v_battle := public.start_memory_battle();
+  assert cardinality(array(select jsonb_array_elements_text(v_battle->'exercise_ids'))) = 3, '3 challenges';
+  assert public.start_memory_battle()->>'id' = v_battle->>'id', 'same battle all day';
+  v_id := (v_battle->>'id')::uuid;
+  r := public.submit_memory_answer(v_id, v_battle->'exercise_ids'->>0, 'wrong', 'q');
+  assert not (r->>'correct')::boolean and (r->'battle'->>'hp')::int = 100, 'a miss deals no damage and costs nothing';
+  v_xp := (select xp_total from public.profiles where id = v_uid);
+  for v_ex in select jsonb_array_elements_text(v_battle->'exercise_ids') loop
+    r := public.submit_memory_answer(v_id, v_ex, (select fingerprint from private.exercise_keys where exercise_id = v_ex limit 1), 'q');
+  end loop;
+  assert (r->'battle'->>'defeated_at') is not null and (r->'battle'->>'hp')::int = 0 and test.has_event(r->'events', 'memory_defeated'), 'memory boss defeated';
+  assert (select xp_total from public.profiles where id = v_uid) >= v_xp + 60, 'memory boss reward';
+  begin
+    perform public.submit_memory_answer(v_id, v_ex, 'any', 'q');
+    raise exception 'a won battle cannot be farmed';
+  exception when raise_exception then if sqlerrm not like 'Este desafio já foi vencido%' then raise; end if;
+  end;
+
+  -- Memory Gate: the first intermediate stage waits for it (only for stages opened from now on).
+  perform test.clear_stage(s.id) from public.campaign_stages s
+  where s.campaign_id = 'sql-kingdom' and s.tier = 'inicial' and s.id not in ('sql-select', 'sql-filters', 'sql-order-by')
+    and s.position < (select position from public.campaign_stages where id = 'sql-join');
+  assert exists (select 1 from public.user_stage_progress where user_id = v_uid and stage_id = 'sql-join'), 'sql-join open';
+  assert private.gate_required(v_uid, 'sql-join'), 'gate stands';
+  begin
+    perform public.submit_exercise('sql-join-m1-e1', 'x', 'q');
+    raise exception 'missions behind a gate should wait';
+  exception when raise_exception then if sqlerrm not like 'Vença o Portão da Memória%' then raise; end if;
+  end;
+  v_battle := public.start_memory_gate('sql-join');
+  v_id := (v_battle->>'id')::uuid;
+  assert cardinality(array(select jsonb_array_elements_text(v_battle->'exercise_ids'))) = 4, 'gate: 4 challenges';
+  assert not exists (select 1 from jsonb_array_elements_text(v_battle->'exercise_ids') e(id)
+                     join public.exercises x on x.id = e.id join public.missions m on m.id = x.mission_id
+                     join public.campaign_stages s on s.id = m.stage_id where s.tier <> 'inicial'), 'gate draws from the previous tier';
+  -- Hints are allowed in a Memory battle.
+  perform public.get_exercise_hint(v_battle->'exercise_ids'->>0, 1);
+  for v_ex in select jsonb_array_elements_text(v_battle->'exercise_ids') loop
+    r := public.submit_memory_answer(v_id, v_ex, (select fingerprint from private.exercise_keys where exercise_id = v_ex limit 1), 'q');
+  end loop;
+  assert not private.gate_required(v_uid, 'sql-join'), 'gate passed';
+  r := public.submit_exercise('sql-join-m1-e1', (select fingerprint from private.exercise_keys where exercise_id = 'sql-join-m1-e1' limit 1), 'q');
+  assert (r->>'correct')::boolean, 'missions open after the gate';
+  begin
+    perform public.start_memory_gate('sql-select');
+    raise exception 'the first stage has no gate';
+  exception when raise_exception then if sqlerrm not like 'Esta fase não tem Portão%' then raise; end if;
+  end;
+end $$;
+
+do $$
+declare v_uid uuid := auth.uid(); r jsonb;
+begin
+  r := public.get_adventure_center();
+  assert r ? 'reviews_due' and r ? 'memory' and r ? 'gates' and r ? 'consolidating' and (r->'expeditions'->>'quick')::int = 10, 'adventure center';
+  assert exists (select 1 from jsonb_array_elements(r->'gates') g where g->>'stage_id' = 'sql-join' and not (g->>'required')::boolean), 'gate listed as passed';
+
+  raise notice '✓ mastery, review by skill, memory bosses and gates';
 end $$;
 
 -- Player B is untouched by everything above.

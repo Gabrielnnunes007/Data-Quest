@@ -18,6 +18,7 @@ import {
 import { cx, fmt } from '@/utils/format'
 import { PageTitle } from '@/components/ui/PageTitle'
 import { readLastActivity } from '@/lib/lastActivity'
+import { AdventureCenter } from '@/features/adventure/AdventureCenter'
 
 export function DashboardPage() {
   const { player } = useGame()
@@ -27,6 +28,7 @@ export function DashboardPage() {
     <div className="space-y-5">
       <PageTitle title={<>Olá, {firstName}!</>} description="Que tal continuar sua jornada hoje?" />
       <ResumeCard />
+      <AdventureCenter />
 
       <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
         <HeroCard />

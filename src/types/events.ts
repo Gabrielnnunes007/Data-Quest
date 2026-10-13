@@ -23,6 +23,8 @@ export type GameEvent =
   | { type: 'item'; item_id: string; name: string; quantity: number }
   | { type: 'item_used'; item_id: string; name: string }
   | { type: 'reward_redeemed'; name: string; cost: number }
+  | { type: 'memory_hit'; hp: number }
+  | { type: 'memory_defeated'; kind: 'daily' | 'gate'; stage_id: string | null }
 
 export interface EngineResult {
   events: GameEvent[]
@@ -78,6 +80,9 @@ export interface ReviewCard {
   due_on: string
   reviews: number
   lapses: number
+  /** Migration 0012: the card's skills and, when there is one, another exercise of the same skill to answer today. */
+  skill_tags?: string[]
+  variant_id?: string | null
 }
 
 export interface ReviewQueue {
@@ -89,6 +94,71 @@ export interface ReviewQueue {
   boxes: Record<string, number>
   rewarded_today: number
   cards: ReviewCard[]
+  /** Migration 0012: cards overdue by more than two days. */
+  overdue?: number
+}
+
+/** Migration 0012 · state of a stage the player holds (spec §8). */
+export type MasteryState = 'em_andamento' | 'dados_insuficientes' | 'em_consolidacao' | 'concluido' | 'dominado'
+
+export interface StageMastery {
+  stage_id: string
+  state: MasteryState
+  answers: number
+  accuracy_last10: number | null
+  hint3_exercises: number
+  solved: number
+  spaced_successes: number
+  review_miss_14d: boolean
+}
+
+export interface SkillAccuracy {
+  skill: string
+  answers: number
+  correct: number
+  accuracy: number
+  last_miss_at: string | null
+}
+
+export interface Mastery {
+  stages: StageMastery[]
+  skills: SkillAccuracy[]
+}
+
+/** A Chefe da Memória (daily) or Portão da Memória (gate) battle. */
+export interface MemoryBattle {
+  id: string
+  kind: 'daily' | 'gate'
+  battle_day: string
+  gate_stage_id: string | null
+  exercise_ids: string[]
+  solved_ids: string[]
+  attempts: number
+  hp: number
+  defeated_at: string | null
+}
+
+export interface MemoryAnswerResult extends EngineResult {
+  correct: boolean
+  battle: MemoryBattle
+  explanation?: string | null
+}
+
+export interface MemoryGate {
+  stage_id: string
+  tier: string
+  required: boolean
+  battle: MemoryBattle | null
+}
+
+export interface AdventureCenter {
+  today: string
+  reviews_due: number
+  reviews_overdue: number
+  memory: { reason: string | null; today: MemoryBattle | null }
+  gates: MemoryGate[]
+  consolidating: string[]
+  expeditions: { quick: number; standard: number; deep: number }
 }
 
 export interface ReviewResult extends EngineResult {

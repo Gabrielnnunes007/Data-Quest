@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom'
 import { BookOpen, Crosshair, Info, Timer } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { useAsync } from '@/hooks/useAsync'
-import { MASTERY_LABEL, MIN_SAMPLES, stageMastery, type StageMastery } from '@/lib/mastery'
+import { MASTERY_LABEL, MIN_SAMPLES, STATE_LABEL, stageMastery, type StageMastery } from '@/lib/mastery'
 import { playableCampaigns } from '@/lib/game'
 import { engine } from '@/services/engine'
 import { EmptyState, ErrorNote, FullScreenLoader } from '@/components/ui/Misc'
-import type { StageStats } from '@/types/events'
+import type { MasteryState, StageStats } from '@/types/events'
 import { cx } from '@/utils/format'
+import { skillLabel } from '@/lib/skills'
 import { PageTitle } from '@/components/ui/PageTitle'
 
 const LEVEL_STYLE: Record<StageMastery['level'], { tile: string; text: string }> = {
@@ -17,9 +18,22 @@ const LEVEL_STYLE: Record<StageMastery['level'], { tile: string; text: string }>
   none: { tile: 'bg-void/40 ring-white/10', text: 'text-fog' },
 }
 
+const STATE_STYLE: Record<MasteryState, string> = {
+  em_andamento: 'text-fog',
+  dados_insuficientes: 'text-fog',
+  em_consolidacao: 'text-ember',
+  concluido: 'text-arcane-light',
+  dominado: 'text-life',
+}
+
+/** Skills need a few answers before their accuracy says anything. */
+const SKILL_MIN_ANSWERS = 3
+
 export default function FraquezasPage() {
   const { content } = useGame()
   const map = useAsync(() => engine.getWeaknessMap(), [])
+  // Migration 0012; the page still works without it.
+  const states = useAsync(() => engine.getMastery().catch(() => null), [])
 
   if (map.loading && !map.data) return <FullScreenLoader inline label="Desenhando o mapa..." />
   if (map.error) return <ErrorNote message={map.error} onRetry={map.reload} />
@@ -32,6 +46,9 @@ export default function FraquezasPage() {
   const weakest = rows.filter((r) => r.mastery.score !== null && r.mastery.samples >= MIN_SAMPLES && r.mastery.score < 80)
     .sort((a, b) => a.mastery.score! - b.mastery.score!).slice(0, 3)
   const stageName = (id: string) => content.stages.find((s) => s.id === id)?.name ?? id
+  const stateBy = new Map((states.data?.stages ?? []).map((m) => [m.stage_id, m]))
+  const consolidating = (states.data?.stages ?? []).filter((m) => m.state === 'em_consolidacao')
+  const skills = (states.data?.skills ?? []).filter((k) => k.answers >= SKILL_MIN_ANSWERS).slice(0, 12)
 
   return (
     <div className="space-y-5">
@@ -67,6 +84,50 @@ export default function FraquezasPage() {
             ))}
           </section>
 
+          {consolidating.length > 0 && (
+            <section className="panel panel-gold space-y-3 p-5">
+              <div>
+                <p className="eyebrow text-gold">Em consolidação</p>
+                <p className="text-sm text-mist">
+                  Você concluiu estas fases, mas os últimos acertos ficaram abaixo de 80%, ou a dica final foi usada em muitos exercícios, ou uma revisão escapou.
+                  Concluir não é dominar: o Chefe da Memória e o Grimório trazem esses pontos de volta.
+                </p>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {consolidating.map((m) => (
+                  <li key={m.stage_id}>
+                    <Link to={`/fase/${m.stage_id}`} className="chip gap-2 hover:text-ink">
+                      {stageName(m.stage_id)}
+                      {m.accuracy_last10 !== null && <span className="tabular-nums text-ember">{m.accuracy_last10}%</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/memoria" className="btn btn-gold btn-sm w-fit">Enfrentar o Chefe da Memória</Link>
+            </section>
+          )}
+
+          {skills.length > 0 && (
+            <section className="panel p-5">
+              <p className="eyebrow mb-1">Habilidades, da mais fraca para a mais forte</p>
+              <p className="mb-3 text-xs text-fog">Acerto em tudo o que você respondeu com cada habilidade: missões, revisões e batalhas da memória (mínimo de {SKILL_MIN_ANSWERS} respostas).</p>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {skills.map((k) => (
+                  <li key={k.skill} className="space-y-1">
+                    <div className="flex justify-between gap-2 text-xs">
+                      <span className="truncate text-ink">{skillLabel(k.skill)}</span>
+                      <span className="tabular-nums text-mist">{k.accuracy}% <span className="text-fog">({k.correct}/{k.answers})</span></span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-white/10">
+                      <div className={cx('h-1.5 rounded-full', k.accuracy >= 80 ? 'bg-life' : k.accuracy >= 60 ? 'bg-gold' : 'bg-blood')}
+                        style={{ width: `${Math.max(4, k.accuracy)}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {data.weak_skills.length > 0 && (
             <section className="panel p-5">
               <p className="eyebrow mb-1">Habilidades que mais derrubaram você nas provas</p>
@@ -90,7 +151,7 @@ export default function FraquezasPage() {
               <section key={c.id} className="panel p-5">
                 <p className="eyebrow mb-3">{c.name}</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                  {stages.map((s) => <StageTile key={s.id} name={s.name} stageId={s.id} row={byStage.get(s.id)} />)}
+                  {stages.map((s) => <StageTile key={s.id} name={s.name} stageId={s.id} row={byStage.get(s.id)} state={stateBy.get(s.id)?.state} />)}
                 </div>
               </section>
             )
@@ -110,7 +171,9 @@ export default function FraquezasPage() {
   )
 }
 
-function StageTile({ name, stageId, row }: { name: string; stageId: string; row?: { stats: StageStats; mastery: StageMastery } }) {
+function StageTile({ name, stageId, row, state }: {
+  name: string; stageId: string; row?: { stats: StageStats; mastery: StageMastery }; state?: MasteryState
+}) {
   const mastery = row?.mastery
   const level = mastery?.level ?? 'none'
   const style = LEVEL_STYLE[level]
@@ -122,6 +185,7 @@ function StageTile({ name, stageId, row }: { name: string; stageId: string; row?
         {mastery?.score ?? '–'}{tentative && <span className="text-sm">*</span>}
       </p>
       <p className={cx('text-[11px]', style.text)}>{row ? MASTERY_LABEL[level] : 'Bloqueada'}{tentative ? ' · provisória' : ''}</p>
+      {state && <p className={cx('mt-0.5 text-[10px] font-semibold uppercase tracking-wider', STATE_STYLE[state])}>{STATE_LABEL[state]}</p>}
     </>
   )
   if (!row) return <div className={cx('rounded-xl p-3 ring-1 opacity-50', style.tile)}>{content}</div>
