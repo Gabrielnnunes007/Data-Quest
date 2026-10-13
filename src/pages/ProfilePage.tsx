@@ -5,6 +5,8 @@ import { useAuth } from '@/features/auth/AuthProvider'
 import { useGame } from '@/features/game/GameProvider'
 import { updateProfile } from '@/services/player'
 import { Avatar, AVATAR_KEYS, avatarLabel } from '@/components/art/Emblems'
+import { EquipmentPanel } from '@/features/equipment/EquipmentPanel'
+import { bestRarity, RARITY_CLASS } from '@/lib/equipment'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { Spinner } from '@/components/ui/Misc'
 import { hasLegendTitle, LEGEND_TITLE, levelProgress, nextTitle, titleForLevel } from '@/lib/game'
@@ -26,6 +28,7 @@ export default function ProfilePage() {
   const title = titleForLevel(content.titles, profile.level)
   const upcoming = nextTitle(content.titles, profile.level)
   const legend = hasLegendTitle(player)
+  const frame = bestRarity(Object.values(player.equipment).map((id) => content.items.find((i) => i.id === id)))
 
   async function save(e: FormEvent) {
     e.preventDefault()
@@ -49,7 +52,7 @@ export default function ProfilePage() {
       <section className="panel overflow-hidden p-6">
         <div className="pointer-events-none absolute -left-16 -top-20 size-64 rounded-full bg-violet/20 blur-3xl" />
         <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-          <Avatar avatar={profile.avatar} size={112} />
+          <span className={cx('rounded-full p-1 ring-4', frame ? RARITY_CLASS[frame].ring : 'ring-transparent')}><Avatar avatar={profile.avatar} size={112} /></span>
           <div className="min-w-0 flex-1">
             <p className="eyebrow text-gold">{legend ? LEGEND_TITLE.name : title?.name}</p>
             <h1 className="title-display text-3xl font-extrabold">{profile.display_name}</h1>
@@ -61,6 +64,8 @@ export default function ProfilePage() {
           </div>
         </div>
       </section>
+
+      <EquipmentPanel />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
         <section className="panel p-5">

@@ -9,6 +9,7 @@ import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { CoinCounter, StreakCounter } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { useGame } from '@/features/game/GameProvider'
+import { LootWatcher } from '@/features/equipment/LootWatcher'
 import { StudyPulse } from '@/features/study/StudyPulse'
 import { useStudyLog } from '@/features/study/StudyLogProvider'
 import { hasLegendTitle, LEGEND_TITLE, levelProgress, titleForLevel } from '@/lib/game'
@@ -65,6 +66,7 @@ export function AppLayout() {
   return (
     <div className="min-h-dvh lg:pl-64">
       <StudyPulse />
+      <LootWatcher />
       <Sidebar />
       <TopBar />
       <main className={cx('mx-auto w-full max-w-6xl px-4 pb-36 pt-4 sm:px-6 lg:pb-12', immersive && 'max-w-7xl')}>

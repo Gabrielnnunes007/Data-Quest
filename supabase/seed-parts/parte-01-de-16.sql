@@ -48,7 +48,12 @@ insert into public.game_config (key, value, description) values
   ($q$timezone_change_days$q$, 7, $q$Dias entre duas trocas de fuso horário$q$),
   ($q$daily_minimum_attempt_minutes$q$, 5, $q$Minutos medidos que, com uma tentativa errada, também cumprem o mínimo diário$q$),
   ($q$study_backdate_days$q$, 7, $q$Dias para trás em que um estudo externo pode ser registrado$q$),
-  ($q$study_edit_hours$q$, 24, $q$Horas em que um estudo registrado pode ser editado$q$)
+  ($q$study_edit_hours$q$, 24, $q$Horas em que um estudo registrado pode ser editado$q$),
+  ($q$item_price_common$q$, 150, $q$Preço de um equipamento comum (e valor dele em espólio repetido)$q$),
+  ($q$item_price_rare$q$, 400, $q$Preço de um equipamento raro$q$),
+  ($q$item_price_epic$q$, 900, $q$Preço de um equipamento épico$q$),
+  ($q$item_price_legendary$q$, 2000, $q$Preço de um equipamento lendário$q$),
+  ($q$loot_duplicate_pct$q$, 25, $q$Percentual do valor do item pago em moedas quando o espólio já é do jogador$q$)
 on conflict (key) do update set value = excluded.value, description = excluded.description;
 
 insert into public.titles (id, name, min_level) values

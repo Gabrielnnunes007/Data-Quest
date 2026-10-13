@@ -1229,6 +1229,134 @@ begin
   raise notice '✓ mastery, review by skill, memory bosses and gates';
 end $$;
 
+-- ---------------------------------------------------------------------------
+-- Personagem: equipment, shop rules, deterministic loot and the coin economy (Etapa 7)
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  n_items int; n_shop int; n_loot int; r record;
+  e_first int; e_all int; shop_total int; v_legend int; v_cfg_ce int; v_cfg_cm int; v_cfg_cx int;
+begin
+  -- The catalogue: 6 slots x 8 pieces, half in the shop, half only as loot.
+  select count(*), count(*) filter (where obtain = 'shop'), count(*) filter (where obtain = 'loot')
+  into n_items, n_shop, n_loot from public.inventory_items where slot is not null;
+  assert n_items = 48 and n_shop = 24 and n_loot = 24, 'catalogue: 48 pieces, 24 shop, 24 loot';
+  assert not exists (select 1 from (select slot from public.inventory_items where slot is not null group by slot having count(*) <> 8) x), '8 per slot';
+  assert not exists (select 1 from public.inventory_items where obtain = 'loot' and price_coins is not null), 'loot is never sold';
+  assert not exists (select 1 from public.inventory_items where obtain = 'shop' and slot is not null and price_coins is null), 'every shop piece has a price';
+  assert (select count(*) from public.inventory_items where slot is not null and not unique_item) = 0, 'equipment is unique';
+  assert (select array_agg(distinct price_coins order by price_coins) from public.inventory_items where obtain = 'shop' and slot is not null) = array[150, 400, 900, 2000], 'prices by rarity';
+  assert (select count(*) from public.inventory_items where slot is null and effect->>'kind' in ('streak_shield', 'hint_token', 'xp_boost')) = 3, 'consumables untouched';
+
+  -- Coin economy, measured from the content (spec 20.2). Level-up coins come on top.
+  select max(value) filter (where key = 'coins_exercise'), max(value) filter (where key = 'coins_mission'), max(value) filter (where key = 'coins_exam_pass')
+  into v_cfg_ce, v_cfg_cm, v_cfg_cx from public.game_config;
+  create temp table sim_stage on commit drop as
+  select s.id, s.campaign_id,
+         (select count(*) from public.exercises e join public.missions m on m.id = e.mission_id
+          where m.stage_id = s.id and e.archived_at is null and m.archived_at is null) * v_cfg_ce
+       + (select count(*) from public.missions m where m.stage_id = s.id and m.archived_at is null) * v_cfg_cm
+       + v_cfg_cx + s.coin_reward
+       + coalesce((select sum(b.coin_reward) from public.bosses b where b.stage_id = s.id and b.archived_at is null), 0) as coins
+  from public.campaign_stages s join public.campaigns c on c.id = s.campaign_id where s.is_published;
+  select coins into e_first from sim_stage where id = 'sql-select';
+  select sum(coins) into e_all from sim_stage;
+  select sum(price_coins) into shop_total from public.inventory_items where obtain = 'shop' and slot is not null;
+  select price_coins into v_legend from public.inventory_items where obtain = 'shop' and rarity = 'legendary' limit 1;
+  raise notice 'economy: first stage pays % coins, the whole game % coins, the whole shop costs % (legendary %)', e_first, e_all, shop_total, v_legend;
+  for r in
+    select campaign_id as campaign, count(*) as stages, sum(coins) as total from sim_stage
+    where campaign_id in ('sql-kingdom', 'python-forest', 'powerbi-city') group by campaign_id order by campaign_id
+  loop
+    raise notice 'economy: % pays % coins over % stages', r.campaign, r.total, r.stages;
+  end loop;
+  assert e_first >= 150, 'the first stage already pays for a common piece';
+  assert e_first < 400, 'the first stage does not pay for a rare piece';
+  assert e_all >= 0.6 * shop_total, 'the whole game pays most of the shop: nothing is out of reach';
+  assert e_all <= 2 * shop_total, 'the whole game does not pay twice the shop: it stays relevant';
+  assert v_legend between 0.05 * e_all and 0.25 * e_all, 'a legendary piece is a real goal (5% to 25% of the whole game)';
+end $$;
+
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-000000000010', 'g@example.com', '{}');
+select test.act_as('00000000-0000-0000-0000-000000000010');
+do $$
+declare
+  v_uid uuid := auth.uid(); r jsonb; v_coins int; v_n int; v_drops int; v_rare int; v_epic int; v_legend int; v_dupe int; v_sum int; v_first text;
+  v_seen jsonb;
+begin
+  -- Shop: price charged once, level gates, unique pieces.
+  update public.profiles set coins = 1000 where id = v_uid;
+  r := public.buy_item('arma-lamina-estudante');
+  assert (select coins from public.profiles where id = v_uid) = 850, 'charged once';
+  begin perform public.buy_item('arma-lamina-estudante'); assert false, 'a unique piece cannot be bought twice';
+  exception when others then assert sqlerrm like '%já possui%', 'second purchase refused: ' || sqlerrm; end;
+  assert (select coins from public.profiles where id = v_uid) = 850, 'refused purchase charges nothing';
+  assert (select quantity from public.user_inventory where user_id = v_uid and item_id = 'arma-lamina-estudante') = 1, 'one piece';
+  begin perform public.buy_item('arma-cajado-select'); assert false, 'a rare piece is locked at level 1';
+  exception when others then assert sqlerrm like '%nível 10%', 'level gate: ' || sqlerrm; end;
+  begin perform public.buy_item('arma-adaga-where'); assert false, 'loot is not for sale';
+  exception when others then assert sqlerrm like '%indisponível%', 'loot not sold: ' || sqlerrm; end;
+  update public.profiles set level = 10 where id = v_uid;
+  perform public.buy_item('arma-cajado-select');
+  assert (select coins from public.profiles where id = v_uid) = 450, 'rare bought at level 10';
+  update public.profiles set coins = 100 where id = v_uid;
+  begin perform public.buy_item('armadura-tunica-aprendiz'); assert false, 'not enough coins';
+  exception when others then assert sqlerrm like '%insuficientes%', 'balance never goes negative: ' || sqlerrm; end;
+  assert (select coins from public.profiles where id = v_uid) = 100, 'failed purchase keeps the balance';
+
+  -- Equip and unequip.
+  begin perform public.equip_item('arma-espada-join'); assert false, 'cannot equip what you do not own';
+  exception when others then assert sqlerrm like '%não possui%', 'not owned: ' || sqlerrm; end;
+  begin perform public.equip_item('streak-shield'); assert false, 'a consumable is not equipment';
+  exception when others then assert sqlerrm like '%não é um equipamento%', 'consumable: ' || sqlerrm; end;
+  perform public.equip_item('arma-lamina-estudante');
+  perform public.equip_item('arma-cajado-select');
+  assert (select item_id from public.user_equipment where user_id = v_uid and slot = 'arma') = 'arma-cajado-select', 'one piece per slot: the new one replaces the old';
+  assert (select count(*) from public.user_equipment where user_id = v_uid) = 1, 'a single slot is filled';
+  perform public.unequip_item('arma');
+  assert not exists (select 1 from public.user_equipment where user_id = v_uid), 'unequipped';
+
+  -- Loot is deterministic: the same event never rolls twice.
+  perform private.grant_loot(v_uid, 'nightmare', 'boss-x');
+  select item_id into v_first from public.user_loot where user_id = v_uid and source_id = 'boss-x';
+  assert v_first is not null, 'a Nightmare always drops';
+  update public.user_loot set item_id = null where user_id = v_uid and source_id = 'boss-x';
+  perform private.grant_loot(v_uid, 'nightmare', 'boss-x');
+  assert (select count(*) from public.user_loot where user_id = v_uid and source_id = 'boss-x') = 1, 'one row per event';
+  assert (select item_id from public.user_loot where user_id = v_uid and source_id = 'boss-x') is null, 'repeating the event does not roll again';
+  update public.user_loot set item_id = v_first where user_id = v_uid and source_id = 'boss-x';
+  v_seen := public.get_new_loot();
+  assert jsonb_array_length(v_seen) = 1 and v_seen->0->>'item_id' = v_first, 'the drop is announced once';
+  assert jsonb_array_length(public.get_new_loot()) = 0, 'and then it is marked as seen';
+
+  -- A boss defeat hangs the roll on the event; undoing and redoing it does not roll again.
+  insert into public.user_bosses (user_id, boss_id, hp) select v_uid, id, 1 from public.bosses where requires_boss_id is null limit 1 returning boss_id into v_first;
+  update public.user_bosses set defeated_at = now(), hp = 0 where user_id = v_uid and boss_id = v_first;
+  assert (select count(*) from public.user_loot where user_id = v_uid and source_kind = 'boss' and source_id = v_first) = 1, 'defeating a boss rolls its loot';
+  update public.user_bosses set defeated_at = null where user_id = v_uid and boss_id = v_first;
+  update public.user_bosses set defeated_at = now() where user_id = v_uid and boss_id = v_first;
+  assert (select count(*) from public.user_loot where user_id = v_uid and source_kind = 'boss' and source_id = v_first) = 1, 'a repeated defeat does not roll again';
+
+  -- Distribution over many events: chances and rarities follow the table.
+  for i in 1..2000 loop perform private.grant_loot(v_uid, 'boss', 'sim-' || i); end loop;
+  select count(*) filter (where item_id is not null),
+         count(*) filter (where i.rarity = 'rare'), count(*) filter (where i.rarity = 'epic'), count(*) filter (where i.rarity = 'legendary')
+  into v_drops, v_rare, v_epic, v_legend
+  from public.user_loot l left join public.inventory_items i on i.id = l.item_id where l.user_id = v_uid and l.source_id like 'sim-%';
+  raise notice 'loot: 2000 boss events -> % drops (% rare, % epic, % legendary)', v_drops, v_rare, v_epic, v_legend;
+  assert v_drops between 600 and 800, 'boss drop chance is about 35%';
+  assert v_rare between 0.62 * v_drops and 0.78 * v_drops, 'about 70% of drops are rare';
+  assert v_epic between 0.18 * v_drops and 0.32 * v_drops, 'about 25% are epic';
+  assert v_legend between 0.01 * v_drops and 0.10 * v_drops, 'about 5% are legendary';
+  -- Repeated pieces are paid in coins, never held twice.
+  assert (select count(*) from public.user_inventory ui join public.inventory_items i on i.id = ui.item_id
+          where ui.user_id = v_uid and i.slot is not null and ui.quantity > 1) = 0, 'unique pieces are never duplicated';
+  select count(*) filter (where duplicate_coins > 0), coalesce(sum(duplicate_coins), 0) into v_dupe, v_sum from public.user_loot where user_id = v_uid;
+  assert v_dupe > 0 and (select count(*) from public.coin_transactions where user_id = v_uid and source_type = 'loot') = v_dupe, 'every repeated piece pays coins once';
+  assert (select coins from public.profiles where id = v_uid) = 100 + v_sum, 'the repeats are in the balance';
+  raise notice '✓ personagem: catalogue, shop rules, equip, deterministic loot, coin economy';
+end $$;
+
 -- Player B is untouched by everything above.
 select test.act_as(:'B');
 do $$

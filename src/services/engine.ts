@@ -128,6 +128,20 @@ export const engine = {
     return unwrap(await supabase.rpc('submit_review_as', { p_card: cardId, p_exercise: exerciseId, p_fingerprint: fingerprint, p_query: query }))
   },
 
+  /** Puts a piece the player owns on its slot (replaces what was there). */
+  async equipItem(itemId: string): Promise<EngineResult> {
+    return unwrap(await supabase.rpc('equip_item', { p_item: itemId }))
+  },
+
+  async unequipItem(slot: string): Promise<EngineResult> {
+    return unwrap(await supabase.rpc('unequip_item', { p_slot: slot }))
+  },
+
+  /** Drops the player has not been told about yet; reading them marks them as seen. Empty before migration 0013. */
+  async getNewLoot(): Promise<{ source: string; item_id: string; duplicate_coins: number }[]> {
+    return unwrap(await supabase.rpc('get_new_loot'))
+  },
+
   async getMastery(): Promise<Mastery> {
     return unwrap(await supabase.rpc('get_mastery'))
   },

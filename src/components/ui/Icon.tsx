@@ -1,5 +1,7 @@
 import {
   Flag, Mail,
+  Axe, Bird, CircleDot, Clover, Compass, Footprints, Ghost, Glasses, Heart, Infinity as InfinityIcon, Key, Moon, Shirt, Sun,
+  Sword, Swords, Telescope, WandSparkles, Zap,
   Award, ChartColumn, BookOpen, Bolt, Briefcase, Sandwich, Castle, ChartLine, Coffee, Coins, Crown, Database,
   DoorOpen, Eye, Film, Flame, Gamepad2, Gem, Gift, GitBranch, Globe, Hammer, Hourglass, Leaf, Lightbulb,
   Link2, Pizza, ScrollText, Shield, Skull, Sparkles, Star, Target, type LucideIcon, type LucideProps,
@@ -46,6 +48,26 @@ const ICONS: Record<string, LucideIcon> = {
   sparkles: Sparkles,
   mail: Mail,
   flag: Flag,
+  // Equipment (content/equipment.ts)
+  sword: Sword,
+  swords: Swords,
+  axe: Axe,
+  wand: WandSparkles,
+  shirt: Shirt,
+  ghost: Ghost,
+  footprints: Footprints,
+  zap: Zap,
+  bird: Bird,
+  'circle-dot': CircleDot,
+  key: Key,
+  infinity: InfinityIcon,
+  compass: Compass,
+  moon: Moon,
+  sun: Sun,
+  clover: Clover,
+  heart: Heart,
+  glasses: Glasses,
+  telescope: Telescope,
 }
 
 export const ICON_KEYS = Object.keys(ICONS)

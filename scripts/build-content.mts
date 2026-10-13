@@ -731,6 +731,7 @@ async function main() {
     condition: a.condition, xp_reward: a.xp, coin_reward: a.coins, sort_order: i + 1 }))))
   out.push(upsert('public.inventory_items', inventoryItems.map((it) => ({
     id: it.id, name: it.name, description: it.description, icon: it.icon, price_coins: it.price,
+    slot: it.slot, rarity: it.rarity, unique_item: it.unique, obtain: it.obtain, min_level: it.minLevel,
     effect: { ...it.effect, starter: starterInventory.find((s) => s.itemId === it.id)?.quantity ?? 0 } }))))
 
   out.push('delete from public.default_rewards;')

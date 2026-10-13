@@ -64,6 +64,15 @@
 - **Celular:** a barra fixa ganhou o botão Dica; "Enviar resposta" vira "Enviar" abaixo de 640 px para caber em 360 px.
 - **Publicação por etapa:** a partir daqui cada etapa sobe e é testada antes da próxima. O trabalho já começado das Etapas 5 e 6 ficou guardado fora da branch.
 
+### 13/10 · Etapa 7: Personagem, equipamentos e espólios
+**Pedido:** seção 19 da Especificação Mestra; decisão D8 (equipamento é só visual) e D5 (as trilhas Projeto, Inglês e Carreira não mudam).
+- **Itens:** 48 peças únicas (6 espaços × 8): 24 vendidas (comum 150, rara 400, épica 900, lendária 2000 moedas; abrem nos níveis 1, 10, 15 e 26) e 24 só de espólio. Os 3 consumíveis continuam como eram.
+- **Espólios:** chefes (35%), Pesadelos (100%), Chefe da Memória e Portão da Memória (20% e 30%) e conquistas épicas/lendárias (50% e 100%). O sorteio é `md5(jogador:origem:evento)`: recarregar ou repetir o evento nunca sorteia de novo. Peça repetida paga 25% do preço da raridade em moedas. Os espólios entram por triggers, sem mexer nas regras de chefe e memória.
+- **Economia (medida no teste):** 1ª fase paga 310 moedas; o jogo todo paga ~19.300 (+ subidas de nível) contra 20.700 da loja inteira; lendárias são 5–25% do total.
+- **Telas:** Personagem com 6 espaços e moldura do avatar pela melhor raridade; Inventário com abas Consumíveis, Equipamentos e Coleção (peças de espólio aparecem como "Ainda não encontrado"); Loja com filtro por espaço, bloqueio por nível e "Já possui"; aviso de espólio ao voltar de um chefe.
+- **Adiado:** rubricas de projeto (a tabela `projects` não tem tela e a trilha Projeto não mudou, D5).
+- **Compatível com banco antigo:** sem a migration 0013 a tela mostra só os consumíveis e o aviso de espólio fica calado.
+
 ### 12/10 · Etapa 3: celular e títulos
 **Pedido:** seções 6 e 7 da Especificação Mestra (360 px sem rolagem lateral, tudo alcançável, títulos "Seção: título" centralizados).
 - **Navegação:** menu lateral agrupado em Jornada, Estudar, Evolução e Personagem. No celular, 5 abas com ícone e rótulo (Início, Campanha, Estudar, Personagem, Mais); Estudar e Mais abrem uma folha com os destinos, então qualquer tela fica a 2 toques.

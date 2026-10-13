@@ -187,7 +187,17 @@ export interface InventoryItem {
   icon: string
   price_coins: number | null
   effect: { kind: string; hours?: number }
+  /** Migration 0013: equipment is cosmetic and unique; consumables have no slot. */
+  slot?: EquipmentSlot | null
+  rarity?: Rarity | null
+  unique_item?: boolean
+  obtain?: 'shop' | 'loot'
+  min_level?: number
 }
+
+export type EquipmentSlot = 'arma' | 'armadura' | 'botas' | 'anel' | 'amuleto' | 'reliquia'
+
+export interface UserEquipment { slot: EquipmentSlot; item_id: string }
 
 export interface DatasetTable { columns: string[]; types: ('number' | 'date' | 'text')[]; rows: unknown[][] }
 
