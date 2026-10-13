@@ -38,7 +38,12 @@ for (const [w, h] of [[360, 800], [1366, 768]]) {
     await page.goto('http://localhost:4173' + r, { waitUntil: 'networkidle' })
     await page.waitForTimeout(400)
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, h1: document.querySelector('h1')?.textContent?.trim() ?? '', text: document.body.innerText.slice(0, 80) }))
-    out.push({ w, r, overflow: m.sw > m.cw ? `${m.sw}>${m.cw}` : '', h1: m.h1.slice(0, 50) })
+    // On overflow, name the outermost elements that stick out, so the fix is easy to find.
+    const wide = m.sw > m.cw ? await page.evaluate(() => [...document.querySelectorAll('body *')]
+      .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1
+        && !(el.parentElement && el.parentElement.getBoundingClientRect().right > document.documentElement.clientWidth + 1))
+      .slice(0, 5).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 80)} w=${Math.round(el.getBoundingClientRect().width)}`)) : undefined
+    out.push({ w, r, overflow: m.sw > m.cw ? `${m.sw}>${m.cw}` : '', h1: m.h1.slice(0, 50), ...(wide ? { wide } : {}) })
     if (r.startsWith('/missao') || r === '/' ) await page.screenshot({ path: `${process.env.SHOTS ?? '.'}/shot-${w}-${r.replaceAll('/', '_') || 'home'}.png`, fullPage: false })
   }
   // nav reachability

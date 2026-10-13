@@ -162,13 +162,13 @@ function CodeSolver({ exercise, submit, renderFeedback, draftKey, note, blind, h
                 ? 'Python + pandas rodando no seu navegador. Guarde a resposta em resultado (ou termine com uma expressão).'
                 : 'roda em um PostgreSQL local, no seu navegador'}
             </p>
-            <div className="flex w-full gap-2 sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
+            <div className="flex w-full gap-2 sm:w-auto [&>button]:min-w-0 [&>button]:flex-1 sm:[&>button]:flex-none">
               <button className="btn btn-ghost" onClick={() => void wb.run()} disabled={wb.running || !wb.schema}>
                 {wb.running ? <Spinner /> : <Play size={15} />} Executar
               </button>
               <HintButton state={hints} className="px-3" />
               <button className="btn btn-life" onClick={() => void send()} disabled={sub.submitting || wb.running || !wb.schema || !wb.query.trim()}>
-                {sub.submitting ? <Spinner /> : <Send size={15} />} Enviar resposta
+                {sub.submitting ? <Spinner /> : <Send size={15} />} Enviar<span className="hidden sm:inline"> resposta</span>
               </button>
             </div>
           </div>

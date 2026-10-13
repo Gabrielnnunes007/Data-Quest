@@ -37,11 +37,22 @@
 | 12/10 | `f47ef50` | feat | 98 missões novas: caso aplicado e armadilhas em todas as fases | seed (11 partes) |
 | 12/10 | `758bc96` | feat | Etapa 1 da Especificação Mestra: conteúdo arquivado, histórico protegido, missões bônus, prova de 5 sorteadas | migration 0008 + seed (12 partes) |
 | 12/10 | `87dfd4f` | feat | Etapa 2: ofensiva recalculada, calendário, tempo medido, estudo externo retroativo e editável | migration 0009 |
-| 12/10 | — | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
+| 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
+| 13/10 | — | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 13/10 · Etapa 4: dicas, habilidades e erros comuns
+**Pedido:** seção 7 da Especificação Mestra (ajuda que ensina sem entregar a resposta).
+- **Dicas:** cada exercício de SQL, Python e Power BI tem 3 dicas (pista, orientação, caminho), abertas em ordem pelo servidor (`get_exercise_hint`) e registradas em `hint_uses`.
+- **Solução comentada:** nos exercícios de SQL e Python, abre depois de resolver ou depois de 3 tentativas erradas com a última dica aberta (`get_exercise_explanation`).
+- **Erros comuns:** respostas erradas conhecidas recebem uma mensagem específica (`get_common_error`); respostas desconhecidas mantêm a orientação geral. O diagnóstico também compara o número de linhas e os nulos com o resultado esperado.
+- **Habilidades:** cada exercício declara de 1 a 3 habilidades de `content/skills.ts` (base do Grimório por habilidade e do mapa de domínio da Etapa 6).
+- **Build:** valida as dicas (3, distintas, sem repetir o enunciado), as habilidades, a solução comentada e se cada erro comum é mesmo errado.
+- **Celular:** a barra fixa ganhou o botão Dica; "Enviar resposta" vira "Enviar" abaixo de 640 px para caber em 360 px.
+- **Publicação por etapa:** a partir daqui cada etapa sobe e é testada antes da próxima. O trabalho já começado das Etapas 5 e 6 ficou guardado fora da branch.
 
 ### 12/10 · Etapa 3: celular e títulos
 **Pedido:** seções 6 e 7 da Especificação Mestra (360 px sem rolagem lateral, tudo alcançável, títulos "Seção: título" centralizados).

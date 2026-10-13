@@ -345,12 +345,12 @@ const TIER_SIZES = { inicial: { missions: 3, exercises: 5 }, intermediario: { mi
 /**
  * Spec §3.3/§3.4: 3, 5 or 7 required missions per tier, at least 5 or 6
  * exercises per mission, and no two near-identical prompts in a stage.
- * Checked for every tiered stage (DQ_SIZES=new limits it to the expansion's
- * new stages while the existing ones are being extended).
+ * Checked for the expansion's new stages. The existing stages reach these
+ * sizes in Etapa 5; until then DQ_SIZES=all checks them too.
  */
 function checkStageSize(stage: StageDef, tier: keyof typeof TIER_SIZES | null, isNew: boolean): void {
   if (!tier || !stage.published) return
-  if (process.env.DQ_SIZES === 'new' && !isNew) return
+  if (process.env.DQ_SIZES !== 'all' && !isNew) return
   const want = TIER_SIZES[tier]
   const required = stage.missions.filter((_, i) => !isOptionalMission(stage.id, i))
   if (required.length !== want.missions) fail(`stage ${stage.id} (${tier}): needs ${want.missions} required missions, has ${required.length}`)

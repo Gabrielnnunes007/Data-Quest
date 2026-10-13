@@ -41,6 +41,6 @@ CONF
 "${POSTGREST:-postgrest}" "$WORK/pgrst.conf" > "$WORK/pgrst.log" 2>&1 & PIDS+=($!)
 node scripts/ui-check/proxy.mjs & PIDS+=($!)
 VITE_SUPABASE_URL=http://localhost:54321 VITE_SUPABASE_ANON_KEY=local npx vite build --outDir "$WORK/dist" >/dev/null
-npx vite preview --outDir "$WORK/dist" --port 4173 --strictPort >/dev/null 2>&1 & PIDS+=($!)
+node_modules/.bin/vite preview --outDir "$WORK/dist" --port 4173 --strictPort >/dev/null 2>&1 & PIDS+=($!)
 sleep 3
 SHOTS="${SHOTS:-$WORK}" node scripts/ui-check/check.mjs
