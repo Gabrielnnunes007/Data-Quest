@@ -1230,6 +1230,100 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
+-- Masmorras (Etapa 8): torches, rooms, first-clear reward, daily loot, retreat
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_uid uuid := auth.uid(); r jsonb; v_run jsonb; v_id uuid; v_ex text; v_ids text[];
+  v_xp int; v_coins int; v_missions int; v_attempts_ok int; v_log int; v_day date;
+begin
+  assert (select count(*) from public.dungeons) = 2, 'two dungeons';
+  assert not exists (select 1 from public.dungeons d, jsonb_array_elements(d.rooms) r where d.id in ('catacumbas-do-esquema', 'labirinto-dos-tres-reinos')
+                     group by d.id having count(*) <> 6), 'six rooms each';
+
+  update public.profiles set level = 4 where id = v_uid;
+  begin perform public.start_dungeon('catacumbas-do-esquema'); assert false, 'level gate';
+  exception when others then assert sqlerrm like '%nível 5%', 'level gate message: ' || sqlerrm; end;
+  update public.profiles set level = 20 where id = v_uid;
+  assert (select (d->>'locked')::boolean from jsonb_array_elements(public.get_dungeons()) d where d->>'id' = 'labirinto-dos-tres-reinos') = false, 'level 20 opens the labyrinth';
+
+  select count(*) into v_missions from public.user_missions where user_id = v_uid;
+  select xp_total, coins into v_xp, v_coins from public.profiles where id = v_uid;
+
+  v_run := public.start_dungeon('catacumbas-do-esquema');
+  v_id := (v_run->>'id')::uuid;
+  v_ids := array(select jsonb_array_elements_text(v_run->'exercise_ids'));
+  assert cardinality(v_ids) = 6 and (select count(distinct x) from unnest(v_ids) x) = 6, 'six distinct exercises (4 rooms + boss x2)';
+  assert (v_run->>'torches')::int = 3 and (v_run->>'room')::int = 0, 'three torches, first room';
+  assert (public.start_dungeon('catacumbas-do-esquema')->>'id')::uuid = v_id, 'starting again returns the same run';
+  perform public.get_exercise_hint(v_ids[1], 1);
+
+  -- A monster room forgives; a later room is closed; a trap costs a torch.
+  r := public.submit_dungeon_answer(v_id, v_ids[1], 'wrong', 'q');
+  assert not (r->>'correct')::boolean and (r->'run'->>'torches')::int = 3, 'monster room: a mistake costs nothing';
+  begin perform public.submit_dungeon_answer(v_id, v_ids[3], (select fingerprint from private.exercise_keys where exercise_id = v_ids[3] limit 1), 'q'); assert false, 'closed room';
+  exception when others then assert sqlerrm like '%não é da sala atual%', 'closed room: ' || sqlerrm; end;
+  r := public.submit_dungeon_answer(v_id, v_ids[1], (select fingerprint from private.exercise_keys where exercise_id = v_ids[1] limit 1), 'q');
+  assert (r->>'correct')::boolean and (r->'run'->>'room')::int = 1, 'monster down, trap next';
+  r := public.submit_dungeon_answer(v_id, v_ids[2], 'wrong', 'q');
+  assert (r->'run'->>'torches')::int = 2, 'trap: a mistake burns a torch';
+  r := public.submit_dungeon_answer(v_id, v_ids[2], (select fingerprint from private.exercise_keys where exercise_id = v_ids[2] limit 1), 'q');
+  assert (r->'run'->>'room')::int = 3, 'the chest room does not block: next is room 3';
+  for i in 3..6 loop
+    r := public.submit_dungeon_answer(v_id, v_ids[i], (select fingerprint from private.exercise_keys where exercise_id = v_ids[i] limit 1), 'q');
+  end loop;
+  assert r->'run'->>'status' = 'cleared', 'cleared';
+  assert (r->'run'->>'paid_xp')::int = 150 and (r->'run'->>'paid_coins')::int = 60 + 15, 'first clear pays XP and coins, chest included';
+  assert (r->'run'->>'looted')::boolean, 'the first clear of the day rolls loot';
+  assert exists (select 1 from public.user_loot where user_id = v_uid and source_kind = 'dungeon_1' and source_id like 'catacumbas-do-esquema:%'), 'loot rolled';
+  assert (select xp_total from public.profiles where id = v_uid) >= v_xp + 150, 'XP paid';
+  assert (select count(*) from public.user_missions where user_id = v_uid) = v_missions, 'mission progress untouched';
+
+  -- Second clear the same day: nothing is paid and no new loot roll.
+  v_run := public.start_dungeon('catacumbas-do-esquema');
+  v_id := (v_run->>'id')::uuid;
+  for v_ex in select jsonb_array_elements_text(v_run->'exercise_ids') loop
+    r := public.submit_dungeon_answer(v_id, v_ex, (select fingerprint from private.exercise_keys where exercise_id = v_ex limit 1), 'q');
+  end loop;
+  assert r->'run'->>'status' = 'cleared' and (r->'run'->>'paid_coins')::int = 0 and not (r->'run'->>'looted')::boolean, 'repeat clear: no pay, no second roll';
+  assert (select count(*) from public.user_loot where user_id = v_uid and source_kind = 'dungeon_1') = 1, 'one roll per dungeon per day';
+
+  -- Next day: loot again, still no coins or XP.
+  update public.dungeon_runs set run_day = run_day - 1 where user_id = v_uid and looted;
+  update public.user_loot set source_id = 'catacumbas-do-esquema:' || (private.today(v_uid) - 1)::text where user_id = v_uid and source_kind = 'dungeon_1';
+  v_run := public.start_dungeon('catacumbas-do-esquema');
+  v_id := (v_run->>'id')::uuid;
+  for v_ex in select jsonb_array_elements_text(v_run->'exercise_ids') loop
+    r := public.submit_dungeon_answer(v_id, v_ex, (select fingerprint from private.exercise_keys where exercise_id = v_ex limit 1), 'q');
+  end loop;
+  assert (r->'run'->>'looted')::boolean and (r->'run'->>'paid_coins')::int = 0, 'next day: a new roll, no new coins';
+  assert (select count(*) from public.user_loot where user_id = v_uid and source_kind = 'dungeon_1') = 2, 'two days, two rolls';
+
+  -- Running out of torches only ends the run.
+  select xp_total, coins into v_xp, v_coins from public.profiles where id = v_uid;
+  select count(*) into v_attempts_ok from public.user_stage_progress where user_id = v_uid and status = 'completed';
+  v_run := public.start_dungeon('catacumbas-do-esquema');
+  v_id := (v_run->>'id')::uuid;
+  v_ids := array(select jsonb_array_elements_text(v_run->'exercise_ids'));
+  r := public.submit_dungeon_answer(v_id, v_ids[1], (select fingerprint from private.exercise_keys where exercise_id = v_ids[1] limit 1), 'q');
+  for i in 1..3 loop r := public.submit_dungeon_answer(v_id, v_ids[2], 'wrong', 'q'); end loop;
+  assert r->'run'->>'status' = 'retreated' and (r->'run'->>'torches')::int = 0, 'three mistakes in a trap: retreat';
+  assert (select xp_total from public.profiles where id = v_uid) = v_xp and (select coins from public.profiles where id = v_uid) = v_coins, 'a retreat costs no XP or coins';
+  assert (select count(*) from public.user_stage_progress where user_id = v_uid and status = 'completed') = v_attempts_ok, 'a retreat costs no progress';
+  begin perform public.submit_dungeon_answer(v_id, v_ids[2], 'x', 'q'); assert false, 'finished run';
+  exception when others then assert sqlerrm like '%já terminou%', 'finished run: ' || sqlerrm; end;
+  v_run := public.start_dungeon('catacumbas-do-esquema');
+  assert v_run->>'status' = 'active' and (v_run->>'id')::uuid <> v_id, 'a new run can start right after a retreat';
+
+  -- The labyrinth opens at level 20 and draws 6 exercises too.
+  update public.profiles set level = 20 where id = v_uid;
+  v_run := public.start_dungeon('labirinto-dos-tres-reinos');
+  assert jsonb_array_length(v_run->'exercise_ids') = 6, 'labyrinth: 6 exercises';
+  assert jsonb_array_length(public.get_dungeons()) = 2, 'list';
+  raise notice '✓ masmorras: torches, rooms, first-clear reward, daily loot, retreat without loss';
+end $$;
+
+-- ---------------------------------------------------------------------------
 -- Personagem: equipment, shop rules, deterministic loot and the coin economy (Etapa 7)
 -- ---------------------------------------------------------------------------
 do $$

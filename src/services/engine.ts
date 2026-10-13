@@ -2,7 +2,7 @@ import { supabase, unwrap } from '@/lib/supabase'
 import type { BossAttempt, BossHint, ExerciseHint, ExplanationState, StudyTimeRow } from '@/types/database'
 import type {
   BossAttemptResult, DailyChallenge, DailyChallengeResult, DrillProgress, DrillStepResult, EngineResult, ExamDraw, ExamResult, ExerciseResult,
-  AdventureCenter, Mastery, MemoryAnswerResult, MemoryBattle, MockFinishResult, MockTest, ReviewQueue, ReviewResult, StreakSummary, WeaknessMap,
+  AdventureCenter, Dungeon, DungeonAnswerResult, DungeonRun, Mastery, MemoryAnswerResult, MemoryBattle, MockFinishResult, MockTest, ReviewQueue, ReviewResult, StreakSummary, WeaknessMap,
 } from '@/types/events'
 
 /**
@@ -140,6 +140,19 @@ export const engine = {
   /** Drops the player has not been told about yet; reading them marks them as seen. Empty before migration 0013. */
   async getNewLoot(): Promise<{ source: string; item_id: string; duplicate_coins: number }[]> {
     return unwrap(await supabase.rpc('get_new_loot'))
+  },
+
+  /** The dungeons and this player's state in each. Fails before migration 0014. */
+  async getDungeons(): Promise<Dungeon[]> {
+    return unwrap(await supabase.rpc('get_dungeons'))
+  },
+
+  async startDungeon(dungeonId: string): Promise<DungeonRun> {
+    return unwrap(await supabase.rpc('start_dungeon', { p_dungeon: dungeonId }))
+  },
+
+  async submitDungeonAnswer(runId: string, exerciseId: string, fingerprint: string, query: string): Promise<DungeonAnswerResult> {
+    return unwrap(await supabase.rpc('submit_dungeon_answer', { p_run: runId, p_exercise: exerciseId, p_fingerprint: fingerprint, p_query: query }))
   },
 
   async getMastery(): Promise<Mastery> {

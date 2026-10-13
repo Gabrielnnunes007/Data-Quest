@@ -64,6 +64,15 @@
 - **Celular:** a barra fixa ganhou o botão Dica; "Enviar resposta" vira "Enviar" abaixo de 640 px para caber em 360 px.
 - **Publicação por etapa:** a partir daqui cada etapa sobe e é testada antes da próxima. O trabalho já começado das Etapas 5 e 6 ficou guardado fora da branch.
 
+### 13/10 · Etapa 8: Masmorras e cenários
+**Pedido:** seções 22 e 23 da Especificação Mestra (dungeons com regras reais e identidade visual).
+- **Masmorras (migration 0014):** 2 masmorras de 6 salas (Catacumbas do Esquema, nível 5; Labirinto dos Três Reinos, nível 20). Monstro perdoa erro; armadilha e chefe gastam uma das 3 tochas; baú abre sozinho. Os desafios saem de fases que o jogador já abriu e a correção é feita no servidor (mesmo mecanismo da Memória).
+- **Sem perda:** acabar as tochas só encerra a travessia (sem perder XP, moedas ou fases) e dá para recomeçar na hora.
+- **Recompensa:** a primeira vitória de cada masmorra paga XP e moedas (150/75 e 300/150); depois, uma vitória por dia rola espólio (30% e 50%), sem moedas nem XP. Não infla a economia.
+- **Decisão:** as definições das 2 masmorras ficam na própria migration (upsert idempotente), não em `/content`: são quatro linhas de texto, não matéria de curso.
+- **Cenários:** o `TerritoryArt` já existente (SVG, sem arquivo de imagem) passa a ser fundo da página de cada fase, e a masmorra ganhou um corredor em SVG (`DungeonArt`, ~2 KB). Sem imagem externa: nada falha ao carregar, não pesa no celular e o texto mantém contraste (degradê por cima).
+- **Teste:** bloco novo no teste de banco (nível mínimo, sala fechada, tocha, baú, pagamento único, espólio por dia, recuo sem perda). `ui-check` agora abre `/masmorras`.
+
 ### 13/10 · Etapa 7: Personagem, equipamentos e espólios
 **Pedido:** seção 19 da Especificação Mestra; decisão D8 (equipamento é só visual) e D5 (as trilhas Projeto, Inglês e Carreira não mudam).
 - **Itens:** 48 peças únicas (6 espaços × 8): 24 vendidas (comum 150, rara 400, épica 900, lendária 2000 moedas; abrem nos níveis 1, 10, 15 e 26) e 24 só de espólio. Os 3 consumíveis continuam como eram.

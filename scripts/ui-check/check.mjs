@@ -9,7 +9,7 @@ const jwt = `${unsigned}.${crypto.createHmac('sha256', SECRET).update(unsigned).
 const user = { id: payload.sub, aud: 'authenticated', role: 'authenticated', email: 'ui@test.dev', app_metadata: {}, user_metadata: { display_name: 'Gabriel Teste' }, created_at: '2026-01-01T00:00:00Z' }
 const session = { access_token: jwt, refresh_token: 'x', token_type: 'bearer', expires_in: 86400, expires_at: now + 86400, user }
 
-const ROUTES = ['/', '/campanha', '/missoes', '/grimorio', '/simulado', '/fraquezas', '/pratica', '/desafio-diario', '/ofensiva', '/progresso', '/historico', '/loja', '/conquistas', '/inventario', '/perfil', '/first-data-job', '/memoria', '/memoria/portao/sql-join']
+const ROUTES = ['/', '/campanha', '/missoes', '/grimorio', '/simulado', '/fraquezas', '/pratica', '/desafio-diario', '/ofensiva', '/progresso', '/historico', '/loja', '/conquistas', '/inventario', '/perfil', '/first-data-job', '/memoria', '/memoria/portao/sql-join', '/masmorras']
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium' })
 const out = []
 for (const [w, h] of [[360, 800], [1366, 768]]) {
@@ -44,7 +44,7 @@ for (const [w, h] of [[360, 800], [1366, 768]]) {
         && !(el.parentElement && el.parentElement.getBoundingClientRect().right > document.documentElement.clientWidth + 1))
       .slice(0, 5).map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 80)} w=${Math.round(el.getBoundingClientRect().width)}`)) : undefined
     out.push({ w, r, overflow: m.sw > m.cw ? `${m.sw}>${m.cw}` : '', h1: m.h1.slice(0, 50), ...(wide ? { wide } : {}) })
-    if (r.startsWith('/missao') || r === '/' ) await page.screenshot({ path: `${process.env.SHOTS ?? '.'}/shot-${w}-${r.replaceAll('/', '_') || 'home'}.png`, fullPage: false })
+    if (r.startsWith('/missao') || r.startsWith('/fase') || r === '/masmorras' || r === '/' ) await page.screenshot({ path: `${process.env.SHOTS ?? '.'}/shot-${w}-${r.replaceAll('/', '_') || 'home'}.png`, fullPage: false })
   }
   // nav reachability
   if (w === 360) {

@@ -1,3 +1,5 @@
+import { SceneBackdrop } from '@/components/art/DungeonArt'
+import type { TerritoryKey } from '@/components/art/TerritoryArt'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Check, ChevronLeft, ChevronRight, DoorOpen, GraduationCap, Lock, RotateCcw, Swords } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
@@ -43,7 +45,8 @@ export default function StagePage() {
         <ChevronLeft size={16} /> {campaign?.name ?? 'Campanha'}
       </Link>
 
-      <section className="panel overflow-hidden p-5 sm:p-6 animate-rise">
+      <section className="panel relative overflow-hidden p-5 sm:p-6 animate-rise">
+        <SceneBackdrop territory={stage.campaign_id as TerritoryKey} />
         <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-arcane/15 blur-3xl" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <StageEmblem artKey={stage.art_key} state={status === 'completed' ? 'completed' : status === 'boss' ? 'boss' : 'active'} size={96} />

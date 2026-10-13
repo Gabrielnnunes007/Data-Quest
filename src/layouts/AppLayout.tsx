@@ -2,7 +2,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import {
   Backpack, BookOpen, ChartLine, Crosshair, Dumbbell, Flame, GraduationCap, Home, LayoutGrid, Map, Plus, ScrollText, Sparkles,
-  Store, Swords, Timer, Trophy, User, X,
+  Skull, Store, Swords, Timer, Trophy, User, X,
 } from 'lucide-react'
 import { Logo, Avatar } from '@/components/art/Emblems'
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
@@ -24,6 +24,7 @@ const NAV_GROUPS: { id: 'jornada' | 'estudar' | 'evolucao' | 'personagem'; label
       { to: '/', label: 'Início', icon: Home, end: true },
       { to: '/campanha', label: 'Campanha', icon: Map },
       { to: '/missoes', label: 'Missões', icon: Swords, hint: 'As próximas missões de cada território' },
+      { to: '/masmorras', label: 'Masmorras', icon: Skull, hint: 'Seis salas, tochas e espólios' },
     ],
   },
   {
@@ -170,7 +171,7 @@ function BottomNav() {
   // Navigating closes the sheet.
   useEffect(() => { setSheet(null) }, [pathname])
   // On exercise screens the floating button would cover the sticky Executar/Enviar bar.
-  const solving = /^\/(missao|prova|boss|pratica\/|simulado\/|desafio-diario|memoria)/.test(pathname)
+  const solving = /^\/(missao|prova|boss|pratica\/|simulado\/|desafio-diario|memoria|masmorras\/)/.test(pathname)
 
   const inGroup = (ids: (typeof NAV_GROUPS)[number]['id'][]) =>
     ids.some((id) => groupOf(id).items.some((i) => i.to !== '/' && pathname.startsWith(i.to)))

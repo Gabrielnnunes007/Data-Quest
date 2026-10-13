@@ -25,6 +25,9 @@ export type GameEvent =
   | { type: 'reward_redeemed'; name: string; cost: number }
   | { type: 'memory_hit'; hp: number }
   | { type: 'memory_defeated'; kind: 'daily' | 'gate'; stage_id: string | null }
+  | { type: 'dungeon_hit' }
+  | { type: 'dungeon_cleared'; dungeon_id: string; first: boolean }
+  | { type: 'dungeon_retreat'; dungeon_id: string }
 
 export interface EngineResult {
   events: GameEvent[]
@@ -241,5 +244,55 @@ export interface DailyChallengeResult extends EngineResult {
   correct: boolean
   review: boolean
   streak: number
+  explanation?: string | null
+}
+
+export type DungeonRoomKind = 'monster' | 'trap' | 'chest' | 'boss'
+
+export interface DungeonRoom {
+  kind: DungeonRoomKind
+  name: string
+  text: string
+  subject?: string
+  count?: number
+  coins?: number
+}
+
+export interface DungeonRun {
+  id: string
+  dungeon_id: string
+  run_day: string
+  exercise_ids: string[]
+  solved_ids: string[]
+  torches: number
+  attempts: number
+  status: 'active' | 'cleared' | 'retreated'
+  /** Index of the room the player stands in; equals the room count when every room has fallen. */
+  room: number
+  layout: { room: number; exercises: string[] }[]
+  paid_xp: number
+  paid_coins: number
+  looted: boolean
+  finished_at: string | null
+}
+
+export interface Dungeon {
+  id: string
+  name: string
+  tagline: string
+  description: string
+  min_level: number
+  xp: number
+  coins: number
+  rooms: DungeonRoom[]
+  locked: boolean
+  ever_cleared: boolean
+  looted_today: boolean
+  active: DungeonRun | null
+}
+
+export interface DungeonAnswerResult extends EngineResult {
+  correct: boolean
+  run: DungeonRun
   explanation?: string | null
 }
