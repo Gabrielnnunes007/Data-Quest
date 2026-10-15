@@ -93,6 +93,8 @@ export function createCharacterStage(
     body?: BodyKey
     pose?: PoseKey
     reducedMotion?: boolean
+    /** Orbit and zoom with the pointer (off for the small home view, which is a link). */
+    interactive?: boolean
     /** Play the cheer animation when the equipment changes (never on the first look). */
     celebrate?: boolean
     onReady?: () => void
@@ -102,7 +104,8 @@ export function createCharacterStage(
 ): CharacterStage {
   const view = createViewport(host, {
     reducedMotion: options.reducedMotion,
-    label: 'Personagem em 3D. Arraste para girar e use a roda ou dois dedos para aproximar.',
+    interactive: options.interactive,
+    label: options.interactive === false ? 'Seu personagem em 3D.' : 'Personagem em 3D. Arraste para girar e use a roda ou dois dedos para aproximar.',
     onContextLost: options.onContextLost,
   })
 

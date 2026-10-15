@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { BookOpen, Check, ChevronRight, Coins, Crosshair, Dumbbell, Flame, Shield, Swords, Target, Timer, Zap } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { useStudyLog } from '@/features/study/StudyLogProvider'
-import { Avatar } from '@/components/art/Emblems'
 import { TerritoryArt, type TerritoryKey } from '@/components/art/TerritoryArt'
 import { BossArt } from '@/components/art/BossArt'
 import { ProgressBar } from '@/components/ui/ProgressBar'
@@ -19,6 +18,7 @@ import { cx, fmt } from '@/utils/format'
 import { PageTitle } from '@/components/ui/PageTitle'
 import { readLastActivity } from '@/lib/lastActivity'
 import { AdventureCenter } from '@/features/adventure/AdventureCenter'
+import { HomeHero } from '@/features/character3d/HomeHero'
 
 export function DashboardPage() {
   const { player } = useGame()
@@ -100,12 +100,12 @@ function HeroCard() {
     <section className="panel overflow-hidden p-5 animate-rise">
       <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-violet/20 blur-3xl" />
       <div className="relative flex items-center gap-4">
-        <div className="relative">
-          <Avatar avatar={profile.avatar} size={84} />
-          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-arcane to-violet px-2 py-0.5 text-[11px] font-bold shadow-lg">
+        <Link to="/perfil" className="relative -my-2 w-36 shrink-0 overflow-hidden rounded-2xl sm:w-44" aria-label="Abrir o personagem">
+          <HomeHero />
+          <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-arcane to-violet px-2 py-0.5 text-[11px] font-bold shadow-lg">
             Nv. {profile.level}
           </span>
-        </div>
+        </Link>
         <div className="min-w-0 flex-1">
           <p className="eyebrow text-gold">{title?.name}</p>
           <h2 className="title-display truncate text-xl font-bold">{profile.display_name}</h2>

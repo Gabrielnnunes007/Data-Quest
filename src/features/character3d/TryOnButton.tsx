@@ -35,7 +35,7 @@ function TryOnModal({ item, onClose }: { item: InventoryItem; onClose: () => voi
   return (
     <Modal open onClose={onClose} title="Provador">
       <div className="-mx-5 sm:-mx-6">
-        <HeroView pieces={pieces} body={bodyFor(avatar)} avatar={avatar} compact />
+        <HeroView pieces={pieces} body={bodyFor(avatar)} avatar={avatar} size="compact" />
       </div>
       <div className="mt-3 text-center">
         <p className="font-semibold">{item.name}</p>

@@ -40,6 +40,7 @@ export default function CharacterViewer({ pieces, body, pose = 'idle', fallback,
     try {
       stage = createCharacterStage(host, STAGE_ASSETS, {
         body,
+        interactive: size !== 'mini',
         reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
         onReady: () => {
           setState('ready')
@@ -57,7 +58,7 @@ export default function CharacterViewer({ pieces, body, pose = 'idle', fallback,
       stage?.dispose()
       stageRef.current = null
     }
-  }, [body])
+  }, [body, size])
 
   // Run after the stage exists (effects run in order), and again on each change.
   useEffect(() => {
@@ -85,7 +86,7 @@ export default function CharacterViewer({ pieces, body, pose = 'idle', fallback,
   return (
     <div>
       <div className="relative">
-        <div ref={hostRef} className={cx('w-full cursor-grab active:cursor-grabbing', VIEWER_HEIGHT[size])} />
+        <div ref={hostRef} className={cx('w-full', size !== 'mini' && 'cursor-grab active:cursor-grabbing', VIEWER_HEIGHT[size])} />
         {state === 'loading' && (
           <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-mist" role="status">
             Invocando o personagem...
