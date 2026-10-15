@@ -1,24 +1,30 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Minus, Plus, RotateCcw, RotateCw, Undo2 } from 'lucide-react'
-import { createCharacterStage, type BodyKey, type CharacterStage, type GearPiece } from './scene'
+import { createCharacterStage, type BodyKey, type CharacterStage, type GearPiece, type PoseKey } from './scene'
 import { STAGE_ASSETS } from './assets'
 import { cx } from '@/utils/format'
+
+export type ViewerSize = 'full' | 'compact' | 'mini'
+export const VIEWER_HEIGHT: Record<ViewerSize, string> = { full: 'h-[340px] sm:h-[420px]', compact: 'h-[300px]', mini: 'h-[230px]' }
 
 /**
  * The WebGL canvas of the hero. Loaded on demand (React.lazy) so Three.js and
  * the models only download where a hero is shown. If WebGL cannot start, a
  * model fails to load or the context is lost, it shows `fallback` (the 2D portrait).
  */
-export default function CharacterViewer({ pieces, body, fallback, compact = false }: {
+export default function CharacterViewer({ pieces, body, pose = 'idle', fallback, size = 'full', cheerOnReady = false }: {
   pieces: GearPiece[]
   body: BodyKey
+  pose?: PoseKey
   fallback: ReactNode
-  /** Shorter canvas, for the try-on window. */
-  compact?: boolean
+  size?: ViewerSize
+  /** Celebrate once as soon as the hero appears (progress since the last visit, a new drop). */
+  cheerOnReady?: boolean
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<CharacterStage | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const cheerRef = useRef(cheerOnReady)
 
   // A new class means a new body: the stage is rebuilt.
   useEffect(() => {
@@ -30,12 +36,15 @@ export default function CharacterViewer({ pieces, body, fallback, compact = fals
       stageRef.current = null
       setState('failed')
     }
-    let stage: CharacterStage
+    let stage: CharacterStage | null = null
     try {
       stage = createCharacterStage(host, STAGE_ASSETS, {
         body,
         reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-        onReady: () => setState('ready'),
+        onReady: () => {
+          setState('ready')
+          if (cheerRef.current) stage?.cheer()
+        },
         onError: fail,
         onContextLost: fail,
       })
@@ -45,15 +54,18 @@ export default function CharacterViewer({ pieces, body, fallback, compact = fals
     }
     stageRef.current = stage
     return () => {
-      stage.dispose()
+      stage?.dispose()
       stageRef.current = null
     }
   }, [body])
 
-  // Runs after the stage exists (effects run in order), and again when the equipment changes.
+  // Run after the stage exists (effects run in order), and again on each change.
   useEffect(() => {
     stageRef.current?.setGear(pieces)
   }, [pieces, body])
+  useEffect(() => {
+    stageRef.current?.setPose(pose)
+  }, [pose, body])
 
   if (state === 'failed') return <>{fallback}</>
 
@@ -73,20 +85,22 @@ export default function CharacterViewer({ pieces, body, fallback, compact = fals
   return (
     <div>
       <div className="relative">
-        <div ref={hostRef} className={cx('w-full cursor-grab active:cursor-grabbing', compact ? 'h-[300px]' : 'h-[340px] sm:h-[420px]')} />
+        <div ref={hostRef} className={cx('w-full cursor-grab active:cursor-grabbing', VIEWER_HEIGHT[size])} />
         {state === 'loading' && (
           <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-mist" role="status">
             Invocando o personagem...
           </p>
         )}
       </div>
-      <div className="flex justify-center gap-2 pt-3">
-        {control('Girar para a esquerda', <RotateCcw size={16} />, (s) => s.rotateBy(-Math.PI / 4))}
-        {control('Afastar', <Minus size={16} />, (s) => s.zoomBy(1.15))}
-        {control('Restaurar a visão', <Undo2 size={16} />, (s) => s.resetView())}
-        {control('Aproximar', <Plus size={16} />, (s) => s.zoomBy(0.87))}
-        {control('Girar para a direita', <RotateCw size={16} />, (s) => s.rotateBy(Math.PI / 4))}
-      </div>
+      {size !== 'mini' && (
+        <div className="flex justify-center gap-2 pt-3">
+          {control('Girar para a esquerda', <RotateCcw size={16} />, (s) => s.rotateBy(-Math.PI / 4))}
+          {control('Afastar', <Minus size={16} />, (s) => s.zoomBy(1.15))}
+          {control('Restaurar a visão', <Undo2 size={16} />, (s) => s.resetView())}
+          {control('Aproximar', <Plus size={16} />, (s) => s.zoomBy(0.87))}
+          {control('Girar para a direita', <RotateCw size={16} />, (s) => s.rotateBy(Math.PI / 4))}
+        </div>
+      )}
     </div>
   )
 }

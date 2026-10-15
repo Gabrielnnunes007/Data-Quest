@@ -1,19 +1,20 @@
 /**
- * The 3D hero of the Personagem screen, built from the KayKit Adventurers pack
- * (Kay Lousberg, CC0, see assets/LICENSE-KayKit.txt). All four characters of
- * the pack share one skeleton, and every hat, helmet, cape, shield and weapon
- * is a rigid part hanging from a named bone, so any part fits any body.
+ * The 3D hero, built from the KayKit Adventurers pack (Kay Lousberg, CC0, see
+ * assets/LICENSE-KayKit.txt). All characters of the pack share one skeleton,
+ * and every hat, helmet, cape, shield and weapon is a rigid part hanging from
+ * a named bone, so any part fits any body and any animation fits any body.
  *
- * This module is plain Three.js with no React, so it can be tested on its own.
- * Equipment is cosmetic (decision D8): the stage only draws what it is given;
- * ownership and slots are validated by the server (equip_item).
+ * Plain Three.js with no React, so it can be tested on its own. Equipment is
+ * cosmetic (decision D8): the stage only draws what it is given; ownership and
+ * slots are validated by the server (equip_item).
  */
 import * as THREE from 'three'
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js'
+import { C, RARITY, createViewport, disposeObject, glowMat, sanitize, standOnPlatform, type GearRarity, type Track } from './viewport'
+
+export { WebGLUnavailableError, type GearRarity } from './viewport'
 
 export type GearSlot = 'arma' | 'armadura' | 'botas' | 'anel' | 'amuleto' | 'reliquia'
-export type GearRarity = 'common' | 'rare' | 'epic' | 'legendary'
 export type WeaponShape = 'sword' | 'greatsword' | 'axe' | 'greataxe' | 'dagger' | 'staff'
 export type ArmorShape = 'tunic' | 'plate' | 'mantle' | 'regal'
 export type RelicShape = 'crystal' | 'tome'
@@ -31,13 +32,26 @@ export type GearPiece =
 export type BodyKey = 'warrior' | 'mage' | 'rogue' | 'ranger' | 'scholar'
 export type PartLibrary = 'knight' | 'barbarian' | 'mage' | 'rogue'
 
+/** Standing poses, unlocked by level. Idle ships with every body; the rest come from one shared file. */
+export type PoseKey = 'idle' | 'guard' | 'ready' | 'cast' | 'rest'
+export const POSES: { key: PoseKey; label: string; minLevel: number; clip: string }[] = [
+  { key: 'idle', label: 'Descanso', minLevel: 1, clip: 'Idle' },
+  { key: 'guard', label: 'Guarda', minLevel: 5, clip: 'Blocking' },
+  { key: 'ready', label: 'Prontidão', minLevel: 10, clip: '2H_Melee_Idle' },
+  { key: 'cast', label: 'Conjuração', minLevel: 15, clip: 'Spellcasting' },
+  { key: 'rest', label: 'Meditação', minLevel: 20, clip: 'Sit_Floor_Idle' },
+]
+
 export interface StageAssets {
   bodies: Record<BodyKey, string>
   parts: Record<PartLibrary, string>
+  poses: string
 }
 
 export interface CharacterStage {
   setGear(pieces: GearPiece[]): void
+  setPose(pose: PoseKey): void
+  cheer(): void
   resetView(): void
   rotateBy(radians: number): void
   zoomBy(factor: number): void
@@ -70,40 +84,14 @@ const BODY_EXTRA: Partial<Record<BodyKey, string[]>> = { scholar: ['Spellbook'] 
 /** The hooded body already wears its hood: a hat or helmet would go through it. */
 const HOODED = new Set<BodyKey>(['ranger'])
 
-/** DataQuest palette (preto, azul-marinho, azul elétrico e roxo). */
-const C = {
-  void: '#05060B',
-  navy: '#0C1630',
-  electric: '#00D9FF',
-  violet: '#A855F7',
-  steel: '#b4bccb',
-}
-
-/** Rarity reads by glow and tint as well as colour (the UI also names it). */
-const RARITY: Record<GearRarity, { color: string; tint: number; glow: number }> = {
-  common: { color: '#b4bccb', tint: 0, glow: 0 },
-  rare: { color: '#00D9FF', tint: 0.55, glow: 0.18 },
-  epic: { color: '#A855F7', tint: 0.6, glow: 0.28 },
-  legendary: { color: '#f5c542', tint: 0.6, glow: 0.3 },
-}
 const RARITY_RANK: Record<GearRarity, number> = { common: 0, rare: 1, epic: 2, legendary: 3 }
-
-const HERO_HEIGHT = 1.7
-const TARGET = new THREE.Vector3(0, 0.82, 0)
-
-/** Thrown when WebGL cannot start; the caller shows the 2D portrait instead. */
-export class WebGLUnavailableError extends Error {
-  name = 'WebGLUnavailableError'
-}
-
-type Disposable = THREE.Material | THREE.BufferGeometry | THREE.Texture
-type Track = <T extends Disposable>(x: T) => T
 
 export function createCharacterStage(
   host: HTMLElement,
   assets: StageAssets,
   options: {
     body?: BodyKey
+    pose?: PoseKey
     reducedMotion?: boolean
     /** Play the cheer animation when the equipment changes (never on the first look). */
     celebrate?: boolean
@@ -112,100 +100,22 @@ export function createCharacterStage(
     onContextLost?: () => void
   } = {},
 ): CharacterStage {
-  let renderer: THREE.WebGLRenderer
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' })
-  } catch (err) {
-    throw new WebGLUnavailableError(err instanceof Error ? err.message : String(err))
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-  renderer.outputColorSpace = THREE.SRGBColorSpace
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.setClearColor(C.void)
-  const canvas = renderer.domElement
-  canvas.style.display = 'block'
-  canvas.style.width = '100%'
-  canvas.style.height = '100%'
-  canvas.setAttribute('aria-label', 'Personagem em 3D. Arraste para girar e use a roda ou dois dedos para aproximar.')
-  canvas.setAttribute('role', 'img')
-  host.appendChild(canvas)
+  const view = createViewport(host, {
+    reducedMotion: options.reducedMotion,
+    label: 'Personagem em 3D. Arraste para girar e use a roda ou dois dedos para aproximar.',
+    onContextLost: options.onContextLost,
+  })
 
-  const scene = new THREE.Scene()
-  scene.fog = new THREE.Fog(C.void, 7, 16)
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50)
-
-  // Light: a cool key, electric blue and violet rims from behind.
-  scene.add(new THREE.HemisphereLight('#c9d4f0', C.void, 1.1))
-  const key = new THREE.DirectionalLight('#EAF2FF', 2.3)
-  key.position.set(2, 4, 3.5)
-  scene.add(key)
-  const fill = new THREE.DirectionalLight('#8491AF', 0.7)
-  fill.position.set(-3, 2, 2)
-  scene.add(fill)
-  const rimBlue = new THREE.DirectionalLight(C.electric, 1.8)
-  rimBlue.position.set(-3, 2.5, -3)
-  scene.add(rimBlue)
-  const rimViolet = new THREE.DirectionalLight(C.violet, 1.6)
-  rimViolet.position.set(3, 1.6, -3.2)
-  scene.add(rimViolet)
-
-  const owned = new Set<Disposable>()
-  const track: Track = (x) => { owned.add(x); return x }
-  const platform = buildPlatform(track)
-  scene.add(platform.group)
-
-  const controls = new OrbitControls(camera, canvas)
-  controls.enablePan = false
-  controls.enableDamping = !options.reducedMotion
-  controls.dampingFactor = 0.08
-  controls.rotateSpeed = 0.8
-  controls.minPolarAngle = 1.0
-  controls.maxPolarAngle = 1.72
-  controls.target.copy(TARGET)
-
-  let needsRender = true
-  const requestRender = () => { needsRender = true }
-  controls.addEventListener('change', requestRender)
-
-  // Fit the whole hero (tall hats included) in view for the current aspect ratio.
-  function fit(resetPosition: boolean) {
-    const width = Math.max(1, host.clientWidth)
-    const height = Math.max(1, host.clientHeight)
-    renderer.setSize(width, height, false)
-    camera.aspect = width / height
-    const halfFov = THREE.MathUtils.degToRad(camera.fov / 2)
-    const halfH = (HERO_HEIGHT + 0.45) / 2
-    const halfW = 1.1
-    const dist = Math.max(halfH / Math.tan(halfFov), halfW / (Math.tan(halfFov) * camera.aspect)) + 0.2
-    controls.minDistance = dist * 0.8
-    controls.maxDistance = dist * 1.35
-    if (resetPosition) {
-      camera.position.set(Math.sin(0.35) * dist, TARGET.y + 0.35, Math.cos(0.35) * dist)
-      controls.target.copy(TARGET)
-    } else {
-      // Keep the user's angle, but stay inside the new zoom limits.
-      const offset = camera.position.clone().sub(controls.target)
-      offset.setLength(THREE.MathUtils.clamp(offset.length(), controls.minDistance, controls.maxDistance))
-      camera.position.copy(controls.target).add(offset)
-    }
-    camera.updateProjectionMatrix()
-    controls.update()
-    requestRender()
-  }
-  fit(true)
-  controls.saveState()
-
-  const resize = new ResizeObserver(() => fit(false))
-  resize.observe(host)
-
-  // ---- The hero (async) ----
   const body: BodyKey = options.body ?? 'warrior'
-  const library = new PartLibraryLoader(assets, track)
+  const library = new PartLibraryLoader(assets, view.track)
   let hero: Hero | null = null
   let disposed = false
   let wanted: GearPiece[] = []
+  let wantedPose: PoseKey = options.pose ?? 'idle'
   let shownKey: string | null = null
   let ticket = 0
+  let poseTicket = 0
+  const fail = (err: unknown) => { if (!disposed) options.onError?.(err) }
 
   async function show(pieces: GearPiece[]) {
     if (!hero) return
@@ -216,108 +126,62 @@ export function createCharacterStage(
     if (disposed || mine !== ticket || !hero) return
     const key = JSON.stringify(pieces)
     const changed = shownKey !== null && shownKey !== key
-    applyGear(hero, pieces, body, library)
-    platform.setAura(bestRarity(pieces))
+    applyGear(hero, pieces, library)
+    view.setAura(bestRarity(pieces))
     shownKey = key
     if (changed && options.celebrate !== false && !options.reducedMotion) hero.cheer()
-    requestRender()
+    view.requestRender()
   }
 
-  loadBody(assets.bodies[body], body, library, track)
+  async function pose(p: PoseKey) {
+    if (!hero) return
+    const mine = ++poseTicket
+    const def = POSES.find((x) => x.key === p) ?? POSES[0]
+    const clip = p === 'idle' ? hero.idleClip : (await library.poses()).find((a) => a.name === def.clip) ?? null
+    if (disposed || mine !== poseTicket || !hero || !clip) return
+    hero.setBase(clip)
+    // With reduced motion nothing animates: settle the new pose at once.
+    if (options.reducedMotion) hero.mixer.update(1)
+    view.requestRender()
+  }
+
+  loadBody(assets.bodies[body], body, library, view.track)
     .then(async (h) => {
       if (disposed) { disposeObject(h.root); return }
       hero = h
-      scene.add(h.root)
+      view.scene.add(h.root)
       h.place()
-      await show(wanted)
+      view.onFrame((dt) => { h.mixer.update(dt); h.spinRelic(dt) })
+      await Promise.all([show(wanted), pose(wantedPose)])
       if (!disposed) options.onReady?.()
     })
-    .catch((err) => { if (!disposed) options.onError?.(err) })
-
-  // Animation plays only while the canvas is on screen and the tab is visible: it saves the phone battery.
-  let onScreen = true
-  const io = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync() })
-  io.observe(host)
-  // Plain timestamps: THREE.Clock is deprecated in recent releases.
-  let last = performance.now()
-  const delta = () => {
-    const now = performance.now()
-    const dt = (now - last) / 1000
-    last = now
-    return Math.min(dt, 0.1)
-  }
-  const loop = () => {
-    const dt = delta()
-    if (hero && !options.reducedMotion) {
-      hero.mixer.update(dt)
-      hero.spinRelic(dt)
-      platform.spin(dt)
-      needsRender = true
-    }
-    if (controls.update()) needsRender = true
-    if (!needsRender) return
-    needsRender = false
-    renderer.render(scene, camera)
-  }
-  function sync() {
-    const run = onScreen && !document.hidden && !disposed
-    renderer.setAnimationLoop(run ? loop : null)
-    if (run) { delta(); requestRender() }
-  }
-  sync()
-  document.addEventListener('visibilitychange', sync)
-
-  const onLost = (e: Event) => {
-    e.preventDefault()
-    options.onContextLost?.()
-  }
-  canvas.addEventListener('webglcontextlost', onLost)
+    .catch(fail)
 
   return {
     setGear(pieces) {
       wanted = pieces
-      show(pieces).catch((err) => { if (!disposed) options.onError?.(err) })
+      show(pieces).catch(fail)
     },
-    resetView() {
-      controls.reset()
-      fit(true)
+    setPose(p) {
+      wantedPose = p
+      pose(p).catch(fail)
     },
-    rotateBy(radians) {
-      const offset = camera.position.clone().sub(controls.target)
-      offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), radians)
-      camera.position.copy(controls.target).add(offset)
-      controls.update()
-      requestRender()
+    cheer() {
+      if (hero && !options.reducedMotion) hero.cheer()
     },
-    zoomBy(factor) {
-      const offset = camera.position.clone().sub(controls.target)
-      offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance))
-      camera.position.copy(controls.target).add(offset)
-      controls.update()
-      requestRender()
-    },
+    resetView: view.resetView,
+    rotateBy: view.rotateBy,
+    zoomBy: view.zoomBy,
     dispose() {
       if (disposed) return
       disposed = true
-      renderer.setAnimationLoop(null)
-      io.disconnect()
-      document.removeEventListener('visibilitychange', sync)
-      canvas.removeEventListener('webglcontextlost', onLost)
-      resize.disconnect()
-      controls.removeEventListener('change', requestRender)
-      controls.dispose()
       if (hero) {
         hero.mixer.stopAllAction()
         hero.gearOwned.forEach((x) => x.dispose())
         hero.base.forEach((m) => (Array.isArray(m) ? m : [m]).forEach((x) => x.dispose()))
       }
-      disposeObject(scene)
       library.dispose()
-      owned.forEach((x) => x.dispose())
-      owned.clear()
-      renderer.dispose()
-      renderer.forceContextLoss()
-      canvas.remove()
+      view.dispose()
     },
   }
 }
@@ -326,13 +190,11 @@ export function createCharacterStage(
 // Loading
 // ---------------------------------------------------------------------------
 
-// GLTFLoader strips "." from node names (handslot.r becomes handslotr).
-const sanitize = (name: string) => THREE.PropertyBinding.sanitizeNodeName(name)
-
-/** Loads each part file once, on demand, and hands out copies of its parts. */
+/** Loads each part file (and the poses file) once, on demand, and hands out copies of its parts. */
 class PartLibraryLoader {
   private files = new Map<PartLibrary, Promise<GLTF>>()
   private loaded = new Map<PartLibrary, GLTF>()
+  private poseFile: Promise<GLTF> | null = null
   private loader = new GLTFLoader()
   private assets: StageAssets
   private track: Track
@@ -360,6 +222,14 @@ class PartLibraryLoader {
     return p
   }
 
+  async poses(): Promise<THREE.AnimationClip[]> {
+    if (!this.poseFile) {
+      this.poseFile = this.loader.loadAsync(this.assets.poses)
+      this.poseFile.catch(() => { this.poseFile = null })
+    }
+    return (await this.poseFile).animations
+  }
+
   /** A copy of a loaded part, with the name of the bone it hangs from (its offset is kept). */
   part(name: string): { mesh: THREE.Mesh; bone: string } | null {
     const g = this.loaded.get(PART_LIBRARY[name])
@@ -378,7 +248,10 @@ class PartLibraryLoader {
 interface Hero {
   root: THREE.Group
   mixer: THREE.AnimationMixer
+  idleClip: THREE.AnimationClip | null
   hooded: boolean
+  /** Loops `clip` as the standing pose (Idle by default). */
+  setBase(clip: THREE.AnimationClip): void
   cheer(): void
   /** The body's own materials, so a tint can always be undone. */
   base: Map<THREE.Mesh, THREE.Material | THREE.Material[]>
@@ -424,32 +297,24 @@ async function loadBody(url: string, body: BodyKey, library: PartLibraryLoader, 
     const part = library.part(name)
     if (part) bone(part.bone).add(part.mesh)
   }
+  standOnPlatform(model)
 
-  // Scale to a known height, feet on the platform.
-  const box = new THREE.Box3().setFromObject(model)
-  model.scale.setScalar(HERO_HEIGHT / box.getSize(new THREE.Vector3()).y)
-  const box2 = new THREE.Box3().setFromObject(model)
-  model.position.y -= box2.min.y
-  const center = box2.getCenter(new THREE.Vector3())
-  model.position.x -= center.x
-  model.position.z -= center.z
-
-  // Idle loops; Cheer plays once on a gear change and fades back to Idle.
+  // A looping base pose; Cheer plays once on a gear change and fades back to it.
   const mixer = new THREE.AnimationMixer(model)
-  const clip = (n: string) => gltf.animations.find((a) => a.name === n)
+  const clip = (n: string) => gltf.animations.find((a) => a.name === n) ?? null
   const idleClip = clip('Idle')
   const cheerClip = clip('Cheer')
-  const idle = idleClip ? mixer.clipAction(idleClip) : null
+  let baseAction: THREE.AnimationAction | null = idleClip ? mixer.clipAction(idleClip) : null
+  baseAction?.play()
   const cheerAction = cheerClip ? mixer.clipAction(cheerClip) : null
-  idle?.play()
   if (cheerAction) {
     cheerAction.setLoop(THREE.LoopOnce, 1)
     cheerAction.clampWhenFinished = true
   }
   mixer.addEventListener('finished', (e) => {
-    if (e.action === cheerAction && idle && cheerAction) {
-      idle.reset().play()
-      idle.crossFadeFrom(cheerAction, 0.35, false)
+    if (e.action === cheerAction && baseAction && cheerAction) {
+      baseAction.reset().play()
+      baseAction.crossFadeFrom(cheerAction, 0.35, false)
     }
   })
   mixer.update(0.6)
@@ -459,15 +324,22 @@ async function loadBody(url: string, body: BodyKey, library: PartLibraryLoader, 
   slots.relic.position.set(0.68, 1.5, -0.1)
 
   return {
-    root, mixer, base, legs, bone,
+    root, mixer, base, legs, bone, idleClip,
     hooded: HOODED.has(body),
     attached: [],
     slots,
     gearOwned: new Set(),
+    setBase(next) {
+      const action = mixer.clipAction(next)
+      if (action === baseAction) return
+      action.reset().play()
+      if (baseAction) action.crossFadeFrom(baseAction, 0.4, false)
+      baseAction = action
+    },
     cheer() {
-      if (!cheerAction || !idle) return
+      if (!cheerAction || !baseAction) return
       cheerAction.reset().play()
-      cheerAction.crossFadeFrom(idle, 0.2, false)
+      cheerAction.crossFadeFrom(baseAction, 0.2, false)
     },
     // The ring and the amulet hang from bones so they follow the animation.
     place() {
@@ -525,7 +397,7 @@ function tinted(source: THREE.Material, rarity: GearRarity, track: <T extends TH
   return m
 }
 
-function applyGear(hero: Hero, pieces: GearPiece[], body: BodyKey, library: PartLibraryLoader) {
+function applyGear(hero: Hero, pieces: GearPiece[], library: PartLibraryLoader) {
   // Back to the bare body.
   hero.base.forEach((mat, mesh) => { mesh.material = mat })
   hero.gearOwned.forEach((x) => x.dispose())
@@ -540,15 +412,16 @@ function applyGear(hero: Hero, pieces: GearPiece[], body: BodyKey, library: Part
     if (p.slot === 'arma') rarityOf.set(WEAPON_PART[p.shape], p.rarity)
     if (p.slot === 'armadura') for (const n of ARMOR_PARTS[p.shape]) rarityOf.set(n, p.rarity)
   }
-  for (const name of partsFor(pieces, body)) {
-    const part = library.part(name)
-    if (!part) continue
-    part.mesh.material = tinted(part.mesh.material as THREE.Material, rarityOf.get(name) ?? 'common', track)
-    hero.bone(part.bone).add(part.mesh)
-    hero.attached.push(part.mesh)
-  }
-
   for (const p of pieces) {
+    const names = p.slot === 'arma' ? [WEAPON_PART[p.shape]] : p.slot === 'armadura' ? ARMOR_PARTS[p.shape] : []
+    for (const name of names) {
+      if (hero.hooded && HEAD_PARTS.has(name)) continue
+      const part = library.part(name)
+      if (!part) continue
+      part.mesh.material = tinted(part.mesh.material as THREE.Material, rarityOf.get(name) ?? 'common', track)
+      hero.bone(part.bone).add(part.mesh)
+      hero.attached.push(part.mesh)
+    }
     switch (p.slot) {
       case 'botas':
         for (const leg of hero.legs) leg.material = tinted(hero.base.get(leg) as THREE.Material, p.rarity, track)
@@ -562,11 +435,9 @@ function applyGear(hero: Hero, pieces: GearPiece[], body: BodyKey, library: Part
 }
 
 // Jewels and relics are small primitives: the pack has none, and they read well at this size.
-function glowMat(color: string, glow: number, track: <T extends THREE.Material>(x: T) => T) {
-  return track(new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: glow, flatShading: true, roughness: 0.4, metalness: 0.2 }))
-}
+type GearTrack = <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T
 
-function buildRing(rarity: GearRarity, track: <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T): THREE.Group {
+function buildRing(rarity: GearRarity, track: GearTrack): THREE.Group {
   const g = new THREE.Group()
   const band = new THREE.Mesh(track(new THREE.TorusGeometry(0.075, 0.016, 6, 20)), glowMat(C.steel, 0.1, track))
   band.rotation.x = Math.PI / 2
@@ -577,7 +448,7 @@ function buildRing(rarity: GearRarity, track: <T extends THREE.Material | THREE.
   return g
 }
 
-function buildAmulet(rarity: GearRarity, track: <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T): THREE.Group {
+function buildAmulet(rarity: GearRarity, track: GearTrack): THREE.Group {
   const g = new THREE.Group()
   const gem = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.06)), glowMat(RARITY[rarity].color, Math.max(0.7, RARITY[rarity].glow * 3), track))
   gem.scale.y = 1.35
@@ -587,7 +458,7 @@ function buildAmulet(rarity: GearRarity, track: <T extends THREE.Material | THRE
 }
 
 /** The relic floats beside the hero, like a familiar, and turns slowly. */
-function buildRelic(shape: RelicShape, rarity: GearRarity, track: <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T): THREE.Group {
+function buildRelic(shape: RelicShape, rarity: GearRarity, track: GearTrack): THREE.Group {
   const g = new THREE.Group()
   const glow = glowMat(RARITY[rarity].color, Math.max(0.8, RARITY[rarity].glow * 3), track)
   if (shape === 'tome') {
@@ -608,69 +479,4 @@ function buildRelic(shape: RelicShape, rarity: GearRarity, track: <T extends THR
   halo.position.y = -0.17
   g.add(halo)
   return g
-}
-
-// ---------------------------------------------------------------------------
-// Platform, aura and cleanup
-// ---------------------------------------------------------------------------
-
-/**
- * The platform ring takes the colour of the best piece worn; epic and
- * legendary gear also raise a slow spiral of motes around the hero.
- */
-function buildPlatform(track: Track) {
-  const group = new THREE.Group()
-  const base = new THREE.Mesh(track(new THREE.CylinderGeometry(1.0, 1.08, 0.08, 40)), track(new THREE.MeshStandardMaterial({ color: C.navy, roughness: 0.95 })))
-  base.position.y = -0.04
-  group.add(base)
-  const ringMat = glowMat(C.electric, 1.2, track)
-  const ring = new THREE.Mesh(track(new THREE.TorusGeometry(1.02, 0.012, 6, 64)), ringMat)
-  ring.rotation.x = Math.PI / 2
-  ring.position.y = 0.005
-  group.add(ring)
-  for (let i = 0; i < 3; i++) {
-    const a = (i / 3) * Math.PI * 2 + 0.5
-    const rune = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.035)), glowMat(C.violet, 1, track))
-    rune.position.set(Math.sin(a) * 0.9, 0.04, Math.cos(a) * 0.9)
-    group.add(rune)
-  }
-
-  const count = 36
-  const pos = new Float32Array(count * 3)
-  for (let i = 0; i < count; i++) {
-    const a = (i / count) * Math.PI * 2 * 3
-    const r = 0.75 + (i % 3) * 0.08
-    pos.set([Math.cos(a) * r, 0.1 + (i / count) * 1.6, Math.sin(a) * r], i * 3)
-  }
-  const motesGeo = track(new THREE.BufferGeometry())
-  motesGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-  const motesMat = track(new THREE.PointsMaterial({ color: C.violet, size: 0.045, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }))
-  const motes = new THREE.Points(motesGeo, motesMat)
-  motes.visible = false
-  group.add(motes)
-
-  return {
-    group,
-    setAura(rarity: GearRarity | null) {
-      const color = rarity && rarity !== 'common' ? RARITY[rarity].color : C.electric
-      ringMat.color.set(color)
-      ringMat.emissive.set(color)
-      motes.visible = rarity === 'epic' || rarity === 'legendary'
-      motesMat.color.set(rarity === 'legendary' ? RARITY.legendary.color : C.violet)
-    },
-    spin(dt: number) { motes.rotation.y += dt * 0.35 },
-  }
-}
-
-/** Frees the geometry, materials and textures that came from a loaded file. */
-function disposeObject(root: THREE.Object3D) {
-  root.traverse((o) => {
-    if (!(o instanceof THREE.Mesh) && !(o instanceof THREE.Points)) return
-    o.geometry.dispose()
-    const mats = Array.isArray(o.material) ? o.material : [o.material]
-    for (const m of mats) {
-      ;(m as THREE.MeshStandardMaterial).map?.dispose()
-      m.dispose()
-    }
-  })
 }
