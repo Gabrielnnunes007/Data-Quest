@@ -6,6 +6,7 @@ import { useGame } from '@/features/game/GameProvider'
 import { updateProfile } from '@/services/player'
 import { Avatar, AVATAR_KEYS, avatarLabel } from '@/components/art/Emblems'
 import { EquipmentPanel } from '@/features/equipment/EquipmentPanel'
+import { CharacterShowcase } from '@/features/character3d/CharacterShowcase'
 import { bestRarity, RARITY_CLASS } from '@/lib/equipment'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { Spinner } from '@/components/ui/Misc'
@@ -65,7 +66,10 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <EquipmentPanel />
+      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+        <CharacterShowcase />
+        <EquipmentPanel />
+      </div>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
         <section className="panel p-5">

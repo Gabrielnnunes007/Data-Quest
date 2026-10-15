@@ -40,10 +40,27 @@
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 | 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 | 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
+| 14/10 | — | feat | Personagem 3D (KayKit, CC0): corpo pela classe, armaduras com peças reais, provador na Loja e no Inventário, comemoração ao equipar, aura de raridade e herói no Início | — |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 14/10 · Personagem 3D
+**Pedido:** personagem 3D no estilo RPG mobile, girando 360° com zoom e vestindo o equipamento que já existe, sem modelos pagos nem gerados. Gabriel viu uma versão feita só com geometria, escolheu o visual do pacote KayKit Adventurers e depois aprovou todas as melhorias de equipamento.
+- **Modelos:** KayKit Adventurers de Kay Lousberg (CC0, licença em `src/features/character3d/assets/LICENSE-KayKit.txt`). Os quatro personagens do pacote têm o mesmo esqueleto, e chapéus, elmos, capas, escudos e armas são peças rígidas presas a ossos com o mesmo nome: qualquer peça serve em qualquer corpo. `scripts/authoring/pack-glb.py` gera 5 corpos com Idle e Cheer (314 a 346 KB, contra 3,6 MB do original) e 4 bibliotecas de peças (38 a 86 KB). Cada tela baixa só o corpo da classe e as bibliotecas que o equipamento pede.
+- **Classe vira corpo** (`profiles.avatar`, que já existia): Guerreiro = Cavaleiro com escudo, Arcanista = Mago com grimório, Ladino = Ladino com faca, Patrulheiro = Ladino encapuzado, Erudito = o barbudo com o grimório.
+- **Os 6 espaços aparecem no corpo** (`gear.ts`, pelo `icon` e pela `rarity` de cada item): arma na mão (espada, montante, machado, machado de duas mãos no lugar do martelo, adaga para a Adaga do WHERE, cajado); armadura com peças reais (túnica: capa leve; placas: elmo e capa de cavaleiro; manto: chapéu e capa de mago; régia: elmo de urso e manto de pele; no Patrulheiro o capuz fica e o chapéu não entra); botas tingem as pernas; anel no pulso, amuleto no peito e relíquia flutuando ao lado (joias geométricas, o pacote não tem). Comum mantém as cores originais; rara, épica e lendária tingem e brilham em azul elétrico, violeta e dourado.
+- **Aura:** o anel da plataforma assume a cor da melhor peça usada; épica e lendária levantam uma espiral de partículas.
+- **Comemoração:** ao trocar de equipamento o personagem faz a animação Cheer e volta à Idle (nunca na primeira exibição, nem com "reduzir movimento").
+- **Provador** (`TryOnButton`): "Experimentar" na Loja (inclusive itens bloqueados) e no Inventário mostra o personagem com a peça por cima do equipamento atual. Só prévia: nada é comprado nem equipado.
+- **No Início:** o card do herói mostra o personagem (toque abre a tela Personagem). Ele comemora quando houve progresso desde a última visita neste aparelho (missões, chefes, ofensiva) e diz o que mudou; nada é gravado no banco, só no `localStorage`.
+- **Controles:** arrastar ou um dedo gira, roda ou pinça aproxima com limites, e há botões de girar, aproximar, afastar e restaurar (acessíveis por teclado).
+- **Base pronta para depois:** `viewport.ts` reúne o que toda cena 3D usa; `monster.ts` (esqueletos do KayKit Skeletons, CC0) e as poses por nível já estão no código e nos arquivos, mas ainda sem tela.
+- **Leve:** Three.js e modelos só carregam onde o personagem aparece (`React.lazy`, URLs com hash e cache de um ano). A animação só roda com o personagem na tela e a aba visível. Ao sair, geometria, materiais e texturas são liberados. Sem WebGL, se um modelo não carregar ou se o contexto cair, volta o retrato 2D.
+- **Sem mudanças** em loot, inventário, loja (preços e regras), raridades, espaços, duplicatas ou regras de estudo. Escudo e capacete não existem como espaço.
+- **Testes:** o lint não rodou neste ambiente (registro npm bloqueado); o build real passa no deploy preview da Netlify. Validado no Chromium: tipos contra `@types/three` 0.186 e `@types/react` 19; modelo compactado idêntico ao original; as 5 classes; os 48 itens equipados um a um e no provador (cada um no espaço e na raridade certos); comemoração; 6 trocas seguidas (fica só a última); 10 trocas de classe e 15 montagens sem canvas sobrando; giro por mouse e toque; zoom por roda e pinça dentro dos limites; botões; falha de WebGL e modelo ausente caindo no retrato 2D; 360 px e desktop.
+- **Supabase:** nada a rodar.
 
 ### 13/10 · Etapa 6: domínio, memória e Central de Aventuras
 **Pedido:** seções 8 e 9 da Especificação Mestra. A numeração pula a 0011, que fica para as fases novas da Etapa 5.
