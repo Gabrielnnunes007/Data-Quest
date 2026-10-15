@@ -1193,7 +1193,8 @@ begin
   -- Memory Gate: the first intermediate stage waits for it (only for stages opened from now on).
   perform test.clear_stage(s.id) from public.campaign_stages s
   where s.campaign_id = 'sql-kingdom' and s.tier = 'inicial' and s.id not in ('sql-select', 'sql-filters', 'sql-order-by')
-    and s.position < (select position from public.campaign_stages where id = 'sql-join');
+    and s.position < (select position from public.campaign_stages where id = 'sql-join')
+    order by s.position;
   assert exists (select 1 from public.user_stage_progress where user_id = v_uid and stage_id = 'sql-join'), 'sql-join open';
   assert private.gate_required(v_uid, 'sql-join'), 'gate stands';
   begin
