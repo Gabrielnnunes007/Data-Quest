@@ -1348,11 +1348,11 @@ declare
   n_items int; n_shop int; n_loot int; r record;
   e_first int; e_all int; shop_total int; v_legend int; v_cfg_ce int; v_cfg_cm int; v_cfg_cx int;
 begin
-  -- The catalogue: 6 slots x 8 pieces, half in the shop, half only as loot.
+  -- The catalogue: 6 slots x 16 pieces; 6 per slot in the shop, 10 only as loot.
   select count(*), count(*) filter (where obtain = 'shop'), count(*) filter (where obtain = 'loot')
   into n_items, n_shop, n_loot from public.inventory_items where slot is not null;
-  assert n_items = 48 and n_shop = 24 and n_loot = 24, 'catalogue: 48 pieces, 24 shop, 24 loot';
-  assert not exists (select 1 from (select slot from public.inventory_items where slot is not null group by slot having count(*) <> 8) x), '8 per slot';
+  assert n_items = 96 and n_shop = 36 and n_loot = 60, 'catalogue: 96 pieces, 36 shop, 60 loot';
+  assert not exists (select 1 from (select slot from public.inventory_items where slot is not null group by slot having count(*) <> 16) x), '16 per slot';
   assert not exists (select 1 from public.inventory_items where obtain = 'loot' and price_coins is not null), 'loot is never sold';
   assert not exists (select 1 from public.inventory_items where obtain = 'shop' and slot is not null and price_coins is null), 'every shop piece has a price';
   assert (select count(*) from public.inventory_items where slot is not null and not unique_item) = 0, 'equipment is unique';
