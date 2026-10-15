@@ -10,9 +10,11 @@
  */
 import * as THREE from 'three'
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js'
+import { POSES, type PoseKey } from './poses'
 import { C, RARITY, createViewport, disposeObject, glowMat, sanitize, standOnPlatform, type GearRarity, type Track } from './viewport'
 
 export { WebGLUnavailableError, type GearRarity } from './viewport'
+export type { PoseKey } from './poses'
 
 export type GearSlot = 'arma' | 'armadura' | 'botas' | 'anel' | 'amuleto' | 'reliquia'
 export type WeaponShape = 'sword' | 'greatsword' | 'axe' | 'greataxe' | 'dagger' | 'staff'
@@ -31,16 +33,6 @@ export type GearPiece =
 /** The player's class (profiles.avatar) picks the body. */
 export type BodyKey = 'warrior' | 'mage' | 'rogue' | 'ranger' | 'scholar'
 export type PartLibrary = 'knight' | 'barbarian' | 'mage' | 'rogue'
-
-/** Standing poses, unlocked by level. Idle ships with every body; the rest come from one shared file. */
-export type PoseKey = 'idle' | 'guard' | 'ready' | 'cast' | 'rest'
-export const POSES: { key: PoseKey; label: string; minLevel: number; clip: string }[] = [
-  { key: 'idle', label: 'Descanso', minLevel: 1, clip: 'Idle' },
-  { key: 'guard', label: 'Guarda', minLevel: 5, clip: 'Blocking' },
-  { key: 'ready', label: 'Prontidão', minLevel: 10, clip: '2H_Melee_Idle' },
-  { key: 'cast', label: 'Conjuração', minLevel: 15, clip: 'Spellcasting' },
-  { key: 'rest', label: 'Meditação', minLevel: 20, clip: 'Sit_Floor_Idle' },
-]
 
 export interface StageAssets {
   bodies: Record<BodyKey, string>

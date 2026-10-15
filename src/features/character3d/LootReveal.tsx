@@ -9,6 +9,7 @@ import type { EquipmentSlot, InventoryItem } from '@/types/database'
 import { HeroView } from './HeroView'
 import { bodyFor } from './assets'
 import { wornGear } from './gear'
+import { usePose } from './poses'
 
 /** Where a drop came from, from the loot source kind the server records. */
 function lootSourceLabel(source: string): string {
@@ -34,6 +35,7 @@ export function LootReveal({ item, source, onClose }: { item: InventoryItem; sou
   const [base] = useState(() => player.equipment)
   const { pieces } = useMemo(() => wornGear({ ...base, [slot]: item.id }, content.items), [base, slot, item.id, content.items])
   const avatar = player.profile.avatar
+  const [pose] = usePose(player.profile.id, player.profile.level)
 
   async function equip() {
     setBusy(true)
@@ -50,7 +52,7 @@ export function LootReveal({ item, source, onClose }: { item: InventoryItem; sou
   return (
     <Modal open onClose={onClose} title="Espólio encontrado!">
       <div className="-mx-5 sm:-mx-6">
-        <HeroView pieces={pieces} body={bodyFor(avatar)} avatar={avatar} size="compact" cheerOnReady />
+        <HeroView pieces={pieces} body={bodyFor(avatar)} avatar={avatar} pose={pose} size="compact" cheerOnReady />
       </div>
       <div className="mt-3 space-y-2 text-center">
         <p className="flex items-center justify-center gap-2 text-xs text-fog"><Gift size={14} /> {lootSourceLabel(source)} · {SLOT_LABEL[slot]}</p>
