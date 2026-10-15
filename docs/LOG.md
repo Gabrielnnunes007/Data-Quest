@@ -40,20 +40,20 @@
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 | 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 | 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
-| 14/10 | — | feat | Personagem 3D feito por código na tela Personagem, vestindo os 6 espaços de equipamento | — |
+| 14/10 | — | feat | Personagem 3D na tela Personagem: o Cavaleiro do pacote KayKit (CC0), com animação, vestindo os 6 espaços de equipamento | — |
 
 ---
 
 ## 3. Entregas em detalhe
 
-### 14/10 · Personagem 3D feito por código
-**Pedido:** personagem 3D simples no estilo RPG mobile, sem modelos externos, girando 360° com zoom e vestindo o equipamento que já existe.
-- **Personagem só com geometria do Three.js** (`src/features/character3d/scene.ts`): caixas, esferas, cones e cilindros com sombreamento chapado; cabelo espetado, olhos azul elétrico, túnica com detalhe violeta e capa curva. Nenhum arquivo de modelo ou textura.
-- **Os 6 espaços aparecem no corpo** (`gear.ts`): a forma vem do `icon` que cada item já tem e a cor da `rarity`. Arma na mão direita (espada, montante, machado, martelo ou cajado), armadura (túnica, placas, manto com capuz ou placas régias), botas, anel na mão esquerda, amuleto no peito e relíquia flutuando sobre o ombro. Os 48 itens têm aparência; nada novo foi gravado no banco.
+### 14/10 · Personagem 3D: o Cavaleiro
+**Pedido:** personagem 3D no estilo RPG mobile, girando 360° com zoom e vestindo o equipamento que já existe, sem modelos pagos nem gerados. Gabriel escolheu o Cavaleiro do pacote KayKit Adventurers depois de ver uma primeira versão feita só com geometria.
+- **Modelo:** `src/features/character3d/assets/knight.glb`, do KayKit Adventurers de Kay Lousberg (CC0, licença em `assets/LICENSE-KayKit.txt`). O arquivo original tem 3,6 MB e 76 animações; `scripts/authoring/pack-glb.py` deixa só a animação Idle e as peças usadas: **353 KB**. Machado, machado de duas mãos, adaga e cajado vêm do mesmo pacote (23 a 38 KB cada).
+- **Os 6 espaços aparecem no corpo** (`gear.ts`): a forma vem do `icon` que cada item já tem e a cor da `rarity`. Arma na mão direita (espada, montante, machado, machado de duas mãos para o ícone de martelo, adaga para a Adaga do WHERE, cajado); armadura liga elmo e/ou capa (túnica: capa; placas: elmo; manto: capa; régia: elmo e capa); botas tingem as pernas; anel no pulso, amuleto no peito e relíquia flutuando ao lado (pequenas joias geométricas, o pacote não tem). Comum mantém as cores originais; rara, épica e lendária tingem e brilham em azul elétrico, violeta e dourado. O escudo redondo faz parte do visual do Cavaleiro, não de um espaço.
 - **Controles:** arrastar ou um dedo gira, roda ou pinça aproxima com limites, e há botões de girar, aproximar, afastar e restaurar (acessíveis por teclado).
-- **Leve:** Three.js só carrega na tela Personagem (`React.lazy`), desenha só quando algo muda, para quando a aba fica oculta e libera a GPU ao sair da tela. Sem WebGL, ou se o contexto cair, volta o retrato 2D.
-- **Sem mudanças** em loot, inventário, loja, raridades, espaços, duplicatas ou regras. Escudo e capacete não existem como espaço, então não aparecem.
-- **Testes:** o build e o lint não rodaram neste ambiente (registro npm bloqueado); o deploy preview da Netlify faz o build real. Validado no Chromium: tipos contra `@types/three` 0.186 e `@types/react` 19, os 48 itens equipados um a um, giro por mouse e por toque, zoom por roda e pinça dentro dos limites, botões, 15 montagens sem canvas sobrando, falha de WebGL caindo no retrato 2D, telas de 360 px e desktop.
+- **Leve:** Three.js e o modelo só carregam na tela Personagem (`React.lazy`, URLs com hash e cache de um ano na Netlify). A animação só roda com o personagem na tela e a aba visível, e para com "reduzir movimento". Ao sair da tela, geometria, materiais e texturas são liberados. Sem WebGL, se o modelo não carregar ou se o contexto cair, volta o retrato 2D.
+- **Sem mudanças** em loot, inventário, loja, raridades, espaços, duplicatas ou regras. Escudo e capacete não existem como espaço.
+- **Testes:** o lint não rodou neste ambiente (registro npm bloqueado); o build real passa no deploy preview da Netlify. Validado no Chromium: tipos contra `@types/three` 0.186 e `@types/react` 19, o modelo compactado idêntico ao original, os 48 itens equipados um a um, giro por mouse e por toque, zoom por roda e pinça dentro dos limites, botões, 15 montagens sem canvas sobrando, falha de WebGL e modelo ausente caindo no retrato 2D, telas de 360 px e desktop.
 - **Supabase:** nada a rodar.
 
 ### 13/10 · Etapa 6: domínio, memória e Central de Aventuras

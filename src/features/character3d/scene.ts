@@ -1,17 +1,18 @@
 /**
- * The 3D hero of the Personagem screen, built only from primitive geometry
- * (no model files, no textures). This module is plain Three.js with no React,
- * so it can be tested on its own in a browser.
+ * The 3D hero of the Personagem screen: the Knight of the KayKit Adventurers
+ * pack (CC0, see assets/LICENSE-KayKit.txt), with its Idle animation.
+ * This module is plain Three.js with no React, so it can be tested on its own.
  *
  * Equipment is cosmetic (decision D8): the stage only draws what it is given;
  * ownership and slots are validated by the server (equip_item).
  */
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js'
 
 export type GearSlot = 'arma' | 'armadura' | 'botas' | 'anel' | 'amuleto' | 'reliquia'
 export type GearRarity = 'common' | 'rare' | 'epic' | 'legendary'
-export type WeaponShape = 'sword' | 'greatsword' | 'axe' | 'hammer' | 'staff'
+export type WeaponShape = 'sword' | 'greatsword' | 'axe' | 'greataxe' | 'dagger' | 'staff'
 export type ArmorShape = 'tunic' | 'plate' | 'mantle' | 'regal'
 export type RelicShape = 'crystal' | 'tome'
 
@@ -24,6 +25,14 @@ export type GearPiece =
   | { slot: 'amuleto'; rarity: GearRarity }
   | { slot: 'reliquia'; shape: RelicShape; rarity: GearRarity }
 
+/** Weapons that are not inside the Knight file come as their own small GLB. */
+export type ExtraWeapon = 'axe' | 'greataxe' | 'dagger' | 'staff'
+
+export interface StageAssets {
+  knight: string
+  weapons: Record<ExtraWeapon, string>
+}
+
 export interface CharacterStage {
   setGear(pieces: GearPiece[]): void
   resetView(): void
@@ -32,40 +41,36 @@ export interface CharacterStage {
   dispose(): void
 }
 
-/** DataQuest palette (Especificação: preto, azul-marinho, azul elétrico e roxo). */
+/** DataQuest palette (preto, azul-marinho, azul elétrico e roxo). */
 const C = {
   void: '#05060B',
   navy: '#0C1630',
-  navyLight: '#14264B',
   electric: '#00D9FF',
   violet: '#A855F7',
-  purple: '#7047FF',
-  skin: '#e8c4a6',
-  hair: '#141a2e',
-  leather: '#2a2230',
-  cloth: '#1b2140',
-  clothDark: '#10142a',
-  steel: '#8a93a6',
+  steel: '#b4bccb',
 }
 
-/** Rarity reads by shape and glow as well as colour (the UI also names it). */
-const RARITY: Record<GearRarity, { color: string; glow: number }> = {
-  common: { color: '#b4bccb', glow: 0 },
-  rare: { color: '#00D9FF', glow: 0.35 },
-  epic: { color: '#A855F7', glow: 0.55 },
-  legendary: { color: '#f5c542', glow: 0.6 },
+/** Rarity reads by glow and tint as well as colour (the UI also names it). */
+const RARITY: Record<GearRarity, { color: string; tint: number; glow: number }> = {
+  common: { color: '#b4bccb', tint: 0, glow: 0 },
+  rare: { color: '#00D9FF', tint: 0.55, glow: 0.18 },
+  epic: { color: '#A855F7', tint: 0.6, glow: 0.28 },
+  legendary: { color: '#f5c542', tint: 0.6, glow: 0.3 },
 }
 
-const CAPE = '#24123d'
-const HERO_HEIGHT = 1.85
-const TARGET = new THREE.Vector3(0, 0.95, 0)
+const HERO_HEIGHT = 1.7
+const TARGET = new THREE.Vector3(0, 0.8, 0)
 
 /** Thrown when WebGL cannot start; the caller shows the 2D portrait instead. */
 export class WebGLUnavailableError extends Error {
   name = 'WebGLUnavailableError'
 }
 
-export function createCharacterStage(host: HTMLElement, options: { reducedMotion?: boolean; onContextLost?: () => void } = {}): CharacterStage {
+export function createCharacterStage(
+  host: HTMLElement,
+  assets: StageAssets,
+  options: { reducedMotion?: boolean; onReady?: () => void; onError?: (err: unknown) => void; onContextLost?: () => void } = {},
+): CharacterStage {
   let renderer: THREE.WebGLRenderer
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' })
@@ -89,21 +94,23 @@ export function createCharacterStage(host: HTMLElement, options: { reducedMotion
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50)
 
   // Light: a cool key, electric blue and violet rims from behind.
-  scene.add(new THREE.HemisphereLight('#8491AF', C.void, 0.9))
-  const key = new THREE.DirectionalLight('#EAF2FF', 2.0)
+  scene.add(new THREE.HemisphereLight('#c9d4f0', C.void, 1.1))
+  const key = new THREE.DirectionalLight('#EAF2FF', 2.3)
   key.position.set(2, 4, 3.5)
   scene.add(key)
-  const rimBlue = new THREE.DirectionalLight(C.electric, 2.6)
+  const fill = new THREE.DirectionalLight('#8491AF', 0.7)
+  fill.position.set(-3, 2, 2)
+  scene.add(fill)
+  const rimBlue = new THREE.DirectionalLight(C.electric, 1.8)
   rimBlue.position.set(-3, 2.5, -3)
   scene.add(rimBlue)
-  const rimViolet = new THREE.DirectionalLight(C.violet, 2.4)
+  const rimViolet = new THREE.DirectionalLight(C.violet, 1.6)
   rimViolet.position.set(3, 1.6, -3.2)
   scene.add(rimViolet)
 
-  const materials = new Materials()
-  scene.add(buildPlatform(materials))
-  const hero = buildHero(materials)
-  scene.add(hero.root)
+  const owned = new Set<THREE.Material | THREE.BufferGeometry | THREE.Texture>()
+  const track = <T extends THREE.Material | THREE.BufferGeometry | THREE.Texture>(x: T): T => { owned.add(x); return x }
+  scene.add(buildPlatform(track))
 
   const controls = new OrbitControls(camera, canvas)
   controls.enablePan = false
@@ -118,20 +125,20 @@ export function createCharacterStage(host: HTMLElement, options: { reducedMotion
   const requestRender = () => { needsRender = true }
   controls.addEventListener('change', requestRender)
 
-  // Fit the whole hero (and a raised weapon) in view for the current aspect ratio.
+  // Fit the whole hero in view for the current aspect ratio.
   function fit(resetPosition: boolean) {
     const width = Math.max(1, host.clientWidth)
     const height = Math.max(1, host.clientHeight)
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2)
-    const halfH = (HERO_HEIGHT + 0.25) / 2
-    const halfW = 0.85
-    const dist = Math.max(halfH / Math.tan(halfFov), halfW / (Math.tan(halfFov) * camera.aspect)) + 0.15
-    controls.minDistance = dist * 0.7
+    const halfH = (HERO_HEIGHT + 0.3) / 2
+    const halfW = 0.9
+    const dist = Math.max(halfH / Math.tan(halfFov), halfW / (Math.tan(halfFov) * camera.aspect)) + 0.2
+    controls.minDistance = dist * 0.8
     controls.maxDistance = dist * 1.35
     if (resetPosition) {
-      camera.position.set(Math.sin(0.35) * dist, TARGET.y + 0.3, Math.cos(0.35) * dist)
+      camera.position.set(Math.sin(0.35) * dist, TARGET.y + 0.35, Math.cos(0.35) * dist)
       controls.target.copy(TARGET)
     } else {
       // Keep the user's angle, but stay inside the new zoom limits.
@@ -149,21 +156,54 @@ export function createCharacterStage(host: HTMLElement, options: { reducedMotion
   const resize = new ResizeObserver(() => fit(false))
   resize.observe(host)
 
-  // Draws only when something changed: update() returns true while damping still moves the camera.
+  // ---- The hero (async) ----
+  let hero: Hero | null = null
+  let pendingGear: GearPiece[] = []
+  let disposed = false
+  // Plain timestamps: THREE.Clock is deprecated in recent releases.
+  let last = performance.now()
+  const delta = () => {
+    const now = performance.now()
+    const dt = (now - last) / 1000
+    last = now
+    return Math.min(dt, 0.1)
+  }
+
+  loadHero(assets, track)
+    .then((h) => {
+      if (disposed) { disposeObject(h.root); return }
+      hero = h
+      scene.add(h.root)
+      h.place()
+      applyGear(h, pendingGear)
+      requestRender()
+      options.onReady?.()
+    })
+    .catch((err) => { if (!disposed) options.onError?.(err) })
+
+  // Idle plays only while the canvas is on screen and the tab is visible: it saves the phone battery.
+  let onScreen = true
+  const io = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync() })
+  io.observe(host)
   const loop = () => {
+    const dt = delta()
+    if (hero && !options.reducedMotion) {
+      hero.mixer?.update(dt)
+      hero.relicSpin(dt)
+      needsRender = true
+    }
     if (controls.update()) needsRender = true
     if (!needsRender) return
     needsRender = false
     renderer.render(scene, camera)
   }
-  renderer.setAnimationLoop(loop)
-
-  // Rendering only while visible saves battery on the phone.
-  const onVisibility = () => {
-    renderer.setAnimationLoop(document.hidden ? null : loop)
-    if (!document.hidden) requestRender()
+  function sync() {
+    const run = onScreen && !document.hidden && !disposed
+    renderer.setAnimationLoop(run ? loop : null)
+    if (run) { delta(); requestRender() }
   }
-  document.addEventListener('visibilitychange', onVisibility)
+  sync()
+  document.addEventListener('visibilitychange', sync)
 
   const onLost = (e: Event) => {
     e.preventDefault()
@@ -171,10 +211,10 @@ export function createCharacterStage(host: HTMLElement, options: { reducedMotion
   }
   canvas.addEventListener('webglcontextlost', onLost)
 
-  let disposed = false
   return {
     setGear(pieces) {
-      applyGear(hero, materials, pieces)
+      pendingGear = pieces
+      if (hero) applyGear(hero, pieces)
       requestRender()
     },
     resetView() {
@@ -199,15 +239,21 @@ export function createCharacterStage(host: HTMLElement, options: { reducedMotion
       if (disposed) return
       disposed = true
       renderer.setAnimationLoop(null)
-      document.removeEventListener('visibilitychange', onVisibility)
+      io.disconnect()
+      document.removeEventListener('visibilitychange', sync)
       canvas.removeEventListener('webglcontextlost', onLost)
       resize.disconnect()
       controls.removeEventListener('change', requestRender)
       controls.dispose()
-      scene.traverse((o) => {
-        if (o instanceof THREE.Mesh) o.geometry.dispose()
-      })
-      materials.dispose()
+      hero?.mixer?.stopAllAction()
+      disposeObject(scene)
+      if (hero) {
+        hero.gearOwned.forEach((x) => x.dispose())
+        hero.base.forEach((m) => (Array.isArray(m) ? m : [m]).forEach((x) => x.dispose()))
+        Object.values(hero.weapons).forEach(disposeObject)
+      }
+      owned.forEach((x) => x.dispose())
+      owned.clear()
       renderer.dispose()
       renderer.forceContextLoss()
       canvas.remove()
@@ -216,368 +262,272 @@ export function createCharacterStage(host: HTMLElement, options: { reducedMotion
 }
 
 // ---------------------------------------------------------------------------
-// Materials (shared, so a gear change does not leak GPU memory)
-// ---------------------------------------------------------------------------
-
-class Materials {
-  private cache = new Map<string, THREE.MeshStandardMaterial>()
-
-  get(color: string, opts: { metal?: boolean; glow?: number; rough?: number; double?: boolean } = {}): THREE.MeshStandardMaterial {
-    const key = `${color}|${opts.metal ? 1 : 0}|${opts.glow ?? 0}|${opts.rough ?? ''}|${opts.double ? 1 : 0}`
-    let m = this.cache.get(key)
-    if (!m) {
-      m = new THREE.MeshStandardMaterial({
-        color,
-        flatShading: true,
-        // No environment map: high metalness would turn every metal black.
-        metalness: opts.metal ? 0.3 : 0.05,
-        roughness: opts.rough ?? (opts.metal ? 0.45 : 0.8),
-        emissive: opts.glow ? new THREE.Color(color) : new THREE.Color('#000000'),
-        emissiveIntensity: opts.glow ?? 0,
-        side: opts.double ? THREE.DoubleSide : THREE.FrontSide,
-      })
-      this.cache.set(key, m)
-    }
-    return m
-  }
-
-  rarity(r: GearRarity, metal = true) {
-    return this.get(RARITY[r].color, { metal, glow: RARITY[r].glow })
-  }
-
-  dispose() {
-    this.cache.forEach((m) => m.dispose())
-    this.cache.clear()
-  }
-}
-
-function mesh(geometry: THREE.BufferGeometry, material: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh {
-  const m = new THREE.Mesh(geometry, material)
-  m.position.set(x, y, z)
-  return m
-}
-
-// ---------------------------------------------------------------------------
-// Platform
-// ---------------------------------------------------------------------------
-
-function buildPlatform(mat: Materials): THREE.Group {
-  const g = new THREE.Group()
-  const base = mesh(new THREE.CylinderGeometry(1.0, 1.08, 0.08, 40), mat.get(C.navy, { rough: 0.95 }), 0, -0.04, 0)
-  g.add(base)
-  const ring = mesh(new THREE.TorusGeometry(1.02, 0.012, 6, 64), mat.get(C.electric, { glow: 1.2 }), 0, 0.005, 0)
-  ring.rotation.x = Math.PI / 2
-  g.add(ring)
-  // Three small rune stones around the edge, violet.
-  for (let i = 0; i < 3; i++) {
-    const a = (i / 3) * Math.PI * 2 + 0.5
-    const rune = mesh(new THREE.OctahedronGeometry(0.035), mat.get(C.violet, { glow: 1 }), Math.sin(a) * 0.9, 0.04, Math.cos(a) * 0.9)
-    g.add(rune)
-  }
-  return g
-}
-
-// ---------------------------------------------------------------------------
-// Hero
+// Loading
 // ---------------------------------------------------------------------------
 
 interface Hero {
   root: THREE.Group
-  torso: THREE.Mesh
-  cape: THREE.Mesh
-  boots: THREE.Mesh[]
-  slots: Record<GearSlot, THREE.Group>
+  mixer: THREE.AnimationMixer | null
+  /** Named parts of the Knight file. */
+  parts: Record<'sword' | 'greatsword' | 'helmet' | 'cape' | 'legL' | 'legR', THREE.Mesh>
+  /** The Knight's own materials, so a tint can always be undone. */
+  base: Map<THREE.Mesh, THREE.Material | THREE.Material[]>
+  weapons: Record<ExtraWeapon, THREE.Object3D>
+  bones: Record<'handR' | 'wristR' | 'chest', THREE.Object3D>
+  /** Attachment groups, emptied on each gear change. */
+  slots: Record<'ring' | 'amulet' | 'relic', THREE.Group>
+  /** Materials and geometry made for the current gear, freed on the next change. */
+  gearOwned: Set<THREE.Material | THREE.BufferGeometry>
+  extraWeapon: THREE.Object3D | null
+  place(): void
+  relicSpin(dt: number): void
 }
 
-/**
- * A slightly chibi adventurer (big head, short legs), facing +Z, feet at y=0.
- * Hero's right hand is on screen-left when it faces the camera.
- */
-function buildHero(mat: Materials): Hero {
+async function loadHero(assets: StageAssets, track: <T extends THREE.Texture>(x: T) => T): Promise<Hero> {
+  const loader = new GLTFLoader()
+  const load = (url: string) => loader.loadAsync(url) as Promise<GLTF>
+  const extra = Object.entries(assets.weapons) as [ExtraWeapon, string][]
+  const [knight, ...weaponFiles] = await Promise.all([load(assets.knight), ...extra.map(([, url]) => load(url))])
+
   const root = new THREE.Group()
-  const skin = mat.get(C.skin, { rough: 0.9 })
-  const cloth = mat.get(C.cloth)
-  const clothDark = mat.get(C.clothDark)
-  const leather = mat.get(C.leather)
+  const model = knight.scene
+  root.add(model)
 
-  // Legs and boots.
-  const boots: THREE.Mesh[] = []
-  for (const side of [-1, 1]) {
-    const leg = mesh(new THREE.BoxGeometry(0.15, 0.46, 0.17), clothDark, side * 0.1, 0.38, 0)
-    root.add(leg)
-    const boot = mesh(new THREE.BoxGeometry(0.18, 0.18, 0.26), leather, side * 0.1, 0.09, 0.03)
-    root.add(boot)
-    boots.push(boot)
+  // GLTFLoader strips "." from node names (handslot.r becomes handslotr).
+  const find = (name: string) => {
+    const o = model.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name))
+    if (!o) throw new Error(`O modelo não tem a parte ${name}`)
+    return o
+  }
+  const mesh = (name: string) => find(name) as THREE.Mesh
+  const parts = {
+    sword: mesh('1H_Sword'), greatsword: mesh('2H_Sword'), helmet: mesh('Knight_Helmet'), cape: mesh('Knight_Cape'),
+    legL: mesh('Knight_LegLeft'), legR: mesh('Knight_LegRight'),
+  }
+  const base = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>()
+  model.traverse((o) => {
+    if (o instanceof THREE.Mesh) {
+      base.set(o, o.material)
+      // Texture filtering stays crisp on the small atlas.
+      const m = o.material as THREE.MeshStandardMaterial
+      if (m.map) track(m.map)
+    }
+  })
+
+  // Scale to a known height, feet on the platform.
+  const box = new THREE.Box3().setFromObject(model)
+  const size = box.getSize(new THREE.Vector3())
+  model.scale.setScalar(HERO_HEIGHT / size.y)
+  const box2 = new THREE.Box3().setFromObject(model)
+  model.position.y -= box2.min.y
+  const center = box2.getCenter(new THREE.Vector3())
+  model.position.x -= center.x
+  model.position.z -= center.z
+
+  const weapons = {} as Record<ExtraWeapon, THREE.Object3D>
+  extra.forEach(([name], i) => { weapons[name] = weaponFiles[i].scene })
+
+  let mixer: THREE.AnimationMixer | null = null
+  const idle = knight.animations.find((a) => a.name === 'Idle')
+  if (idle) {
+    mixer = new THREE.AnimationMixer(model)
+    mixer.clipAction(idle).play()
+    mixer.update(0.6)
   }
 
-  // Belt and torso (a tapered octagon reads as a tunic).
-  root.add(mesh(new THREE.CylinderGeometry(0.235, 0.235, 0.08, 8), leather, 0, 0.63, 0))
-  root.add(mesh(new THREE.BoxGeometry(0.07, 0.06, 0.03), mat.get(C.steel, { metal: true }), 0, 0.63, 0.23))
-  const torsoGeo = new THREE.CylinderGeometry(0.27, 0.22, 0.5, 8)
-  torsoGeo.scale(1, 1, 0.72)
-  const torso = mesh(torsoGeo, cloth, 0, 0.92, 0)
-  root.add(torso)
-  // Collar and a violet trim on the tunic.
-  root.add(mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.08, 8), clothDark, 0, 1.19, 0))
-  const trim = mesh(new THREE.BoxGeometry(0.05, 0.42, 0.02), mat.get(C.purple, { glow: 0.25 }), 0, 0.92, 0.198)
-  root.add(trim)
+  const handR = find('handslot.r')
+  const slots = { ring: new THREE.Group(), amulet: new THREE.Group(), relic: new THREE.Group() }
+  root.add(slots.relic)
+  slots.relic.position.set(0.68, 1.5, -0.1)
 
-  // Cape, hanging from the shoulders.
-  // A curved drape (an open slice of a cone) that flares towards the hem.
-  const capeGeo = new THREE.CylinderGeometry(0.26, 0.42, 0.9, 12, 1, true, Math.PI - 0.95, 1.9)
-  capeGeo.translate(0, -0.45, 0)
-  const cape = mesh(capeGeo, mat.get(CAPE, { double: true }), 0, 1.17, -0.02)
-  root.add(cape)
-  const hem = mesh(new THREE.TorusGeometry(0.42, 0.012, 4, 24, 1.9), mat.get(C.violet, { glow: 0.9 }), 0, 0.27, -0.02)
-  hem.rotation.set(Math.PI / 2, 0, -Math.PI / 2 - 0.95)
-  root.add(hem)
+  const hero: Hero = {
+    root, mixer, parts, base, weapons,
+    bones: { handR, wristR: find('wrist.r'), chest: find('chest') },
+    slots,
+    gearOwned: new Set(),
+    extraWeapon: null,
+    // The ring and the amulet hang from bones so they follow the breathing.
+    place() {
+      root.updateMatrixWorld(true)
+      attachAtWorld(hero.bones.wristR, slots.ring, worldOf(hero.bones.wristR))
+      const chest = worldOf(hero.bones.chest)
+      attachAtWorld(hero.bones.chest, slots.amulet, new THREE.Vector3(chest.x, chest.y + 0.08, chest.z + 0.27))
+    },
+    relicSpin(dt) { slots.relic.rotation.y += dt * 0.8 },
+  }
+  return hero
+}
 
-  // Arms: a pivot at each shoulder, hanging slightly out.
-  const arm = (side: number) => {
-    const pivot = new THREE.Group()
-    pivot.position.set(side * 0.31, 1.1, 0)
-    pivot.add(mesh(new THREE.SphereGeometry(0.085, 10, 8), cloth, 0, 0, 0))
-    const upper = mesh(new THREE.CylinderGeometry(0.07, 0.065, 0.28, 8), cloth, 0, -0.16, 0)
-    pivot.add(upper)
-    const fore = mesh(new THREE.CylinderGeometry(0.065, 0.06, 0.24, 8), clothDark, 0, -0.41, 0)
-    pivot.add(fore)
-    const cuff = mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 8), leather, 0, -0.5, 0)
-    pivot.add(cuff)
-    const hand = new THREE.Group()
-    hand.position.set(0, -0.58, 0)
-    hand.add(mesh(new THREE.SphereGeometry(0.07, 10, 8), skin))
-    pivot.add(hand)
-    pivot.rotation.z = side * 0.14
-    root.add(pivot)
-    return { pivot, hand }
-  }
-  const right = arm(-1)
-  const left = arm(1)
-  // The weapon arm comes slightly forward, as in a ready stance.
-  right.pivot.rotation.x = -0.35
+function worldOf(o: THREE.Object3D): THREE.Vector3 {
+  return o.getWorldPosition(new THREE.Vector3())
+}
 
-  // Head, hair and glowing eyes.
-  const headGroup = new THREE.Group()
-  headGroup.position.set(0, 1.45, 0)
-  root.add(headGroup)
-  root.add(mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.08, 8), skin, 0, 1.25, 0))
-  const head = mesh(new THREE.SphereGeometry(0.25, 16, 12), skin)
-  head.scale.set(1, 1.04, 0.95)
-  headGroup.add(head)
-  const eyeMat = mat.get(C.electric, { glow: 1.6 })
-  for (const side of [-1, 1]) {
-    headGroup.add(mesh(new THREE.BoxGeometry(0.06, 0.045, 0.02), eyeMat, side * 0.09, -0.01, 0.232))
-    headGroup.add(mesh(new THREE.BoxGeometry(0.08, 0.016, 0.02), mat.get(C.hair), side * 0.09, 0.055, 0.236))
-  }
-  const hairMat = mat.get(C.hair, { rough: 0.7 })
-  // Hair: a cap over the top and back of the head, leaving the face clear.
-  const cap = mesh(new THREE.SphereGeometry(0.27, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.36), hairMat, 0, 0.03, 0)
-  headGroup.add(cap)
-  const back = mesh(new THREE.SphereGeometry(0.265, 16, 10, Math.PI * 1.1, Math.PI * 0.8, 0, Math.PI * 0.7), hairMat, 0, 0.01, -0.01)
-  headGroup.add(back)
-  // Spiky strands: bangs over the forehead, and spikes swept back and to the sides.
-  const spikes: [number, number, number, number, number][] = [
-    [0, 0.17, 0.2, 2.4, 0], [0.1, 0.15, 0.19, 2.4, 0.35], [-0.1, 0.15, 0.19, 2.4, -0.35],
-    [0.19, 0.1, 0.1, 2.2, 0.9], [-0.19, 0.1, 0.1, 2.2, -0.9],
-    [0, 0.25, 0.02, -0.3, 0], [0.13, 0.22, 0, -0.2, -0.6], [-0.13, 0.22, 0, -0.2, 0.6],
-    [0.22, 0.06, -0.08, 0.4, -1.3], [-0.22, 0.06, -0.08, 0.4, 1.3],
-    [0, 0.14, -0.2, 1.1, 0], [0.13, 0.06, -0.2, 1.3, -0.5], [-0.13, 0.06, -0.2, 1.3, 0.5],
-  ]
-  for (const [x, y, z, rx, rz] of spikes) {
-    const s = mesh(new THREE.ConeGeometry(0.07, 0.2, 5), hairMat, x, y, z)
-    s.rotation.set(rx, 0, rz)
-    headGroup.add(s)
-  }
-
-  const slot = () => new THREE.Group()
-  const slots: Record<GearSlot, THREE.Group> = {
-    arma: slot(), armadura: slot(), botas: slot(), anel: slot(), amuleto: slot(), reliquia: slot(),
-  }
-  right.hand.add(slots.arma)
-  left.hand.add(slots.anel)
-  root.add(slots.armadura, slots.botas, slots.amuleto, slots.reliquia)
-  return { root, torso, cape, boots, slots }
+/** Parents `obj` to `bone` but keeps it upright, unscaled and at `world`. */
+function attachAtWorld(bone: THREE.Object3D, obj: THREE.Object3D, world: THREE.Vector3) {
+  bone.add(obj)
+  obj.position.copy(bone.worldToLocal(world.clone()))
+  obj.quaternion.copy(bone.getWorldQuaternion(new THREE.Quaternion()).invert())
+  const s = bone.getWorldScale(new THREE.Vector3())
+  obj.scale.set(1 / s.x, 1 / s.y, 1 / s.z)
 }
 
 // ---------------------------------------------------------------------------
 // Gear
 // ---------------------------------------------------------------------------
 
-function clear(group: THREE.Group) {
-  for (const child of [...group.children]) {
-    child.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose() })
-    group.remove(child)
-  }
+/** A copy of the Knight's material, tinted and glowing in the rarity colour. */
+function tinted(source: THREE.Material, rarity: GearRarity, track: <T extends THREE.Material>(x: T) => T): THREE.Material {
+  const r = RARITY[rarity]
+  const m = track((source as THREE.MeshStandardMaterial).clone())
+  if (r.tint > 0) m.color.lerp(new THREE.Color(r.color), r.tint)
+  m.emissive = new THREE.Color(r.color)
+  m.emissiveIntensity = r.glow
+  return m
 }
 
-function applyGear(hero: Hero, mat: Materials, pieces: GearPiece[]) {
-  for (const g of Object.values(hero.slots)) clear(g)
-  // Base look, restored before each change.
-  hero.torso.material = mat.get(C.cloth)
-  hero.cape.material = mat.get(CAPE, { double: true })
-  hero.cape.scale.set(1, 1, 1)
-  for (const b of hero.boots) b.material = mat.get(C.leather)
+function clear(group: THREE.Group) {
+  for (const child of [...group.children]) group.remove(child)
+}
+
+function applyGear(hero: Hero, pieces: GearPiece[]) {
+  // Back to the bare Knight: no helmet, cape, weapon or jewels.
+  hero.base.forEach((mat, mesh) => { mesh.material = mat })
+  hero.gearOwned.forEach((x) => x.dispose())
+  hero.gearOwned.clear()
+  const track = <T extends THREE.Material | THREE.BufferGeometry>(x: T): T => { hero.gearOwned.add(x); return x }
+  const { parts } = hero
+  parts.sword.visible = false
+  parts.greatsword.visible = false
+  parts.helmet.visible = false
+  parts.cape.visible = false
+  Object.values(hero.slots).forEach(clear)
+  hero.extraWeapon?.removeFromParent()
+  hero.extraWeapon = null
+
+  const baseOf = (m: THREE.Mesh) => hero.base.get(m) as THREE.Material
 
   for (const p of pieces) {
     switch (p.slot) {
-      case 'arma': hero.slots.arma.add(buildWeapon(mat, p.shape, p.rarity)); break
-      case 'armadura': buildArmor(hero, mat, p.shape, p.rarity); break
-      case 'botas': buildBoots(hero, mat, p.rarity); break
-      case 'anel': hero.slots.anel.add(buildRing(mat, p.rarity)); break
-      case 'amuleto': hero.slots.amuleto.add(buildAmulet(mat, p.rarity)); break
-      case 'reliquia': hero.slots.reliquia.add(buildRelic(mat, p.shape, p.rarity)); break
-    }
-  }
-}
-
-/** Weapons are built along +Y from the grip, then tilted forward in the hand. */
-function buildWeapon(mat: Materials, shape: WeaponShape, rarity: GearRarity): THREE.Group {
-  const g = new THREE.Group()
-  const metal = mat.rarity(rarity)
-  const grip = mat.get(C.leather)
-  const dark = mat.get(C.navyLight, { metal: true })
-  g.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.2, 6), grip, 0, 0.02, 0))
-  switch (shape) {
-    case 'sword':
-    case 'greatsword': {
-      const long = shape === 'greatsword'
-      const len = long ? 0.95 : 0.7
-      g.add(mesh(new THREE.BoxGeometry(long ? 0.3 : 0.24, 0.045, 0.06), dark, 0, 0.13, 0))
-      const blade = mesh(new THREE.BoxGeometry(long ? 0.1 : 0.075, len, 0.02), metal, 0, 0.15 + len / 2, 0)
-      g.add(blade)
-      const tip = mesh(new THREE.ConeGeometry(long ? 0.071 : 0.053, 0.12, 4), metal, 0, 0.15 + len + 0.06, 0)
-      tip.rotation.y = Math.PI / 4
-      tip.scale.z = 0.28
-      g.add(tip)
-      g.add(mesh(new THREE.SphereGeometry(0.035, 8, 6), dark, 0, -0.1, 0))
-      break
-    }
-    case 'axe': {
-      g.add(mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.75, 6), grip, 0, 0.36, 0))
-      const head = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 3, 1, false, 0, Math.PI), metal, 0.03, 0.66, 0)
-      head.rotation.set(Math.PI / 2, 0, Math.PI / 2)
-      g.add(head)
-      break
-    }
-    case 'hammer': {
-      g.add(mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.75, 6), grip, 0, 0.36, 0))
-      g.add(mesh(new THREE.BoxGeometry(0.3, 0.16, 0.16), metal, 0, 0.74, 0))
-      g.add(mesh(new THREE.BoxGeometry(0.32, 0.04, 0.17), dark, 0, 0.74, 0))
-      break
-    }
-    case 'staff': {
-      g.add(mesh(new THREE.CylinderGeometry(0.022, 0.028, 1.15, 6), mat.get('#3a2a1f'), 0, 0.4, 0))
-      const orb = mesh(new THREE.OctahedronGeometry(0.09), mat.get(RARITY[rarity].color, { glow: Math.max(0.6, RARITY[rarity].glow) }), 0, 1.06, 0)
-      orb.scale.y = 1.5
-      g.add(orb)
-      for (const a of [0, 2.1, 4.2]) {
-        const prong = mesh(new THREE.ConeGeometry(0.02, 0.14, 4), dark, Math.sin(a) * 0.06, 0.98, Math.cos(a) * 0.06)
-        prong.rotation.set(Math.cos(a) * 0.4, 0, -Math.sin(a) * 0.4)
-        g.add(prong)
+      case 'arma': {
+        if (p.shape === 'sword' || p.shape === 'greatsword') {
+          const m = p.shape === 'sword' ? parts.sword : parts.greatsword
+          m.visible = true
+          m.material = tinted(baseOf(m), p.rarity, track)
+        } else {
+          const w = hero.weapons[p.shape].clone(true)
+          // Same grip as the Knight's own one- or two-handed sword.
+          const ref = p.shape === 'greataxe' || p.shape === 'staff' ? parts.greatsword : parts.sword
+          w.position.copy(ref.position)
+          w.quaternion.copy(ref.quaternion)
+          w.scale.copy(ref.scale)
+          ref.parent?.add(w)
+          w.traverse((o) => { if (o instanceof THREE.Mesh) o.material = tinted(o.material as THREE.Material, p.rarity, track) })
+          hero.extraWeapon = w
+        }
+        break
       }
-      break
-    }
-  }
-  // Held upright and a little forward, so it reads from the front and the back.
-  // The arm leans 0.35 rad forward: undo that, then tilt the blade ~30° ahead.
-  g.rotation.x = 0.35 + 0.5
-  g.position.set(0, 0, 0.03)
-  return g
-}
-
-function buildArmor(hero: Hero, mat: Materials, shape: ArmorShape, rarity: GearRarity) {
-  const slot = hero.slots.armadura
-  const metal = mat.rarity(rarity)
-  const dark = mat.get(C.navyLight, { metal: true })
-  if (shape === 'tunic') {
-    // A cloth tunic in the rarity colour, darker so it stays "dark fantasy".
-    hero.torso.material = mat.get(new THREE.Color(RARITY[rarity].color).multiplyScalar(0.45).getStyle(), { glow: RARITY[rarity].glow * 0.3 })
-    return
-  }
-  if (shape === 'mantle') {
-    // A hood and a longer, wider cape.
-    hero.cape.material = mat.get(new THREE.Color(RARITY[rarity].color).multiplyScalar(0.35).getStyle(), { double: true })
-    hero.cape.scale.set(1.15, 1.12, 1)
-    const hood = mesh(new THREE.SphereGeometry(0.3, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.6), hero.cape.material as THREE.Material, 0, 1.47, -0.05)
-    hood.rotation.x = -0.35
-    slot.add(hood)
-    return
-  }
-  // Plate: a breastplate and two pauldrons.
-  const chestGeo = new THREE.CylinderGeometry(0.29, 0.24, 0.4, 8, 1, true, -Math.PI * 0.42, Math.PI * 0.84)
-  chestGeo.scale(1, 1, 0.78)
-  slot.add(mesh(chestGeo, metal, 0, 0.98, 0))
-  slot.add(mesh(new THREE.BoxGeometry(0.045, 0.36, 0.03), dark, 0, 0.98, 0.232))
-  for (const side of [-1, 1]) {
-    const p = mesh(new THREE.SphereGeometry(0.13, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), metal, side * 0.31, 1.13, 0)
-    p.scale.set(1.05, 0.8, 1)
-    slot.add(p)
-    if (shape === 'regal') {
-      // Spiked pauldrons for the legendary set.
-      const spike = mesh(new THREE.ConeGeometry(0.035, 0.14, 4), dark, side * 0.36, 1.25, 0)
-      spike.rotation.z = -side * 0.5
-      slot.add(spike)
-    }
-  }
-  if (shape === 'regal') {
-    const gem = mesh(new THREE.OctahedronGeometry(0.04), mat.get(C.violet, { glow: 1.2 }), 0, 1.04, 0.245)
-    slot.add(gem)
-  }
-}
-
-function buildBoots(hero: Hero, mat: Materials, rarity: GearRarity) {
-  for (const b of hero.boots) b.material = mat.rarity(rarity, rarity !== 'common')
-  for (const side of [-1, 1]) {
-    hero.slots.botas.add(mesh(new THREE.BoxGeometry(0.2, 0.05, 0.2), mat.get(C.navyLight, { metal: true }), side * 0.1, 0.2, 0.0))
-    if (RARITY[rarity].glow > 0.4) {
-      hero.slots.botas.add(mesh(new THREE.BoxGeometry(0.19, 0.02, 0.27), mat.get(RARITY[rarity].color, { glow: 1.2 }), side * 0.1, 0.01, 0.03))
+      case 'armadura': {
+        // Tunic: cape. Plate: helmet. Mantle: cape. Regal: helmet and cape.
+        const helmet = p.shape === 'plate' || p.shape === 'regal'
+        const cape = p.shape !== 'plate'
+        if (helmet) { parts.helmet.visible = true; parts.helmet.material = tinted(baseOf(parts.helmet), p.rarity, track) }
+        if (cape) { parts.cape.visible = true; parts.cape.material = tinted(baseOf(parts.cape), p.rarity, track) }
+        break
+      }
+      case 'botas':
+        parts.legL.material = tinted(baseOf(parts.legL), p.rarity, track)
+        parts.legR.material = tinted(baseOf(parts.legR), p.rarity, track)
+        break
+      case 'anel': hero.slots.ring.add(buildRing(p.rarity, track)); break
+      case 'amuleto': hero.slots.amulet.add(buildAmulet(p.rarity, track)); break
+      case 'reliquia': hero.slots.relic.add(buildRelic(p.shape, p.rarity, track)); break
     }
   }
 }
 
-function buildRing(mat: Materials, rarity: GearRarity): THREE.Group {
+// Jewels and relics are small primitives: the pack has none, and they read well at this size.
+function glowMat(color: string, glow: number, track: <T extends THREE.Material>(x: T) => T) {
+  return track(new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: glow, flatShading: true, roughness: 0.4, metalness: 0.2 }))
+}
+
+function buildRing(rarity: GearRarity, track: <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T): THREE.Group {
   const g = new THREE.Group()
-  const band = mesh(new THREE.TorusGeometry(0.05, 0.014, 6, 16), mat.get(C.steel, { metal: true }), 0, 0.01, 0)
+  const band = new THREE.Mesh(track(new THREE.TorusGeometry(0.075, 0.016, 6, 20)), glowMat(C.steel, 0.1, track))
   band.rotation.x = Math.PI / 2
   g.add(band)
-  g.add(mesh(new THREE.OctahedronGeometry(0.028), mat.get(RARITY[rarity].color, { glow: Math.max(0.5, RARITY[rarity].glow) }), 0, 0.01, 0.06))
-  return g
-}
-
-function buildAmulet(mat: Materials, rarity: GearRarity): THREE.Group {
-  const g = new THREE.Group()
-  const chain = mesh(new THREE.TorusGeometry(0.15, 0.008, 4, 24, Math.PI), mat.get(C.steel, { metal: true }), 0, 1.15, 0.12)
-  chain.rotation.set(0.35, 0, Math.PI)
-  g.add(chain)
-  const gem = mesh(new THREE.OctahedronGeometry(0.05), mat.get(RARITY[rarity].color, { glow: Math.max(0.6, RARITY[rarity].glow) }), 0, 1.02, 0.24)
-  gem.scale.y = 1.3
+  const gem = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.03)), glowMat(RARITY[rarity].color, Math.max(0.6, RARITY[rarity].glow * 3), track))
+  gem.position.set(0, 0, 0.085)
   g.add(gem)
   return g
 }
 
-/** The relic floats above the left shoulder, like a familiar. */
-function buildRelic(mat: Materials, shape: RelicShape, rarity: GearRarity): THREE.Group {
+function buildAmulet(rarity: GearRarity, track: <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T): THREE.Group {
   const g = new THREE.Group()
-  g.position.set(0.55, 1.62, -0.05)
-  const glow = mat.get(RARITY[rarity].color, { glow: Math.max(0.8, RARITY[rarity].glow) })
+  const gem = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.06)), glowMat(RARITY[rarity].color, Math.max(0.7, RARITY[rarity].glow * 3), track))
+  gem.scale.y = 1.35
+  g.add(gem)
+  const setting = new THREE.Mesh(track(new THREE.TorusGeometry(0.07, 0.012, 4, 16)), glowMat(C.steel, 0.1, track))
+  g.add(setting)
+  return g
+}
+
+/** The relic floats above the right shoulder, like a familiar, and turns slowly. */
+function buildRelic(shape: RelicShape, rarity: GearRarity, track: <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T): THREE.Group {
+  const g = new THREE.Group()
+  const glow = glowMat(RARITY[rarity].color, Math.max(0.8, RARITY[rarity].glow * 3), track)
   if (shape === 'tome') {
-    const book = mesh(new THREE.BoxGeometry(0.16, 0.2, 0.05), mat.get('#3b1f4f'), 0, 0, 0)
-    book.rotation.set(0.2, -0.5, 0.15)
+    const book = new THREE.Mesh(track(new THREE.BoxGeometry(0.16, 0.2, 0.05)), glowMat('#3b1f4f', 0, track))
     g.add(book)
-    const pages = mesh(new THREE.BoxGeometry(0.14, 0.18, 0.052), mat.get('#e9e2cf'), 0.012, 0, 0)
-    pages.rotation.copy(book.rotation)
+    const pages = new THREE.Mesh(track(new THREE.BoxGeometry(0.14, 0.18, 0.052)), glowMat('#e9e2cf', 0, track))
+    pages.position.x = 0.012
     g.add(pages)
-    const sigil = mesh(new THREE.OctahedronGeometry(0.03), glow, 0, 0, 0.04)
-    sigil.rotation.copy(book.rotation)
+    const sigil = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.03)), glow)
+    sigil.position.z = 0.04
     g.add(sigil)
   } else {
-    const crystal = mesh(new THREE.OctahedronGeometry(0.08), glow)
+    const crystal = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.08)), glow)
     crystal.scale.y = 1.6
     g.add(crystal)
   }
-  const halo = mesh(new THREE.TorusGeometry(0.13, 0.006, 4, 32), mat.get(C.electric, { glow: 1 }))
+  const halo = new THREE.Mesh(track(new THREE.TorusGeometry(0.13, 0.006, 4, 32)), glowMat(C.electric, 1, track))
   halo.rotation.x = Math.PI / 2
   halo.position.y = -0.17
   g.add(halo)
   return g
+}
+
+// ---------------------------------------------------------------------------
+// Platform and cleanup
+// ---------------------------------------------------------------------------
+
+function buildPlatform(track: <T extends THREE.Material | THREE.BufferGeometry>(x: T) => T): THREE.Group {
+  const g = new THREE.Group()
+  const base = new THREE.Mesh(track(new THREE.CylinderGeometry(1.0, 1.08, 0.08, 40)), track(new THREE.MeshStandardMaterial({ color: C.navy, roughness: 0.95 })))
+  base.position.y = -0.04
+  g.add(base)
+  const ring = new THREE.Mesh(track(new THREE.TorusGeometry(1.02, 0.012, 6, 64)), glowMat(C.electric, 1.2, track))
+  ring.rotation.x = Math.PI / 2
+  ring.position.y = 0.005
+  g.add(ring)
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + 0.5
+    const rune = new THREE.Mesh(track(new THREE.OctahedronGeometry(0.035)), glowMat(C.violet, 1, track))
+    rune.position.set(Math.sin(a) * 0.9, 0.04, Math.cos(a) * 0.9)
+    g.add(rune)
+  }
+  return g
+}
+
+/** Frees the geometry, materials and textures that came from a loaded file. */
+function disposeObject(root: THREE.Object3D) {
+  root.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return
+    o.geometry.dispose()
+    const mats = Array.isArray(o.material) ? o.material : [o.material]
+    for (const m of mats) {
+      const sm = m as THREE.MeshStandardMaterial
+      sm.map?.dispose()
+      m.dispose()
+    }
+  })
 }
