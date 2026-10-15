@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { cx } from '@/utils/format'
+import { AxisLabels, tooltipSide } from './BarChart'
 
 export interface StackedDatum {
   label: string
+  /** Short text for the x axis (defaults to label). */
+  axisLabel?: string
   /** One value per series, in the order of `series`. */
   values: number[]
   tooltip?: string
@@ -61,7 +64,7 @@ export function StackedBarChart({
                     }} />
                 ))}
                 {hover === i && (
-                  <div className="pointer-events-none absolute bottom-full z-10 mb-1 whitespace-nowrap rounded-lg bg-night px-2.5 py-1.5 text-left text-xs text-ink shadow-xl ring-1 ring-white/10"
+                  <div className={cx('pointer-events-none absolute bottom-full z-10 mb-1 w-max max-w-[12rem] whitespace-normal rounded-lg bg-night px-2.5 py-1.5 text-left text-xs text-ink shadow-xl ring-1 ring-white/10 [@media(hover:none)]:hidden', tooltipSide(i, data.length))}
                     style={{ bottom: `${(totals[i] / max) * 100}%` }}>
                     {d.tooltip ?? `${d.label}: ${formatValue(totals[i])}`}
                   </div>
@@ -71,11 +74,7 @@ export function StackedBarChart({
           </div>
         </div>
       </div>
-      <div className="ml-12 mt-1.5 flex gap-[2px]">
-        {data.map((d, i) => (
-          <span key={`${d.label}-${i}`} className={cx('flex-1 truncate text-center text-[10px]', selected === i ? 'text-ink' : 'text-fog')}>{d.label}</span>
-        ))}
-      </div>
+      <AxisLabels labels={data.map((d) => d.axisLabel ?? d.label)} offsetClass="ml-12" selected={selected} />
       <ul className="mt-2 flex flex-wrap gap-3 text-[11px] text-mist">
         {series.map((s) => (
           <li key={s.name} className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: s.color }} />{s.name}</li>

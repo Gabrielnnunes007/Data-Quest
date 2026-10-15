@@ -25,7 +25,7 @@ const SERIES = [
   { name: 'Estudo externo registrado', color: '#38bdf8' },
 ]
 
-interface Bucket { label: string; from: string; to: string }
+interface Bucket { label: string; axis: string; from: string; to: string }
 
 function buckets(period: Period, today: string): Bucket[] {
   const n = PERIODS.find((p) => p.id === period)!.buckets
@@ -33,14 +33,15 @@ function buckets(period: Period, today: string): Bucket[] {
     const k = n - 1 - i
     if (period === 'dia') {
       const d = addDays(today, -k)
-      return { label: fmtDay(d), from: d, to: d }
+      return { label: fmtDay(d), axis: String(Number(d.slice(8))), from: d, to: d }
     }
     if (period === 'semana') {
       const from = addDays(weekStart(today), -7 * k)
-      return { label: fmtDay(from), from, to: addDays(from, 6) }
+      return { label: `semana de ${fmtDay(from)}`, axis: fmtDay(from), from, to: addDays(from, 6) }
     }
     const from = addMonths(monthStart(today), -k)
-    return { label: fmtDay(from, { month: 'short' }).replace('.', ''), from, to: addDays(addMonths(from, 1), -1) }
+    const month = fmtDay(from, { month: 'short' }).replace('.', '')
+    return { label: month, axis: month, from, to: addDays(addMonths(from, 1), -1) }
   })
 }
 
@@ -77,7 +78,7 @@ export function StudyTimePanel() {
     const inside = filtered.filter((r) => r.day >= b.from && r.day <= b.to)
     const internal = inside.reduce((s, r) => s + r.internal, 0)
     const external = inside.reduce((s, r) => s + r.external, 0)
-    return { label: b.label, values: [internal, external], tooltip: `${b.label}: ${fmtMinutes(internal + external)} (app ${fmtMinutes(internal)} · externo ${fmtMinutes(external)})` }
+    return { label: b.label, axisLabel: b.axis, values: [internal, external], tooltip: `${b.label}: ${fmtMinutes(internal + external)} (app ${fmtMinutes(internal)} · externo ${fmtMinutes(external)})` }
   })
   const totalInternal = chart.reduce((s, d) => s + d.values[0], 0)
   const totalExternal = chart.reduce((s, d) => s + d.values[1], 0)

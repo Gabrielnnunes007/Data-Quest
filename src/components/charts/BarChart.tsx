@@ -3,6 +3,8 @@ import { cx } from '@/utils/format'
 
 export interface BarDatum {
   label: string
+  /** Short text for the x axis (defaults to label). */
+  axisLabel?: string
   value: number
   /** Full text for the tooltip (defaults to label: value). */
   tooltip?: string
@@ -61,7 +63,7 @@ export function BarChart({
                   }}
                 />
                 {hover === i && (
-                  <div className="pointer-events-none absolute bottom-full z-10 mb-2 whitespace-nowrap rounded-lg bg-night px-2.5 py-1.5 text-xs text-ink shadow-xl ring-1 ring-white/10"
+                  <div className={cx('pointer-events-none absolute bottom-full z-10 mb-2 w-max max-w-[12rem] whitespace-normal rounded-lg bg-night px-2.5 py-1.5 text-xs text-ink shadow-xl ring-1 ring-white/10', tooltipSide(i, data.length))}
                     style={{ bottom: `${(d.value / max) * 100}%` }}>
                     {d.tooltip ?? `${d.label}: ${formatValue(d.value)}`}
                   </div>
@@ -71,11 +73,27 @@ export function BarChart({
           </div>
         </div>
       </div>
-      <div className="ml-11 mt-1.5 flex gap-[2px]">
-        {data.map((d, i) => (
-          <span key={`${d.label}-${i}`} className="flex-1 truncate text-center text-[10px] text-fog">{d.label}</span>
-        ))}
-      </div>
+      <AxisLabels labels={data.map((d) => d.axisLabel ?? d.label)} offsetClass="ml-11" />
     </div>
   )
+}
+
+/** X-axis labels: short text, alternate labels hidden on phones when there are many bars, edge labels kept inside. */
+export function AxisLabels({ labels, offsetClass, selected }: { labels: string[]; offsetClass: string; selected?: number | null }) {
+  const n = labels.length
+  return (
+    <div className={cx(offsetClass, 'mt-1.5 flex gap-[2px]')} aria-hidden>
+      {labels.map((label, i) => (
+        <span key={`${label}-${i}`} className={cx('relative h-3.5 flex-1', n > 8 && (n - 1 - i) % 2 === 1 && 'max-sm:invisible')}>
+          <span className={cx('absolute whitespace-nowrap text-[10px]', selected === i ? 'text-ink' : 'text-fog',
+            i === 0 ? 'left-0' : i === n - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2')}>{label}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+/** Tooltip anchored on the side of the bar that keeps it on screen; wraps instead of widening the page. */
+export function tooltipSide(i: number, n: number): string {
+  return i < n / 2 ? 'left-0' : 'right-0'
 }
