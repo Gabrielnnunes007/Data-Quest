@@ -98,5 +98,5 @@ export function CodeEditor({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [docVersion])
 
-  return <div ref={host} className="h-full overflow-hidden rounded-xl bg-void/80 ring-1 ring-white/10 focus-within:ring-arcane/50" style={{ minHeight }} />
+  return <div ref={host} className="overflow-hidden rounded-xl bg-void/80 ring-1 ring-white/10 focus-within:ring-arcane/50" style={{ minHeight }} />
 }

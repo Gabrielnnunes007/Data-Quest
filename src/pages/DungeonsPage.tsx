@@ -56,7 +56,7 @@ function DungeonList({ dungeons }: { dungeons: Dungeon[] }) {
       <p className="mx-auto max-w-2xl text-center text-sm text-mist">
         Seis salas com monstros, armadilhas, um baú e um chefe. Os desafios vêm de fases que você já abriu. Recuar não custa nada, e vencer pode render espólios.
       </p>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {dungeons.map((d, i) => (
           <Link key={d.id} to={d.locked ? '#' : `/masmorras/${d.id}`} onClick={(e) => d.locked && e.preventDefault()}
             className={cx('panel relative overflow-hidden p-5', d.locked ? 'opacity-70' : 'panel-interactive')}>

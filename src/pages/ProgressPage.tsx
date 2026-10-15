@@ -61,7 +61,7 @@ export default function ProgressPage() {
         <Tile icon={<Trophy size={18} />} tone="text-gold" label="Conquistas" value={`${player.achievements.length}/${content.achievements.length}`} />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="panel p-5">
           <SectionTitle eyebrow="Evolução semanal" title="XP por semana" />
           <BarChart data={weeklyXp(stats.xp)} formatValue={(n) => fmt(n)} />
@@ -69,7 +69,7 @@ export default function ProgressPage() {
         <StudyTimePanel />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="panel p-5">
           <SectionTitle eyebrow="Áreas estudadas" title="Onde seu tempo foi investido" />
           <AreaBreakdown sessions={stats.sessions} />

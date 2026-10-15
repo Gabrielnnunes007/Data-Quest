@@ -33,7 +33,7 @@ export default function QuestsPage() {
     <div className="space-y-5">
       <PageTitle section="Missões" title="Diário de missões" />
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="panel p-5">
           <SectionTitle eyebrow="🎯 Missão de hoje" title={today?.title ?? 'Nenhuma missão pendente'} />
           {today ? (
@@ -77,7 +77,7 @@ export default function QuestsPage() {
       {bosses.length > 0 && (
         <section>
           <SectionTitle eyebrow="👹 Bosses" title="Guardiões à sua espera" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {bosses.map((b) => {
               const st = player.bosses.find((x) => x.boss_id === b.id)
               return (

@@ -71,7 +71,7 @@ export default function SimuladoPage() {
       <section className="panel space-y-5 p-5">
         <div>
           <p className="label">Território</p>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {campaigns.map((c) => {
               const n = pools[c.id] ?? 0
               const ok = n >= MIN_POOL
@@ -88,7 +88,7 @@ export default function SimuladoPage() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Choice label="Questões" options={SIZES} value={size} onChange={setSize} format={(n) => `${n}`} disabled={(n) => n > Math.max(pool, MIN_POOL)} />
           <Choice label="Tempo" options={DURATIONS} value={minutes} onChange={setMinutes} format={(n) => `${n} min`} />
         </div>

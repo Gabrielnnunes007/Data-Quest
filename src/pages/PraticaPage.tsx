@@ -56,7 +56,7 @@ export default function PraticaPage() {
               <p className="max-w-2xl text-sm text-mist">{m.text}</p>
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {content.drills.filter((d) => d.mode === m.mode).map((d) => (
               <DrillCard key={d.id} drill={d} progress={progress.data} />
             ))}
