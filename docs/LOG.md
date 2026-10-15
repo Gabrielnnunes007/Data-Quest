@@ -40,7 +40,7 @@
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 | 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 | 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
-| 15/10 | — | feat | Visual de terror: fundo de masmorra em todas as telas e chefes macabros (garras, sangue, presas); chefes aceitam imagens pintadas | — |
+| 15/10 | — | feat | Visual de terror: fundo de masmorra em todas as telas e chefes macabros (garras, sangue, presas) | — |
 | 15/10 | — | feat | Catálogo de equipamentos dobrado: 96 peças (16 por espaço), 36 na loja e 60 só como espólio | migration 0015 |
 | 14/10 | — | feat | Poses do personagem desbloqueadas por nível | — |
 | 14/10 | — | feat | Espólio em 3D: a peça nova aparece vestida no personagem, com Equipar agora | — |
@@ -54,7 +54,6 @@
 **Pedido:** "mais macabro, coisa de terror, tipo jogo" nos chefes, e uma imagem no fundo das telas.
 - **Fundo:** parede de masmorra (textura de 9 KB gerada por `scripts/authoring/stone-wall.py`, sem arte de terceiros), duas tochas tremulando, névoa passando, brilho vermelho embaixo e vinheta. Fica atrás de tudo; os painéis continuam 92% opacos, então a leitura não muda. Respeita "reduzir movimento".
 - **Chefes:** todos os 124 ganharam pilares, correntes, chão com poça de sangue, garras ossudas com pontas ensanguentadas, sangue escorrendo do topo, névoa, granulado e vinheta vermelha; olhos pulsando com lágrimas de sangue; bocas com presas (espectro, máscara, dragão, bruxa, autômato); paletas mais escuras.
-- **Imagens pintadas:** um arquivo em `src/components/art/boss-images/` substitui o desenho daquele chefe, da criatura no território ou da criatura inteira. Guia com nomes, formato, direitos e textos para gerar: `docs/ARTE-CHEFES.md`.
 - As imagens de referência enviadas não foram usadas: são arte de terceiros e o site é público. Supabase: nada a rodar.
 
 ### 15/10 · Mais equipamentos

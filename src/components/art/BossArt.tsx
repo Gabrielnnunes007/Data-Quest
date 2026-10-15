@@ -3,32 +3,13 @@ import { cx } from '@/utils/format'
 import { parseLook } from './bossLooks'
 import { HorrorBackdrop, HorrorForeground } from './bossHorror'
 
-/**
- * Optional painted portraits. Drop a file in ./boss-images named after the
- * boss's art key and it replaces the drawing; the most specific name wins:
- *   wraith-sql-sql.webp (one boss) > wraith-sql.webp (creature + territory) > wraith.webp (creature).
- * Missing files fall back to the drawing, so the folder can fill up slowly.
- */
-const IMAGES = import.meta.glob('./boss-images/*.{webp,png,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
-const IMAGE_BY_NAME = new Map(Object.entries(IMAGES).map(([path, url]) => [path.replace(/^.*\//, '').replace(/\.[a-z]+$/, '').toLowerCase(), url]))
-
-export function bossImage(artKey: string): string | undefined {
-  const parts = artKey.toLowerCase().split(':').map((p) => p.replace(/[^a-z0-9]+/g, '-'))
-  for (let n = parts.length; n >= 1; n--) {
-    const hit = IMAGE_BY_NAME.get(parts.slice(0, n).join('-'))
-    if (hit) return hit
-  }
-  return undefined
-}
-
-/** Boss portraits. A painted image when there is one, otherwise a layered SVG with its own palette and aura. */
+/** Boss portraits. Each one is a layered SVG with its own palette and aura. */
 export function BossArt({
   artKey, className, defeated = false, locked = false, hurt = false,
 }: { artKey: string; className?: string; defeated?: boolean; locked?: boolean; hurt?: boolean }) {
   const uid = useId().replace(/:/g, '')
   const id = (n: string) => `${uid}-${n}`
   const scene = portraitFor(artKey)
-  const image = bossImage(artKey)
 
   return (
     <svg
@@ -66,23 +47,12 @@ export function BossArt({
           <stop offset="1" stopColor="#05070f" stopOpacity="0.9" />
         </linearGradient>
       </defs>
-      {image ? (
-        <>
-          <rect width="300" height="300" fill="#05030a" />
-          <image href={image} width="300" height="300" preserveAspectRatio="xMidYMid slice" />
-          <rect width="300" height="300" fill={`url(#${id('fade')})`} />
-          <HorrorForeground id={id} hurt={hurt} claws={false} />
-        </>
-      ) : (
-        <>
-          <rect width="300" height="300" fill={`url(#${id('bg')})`} />
-          <HorrorBackdrop id={id} aura={scene.aura} />
-          <circle cx="150" cy="140" r="130" fill={`url(#${id('aura')})`} opacity="0.45" className="animate-pulse-glow" />
-          {scene.draw(id)}
-          <rect width="300" height="300" fill={`url(#${id('fade')})`} />
-          <HorrorForeground id={id} hurt={hurt} />
-        </>
-      )}
+      <rect width="300" height="300" fill={`url(#${id('bg')})`} />
+      <HorrorBackdrop id={id} aura={scene.aura} />
+      <circle cx="150" cy="140" r="130" fill={`url(#${id('aura')})`} opacity="0.45" className="animate-pulse-glow" />
+      {scene.draw(id)}
+      <rect width="300" height="300" fill={`url(#${id('fade')})`} />
+      <HorrorForeground id={id} hurt={hurt} />
     </svg>
   )
 }
