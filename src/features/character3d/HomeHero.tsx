@@ -4,6 +4,7 @@ import { useGame } from '@/features/game/GameProvider'
 import { HeroView } from './HeroView'
 import { bodyFor } from './assets'
 import { wornGear } from './gear'
+import { usePose } from './poses'
 
 /** What the hero last "saw" on this device: missions done, streak and bosses beaten. */
 interface Seen { missions: number; streak: number; bosses: number }
@@ -47,6 +48,7 @@ export function HomeHero() {
   const { player, content } = useGame()
   const { pieces } = useMemo(() => wornGear(player.equipment, content.items), [player.equipment, content.items])
   const userId = player.profile.id
+  const [pose] = usePose(userId, player.profile.level)
   const now: Seen = {
     missions: player.completedMissions.size,
     streak: player.streak.current_streak,
@@ -61,7 +63,7 @@ export function HomeHero() {
 
   return (
     <div>
-      <HeroView pieces={pieces} body={bodyFor(player.profile.avatar)} avatar={player.profile.avatar} size="mini" cheerOnReady={!!news} />
+      <HeroView pieces={pieces} body={bodyFor(player.profile.avatar)} avatar={player.profile.avatar} pose={pose} size="mini" cheerOnReady={!!news} />
       {news && (
         <p className="mt-1 flex items-start justify-center gap-1.5 px-2 text-center text-xs text-gold">
           <PartyPopper size={14} className="mt-px shrink-0" /> <span>Desde a sua última visita: {news}</span>

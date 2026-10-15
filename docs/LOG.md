@@ -40,12 +40,20 @@
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 | 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 | 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
+| 14/10 | — | feat | Poses do personagem desbloqueadas por nível | — |
 | 14/10 | — | feat | Espólio em 3D: a peça nova aparece vestida no personagem, com Equipar agora | — |
 | 14/10 | — | feat | Personagem 3D (KayKit, CC0): corpo pela classe, armaduras com peças reais, provador na Loja e no Inventário, comemoração ao equipar, aura de raridade e herói no Início | — |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 14/10 · Poses por nível
+**Pedido:** item 3 das ideias depois do personagem 3D.
+- Na tela Personagem, abaixo do herói, o seletor **Pose**: Descanso (nível 1), Guarda (5), Prontidão (10), Conjuração (15) e Meditação (20). As bloqueadas aparecem com cadeado e o nível.
+- A pose escolhida vale em todo lugar onde o herói aparece (Personagem, Início, Provador, Espólio) e fica guardada neste aparelho (`localStorage`); é só visual, não precisa do banco.
+- As animações vêm de um arquivo compartilhado (`anims-poses.glb`, 175 KB), baixado só quando uma pose diferente de Descanso está em uso. Como todos os corpos têm o mesmo esqueleto, servem para as 5 classes.
+- `poses.ts` não importa Three.js, então as telas listam as poses sem carregar o 3D. Supabase: nada a rodar.
 
 ### 14/10 · Espólio em 3D
 **Pedido:** item 2 das ideias depois do personagem 3D.

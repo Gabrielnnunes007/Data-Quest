@@ -7,6 +7,7 @@ import type { EquipmentSlot, InventoryItem } from '@/types/database'
 import { HeroView } from './HeroView'
 import { bodyFor } from './assets'
 import { wornGear } from './gear'
+import { usePose } from './poses'
 
 /**
  * "Provador": shows the hero wearing `item` over the current equipment.
@@ -32,10 +33,11 @@ function TryOnModal({ item, onClose }: { item: InventoryItem; onClose: () => voi
     [player.equipment, content.items, item],
   )
   const avatar = player.profile.avatar
+  const [pose] = usePose(player.profile.id, player.profile.level)
   return (
     <Modal open onClose={onClose} title="Provador">
       <div className="-mx-5 sm:-mx-6">
-        <HeroView pieces={pieces} body={bodyFor(avatar)} avatar={avatar} size="compact" />
+        <HeroView pieces={pieces} body={bodyFor(avatar)} avatar={avatar} pose={pose} size="compact" />
       </div>
       <div className="mt-3 text-center">
         <p className="font-semibold">{item.name}</p>
