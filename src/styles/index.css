@@ -85,6 +85,31 @@
   10% { opacity: 0.8; }
   100% { transform: translateY(-120px); opacity: 0; }
 }
+/* Dungeon backdrop: torch light that never settles, fog that drifts past. */
+@keyframes torch-flicker {
+  0%, 100% { opacity: 0.85; }
+  12% { opacity: 0.62; }
+  20% { opacity: 0.9; }
+  34% { opacity: 0.7; }
+  48% { opacity: 0.95; }
+  61% { opacity: 0.66; }
+  77% { opacity: 0.88; }
+  88% { opacity: 0.72; }
+}
+@keyframes fog-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes eye-throb {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes drip {
+  0% { transform: translateY(0) scaleY(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateY(26px) scaleY(1); opacity: 1; }
+  100% { transform: translateY(46px) scaleY(1.1); opacity: 0; }
+}
 
 /* ---------------------------------------------------------------------------
    Base
@@ -93,20 +118,21 @@
   :root {
     color-scheme: dark;
   }
+  /* The page background lives on html (the canvas), not body: a body background
+     would paint over the fixed dungeon backdrop, which sits at z-index -10. */
   html {
-    background: var(--color-abyss);
-    -webkit-tap-highlight-color: transparent;
-  }
-  body {
-    min-height: 100dvh;
-    font-family: var(--font-sans);
-    color: var(--color-ink);
     background:
       radial-gradient(1200px 600px at 80% -10%, rgb(91 108 255 / 0.12), transparent 60%),
       radial-gradient(900px 500px at -10% 10%, rgb(139 92 246 / 0.1), transparent 60%),
       radial-gradient(800px 600px at 50% 120%, rgb(208 79 224 / 0.06), transparent 60%),
       var(--color-abyss);
     background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
