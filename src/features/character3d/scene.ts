@@ -17,8 +17,8 @@ export { WebGLUnavailableError, type GearRarity } from './viewport'
 export type { PoseKey } from './poses'
 
 export type GearSlot = 'arma' | 'armadura' | 'botas' | 'anel' | 'amuleto' | 'reliquia'
-export type WeaponShape = 'sword' | 'greatsword' | 'axe' | 'greataxe' | 'dagger' | 'staff'
-export type ArmorShape = 'tunic' | 'plate' | 'mantle' | 'regal'
+export type WeaponShape = 'sword' | 'greatsword' | 'axe' | 'greataxe' | 'dagger' | 'staff' | 'wand' | 'crossbow'
+export type ArmorShape = 'tunic' | 'plate' | 'mantle' | 'regal' | 'warlord' | 'spellblade' | 'hunter'
 export type RelicShape = 'crystal' | 'tome'
 
 /** One equipped piece, already translated from the inventory item. */
@@ -55,19 +55,24 @@ const PART_LIBRARY: Record<string, PartLibrary> = {
   '1H_Sword': 'knight', '2H_Sword': 'knight', Knight_Helmet: 'knight', Knight_Cape: 'knight',
   '1H_Axe': 'barbarian', '2H_Axe': 'barbarian', Barbarian_Hat: 'barbarian', Barbarian_Cape: 'barbarian',
   '2H_Staff': 'mage', '1H_Wand': 'mage', Mage_Hat: 'mage', Mage_Cape: 'mage', Spellbook: 'mage',
-  Knife: 'rogue', Rogue_Cape: 'rogue',
+  Knife: 'rogue', Rogue_Cape: 'rogue', '1H_Crossbow': 'rogue',
 }
 
 const WEAPON_PART: Record<WeaponShape, string> = {
   sword: '1H_Sword', greatsword: '2H_Sword', axe: '1H_Axe', greataxe: '2H_Axe', dagger: 'Knife', staff: '2H_Staff',
+  wand: '1H_Wand', crossbow: '1H_Crossbow',
 }
 
-/** Each armour has its own look: a light cape, knight plate, mage robes or a fur mantle. */
+/** Each armour has its own look: a light cape, knight plate, mage robes, a fur mantle, or a mix of them. */
 const ARMOR_PARTS: Record<ArmorShape, string[]> = {
   tunic: ['Rogue_Cape'],
   plate: ['Knight_Helmet', 'Knight_Cape'],
   mantle: ['Mage_Hat', 'Mage_Cape'],
   regal: ['Barbarian_Hat', 'Barbarian_Cape'],
+  // Mixes of the same parts, for the second wave of armour (15/10).
+  warlord: ['Knight_Helmet', 'Barbarian_Cape'],
+  spellblade: ['Mage_Hat', 'Knight_Cape'],
+  hunter: ['Barbarian_Hat', 'Rogue_Cape'],
 }
 const HEAD_PARTS = new Set(['Knight_Helmet', 'Mage_Hat', 'Barbarian_Hat'])
 

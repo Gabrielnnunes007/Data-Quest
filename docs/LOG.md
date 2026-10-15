@@ -40,6 +40,7 @@
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 | 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 | 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
+| 15/10 | — | feat | Catálogo de equipamentos dobrado: 96 peças (16 por espaço), 36 na loja e 60 só como espólio | migration 0015 |
 | 14/10 | — | feat | Poses do personagem desbloqueadas por nível | — |
 | 14/10 | — | feat | Espólio em 3D: a peça nova aparece vestida no personagem, com Equipar agora | — |
 | 14/10 | — | feat | Personagem 3D (KayKit, CC0): corpo pela classe, armaduras com peças reais, provador na Loja e no Inventário, comemoração ao equipar, aura de raridade e herói no Início | — |
@@ -47,6 +48,15 @@
 ---
 
 ## 3. Entregas em detalhe
+
+### 15/10 · Mais equipamentos
+**Pedido:** "tem poucos equipamentos... deixar maior com mais itens".
+- 48 peças novas (8 por espaço), com temas de Python, Power BI, Estatística e carreira. Total: **96 peças, 16 por espaço**.
+- Loja: +12 peças (uma comum de 150 e uma rara de 400 por espaço), total da loja 24.000 moedas. Espólio: +36 peças (2 raras, 2 épicas e 2 lendárias por espaço), total de 60.
+- A loja cresceu pouco de propósito: o jogo inteiro paga ~19.300 moedas e o teste de economia exige que pague pelo menos 60% da loja. O grosso das novidades vem de chefes, Pesadelos, Memória e masmorras.
+- Probabilidades, raridades, preços, os 6 espaços e o tratamento de repetidas **não mudaram**: o sorteio já escolhe entre todas as peças de espólio da raridade sorteada, então as novas entram sozinhas.
+- No 3D: novas formas de arma (varinha, besta) e armaduras mistas (senhor da guerra, lâmina arcana, caçador) montadas com peças KayKit que já tínhamos.
+- **Supabase:** rodar `supabase/migrations/20261015001500_more_equipment.sql` no SQL Editor (só insere/atualiza `inventory_items`; progresso e inventário intactos).
 
 ### 14/10 · Poses por nível
 **Pedido:** item 3 das ideias depois do personagem 3D.
