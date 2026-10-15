@@ -1,21 +1,30 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Minus, Plus, RotateCcw, RotateCw, Undo2 } from 'lucide-react'
-import { createCharacterStage, type CharacterStage, type GearPiece } from './scene'
+import { createCharacterStage, type BodyKey, type CharacterStage, type GearPiece } from './scene'
 import { STAGE_ASSETS } from './assets'
+import { cx } from '@/utils/format'
 
 /**
  * The WebGL canvas of the hero. Loaded on demand (React.lazy) so Three.js and
- * the Knight only download on the Personagem screen. If WebGL cannot start,
- * the model fails to load or the context is lost, it shows `fallback` (the 2D portrait).
+ * the models only download where a hero is shown. If WebGL cannot start, a
+ * model fails to load or the context is lost, it shows `fallback` (the 2D portrait).
  */
-export default function CharacterViewer({ pieces, fallback }: { pieces: GearPiece[]; fallback: ReactNode }) {
+export default function CharacterViewer({ pieces, body, fallback, compact = false }: {
+  pieces: GearPiece[]
+  body: BodyKey
+  fallback: ReactNode
+  /** Shorter canvas, for the try-on window. */
+  compact?: boolean
+}) {
   const hostRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<CharacterStage | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
 
+  // A new class means a new body: the stage is rebuilt.
   useEffect(() => {
     const host = hostRef.current
     if (!host) return
+    setState('loading')
     const fail = () => {
       stageRef.current?.dispose()
       stageRef.current = null
@@ -24,6 +33,7 @@ export default function CharacterViewer({ pieces, fallback }: { pieces: GearPiec
     let stage: CharacterStage
     try {
       stage = createCharacterStage(host, STAGE_ASSETS, {
+        body,
         reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
         onReady: () => setState('ready'),
         onError: fail,
@@ -38,12 +48,12 @@ export default function CharacterViewer({ pieces, fallback }: { pieces: GearPiec
       stage.dispose()
       stageRef.current = null
     }
-  }, [])
+  }, [body])
 
   // Runs after the stage exists (effects run in order), and again when the equipment changes.
   useEffect(() => {
     stageRef.current?.setGear(pieces)
-  }, [pieces])
+  }, [pieces, body])
 
   if (state === 'failed') return <>{fallback}</>
 
@@ -63,10 +73,10 @@ export default function CharacterViewer({ pieces, fallback }: { pieces: GearPiec
   return (
     <div>
       <div className="relative">
-        <div ref={hostRef} className="h-[340px] w-full cursor-grab active:cursor-grabbing sm:h-[420px]" />
+        <div ref={hostRef} className={cx('w-full cursor-grab active:cursor-grabbing', compact ? 'h-[300px]' : 'h-[340px] sm:h-[420px]')} />
         {state === 'loading' && (
           <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-mist" role="status">
-            Invocando o cavaleiro...
+            Invocando o personagem...
           </p>
         )}
       </div>

@@ -10,6 +10,7 @@ import type { EquipmentSlot } from '@/types/database'
 import { inventoryCount } from '@/lib/game'
 import { cx, fmtDateTime } from '@/utils/format'
 import { PageTitle } from '@/components/ui/PageTitle'
+import { TryOnButton } from '@/features/character3d/TryOnButton'
 
 export default function InventoryPage() {
   const { content, player, act } = useGame()
@@ -85,13 +86,18 @@ export default function InventoryPage() {
           {gear.filter((i) => inventoryCount(player, i.id) > 0).map((item) => {
             const worn = player.equipment[item.slot as EquipmentSlot] === item.id
             return (
-              <div key={item.id} className={cx('panel flex items-center gap-3 p-4 ring-1', item.rarity && RARITY_CLASS[item.rarity].ring)}>
-                <Icon name={item.icon} size={26} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">{item.name}</p>
-                  <div className="mt-1 flex items-center gap-2">{item.rarity && <RarityBadge rarity={item.rarity} />}<span className="text-xs text-fog">{SLOTS.find((s) => s.key === item.slot)?.label}</span></div>
+              <div key={item.id} className={cx('panel flex flex-col gap-3 p-4 ring-1', item.rarity && RARITY_CLASS[item.rarity].ring)}>
+                <div className="flex items-center gap-3">
+                  <Icon name={item.icon} size={26} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold">{item.name}</p>
+                    <div className="mt-1 flex items-center gap-2">{item.rarity && <RarityBadge rarity={item.rarity} />}<span className="text-xs text-fog">{SLOTS.find((s) => s.key === item.slot)?.label}</span></div>
+                  </div>
                 </div>
-                <button className={cx('btn btn-sm', worn ? 'btn-ghost' : 'btn-primary')} disabled={busy} onClick={() => void equip(item.id, worn, item.slot as string)}>{worn ? 'Tirar' : 'Equipar'}</button>
+                <div className="grid grid-cols-2 gap-2">
+                  {worn ? <span className="grid place-items-center text-xs text-life">Equipado</span> : <TryOnButton item={item} />}
+                  <button className={cx('btn btn-sm', worn ? 'btn-ghost' : 'btn-primary')} disabled={busy} onClick={() => void equip(item.id, worn, item.slot as string)}>{worn ? 'Tirar' : 'Equipar'}</button>
+                </div>
               </div>
             )
           })}

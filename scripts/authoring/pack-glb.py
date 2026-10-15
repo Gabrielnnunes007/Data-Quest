@@ -10,7 +10,7 @@ Packs a glTF/GLB into a small self-contained GLB for the Personagem screen.
 
 Standard library only. Used for the KayKit Adventurers pack (CC0):
   python3 scripts/authoring/pack-glb.py Knight.glb out/knight.glb --anim Idle --drop-mesh Badge_Shield ...
-  python3 scripts/authoring/pack-glb.py staff.gltf out/staff.glb
+  python3 scripts/authoring/pack-glb.py Mage.glb out/parts-mage.glb --keep-mesh Mage_Hat --keep-mesh Mage_Cape
 """
 import argparse
 import json
@@ -55,6 +55,7 @@ def main():
     ap.add_argument('dst')
     ap.add_argument('--anim', action='append', default=[])
     ap.add_argument('--drop-mesh', action='append', default=[])
+    ap.add_argument('--keep-mesh', action='append', default=[], help='keep only these meshes (by node name)')
     a = ap.parse_args()
     doc, bins = read(a.src)
 
@@ -63,9 +64,13 @@ def main():
         doc.pop('animations')
     # Matched by node name (mesh names in exported files are often generic).
     for n in doc.get('nodes', []):
-        if 'mesh' in n and n.get('name') in a.drop_mesh:
+        drop = n.get('name') in a.drop_mesh or (a.keep_mesh and n.get('name') not in a.keep_mesh)
+        if 'mesh' in n and drop:
             del n['mesh']
             n.pop('skin', None)
+    # With no skinned mesh left, the skin (and its inverse bind matrices) goes too.
+    if doc.get('skins') and not any('skin' in n for n in doc.get('nodes', [])):
+        doc.pop('skins')
 
     # Which accessors are still used.
     used = set()

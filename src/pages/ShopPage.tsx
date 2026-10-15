@@ -13,6 +13,7 @@ import { RarityBadge } from '@/components/ui/Misc'
 import { cx, fmt, fmtDateTime } from '@/utils/format'
 import { inventoryCount } from '@/lib/game'
 import { PageTitle } from '@/components/ui/PageTitle'
+import { TryOnButton } from '@/features/character3d/TryOnButton'
 
 type Tab = 'rewards' | 'items' | 'history'
 
@@ -274,10 +275,13 @@ function ItemsTab() {
                     </div>
                   </div>
                   <p className="mt-2 text-sm text-mist">{item.description}</p>
-                  <button className="btn btn-gold mt-3" disabled={owned || locked || poor || busy !== null} onClick={() => void buy(item.id)}>
-                    {busy === item.id ? <Spinner /> : owned ? null : locked ? <Lock size={15} /> : <Coins size={15} />}
-                    {owned ? 'Já possui' : locked ? `Abre no nível ${item.min_level}` : fmt(item.price_coins ?? 0)}
-                  </button>
+                  <div className="mt-3 grid grid-cols-[auto_1fr] gap-2">
+                    <TryOnButton item={item} />
+                    <button className="btn btn-gold" disabled={owned || locked || poor || busy !== null} onClick={() => void buy(item.id)}>
+                      {busy === item.id ? <Spinner /> : owned ? null : locked ? <Lock size={15} /> : <Coins size={15} />}
+                      {owned ? 'Já possui' : locked ? `Abre no nível ${item.min_level}` : fmt(item.price_coins ?? 0)}
+                    </button>
+                  </div>
                 </div>
               )
             })}
