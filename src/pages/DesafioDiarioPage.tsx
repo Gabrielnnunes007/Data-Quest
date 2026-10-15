@@ -51,7 +51,7 @@ function DailyChallengeView({ initial }: { initial: DailyChallenge }) {
     <div className="space-y-5">
       <Link to="/pratica" className="inline-flex items-center gap-1 text-sm text-mist hover:text-ink"><ChevronLeft size={16} /> Prática</Link>
 
-      <header className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <header className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
         <section className="panel space-y-2 p-5 animate-rise">
           <p className="eyebrow">Desafio Diário · {fmtDate(state.day, { weekday: 'long', day: '2-digit', month: 'long' })}</p>
           <h1 className="title-display text-2xl font-bold">Um exercício, o mesmo para todo mundo</h1>

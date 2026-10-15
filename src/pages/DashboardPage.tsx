@@ -30,17 +30,17 @@ export function DashboardPage() {
       <ResumeCard />
       <AdventureCenter />
 
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr]">
         <HeroCard />
         <TodayMission />
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr]">
         <CurrentCampaign />
         <NextBoss />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.6fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.6fr]">
         <DailyMinimumCard />
         <RecoveryCard />
       </div>
@@ -174,7 +174,7 @@ function CurrentCampaign() {
 
   return (
     <section className="panel panel-interactive overflow-hidden animate-rise [animation-delay:120ms]">
-      <div className="grid sm:grid-cols-[180px_1fr]">
+      <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
         <div className="relative h-32 sm:h-full">
           <TerritoryArt territory={campaign.id as TerritoryKey} />
         </div>
@@ -346,7 +346,7 @@ function StudyToolsCard() {
   const daily = useAsync(() => engine.getDailyChallenge(), [player.profile.xp_total])
   const d = daily.data
   return (
-    <section className="panel grid gap-3 p-5 sm:grid-cols-2 xl:grid-cols-4">
+    <section className="panel grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 xl:grid-cols-4">
       <Link to={d ? '/desafio-diario' : '/pratica'}
         className={cx('flex items-center gap-3 rounded-xl p-3 ring-1 transition hover:bg-white/5', d && !d.solved ? 'bg-ember/10 ring-ember/40' : 'bg-void/40 ring-white/10')}>
         {d?.solved ? <Check size={20} className="text-life" /> : <Dumbbell size={20} className={d ? 'text-ember' : 'text-arcane-light'} />}

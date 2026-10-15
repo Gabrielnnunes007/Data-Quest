@@ -90,7 +90,7 @@ function Battle({ boss }: { boss: Boss }) {
     <div className="space-y-5">
       <Link to={`/fase/${stage.id}`} className="inline-flex items-center gap-1 text-sm text-mist hover:text-ink"><ChevronLeft size={16} /> {stage.name}</Link>
 
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         {/* Arena */}
         <section className="panel panel-blood relative overflow-hidden">
           <div className="relative h-72 sm:h-96">
@@ -156,7 +156,7 @@ function Battle({ boss }: { boss: Boss }) {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="panel space-y-3 p-5">
           <p className="eyebrow">O problema</p>
           <RichText text={boss.problem} className="text-[15px] leading-relaxed" />
@@ -219,7 +219,7 @@ function CodeAttack({ boss, objectives, attempts, onAttack }: { boss: Boss; obje
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <section className="panel min-w-0 space-y-3 p-4">
         <p className="eyebrow">Sua solução ({language === 'python' ? 'Python' : 'SQL'})</p>
         <CodeEditor language={language} value={wb.query} docVersion={wb.docVersion} onChange={wb.setQuery} onRun={() => void wb.run()} schema={wb.schema} minHeight={220}
@@ -288,7 +288,7 @@ function QuizAttack({ objectives, solved, attempts, onAttack }: { objectives: Bo
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <section className="panel min-w-0 space-y-4 p-5">
         <p className="eyebrow">Suas respostas</p>
         {open.length === 0 && <p className="text-sm text-life">Todos os objetivos foram cumpridos.</p>}

@@ -63,7 +63,7 @@ function RewardsTab() {
     <>
       {error && <ErrorNote message={error} onRetry={reload} />}
       {loading && !data && <Spinner />}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data?.map((r) => {
           const affordable = player.profile.coins >= r.cost
           return (
@@ -236,7 +236,7 @@ function ItemsTab() {
   return (
     <>
       {error && <ErrorNote message={error} />}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {consumables.map((item) => (
           <div key={item.id} className="panel flex flex-col p-5 text-center">
             <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-arcane/10 text-arcane-light ring-1 ring-arcane/30 shadow-[0_0_30px_-10px_#5b6cff]">
@@ -260,7 +260,7 @@ function ItemsTab() {
               <button key={s.key} onClick={() => setSlot(s.key)} className={cx('rounded-full px-3 py-1 text-xs ring-1', slot === s.key ? 'bg-arcane/20 ring-arcane/60' : 'text-mist ring-white/10')}>{s.label}</button>
             ))}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {gear.map((item) => {
               const owned = inventoryCount(player, item.id) > 0
               const locked = level < (item.min_level ?? 1)

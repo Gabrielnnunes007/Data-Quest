@@ -116,7 +116,7 @@ export function StudyLogModal({
           </p>
         )}
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="subject">Área</label>
             <select id="subject" className="input" value={subjectId} onChange={(e) => { setSubjectId(e.target.value); setTopic('') }}>

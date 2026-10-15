@@ -50,7 +50,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1.15fr_1fr]">
+    <div className="grid grid-cols-1 min-h-dvh lg:grid-cols-[1.15fr_1fr]">
       {/* Hero */}
       <section className="relative isolate flex min-h-[46dvh] flex-col justify-end overflow-hidden px-6 pb-8 pt-10 lg:min-h-dvh lg:px-14 lg:pb-14">
         <div className="absolute inset-0 -z-10">

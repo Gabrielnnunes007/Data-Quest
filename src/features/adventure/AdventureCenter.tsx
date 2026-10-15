@@ -62,7 +62,7 @@ export function AdventureCenter() {
       </Link>
 
       {later.length > 0 && (
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {later.slice(0, 4).map((s) => (
             <li key={s.key}>
               <Link to={s.to} className="flex items-center gap-2 rounded-xl bg-white/[0.03] p-3 text-sm ring-1 ring-white/5 transition hover:bg-white/[0.06]">

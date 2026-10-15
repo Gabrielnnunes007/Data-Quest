@@ -82,7 +82,7 @@ export default function StagePage() {
 
       {gate && <GateCard gate={gate} />}
 
-      <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
         <section className="panel p-5">
           <SectionTitle eyebrow={`Missões obrigatórias · ${done}/${required.length}`} title="Caminho da fase" />
           {hasBonus && <p className="-mt-2 mb-3 text-xs text-mist">As missões bônus rendem XP e moedas extras, mas não bloqueiam a prova.</p>}

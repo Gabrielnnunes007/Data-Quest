@@ -66,12 +66,12 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-start">
         <CharacterShowcase />
         <EquipmentPanel />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.2fr]">
         <section className="panel p-5">
           <p className="eyebrow mb-3">Títulos</p>
           <ol className="space-y-2">

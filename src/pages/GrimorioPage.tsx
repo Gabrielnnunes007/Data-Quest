@@ -41,7 +41,7 @@ export default function GrimorioPage() {
       <PageTitle section="Grimório" title="O que você aprendeu não pode se perder"
         description="Cada exercício resolvido vira um card. Acertou na revisão? Ele descansa mais tempo antes de voltar. Errou? Volta para a caixa 1 e reaparece amanhã. É a repetição espaçada: revisar no momento em que você está quase esquecendo." />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.4fr]">
         <TodayCard queue={q} onStart={() => setSession(q.cards)} />
         <BoxesCard queue={q} />
       </div>

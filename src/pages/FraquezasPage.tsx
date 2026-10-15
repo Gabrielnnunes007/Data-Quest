@@ -61,7 +61,7 @@ export default function FraquezasPage() {
           action={<Link to="/campanha" className="btn btn-primary">Ir para a campanha</Link>} />
       ) : (
         <>
-          <section className="grid gap-4 md:grid-cols-3">
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {weakest.length === 0 ? (
               <div className="panel p-5 text-sm text-mist md:col-span-3">
                 Nenhum ponto fraco claro por enquanto. Continue revisando no Grimório e faça um simulado para testar de verdade.
@@ -111,7 +111,7 @@ export default function FraquezasPage() {
             <section className="panel p-5">
               <p className="eyebrow mb-1">Habilidades, da mais fraca para a mais forte</p>
               <p className="mb-3 text-xs text-fog">Acerto em tudo o que você respondeu com cada habilidade: missões, revisões e batalhas da memória (mínimo de {SKILL_MIN_ANSWERS} respostas).</p>
-              <ul className="grid gap-2 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {skills.map((k) => (
                   <li key={k.skill} className="space-y-1">
                     <div className="flex justify-between gap-2 text-xs">

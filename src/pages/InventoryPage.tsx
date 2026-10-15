@@ -82,7 +82,7 @@ export default function InventoryPage() {
       )}
 
       {tab === 'equipment' && hasGear && (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {gear.filter((i) => inventoryCount(player, i.id) > 0).map((item) => {
             const worn = player.equipment[item.slot as EquipmentSlot] === item.id
             return (
