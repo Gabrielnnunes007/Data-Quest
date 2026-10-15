@@ -100,7 +100,7 @@ function Claw({ id, flip }: { id: Id; flip?: boolean }) {
 const DRIPS: [number, number][] = [[18, 26], [64, 44], [96, 18], [170, 34], [214, 52], [262, 22], [286, 38]]
 
 /** In front of the creature: claws, blood from the top, fog, film grain and a red vignette. */
-export function HorrorForeground({ id, hurt, claws = true }: { id: Id; hurt: boolean; claws?: boolean }) {
+export function HorrorForeground({ id, hurt }: { id: Id; hurt: boolean }) {
   return (
     <g>
       <defs>
@@ -132,8 +132,8 @@ export function HorrorForeground({ id, hurt, claws = true }: { id: Id; hurt: boo
           <feGaussianBlur stdDeviation="8" />
         </filter>
       </defs>
-      {claws && <Claw id={id} />}
-      {claws && <Claw id={id} flip />}
+      <Claw id={id} />
+      <Claw id={id} flip />
       {/* Fog rolling over the floor */}
       <g filter={`url(#${id('fogblur')})`} fill="#b8aec8" opacity="0.13">
         <ellipse cx="70" cy="276" rx="80" ry="16" />
