@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { DungeonBackdrop } from '@/components/art/DungeonBackdrop'
 import { useEffect, useState } from 'react'
 import {
   Backpack, BookOpen, ChartLine, Crosshair, Dumbbell, Flame, GraduationCap, Home, LayoutGrid, Map, Plus, ScrollText, Sparkles,
@@ -66,6 +67,7 @@ export function AppLayout() {
 
   return (
     <div className="min-h-dvh lg:pl-64">
+      <DungeonBackdrop />
       <StudyPulse />
       <LootWatcher />
       <Sidebar />
