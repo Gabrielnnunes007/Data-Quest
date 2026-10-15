@@ -40,11 +40,19 @@
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 | 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 | 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
+| 14/10 | — | feat | Espólio em 3D: a peça nova aparece vestida no personagem, com Equipar agora | — |
 | 14/10 | — | feat | Personagem 3D (KayKit, CC0): corpo pela classe, armaduras com peças reais, provador na Loja e no Inventário, comemoração ao equipar, aura de raridade e herói no Início | — |
 
 ---
 
 ## 3. Entregas em detalhe
+
+### 14/10 · Espólio em 3D
+**Pedido:** item 2 das ideias depois do personagem 3D.
+- Quando cai uma **peça nova** de equipamento (chefe, Pesadelo, Memória, conquista ou masmorra), abre a janela "Espólio encontrado!" com o personagem já vestindo a peça e comemorando, o nome, a raridade e de onde veio.
+- **Equipar agora** usa o mesmo `equip_item` do Inventário; **Depois** só fecha. A peça já está na bolsa antes da janela abrir (quem concede é o servidor).
+- Peça repetida (paga em moedas) e outros espólios continuam como aviso no topo. Só uma janela por vez.
+- Nada muda em loot, probabilidades ou regras. Supabase: nada a rodar.
 
 ### 14/10 · Personagem 3D
 **Pedido:** personagem 3D no estilo RPG mobile, girando 360° com zoom e vestindo o equipamento que já existe, sem modelos pagos nem gerados. Gabriel viu uma versão feita só com geometria, escolheu o visual do pacote KayKit Adventurers e depois aprovou todas as melhorias de equipamento.
