@@ -41,6 +41,7 @@ export default function CharacterViewer({ pieces, body, pose = 'idle', fallback,
       stage = createCharacterStage(host, STAGE_ASSETS, {
         body,
         interactive: size !== 'mini',
+        halfWidth: size === 'mini' ? 0.85 : undefined,
         reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
         onReady: () => {
           setState('ready')

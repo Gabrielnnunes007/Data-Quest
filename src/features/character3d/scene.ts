@@ -95,6 +95,8 @@ export function createCharacterStage(
     reducedMotion?: boolean
     /** Orbit and zoom with the pointer (off for the small home view, which is a link). */
     interactive?: boolean
+    /** Width to keep in frame; smaller frames the hero tighter. */
+    halfWidth?: number
     /** Play the cheer animation when the equipment changes (never on the first look). */
     celebrate?: boolean
     onReady?: () => void
@@ -105,6 +107,7 @@ export function createCharacterStage(
   const view = createViewport(host, {
     reducedMotion: options.reducedMotion,
     interactive: options.interactive,
+    halfWidth: options.halfWidth,
     label: options.interactive === false ? 'Seu personagem em 3D.' : 'Personagem em 3D. Arraste para girar e use a roda ou dois dedos para aproximar.',
     onContextLost: options.onContextLost,
   })
