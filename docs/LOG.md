@@ -40,6 +40,7 @@
 | 12/10 | `86b76bf` | feat | Etapa 3: navegação no celular em 5 abas, títulos padronizados, barra Executar/Enviar fixa, "continuar de onde parou" | — |
 | 13/10 | `4af120d` | feat | Etapa 4: 3 dicas progressivas, habilidades, erros comuns e solução comentada nos 755 exercícios de SQL, Python e Power BI | migration 0010 + seed (16 partes) |
 | 13/10 | — | feat | Etapa 6: domínio das fases, Grimório por habilidade, Chefe da Memória, Portões da Memória, Central de Aventuras e Expedições | migration 0012 |
+| 25/10 | — | feat | Plano de hoje no Início: minutos por bloco (Grimório, Desafio, Inglês, Campanha, Simulado) que enchem sozinhos | migration 0017 |
 | 15/10 | — | feat | Visual de terror: fundo de masmorra em todas as telas e chefes macabros (garras, sangue, presas) | — |
 | 15/10 | — | feat | Catálogo de equipamentos dobrado: 96 peças (16 por espaço), 36 na loja e 60 só como espólio | migration 0015 |
 | 14/10 | — | feat | Poses do personagem desbloqueadas por nível | — |
@@ -49,6 +50,14 @@
 ---
 
 ## 3. Entregas em detalhe
+
+### 25/10 · Plano de hoje
+**Pedido:** "um cronograma: saber quanto tempo dedicar a cada coisa, tipo 30 min Grimório, 1h campanha".
+- Painel **Plano de hoje** no Início: blocos Nas pausas (Grimório, Desafio Diário, Inglês) e Bloco focado (Campanha, Simulado), cada um com meta em minutos.
+- Os blocos **enchem sozinhos** com o tempo que o app já mede por tela (`study_minutes.activity`): Grimório/Memória → Grimório; missões, provas, chefes e práticas → Campanha (ou Inglês, se for do English World); Desafio Diário; Simulado. Cada bloco conta até a própria meta, então sobrar tempo num não esconde a falta de outro.
+- Cada bloco leva direto para a atividade (a próxima missão do SQL, a próxima de inglês, o Grimório...).
+- Plano sugerido: dia útil 2h (Grimório 25, Desafio 15, Inglês 20, Campanha 60) e fim de semana 2h20 (Grimório 20, Campanha 90, Simulado 30). **Editar plano** muda os minutos de cada um; fica salvo na conta (`study_plans`, migration 0017, só o dono lê e escreve).
+- Masmorras ficaram fora, a pedido. Estudo externo não entra no painel (continua em "Registrar estudo externo").
 
 ### 15/10 · Visual de terror
 **Pedido:** "mais macabro, coisa de terror, tipo jogo" nos chefes, e uma imagem no fundo das telas.
