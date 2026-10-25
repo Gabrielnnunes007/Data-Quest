@@ -153,6 +153,11 @@ export function nextMission(content: GameContent, player: PlayerState): Mission 
   return undefined
 }
 
+/** Next available mission of one campaign, in play order (optional missions skipped). */
+export function nextMissionIn(content: GameContent, player: PlayerState, campaignId: string): Mission | undefined {
+  return campaignMissions(content, campaignId).find((x) => !x.is_optional && missionStatus(content, player, x) === 'available')
+}
+
 /** Next boss not yet defeated: the focused campaign first, then the others. */
 export function nextBoss(content: GameContent, player: PlayerState): Boss | undefined {
   const focus = activeCampaign(content, player)
