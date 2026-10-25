@@ -48,6 +48,8 @@ create trigger study_plans_touch before update on public.study_plans
 
 -- Player-managed data: full CRUD on the own row, like projects and career_tasks.
 alter table public.study_plans enable row level security;
+-- Supabase grants new tables to anon by default; the plan is only for signed-in players.
+revoke all on public.study_plans from anon;
 grant select, insert, update, delete on public.study_plans to authenticated;
 drop policy if exists "owner can read" on public.study_plans;
 drop policy if exists "owner can insert" on public.study_plans;
