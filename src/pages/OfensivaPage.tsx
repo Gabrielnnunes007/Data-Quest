@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Flame, Shield, Sparkles, X } from 'lucide-react'
 import { useGame } from '@/features/game/GameProvider'
 import { useAsync } from '@/hooks/useAsync'
-import { supabase, unwrap } from '@/lib/supabase'
+import { db, unwrap } from '@/lib/db'
 import { addDays, addMonths, daysInMonth, fmtDay, monthStart, weekdayMon0 } from '@/lib/dates'
 import { engine } from '@/services/engine'
 import { history } from '@/services/history'
@@ -25,9 +25,9 @@ interface MonthData {
 async function loadMonth(first: string): Promise<MonthData> {
   const last = addDays(first, daysInMonth(first) - 1)
   const [goals, protections, time] = await Promise.all([
-    supabase.from('daily_goals').select('*').gte('goal_date', first).lte('goal_date', last),
+    db.from('daily_goals').select('*').gte('goal_date', first).lte('goal_date', last),
     // Before migration 0009 these do not exist: the calendar still shows the studied days.
-    supabase.from('streak_protections').select('protected_date, kind').gte('protected_date', first).lte('protected_date', last)
+    db.from('streak_protections').select('protected_date, kind').gte('protected_date', first).lte('protected_date', last)
       .then((r) => (r.error ? { data: [], error: null } : r)),
     engine.getStudyTime(first, last).catch(() => [] as StudyTimeRow[]),
   ])

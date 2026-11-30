@@ -117,7 +117,7 @@ export function LoginPage() {
               <div>
                 <label className="label" htmlFor="password">Senha</label>
                 <input id="password" type="password" className="input" value={password} onChange={(e) => setPassword(e.target.value)}
-                  required minLength={6} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
+                  required minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
               </div>
             )}
             {error && <p className="rounded-lg bg-blood/10 p-3 text-sm text-[#ff9aa4] ring-1 ring-blood/30">{error}</p>}
