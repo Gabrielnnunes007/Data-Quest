@@ -1,4 +1,4 @@
-import { fetchAll, supabase, unwrap } from '@/lib/supabase'
+import { fetchAll, db, unwrap } from '@/lib/db'
 import type {
   Achievement, Boss, BossObjective, Campaign, Dataset, Drill, DrillStep, ExamQuestion, Exercise,
   GameConfigRow, InventoryItem, Mission, Stage, Subject, Title, Topic,
@@ -27,20 +27,20 @@ export interface GameContent {
 export async function fetchContent(): Promise<GameContent> {
   const [config, titles, subjects, topics, campaigns, stages, missions, exercises, practice, examQuestions, bosses, objectives, achievements, items] =
     await Promise.all([
-      supabase.from('game_config').select('key, value'),
-      supabase.from('titles').select('*').order('min_level'),
-      supabase.from('subjects').select('*').order('sort_order'),
-      supabase.from('topics').select('*').order('id'),
-      supabase.from('campaigns').select('*').order('sort_order'),
-      supabase.from('campaign_stages').select('*').order('position'),
-      supabase.from('missions').select('*').order('position'),
-      fetchAll<Exercise>((from, to) => supabase.from('exercises').select('*').not('mission_id', 'is', null).order('position').order('id').range(from, to)),
+      db.from('game_config').select('key, value'),
+      db.from('titles').select('*').order('min_level'),
+      db.from('subjects').select('*').order('sort_order'),
+      db.from('topics').select('*').order('id'),
+      db.from('campaigns').select('*').order('sort_order'),
+      db.from('campaign_stages').select('*').order('position'),
+      db.from('missions').select('*').order('position'),
+      fetchAll<Exercise>((from, to) => db.from('exercises').select('*').not('mission_id', 'is', null).order('position').order('id').range(from, to)),
       fetchPractice(),
-      fetchAll<ExamQuestion>((from, to) => supabase.from('exam_questions').select('*').order('position').order('id').range(from, to)),
-      supabase.from('bosses').select('*'),
-      supabase.from('boss_objectives').select('*').order('position'),
-      supabase.from('achievements').select('*').order('sort_order'),
-      supabase.from('inventory_items').select('*'),
+      fetchAll<ExamQuestion>((from, to) => db.from('exam_questions').select('*').order('position').order('id').range(from, to)),
+      db.from('bosses').select('*'),
+      db.from('boss_objectives').select('*').order('position'),
+      db.from('achievements').select('*').order('sort_order'),
+      db.from('inventory_items').select('*'),
     ])
 
   // Content removed from /content is archived, not deleted (migration 0008): it
@@ -74,8 +74,8 @@ function active<T extends { archived_at?: string | null }>(rows: T[]): T[] {
 async function fetchPractice(): Promise<{ drills: Drill[]; drillSteps: DrillStep[] }> {
   try {
     const [drills, drillSteps] = await Promise.all([
-      fetchAll<Drill>((from, to) => supabase.from('drills').select('*').order('position').order('id').range(from, to)),
-      fetchAll<DrillStep>((from, to) => supabase.from('exercises').select('*').not('drill_id', 'is', null).order('position').order('id').range(from, to)),
+      fetchAll<Drill>((from, to) => db.from('drills').select('*').order('position').order('id').range(from, to)),
+      fetchAll<DrillStep>((from, to) => db.from('exercises').select('*').not('drill_id', 'is', null).order('position').order('id').range(from, to)),
     ])
     return { drills, drillSteps: active(drillSteps) }
   } catch {
@@ -89,7 +89,7 @@ const datasetCache = new Map<string, Dataset>()
 export async function fetchDataset(id: string): Promise<Dataset> {
   const cached = datasetCache.get(id)
   if (cached) return cached
-  const dataset = unwrap<Dataset>(await supabase.from('datasets').select('*').eq('id', id).single())
+  const dataset = unwrap<Dataset>(await db.from('datasets').select('*').eq('id', id).single())
   datasetCache.set(id, dataset)
   return dataset
 }

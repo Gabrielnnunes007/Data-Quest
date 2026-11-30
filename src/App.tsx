@@ -6,7 +6,7 @@ import { GameProvider } from '@/features/game/GameProvider'
 import { StudyLogProvider } from '@/features/study/StudyLogProvider'
 import { AppLayout } from '@/layouts/AppLayout'
 import { FullScreenLoader } from '@/components/ui/Misc'
-import { isSupabaseConfigured } from '@/lib/supabase'
+import { isDbConfigured } from '@/lib/db'
 import { LoginPage } from '@/pages/LoginPage'
 import { SetupPage } from '@/pages/SetupPage'
 import { DashboardPage } from '@/pages/DashboardPage'
@@ -39,7 +39,7 @@ const DungeonsPage = lazy(() => import('@/pages/DungeonsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 export function App() {
-  if (!isSupabaseConfigured) return <SetupPage />
+  if (!isDbConfigured) return <SetupPage />
   return (
     <AuthProvider>
       <EventsProvider>

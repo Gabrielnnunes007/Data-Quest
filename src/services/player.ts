@@ -1,4 +1,4 @@
-import { fetchAll, supabase, unwrap } from '@/lib/supabase'
+import { fetchAll, db, unwrap } from '@/lib/db'
 import { engine } from '@/services/engine'
 import type {
   DailyGoal, EquipmentSlot, Profile, RecoveryQuest, StageProgress, Streak, UserAchievement, UserBoss, UserEquipment, UserInventory,
@@ -33,26 +33,26 @@ export async function fetchPlayer(userId: string): Promise<PlayerState> {
     // Idempotent repair: creates a missing profile (accounts older than the
     // signup trigger) and opens the first stage of campaigns published after
     // the player joined. Runs once per session.
-    unwrap(await supabase.rpc('bootstrap_player'))
+    unwrap(await db.rpc('bootstrap_player'))
     bootstrapped.add(userId)
   }
-  const profile = unwrap<Profile>(await supabase.from('profiles').select('*').eq('id', userId).maybeSingle())
+  const profile = unwrap<Profile>(await db.from('profiles').select('*').eq('id', userId).maybeSingle())
   const today = localDate(profile.timezone)
 
   const [streak, goal, stages, missions, solved, bosses, achievements, inventory, quests, worn] = await Promise.all([
-    supabase.from('streaks').select('*').eq('user_id', userId).maybeSingle(),
-    supabase.from('daily_goals').select('*').eq('user_id', userId).eq('goal_date', today).maybeSingle(),
-    supabase.from('user_stage_progress').select('*').eq('user_id', userId),
-    supabase.from('user_missions').select('mission_id').eq('user_id', userId),
+    db.from('streaks').select('*').eq('user_id', userId).maybeSingle(),
+    db.from('daily_goals').select('*').eq('user_id', userId).eq('goal_date', today).maybeSingle(),
+    db.from('user_stage_progress').select('*').eq('user_id', userId),
+    db.from('user_missions').select('mission_id').eq('user_id', userId),
     // First correct solve only (replays are is_review): one row per exercise, paged past the 1000-row cap.
-    fetchAll<{ exercise_id: string }>((from, to) => supabase.from('mission_attempts').select('exercise_id')
+    fetchAll<{ exercise_id: string }>((from, to) => db.from('mission_attempts').select('exercise_id')
       .eq('user_id', userId).eq('correct', true).eq('is_review', false).order('id').range(from, to)),
-    supabase.from('user_bosses').select('*').eq('user_id', userId),
-    supabase.from('user_achievements').select('achievement_id, unlocked_at').eq('user_id', userId),
-    supabase.from('user_inventory').select('item_id, quantity').eq('user_id', userId),
-    supabase.from('recovery_quests').select('*').eq('user_id', userId).order('created_at', { ascending: false }),
+    db.from('user_bosses').select('*').eq('user_id', userId),
+    db.from('user_achievements').select('achievement_id, unlocked_at').eq('user_id', userId),
+    db.from('user_inventory').select('item_id, quantity').eq('user_id', userId),
+    db.from('recovery_quests').select('*').eq('user_id', userId).order('created_at', { ascending: false }),
     // Before migration 0013 the table does not exist: the character simply wears nothing.
-    supabase.from('user_equipment').select('slot, item_id').eq('user_id', userId),
+    db.from('user_equipment').select('slot, item_id').eq('user_id', userId),
   ])
 
   const stored = unwrap<Streak | null>(streak) ?? {
@@ -92,5 +92,5 @@ async function liveStreak(stored: Streak): Promise<Streak> {
 }
 
 export async function updateProfile(userId: string, patch: Partial<Pick<Profile, 'display_name' | 'avatar' | 'timezone'>>) {
-  unwrap(await supabase.from('profiles').update(patch).eq('id', userId))
+  unwrap(await db.from('profiles').update(patch).eq('id', userId))
 }

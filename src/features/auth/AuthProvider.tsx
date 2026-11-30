@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Session } from '@supabase/supabase-js'
-import { supabase } from '@/lib/supabase'
+import { db } from '@/lib/db'
+
+type Session = Awaited<ReturnType<typeof db.auth.getSession>>['data']['session']
 
 interface AuthContextValue {
   session: Session | null
@@ -17,6 +18,11 @@ const MESSAGES: Record<string, string> = {
   'Invalid login credentials': 'E-mail ou senha incorretos.',
   'Email not confirmed': 'Confirme seu e-mail antes de entrar (veja sua caixa de entrada).',
   'User already registered': 'Este e-mail já tem uma conta. Tente entrar.',
+  // Mensagens do Neon Auth (Better Auth)
+  'Invalid email or password': 'E-mail ou senha incorretos.',
+  'User already exists': 'Este e-mail já tem uma conta. Tente entrar.',
+  'User already exists. Use another email.': 'Este e-mail já tem uma conta. Tente entrar.',
+  'Password too short': 'A senha precisa ter pelo menos 8 caracteres.',
 }
 
 function translate(message: string): string {
@@ -28,11 +34,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    db.auth.getSession().then(({ data }) => {
       setSession(data.session)
       setLoading(false)
     })
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    const { data } = db.auth.onAuthStateChange((_event, next) => setSession(next))
     return () => data.subscription.unsubscribe()
   }, [])
 
@@ -40,11 +46,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     loading,
     async signIn(email, password) {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      const { error } = await db.auth.signInWithPassword({ email, password })
       if (error) throw new Error(translate(error.message))
     },
     async signUp(email, password, displayName) {
-      const { data, error } = await supabase.auth.signUp({
+      const { data, error } = await db.auth.signUp({
         email,
         password,
         options: { data: { display_name: displayName }, emailRedirectTo: window.location.origin },
@@ -53,11 +59,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { needsConfirmation: !data.session }
     },
     async resetPassword(email) {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/perfil` })
+      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/perfil` })
       if (error) throw new Error(translate(error.message))
     },
     async signOut() {
-      await supabase.auth.signOut()
+      await db.auth.signOut()
     },
   }), [session, loading])
 

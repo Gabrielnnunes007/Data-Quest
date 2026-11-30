@@ -2,7 +2,7 @@ import { Brain, Clock, Coins, Flame, Layers, Skull, Sparkles, Target, Trophy } f
 import type { ReactNode } from 'react'
 import { useGame } from '@/features/game/GameProvider'
 import { useAsync } from '@/hooks/useAsync'
-import { supabase, unwrap } from '@/lib/supabase'
+import { db, unwrap } from '@/lib/db'
 import { history } from '@/services/history'
 import { BarChart } from '@/components/charts/BarChart'
 import { StudyTimePanel } from '@/features/study/StudyTimePanel'
@@ -23,7 +23,7 @@ async function loadStats(): Promise<Stats> {
   const [sessions, xp, exams] = await Promise.all([
     history.listSessions().then((rows) => rows.filter((r) => !r.deleted_at)),
     history.listXp(since),
-    supabase.from('exam_attempts').select('review_skills, created_at').order('created_at', { ascending: false }).limit(30),
+    db.from('exam_attempts').select('review_skills, created_at').order('created_at', { ascending: false }).limit(30),
   ])
   return {
     sessions,
