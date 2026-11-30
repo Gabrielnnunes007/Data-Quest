@@ -9,6 +9,7 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<void>
   signUp: (email: string, password: string, displayName: string) => Promise<{ needsConfirmation: boolean }>
   resetPassword: (email: string) => Promise<void>
+  completePasswordReset: (token: string, newPassword: string) => Promise<void>
   signOut: () => Promise<void>
 }
 
@@ -53,14 +54,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { data, error } = await db.auth.signUp({
         email,
         password,
-        options: { data: { display_name: displayName }, emailRedirectTo: window.location.origin },
+        // Neon Auth lê `displayName` (vira o "name" do usuário); display_name fica por compatibilidade.
+        options: { data: { displayName, display_name: displayName }, emailRedirectTo: window.location.origin },
       })
       if (error) throw new Error(translate(error.message))
       return { needsConfirmation: !data.session }
     },
     async resetPassword(email) {
-      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/perfil` })
+      // O link do e-mail volta para o app com ?token=...; a LoginPage mostra o campo de nova senha.
+      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/` })
       if (error) throw new Error(translate(error.message))
+    },
+    async completePasswordReset(token, newPassword) {
+      const { error } = await db.auth.getBetterAuthInstance().resetPassword({ token, newPassword })
+      if (error) throw new Error(translate(error.message ?? 'Link inválido ou expirado. Peça um novo.'))
     },
     async signOut() {
       await db.auth.signOut()

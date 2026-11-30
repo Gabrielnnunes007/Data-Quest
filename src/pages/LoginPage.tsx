@@ -6,7 +6,10 @@ import { Logo } from '@/components/art/Emblems'
 import { Spinner } from '@/components/ui/Misc'
 import { cx } from '@/utils/format'
 
-type Mode = 'signin' | 'signup' | 'reset'
+type Mode = 'signin' | 'signup' | 'reset' | 'newpass'
+
+/** Token do link "Esqueci minha senha" (Neon Auth devolve ?token=... na URL). */
+const resetToken = new URLSearchParams(window.location.search).get('token')
 
 const REALMS = [
   { icon: Database, label: 'SQL', color: 'text-arcane-light' },
@@ -18,8 +21,8 @@ const REALMS = [
 ]
 
 export function LoginPage() {
-  const { signIn, signUp, resetPassword } = useAuth()
-  const [mode, setMode] = useState<Mode>('signin')
+  const { signIn, signUp, resetPassword, completePasswordReset } = useAuth()
+  const [mode, setMode] = useState<Mode>(resetToken ? 'newpass' : 'signin')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
@@ -41,6 +44,13 @@ export function LoginPage() {
       if (mode === 'reset') {
         await resetPassword(email)
         setInfo('Se o e-mail existir, você receberá um link para redefinir a senha.')
+      }
+      if (mode === 'newpass' && resetToken) {
+        await completePasswordReset(resetToken, password)
+        window.history.replaceState(null, '', '/')
+        setMode('signin')
+        setPassword('')
+        setInfo('Senha alterada! Entre com a nova senha.')
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -88,10 +98,10 @@ export function LoginPage() {
         <div className="panel w-full max-w-md p-6 sm:p-8">
           <p className="eyebrow">Portal do Aventureiro</p>
           <h2 className="title-display mt-1 text-2xl font-bold">
-            {mode === 'signin' ? 'Continue sua jornada' : mode === 'signup' ? 'Comece sua jornada' : 'Recuperar acesso'}
+            {mode === 'signin' ? 'Continue sua jornada' : mode === 'signup' ? 'Comece sua jornada' : mode === 'newpass' ? 'Nova senha' : 'Recuperar acesso'}
           </h2>
 
-          {mode !== 'reset' && (
+          {(mode === 'signin' || mode === 'signup') && (
             <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-void/60 p-1 ring-1 ring-white/5">
               {(['signin', 'signup'] as const).map((m) => (
                 <button key={m} type="button" onClick={() => { setMode(m); setError(null); setInfo(null) }}
@@ -109,27 +119,29 @@ export function LoginPage() {
                 <input id="name" className="input" value={name} onChange={(e) => setName(e.target.value)} required maxLength={40} autoComplete="nickname" />
               </div>
             )}
-            <div>
-              <label className="label" htmlFor="email">E-mail</label>
-              <input id="email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
-            </div>
+            {mode !== 'newpass' && (
+              <div>
+                <label className="label" htmlFor="email">E-mail</label>
+                <input id="email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+              </div>
+            )}
             {mode !== 'reset' && (
               <div>
                 <label className="label" htmlFor="password">Senha</label>
                 <input id="password" type="password" className="input" value={password} onChange={(e) => setPassword(e.target.value)}
-                  required minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
+                  required minLength={8} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} />
               </div>
             )}
             {error && <p className="rounded-lg bg-blood/10 p-3 text-sm text-[#ff9aa4] ring-1 ring-blood/30">{error}</p>}
             {info && <p className="rounded-lg bg-life/10 p-3 text-sm text-life ring-1 ring-life/30">{info}</p>}
             <button className="btn btn-primary w-full py-3" disabled={busy}>
               {busy && <Spinner />}
-              {mode === 'signin' ? 'Entrar no reino' : mode === 'signup' ? 'Começar agora' : 'Enviar link'}
+              {mode === 'signin' ? 'Entrar no reino' : mode === 'signup' ? 'Começar agora' : mode === 'newpass' ? 'Salvar nova senha' : 'Enviar link'}
             </button>
           </form>
 
           <div className="mt-4 text-center text-sm">
-            {mode === 'reset' ? (
+            {mode === 'reset' || mode === 'newpass' ? (
               <button className="text-arcane-light hover:underline" onClick={() => setMode('signin')}>Voltar para o login</button>
             ) : (
               <button className="text-mist hover:text-ink" onClick={() => setMode('reset')}>Esqueci minha senha</button>
